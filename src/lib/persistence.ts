@@ -1,15 +1,95 @@
-﻿import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { supabase, isDemoMode } from './supabase'
 import { getCurrentUser, type UserInfo } from './auth'
 
 export type { UserInfo }
 
-// Demo mode: Use localStorage-only persistence (imported from old Spark version)
-// This allows the app to work without Supabase configuration
-// Full features (cloud sync, leaderboard) require Supabase setup
+// Im Demo-Modus (keine Supabase-Konfiguration) läuft die Persistenz komplett
+// über localStorage. Vorher war der Demo-Pfad ein No-Op mit `return true`, d. h.
+// es wurde überhaupt nichts gespeichert und jeder Reload hat den Fortschritt
+// gelöscht.
 
 const SAVE_DEBOUNCE_MS = 1000
 const AUTO_SAVE_INTERVAL_MS = 30000
+/**
+ * Obergrenze für den Debounce. Das Idle-Einkommen ändert den State im
+ * Sekundentakt und würde einen reinen Debounce dauerhaft zurücksetzen — ohne
+ * dieses Limit hätte nur noch der 30-Sekunden-Autosave gespeichert.
+ */
+const SAVE_MAX_WAIT_MS = 5000
+
+const STORAGE_KEY = 'casino-idle-slots:v1'
+const LEGACY_STORAGE_KEYS = ['casinoIdleSlots', 'casino-game-state']
+
+interface StoredSave<T> {
+  version: number
+  savedAt: number
+  state: T
+}
+
+/**
+ * Führt einen geladenen Save mit den Defaults zusammen. Neue Felder aus späteren
+ * Versionen bekommen so ihren Default statt `undefined` zu sein.
+ */
+function mergeWithDefaults<T extends Record<string, any>>(defaults: T, loaded: Partial<T> | null): T {
+  if (!loaded) return defaults
+
+  const merged: Record<string, any> = { ...defaults, ...loaded }
+
+  // Verschachtelte Objekte einzeln mergen, damit fehlende Unterfelder ergänzt werden.
+  for (const key of ['preferences', 'eventTokenBalances', 'dailyChallengeBaseline', 'achievementProgress'] as const) {
+    if (defaults[key] && typeof defaults[key] === 'object') {
+      merged[key] = { ...(defaults[key] as object), ...((loaded[key] as object) ?? {}) }
+    }
+  }
+
+  // `workers` wurde in alten Ständen teils als Array gespeichert.
+  if (Array.isArray(merged.workers)) merged.workers = {}
+  if (!merged.workers || typeof merged.workers !== 'object') merged.workers = {}
+
+  if (!Array.isArray(merged.unlockedSlotMachines) || merged.unlockedSlotMachines.length === 0) {
+    merged.unlockedSlotMachines = [0]
+  }
+  if (!Array.isArray(merged.unlockedAchievements)) merged.unlockedAchievements = []
+  if (!Array.isArray(merged.spinHistory)) merged.spinHistory = []
+
+  return merged as T
+}
+
+function saveToLocalStorage<T>(data: T): boolean {
+  try {
+    const payload: StoredSave<T> = { version: 1, savedAt: Date.now(), state: data }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload))
+    return true
+  } catch (error) {
+    console.error('[Persistence] Error saving to localStorage:', error)
+    return false
+  }
+}
+
+function loadFromLocalStorage<T>(): { state: Partial<T>; savedAt: number } | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+
+    const parsed = JSON.parse(raw) as StoredSave<T>
+    if (!parsed || typeof parsed !== 'object' || !parsed.state) return null
+
+    return { state: parsed.state, savedAt: parsed.savedAt ?? Date.now() }
+  } catch (error) {
+    console.error('[Persistence] Error loading from localStorage:', error)
+    return null
+  }
+}
+
+function clearLocalStorage(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+    for (const key of LEGACY_STORAGE_KEYS) localStorage.removeItem(key)
+  } catch (error) {
+    console.error('[Persistence] Error clearing localStorage:', error)
+  }
+}
 
 export function useSupabaseGameState<T extends Record<string, any>>(
   defaultValue: T
@@ -20,23 +100,30 @@ export function useSupabaseGameState<T extends Record<string, any>>(
   isLoading: boolean,
   userId: string | null,
   saveImmediately: () => Promise<boolean>,
-  lastSaveTime: number
+  lastSaveTime: number,
+  /** Zeitpunkt des letzten Speicherns aus dem geladenen Save — Basis für Offline-Einkommen. */
+  lastSeenAt: number
 ] {
   const [value, setValue] = useState<T>(defaultValue)
   const [isLoading, setIsLoading] = useState(true)
   const [userId, setUserId] = useState<string | null>(null)
   const [lastSaveTime, setLastSaveTime] = useState<number>(Date.now())
-  
+  const [lastSeenAt, setLastSeenAt] = useState<number>(0)
+
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const autoSaveIntervalRef = useRef<NodeJS.Timeout | null>(null)
   const currentValueRef = useRef<T>(defaultValue)
   const isInitializedRef = useRef(false)
   const isSavingRef = useRef(false)
+  const userIdRef = useRef<string | null>(null)
+  const lastPersistAttemptRef = useRef<number>(0)
 
   const saveToSupabase = useCallback(async (data: T, uid: string): Promise<boolean> => {
-    // Demo mode: skip Supabase save
+    // Demo-Modus: lokal speichern statt in die Cloud.
     if (isDemoMode) {
-      return true
+      const ok = saveToLocalStorage(data)
+      if (ok) setLastSaveTime(Date.now())
+      return ok
     }
 
     if (isSavingRef.current) return false
@@ -53,11 +140,17 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         prestige_level: data.prestigeLevel || 0,
         prestige_rank: data.prestigeRank || 'bronze',
         unlocked_slot_machines: data.unlockedSlotMachines || [0],
+        // Die Tabelle hat feste Spalten — zusätzliche Felder reisen in den
+        // vorhandenen JSON-Spalten mit, damit das Schema unverändert bleibt.
         upgrades: {
           spinPowerLevel: data.spinPowerLevel || 0,
           idleIncomeLevel: data.idleIncomeLevel || 0,
           spinMultiplier: data.spinMultiplier || 1,
-          idleIncomePerSecond: data.idleIncomePerSecond || 1
+          idleIncomePerSecond: data.idleIncomePerSecond || 0,
+          reelSpeedLevel: data.reelSpeedLevel || 0,
+          jackpotChanceLevel: data.jackpotChanceLevel || 0,
+          workerEfficiencyLevel: data.workerEfficiencyLevel || 0,
+          offlineEarningsLevel: data.offlineEarningsLevel || 0
         },
         achievements: data.unlockedAchievements || [],
         statistics: {
@@ -75,16 +168,25 @@ export function useSupabaseGameState<T extends Record<string, any>>(
           winStreak: data.winStreak || 0,
           maxWinStreak: data.maxWinStreak || 0,
           totalUpgrades: data.totalUpgrades || 0,
-          currentSlotMachine: data.currentSlotMachine || 0
+          totalPrestigeEarned: data.totalPrestigeEarned || 0,
+          currentSlotMachine: data.currentSlotMachine || 0,
+          currentBet: data.currentBet || 0,
+          achievementProgress: data.achievementProgress || {},
+          lastSeenAt: Date.now()
         },
         daily_challenges: [{
           date: data.dailyChallengeDate || new Date().toISOString().split('T')[0],
           progress: data.dailyChallengeProgress || 0,
-          completed: data.dailyChallengeCompleted || false
+          completed: data.dailyChallengeCompleted || false,
+          claimed: data.dailyChallengeClaimed || false,
+          baseline: data.dailyChallengeBaseline || { spins: 0, wins: 0, earnings: 0 }
         }],
         event_token_balances: data.eventTokenBalances || {},
-        preferences: data.preferences || {},
-        workers: data.workers || [],
+        preferences: {
+          ...(data.preferences || {}),
+          hasCompletedOnboarding: data.hasCompletedOnboarding || false
+        },
+        workers: data.workers || {},
         spin_history: (data.spinHistory || []).slice(0, 50), // Optimistic save batching: only sync tail window
         avatar: { id: data.avatarId || 'male' },
         last_daily_reset: data.dailyChallengeDate || null,
@@ -114,10 +216,12 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     }
   }, [])
 
-  const loadFromSupabase = useCallback(async (uid: string): Promise<T | null> => {
-    // Demo mode: return null (will use localStorage)
+  const loadFromSupabase = useCallback(async (uid: string): Promise<{ state: T; savedAt: number } | null> => {
+    // Demo-Modus: aus localStorage laden.
     if (isDemoMode) {
-      return null
+      const local = loadFromLocalStorage<T>()
+      if (!local) return null
+      return { state: mergeWithDefaults(defaultValue, local.state), savedAt: local.savedAt }
     }
 
     try {
@@ -137,8 +241,11 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
       if (!data) return null
 
-      const gameState: T = {
-        ...defaultValue,
+      const daily = data.daily_challenges?.[0]
+      const prefs = data.preferences || {}
+      const savedAt = data.statistics?.lastSeenAt ?? (data.updated_at ? new Date(data.updated_at).getTime() : Date.now())
+
+      const gameState = mergeWithDefaults(defaultValue, {
         coins: data.coins,
         diamonds: data.diamonds || 0,
         level: data.level,
@@ -150,8 +257,13 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         spinPowerLevel: data.upgrades?.spinPowerLevel || 0,
         idleIncomeLevel: data.upgrades?.idleIncomeLevel || 0,
         spinMultiplier: data.upgrades?.spinMultiplier || 1,
-        idleIncomePerSecond: data.upgrades?.idleIncomePerSecond || 1,
+        idleIncomePerSecond: data.upgrades?.idleIncomePerSecond || 0,
+        reelSpeedLevel: data.upgrades?.reelSpeedLevel || 0,
+        jackpotChanceLevel: data.upgrades?.jackpotChanceLevel || 0,
+        workerEfficiencyLevel: data.upgrades?.workerEfficiencyLevel || 0,
+        offlineEarningsLevel: data.upgrades?.offlineEarningsLevel || 0,
         unlockedAchievements: data.achievements || [],
+        achievementProgress: data.statistics?.achievementProgress || {},
         totalSpins: data.statistics?.totalSpins || 0,
         biggestWin: data.statistics?.biggestWin || 0,
         // Restore current run earnings from specific field, fallback to totalEarnings if missing (legacy support)
@@ -165,21 +277,26 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         winStreak: data.statistics?.winStreak || 0,
         maxWinStreak: data.statistics?.maxWinStreak || 0,
         totalUpgrades: data.statistics?.totalUpgrades || 0,
+        totalPrestigeEarned: data.statistics?.totalPrestigeEarned || 0,
         currentSlotMachine: data.statistics?.currentSlotMachine || 0,
-        dailyChallengeDate: data.daily_challenges?.[0]?.date || new Date().toISOString().split('T')[0],
-        dailyChallengeProgress: data.daily_challenges?.[0]?.progress || 0,
-        dailyChallengeCompleted: data.daily_challenges?.[0]?.completed || false,
+        currentBet: data.statistics?.currentBet || defaultValue.currentBet,
+        dailyChallengeDate: daily?.date || '',
+        dailyChallengeProgress: daily?.progress || 0,
+        dailyChallengeCompleted: daily?.completed || false,
+        dailyChallengeClaimed: daily?.claimed || false,
+        dailyChallengeBaseline: daily?.baseline || { spins: 0, wins: 0, earnings: 0 },
         eventTokenBalances: data.event_token_balances || {},
-        preferences: data.preferences || defaultValue.preferences,
-        workers: data.workers || [],
+        preferences: prefs,
+        hasCompletedOnboarding: prefs.hasCompletedOnboarding || false,
+        workers: data.workers || {},
         spinHistory: data.spin_history || [],
-        avatarId: data.avatar?.id || 'male',
-        lastLoginDate: data.last_login_date,
-        loginStreak: data.login_streak,
-        lastTimestamp: Date.now()
-      } as T
+        avatarId: data.avatar?.id || defaultValue.avatarId,
+        lastLoginDate: data.last_login_date || '',
+        loginStreak: data.login_streak || 0,
+        lastTimestamp: savedAt
+      } as unknown as Partial<T>)
 
-      return gameState
+      return { state: gameState, savedAt }
     } catch (error) {
       console.error('[Persistence] Exception while loading:', error)
       return null
@@ -198,21 +315,23 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
         const uid = user?.id || null
         setUserId(uid)
+        userIdRef.current = uid
+
+        let initial = defaultValue
+        let seenAt = 0
 
         if (uid) {
-          const savedState = await loadFromSupabase(uid)
-          if (savedState && mounted) {
-            setValue(savedState)
-            currentValueRef.current = savedState
-          } else if (mounted) {
-            setValue(defaultValue)
-            currentValueRef.current = defaultValue
+          const saved = await loadFromSupabase(uid)
+          if (saved) {
+            initial = saved.state
+            seenAt = saved.savedAt
           }
-        } else {
-          if (mounted) {
-            setValue(defaultValue)
-            currentValueRef.current = defaultValue
-          }
+        }
+
+        if (mounted) {
+          setValue(initial)
+          currentValueRef.current = initial
+          setLastSeenAt(seenAt)
         }
 
         isInitializedRef.current = true
@@ -255,6 +374,31 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     }
   }, [userId, saveToSupabase])
 
+  // Beim Schließen des Tabs bzw. beim Wechsel in den Hintergrund sofort sichern,
+  // damit der Offline-Zeitstempel stimmt und nichts verloren geht.
+  useEffect(() => {
+    const flush = () => {
+      const uid = userIdRef.current
+      if (!uid || !isInitializedRef.current) return
+      if (isDemoMode) {
+        saveToLocalStorage(currentValueRef.current)
+      } else {
+        saveToSupabase(currentValueRef.current, uid)
+      }
+    }
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush()
+    }
+
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [saveToSupabase])
+
   const setValueAndPersist = useCallback((newValue: T | ((prev: T) => T)) => {
     setValue((prev) => {
       const valueToSet = typeof newValue === 'function'
@@ -263,29 +407,45 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
       currentValueRef.current = valueToSet
 
-      if (isInitializedRef.current && userId) {
-        if (saveTimeoutRef.current) {
-          clearTimeout(saveTimeoutRef.current)
-        }
+      const uid = userIdRef.current
+      if (isInitializedRef.current && uid) {
+        const now = Date.now()
+        const waited = now - lastPersistAttemptRef.current
 
-        saveTimeoutRef.current = setTimeout(() => {
-          saveToSupabase(valueToSet, userId)
-        }, SAVE_DEBOUNCE_MS)
+        if (waited >= SAVE_MAX_WAIT_MS) {
+          // Debounce-Obergrenze erreicht: jetzt wirklich speichern.
+          if (saveTimeoutRef.current) {
+            clearTimeout(saveTimeoutRef.current)
+            saveTimeoutRef.current = null
+          }
+          lastPersistAttemptRef.current = now
+          saveToSupabase(currentValueRef.current, uid)
+        } else {
+          if (saveTimeoutRef.current) {
+            clearTimeout(saveTimeoutRef.current)
+          }
+
+          saveTimeoutRef.current = setTimeout(() => {
+            lastPersistAttemptRef.current = Date.now()
+            saveToSupabase(currentValueRef.current, uid)
+          }, SAVE_DEBOUNCE_MS)
+        }
       }
 
       return valueToSet
     })
-  }, [userId, saveToSupabase])
+  }, [saveToSupabase])
 
   const deleteValue = useCallback(async () => {
-    if (!userId) return
+    clearLocalStorage()
 
-    // Demo mode: just clear localStorage
     if (isDemoMode) {
-      localStorage.removeItem('casinoIdleSlots')
       setValue(defaultValue)
+      currentValueRef.current = defaultValue
       return
     }
+
+    if (!userId) return
 
     try {
       await supabase!
@@ -301,17 +461,18 @@ export function useSupabaseGameState<T extends Record<string, any>>(
   }, [userId, defaultValue])
 
   const saveImmediately = useCallback(async (): Promise<boolean> => {
-    if (!userId || !isInitializedRef.current) return false
+    const uid = userIdRef.current
+    if (!uid || !isInitializedRef.current) return false
 
     if (saveTimeoutRef.current) {
       clearTimeout(saveTimeoutRef.current)
       saveTimeoutRef.current = null
     }
 
-    return await saveToSupabase(currentValueRef.current, userId)
-  }, [userId, saveToSupabase])
+    return await saveToSupabase(currentValueRef.current, uid)
+  }, [saveToSupabase])
 
-  return [value, setValueAndPersist, deleteValue, isLoading, userId, saveImmediately, lastSaveTime]
+  return [value, setValueAndPersist, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt]
 }
 
 export async function migrateLocalDataToUser(): Promise<boolean> {
