@@ -1,3 +1,6 @@
+import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants'
+import { isSoundEnabled } from '@/lib/sounds'
+
 export interface Achievement {
   id: string
   title: string
@@ -14,7 +17,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'first-spin',
     title: 'First Spin',
     description: 'Spin the slot machine for the first time',
-    icon: '🎰',
+    icon: CATEGORY_ICON_ASSETS.spins,
     requirement: 1,
     rewardCoins: 50,
     category: 'spins'
@@ -23,7 +26,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'spin-master',
     title: 'Spin Master',
     description: 'Complete 50 spins',
-    icon: '⚡',
+    icon: CATEGORY_ICON_ASSETS.spins,
     requirement: 50,
     rewardCoins: 500,
     category: 'spins'
@@ -32,7 +35,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'spin-legend',
     title: 'Spin Legend',
     description: 'Complete 500 spins',
-    icon: '🌟',
+    icon: CATEGORY_ICON_ASSETS.spins,
     requirement: 500,
     rewardCoins: 5000,
     rewardPrestige: 1,
@@ -42,7 +45,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'first-win',
     title: 'First Win',
     description: 'Win your first jackpot',
-    icon: '🎉',
+    icon: CATEGORY_ICON_ASSETS.wins,
     requirement: 1,
     rewardCoins: 100,
     category: 'wins'
@@ -51,7 +54,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'big-winner',
     title: 'Big Winner',
     description: 'Win 1000 coins in a single spin',
-    icon: '💰',
+    icon: CATEGORY_ICON_ASSETS.coins,
     requirement: 1000,
     rewardCoins: 500,
     category: 'wins'
@@ -60,7 +63,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'mega-winner',
     title: 'Mega Winner',
     description: 'Win 5000 coins in a single spin',
-    icon: '💎',
+    icon: CATEGORY_ICON_ASSETS.diamonds,
     requirement: 5000,
     rewardCoins: 2500,
     rewardPrestige: 1,
@@ -70,7 +73,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'jackpot-hunter',
     title: 'Jackpot Hunter',
     description: 'Hit a jackpot with matching special symbols',
-    icon: '💰',
+    icon: CATEGORY_ICON_ASSETS.biggestWin,
     requirement: 1,
     rewardCoins: 5000,
     rewardPrestige: 2,
@@ -80,7 +83,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'jackpot-legend',
     title: 'Jackpot Legend',
     description: 'Win 10000 coins in a single spin',
-    icon: '👑',
+    icon: CATEGORY_ICON_ASSETS.biggestWin,
     requirement: 10000,
     rewardCoins: 10000,
     rewardPrestige: 3,
@@ -90,7 +93,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'ultra-jackpot-master',
     title: 'Ultra Jackpot Master',
     description: 'Win 25000 coins in a single spin',
-    icon: '✨',
+    icon: CATEGORY_ICON_ASSETS.biggestWin,
     requirement: 25000,
     rewardCoins: 25000,
     rewardPrestige: 5,
@@ -100,7 +103,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'cosmic-fortune',
     title: 'Cosmic Fortune',
     description: 'Win 50000 coins in a single spin',
-    icon: '🌟',
+    icon: CATEGORY_ICON_ASSETS.biggestWin,
     requirement: 50000,
     rewardCoins: 50000,
     rewardPrestige: 10,
@@ -110,7 +113,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'millionaire',
     title: 'Millionaire',
     description: 'Earn a total of 1,000,000 coins',
-    icon: '🏆',
+    icon: CATEGORY_ICON_ASSETS.totalEarnings,
     requirement: 1000000,
     rewardCoins: 10000,
     rewardPrestige: 2,
@@ -120,7 +123,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'upgrade-beginner',
     title: 'Upgrade Beginner',
     description: 'Purchase your first upgrade',
-    icon: '⬆️',
+    icon: CATEGORY_ICON_ASSETS.upgrades,
     requirement: 1,
     rewardCoins: 100,
     category: 'upgrades'
@@ -129,7 +132,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'upgrade-expert',
     title: 'Upgrade Expert',
     description: 'Reach level 10 in any upgrade',
-    icon: '🔥',
+    icon: CATEGORY_ICON_ASSETS.upgrades,
     requirement: 10,
     rewardCoins: 1000,
     category: 'upgrades'
@@ -138,7 +141,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'prestige-first',
     title: 'Prestige Master',
     description: 'Prestige for the first time',
-    icon: '👑',
+    icon: CATEGORY_ICON_ASSETS.prestige,
     requirement: 1,
     rewardCoins: 1000,
     category: 'prestige'
@@ -147,7 +150,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'prestige-veteran',
     title: 'Prestige Veteran',
     description: 'Reach 10 prestige points',
-    icon: '🌠',
+    icon: CATEGORY_ICON_ASSETS.prestige,
     requirement: 10,
     rewardCoins: 5000,
     rewardPrestige: 2,
@@ -157,7 +160,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'prestige-champion',
     title: 'Prestige Champion',
     description: 'Reach 20 prestige points',
-    icon: '⭐',
+    icon: CATEGORY_ICON_ASSETS.prestige,
     requirement: 20,
     rewardCoins: 10000,
     rewardPrestige: 3,
@@ -167,7 +170,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'prestige-legend',
     title: 'Prestige Legend',
     description: 'Reach 50 prestige points',
-    icon: '🔱',
+    icon: CATEGORY_ICON_ASSETS.prestige,
     requirement: 50,
     rewardCoins: 50000,
     rewardPrestige: 10,
@@ -177,7 +180,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'prestige-god',
     title: 'Prestige God',
     description: 'Reach 100 prestige points',
-    icon: '✨',
+    icon: CATEGORY_ICON_ASSETS.prestigePoints,
     requirement: 100,
     rewardCoins: 100000,
     rewardPrestige: 25,
@@ -187,7 +190,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'lucky-streak',
     title: 'Lucky Streak',
     description: 'Win 5 times in a row',
-    icon: '🍀',
+    icon: CATEGORY_ICON_ASSETS.special,
     requirement: 5,
     rewardCoins: 1000,
     category: 'special'
@@ -196,7 +199,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'dedicated-player',
     title: 'Dedicated Player',
     description: 'Play for 7 consecutive days',
-    icon: '📅',
+    icon: CATEGORY_ICON_ASSETS.special,
     requirement: 7,
     rewardCoins: 2000,
     rewardPrestige: 1,
@@ -223,7 +226,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Spin Frenzy',
       description: 'Complete 20 spins',
-      icon: '🎰',
+      icon: CATEGORY_ICON_ASSETS.spins,
       type: 'spins',
       target: 20,
       reward: 500
@@ -231,7 +234,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Win Streak',
       description: 'Win 5 times',
-      icon: '🎯',
+      icon: CATEGORY_ICON_ASSETS.wins,
       type: 'wins',
       target: 5,
       reward: 800
@@ -239,7 +242,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Coin Collector',
       description: 'Earn 5000 coins',
-      icon: '💰',
+      icon: CATEGORY_ICON_ASSETS.coins,
       type: 'earnings',
       target: 5000,
       reward: 1000
@@ -247,7 +250,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Big Win Challenge',
       description: 'Win 1000 coins in a single spin',
-      icon: '💎',
+      icon: CATEGORY_ICON_ASSETS.biggestWin,
       type: 'bigWin',
       target: 1000,
       reward: 1500,
@@ -256,7 +259,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Spin Master',
       description: 'Complete 50 spins',
-      icon: '⚡',
+      icon: CATEGORY_ICON_ASSETS.spins,
       type: 'spins',
       target: 50,
       reward: 2000,
@@ -265,7 +268,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Lucky Day',
       description: 'Win 10 times',
-      icon: '🍀',
+      icon: CATEGORY_ICON_ASSETS.special,
       type: 'wins',
       target: 10,
       reward: 1500
@@ -273,7 +276,7 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     {
       title: 'Fortune Seeker',
       description: 'Earn 10000 coins',
-      icon: '🌟',
+      icon: CATEGORY_ICON_ASSETS.totalEarnings,
       type: 'earnings',
       target: 10000,
       reward: 2500,
@@ -293,7 +296,8 @@ let achievementAudioContext: AudioContext | null = null
 
 const getAudioContext = () => {
   if (typeof window === 'undefined') return null
-  
+  if (!isSoundEnabled()) return null
+
   if (!achievementAudioContext) {
     try {
       const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
