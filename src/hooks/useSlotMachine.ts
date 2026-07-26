@@ -1,14 +1,26 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 import { useGame } from '@/contexts/GameContext';
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
-import { playBigWinSound, playReelStopSound, playSmallWinSound, playSpinSound } from '@/lib/sounds';
+import { XP_REWARDS } from '@/constants/game.constants';
+import {
+  playBigWinSound,
+  playReelStopSound,
+  playSmallWinSound,
+  playSpinSound,
+  vibrate,
+} from '@/lib/sounds';
+import { getDiamondChance, getReelSpeedFactor } from '@/lib/upgrades';
+import { grantXp, updateDailyChallengeProgress } from '@/lib/progression';
 import { pickWeightedValue, ratioToTier } from '@/lib/utils';
+import type { GameState, SpinResult } from '@/types/game.types';
 import type { SlotMachineConfig, SlotReelView, WinTier } from '@/types';
-import type { SpinResult } from '@/types/game.types';
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+/** Pause zwischen zwei Spins eines Auto-Spin-Durchlaufs. */
+const AUTO_SPIN_GAP_MS = 250;
 
 const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotReelView[] => {
   const placeholder = config.symbols[0] ?? 'seven';
@@ -125,6 +137,12 @@ const evaluateSpin = (config: SlotMachineConfig, betAmount: number): SpinOutcome
   };
 };
 
+const resolveBetFor = (state: GameState, config: SlotMachineConfig, override?: number): number => {
+  const options = config.betOptions?.length ? config.betOptions : [10];
+  const candidate = override ?? state.currentBet ?? options[0];
+  return options.includes(candidate) ? candidate : options[0];
+};
+
 export const useSlotMachine = () => {
   const { gameState, setGameState, saveGame } = useGame();
   const [isSpinning, setIsSpinning] = useState(false);
@@ -139,13 +157,22 @@ export const useSlotMachine = () => {
   const machine = SLOT_MACHINE_CONFIGS[machineIndex] ?? SLOT_MACHINE_CONFIGS[0];
   const betOptions = useMemo(() => machine?.betOptions?.length ? machine.betOptions : [10], [machine]);
 
-  const resolveBetAmount = useCallback((override?: number) => {
-    const candidate = override ?? gameState?.currentBet ?? betOptions[0];
-    if (betOptions.includes(candidate)) {
-      return candidate;
-    }
-    return betOptions[0];
-  }, [betOptions, gameState?.currentBet]);
+  /**
+   * Der aktuelle State als Ref. Dadurch bleibt `spin` referenzstabil — vorher
+   * hing der Auto-Spin-Effekt an `gameState.coins` und wurde vom Idle-Einkommen
+   * jede Sekunde neu aufgesetzt, sodass sein Timer nie ablief.
+   */
+  const stateRef = useRef(gameState);
+  useEffect(() => {
+    stateRef.current = gameState;
+  }, [gameState]);
+
+  const isSpinningRef = useRef(false);
+
+  const currentBet = useMemo(
+    () => resolveBetFor(gameState, machine),
+    [gameState, machine],
+  );
 
   useEffect(() => {
     // Defer to avoid synchronous state update warning
@@ -156,13 +183,21 @@ export const useSlotMachine = () => {
   }, [machineIndex, machine]);
 
   const spin = useCallback(async (betOverride?: number) => {
-    if (isSpinning || !gameState) return;
-    const betAmount = resolveBetAmount(betOverride);
-    if (gameState.coins < betAmount) {
-      return;
-    }
+    const state = stateRef.current;
+    if (isSpinningRef.current || !state) return;
 
-    const animation = machine.animationProfile;
+    const config = SLOT_MACHINE_CONFIGS[state.currentSlotMachine ?? 0] ?? SLOT_MACHINE_CONFIGS[0];
+    const betAmount = resolveBetFor(state, config, betOverride);
+    if (state.coins < betAmount) return;
+
+    const speed = getReelSpeedFactor(state);
+    const animation = {
+      spinDurationMs: config.animationProfile.spinDurationMs * speed,
+      reelLagMs: config.animationProfile.reelLagMs * speed,
+      celebrationDurationMs: config.animationProfile.celebrationDurationMs * speed,
+    };
+
+    isSpinningRef.current = true;
     setIsSpinning(true);
     setLastWinMeta({ amount: 0, multiplier: 0, tier: null });
     setReels(prev =>
@@ -174,6 +209,7 @@ export const useSlotMachine = () => {
       }))
     );
     playSpinSound();
+    vibrate(10);
 
     setGameState(prev => {
       if (!prev) return prev;
@@ -187,7 +223,7 @@ export const useSlotMachine = () => {
 
     await wait(animation.spinDurationMs);
 
-    const outcome = evaluateSpin(machine, betAmount);
+    const outcome = evaluateSpin(config, betAmount);
 
     setReels(prev =>
       prev.map((reel, index) => ({
@@ -207,7 +243,7 @@ export const useSlotMachine = () => {
       winAmount: outcome.winAmount,
       isWin: outcome.winAmount > 0,
       symbols: outcome.symbols,
-      machineName: machine.name,
+      machineName: config.name,
       multiplier: outcome.multiplier || undefined,
       winTier: outcome.tier ?? undefined,
       winningIndices: outcome.winningIndices,
@@ -215,30 +251,50 @@ export const useSlotMachine = () => {
 
     setGameState(prev => {
       if (!prev) return prev;
-      const updatedCoins = prev.coins + outcome.winAmount;
-      const updatedWins = outcome.winAmount > 0 ? (prev.totalWins ?? 0) + 1 : prev.totalWins ?? 0;
-      const updatedHistory = [spinResult, ...prev.spinHistory].slice(0, 200);
-      const winStreak = outcome.winAmount > 0 ? prev.winStreak + 1 : 0;
-      return {
+
+      const isWin = outcome.winAmount > 0;
+      const winStreak = isWin ? prev.winStreak + 1 : 0;
+      // Lucky Charm: Chance auf einen Diamanten pro Spin — die einzige
+      // Diamantenquelle neben Level-Ups und Achievements.
+      const foundDiamond = Math.random() < getDiamondChance(prev);
+
+      let next: GameState = {
         ...prev,
-        coins: updatedCoins,
-        totalWins: updatedWins,
+        coins: prev.coins + outcome.winAmount,
+        diamonds: (prev.diamonds ?? 0) + (foundDiamond ? 1 : 0),
+        totalWins: isWin ? (prev.totalWins ?? 0) + 1 : prev.totalWins ?? 0,
         totalEarnings: (prev.totalEarnings ?? 0) + outcome.winAmount,
         lifetimeEarnings: (prev.lifetimeEarnings ?? 0) + outcome.winAmount,
         biggestWin: Math.max(prev.biggestWin ?? 0, outcome.winAmount),
         winStreak,
         maxWinStreak: Math.max(prev.maxWinStreak ?? 0, winStreak),
-        spinHistory: updatedHistory,
+        spinHistory: [spinResult, ...prev.spinHistory].slice(0, 200),
         lifetimeSpins: (prev.lifetimeSpins ?? 0) + 1,
-        lifetimeWins: outcome.winAmount > 0 ? (prev.lifetimeWins ?? 0) + 1 : prev.lifetimeWins ?? 0,
+        lifetimeWins: isWin ? (prev.lifetimeWins ?? 0) + 1 : prev.lifetimeWins ?? 0,
+        lifetimeBiggestWin: Math.max(prev.lifetimeBiggestWin ?? 0, outcome.winAmount),
+        lastTimestamp: Date.now(),
       };
+
+      if (outcome.isJackpot || outcome.isUltraJackpot) {
+        next.achievementProgress = {
+          ...next.achievementProgress,
+          jackpotsHit: (next.achievementProgress?.jackpotsHit ?? 0) + 1,
+        };
+      }
+
+      next = grantXp(next, XP_REWARDS.SPIN + (isWin ? XP_REWARDS.WIN : 0)).state;
+      next = updateDailyChallengeProgress(next, outcome.winAmount);
+
+      return next;
     });
 
     if (outcome.winAmount > 0) {
       if (outcome.tier === 'mega' || outcome.tier === 'jackpot' || outcome.tier === 'ultra') {
         playBigWinSound();
+        vibrate([30, 40, 60]);
       } else {
         playSmallWinSound();
+        vibrate(20);
       }
     }
 
@@ -250,28 +306,54 @@ export const useSlotMachine = () => {
 
     await wait(animation.celebrationDurationMs);
     setReels(prev => prev.map(reel => ({ ...reel, phase: 'idle', isWinning: false })));
+    isSpinningRef.current = false;
     setIsSpinning(false);
     saveGame();
-  }, [gameState, isSpinning, machine, resolveBetAmount, saveGame, setGameState]);
+  }, [saveGame, setGameState]);
+
+  // ---------------------------------------------------------------------------
+  // Auto-Spin: läuft genau `autoSpinBatchSize` Spins und schaltet sich dann ab.
+  // Der Effekt hängt bewusst nur am Toggle, nicht am Guthaben.
+  // ---------------------------------------------------------------------------
+  const autoSpinEnabled = gameState?.preferences?.autoSpinEnabled ?? false;
 
   useEffect(() => {
-    if (!gameState?.preferences.autoSpinEnabled || isSpinning) {
-      return;
-    }
-    const betAmount = resolveBetAmount();
-    if ((gameState?.coins ?? 0) < betAmount) {
-      return;
-    }
-    const timer = setTimeout(() => {
-      spin();
-    }, machine.animationProfile.spinDurationMs + machine.animationProfile.celebrationDurationMs + machine.animationProfile.reelLagMs);
-    return () => clearTimeout(timer);
-  }, [gameState?.preferences.autoSpinEnabled, gameState?.coins, isSpinning, machine.animationProfile, resolveBetAmount, spin]);
+    if (!autoSpinEnabled) return;
+
+    let cancelled = false;
+    const batchSize = Math.max(1, stateRef.current?.preferences?.autoSpinBatchSize ?? 10);
+
+    const run = async () => {
+      for (let i = 0; i < batchSize && !cancelled; i++) {
+        const state = stateRef.current;
+        const config = SLOT_MACHINE_CONFIGS[state?.currentSlotMachine ?? 0] ?? SLOT_MACHINE_CONFIGS[0];
+        if (!state || state.coins < resolveBetFor(state, config)) break;
+
+        await spin();
+        if (cancelled) break;
+        await wait(AUTO_SPIN_GAP_MS);
+      }
+
+      if (!cancelled) {
+        setGameState(prev => {
+          if (!prev || !prev.preferences.autoSpinEnabled) return prev;
+          return { ...prev, preferences: { ...prev.preferences, autoSpinEnabled: false } };
+        });
+      }
+    };
+
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [autoSpinEnabled, spin, setGameState]);
 
   return {
     spin,
     isSpinning,
     reels,
+    currentBet,
+    betOptions,
     lastWin: lastWinMeta.amount,
     lastWinTier: lastWinMeta.tier,
     lastWinMultiplier: lastWinMeta.multiplier,
