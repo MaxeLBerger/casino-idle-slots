@@ -3,7 +3,8 @@
  * Helper functions for prestige calculations and rewards
  */
 
-import { PRESTIGE_CONFIG } from '@/constants/game.constants';
+import { PRESTIGE_CONFIG, GAME_CONFIG, DEFAULT_GAME_STATE } from '@/constants/game.constants';
+import type { GameState } from '@/types/game.types';
 
 /**
  * Calculate how many prestige points to award based on total earnings
@@ -19,6 +20,62 @@ export function calculatePrestigeReward(totalEarnings: number): number {
   }
   
   return 1; // Minimum 1 point
+}
+
+/**
+ * Ob der Spieler die Mindest-Einnahmen dieses Laufs erreicht hat.
+ * Ohne diese Prüfung war Prestige beliebig oft ohne Gegenleistung auslösbar.
+ */
+export function canPrestige(state: GameState): boolean {
+  return (state.totalEarnings ?? 0) >= GAME_CONFIG.PRESTIGE_EARNINGS_REQUIREMENT;
+}
+
+/**
+ * Führt einen Prestige-Reset durch.
+ *
+ * Gibt bei nicht erfüllter Voraussetzung den unveränderten State zurück — der
+ * Aufrufer kann die Referenzgleichheit als Fehlschlag lesen.
+ *
+ * Zurückgesetzt wird nur der aktuelle Lauf. Die `lifetime*`-Zähler bleiben
+ * unangetastet: sie werden bereits bei jedem Spin fortgeschrieben, und sie hier
+ * zusätzlich um die `total*`-Werte zu erhöhen, hätte jeden Lauf doppelt gezählt.
+ */
+export function applyPrestige(state: GameState): GameState {
+  if (!canPrestige(state)) return state;
+
+  const reward = calculatePrestigeReward(state.totalEarnings ?? 0);
+  const newPrestigePoints = (state.prestigePoints ?? 0) + reward;
+
+  return {
+    ...state,
+    // Fortschritt des aktuellen Laufs
+    coins: calculatePrestigeStartingCoins(newPrestigePoints, GAME_CONFIG.STARTING_COINS),
+    totalEarnings: 0,
+    totalSpins: 0,
+    totalWins: 0,
+    biggestWin: 0,
+    winStreak: 0,
+    workers: {},
+    spinHistory: [],
+    currentSlotMachine: 0,
+    unlockedSlotMachines: [0],
+    currentBet: DEFAULT_GAME_STATE.currentBet,
+    // Upgrades
+    spinPowerLevel: 0,
+    spinMultiplier: 1,
+    idleIncomeLevel: 0,
+    idleIncomePerSecond: 0,
+    reelSpeedLevel: 0,
+    jackpotChanceLevel: 0,
+    workerEfficiencyLevel: 0,
+    offlineEarningsLevel: 0,
+    totalUpgrades: 0,
+    // Prestige-Fortschritt
+    prestigePoints: newPrestigePoints,
+    prestigeLevel: (state.prestigeLevel ?? 0) + 1,
+    totalPrestigeEarned: (state.totalPrestigeEarned ?? 0) + reward,
+    lastTimestamp: Date.now(),
+  };
 }
 
 /**
