@@ -1,9 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vite";
-import { resolve } from 'path'
-
-const projectRoot = process.env.PROJECT_ROOT || import.meta.dirname
+import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -17,7 +15,16 @@ export default defineConfig({
   
   resolve: {
     alias: {
-      '@': resolve(projectRoot, 'src')
+      '@': path.resolve(process.cwd(), 'src')
+    },
+    // Preserve symlinks to prevent junction resolution issues
+    preserveSymlinks: true
+  },
+  
+  server: {
+    fs: {
+      // Allow serving files from the project root and its parents
+      strict: false
     }
   },
   

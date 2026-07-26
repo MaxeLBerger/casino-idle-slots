@@ -13,7 +13,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { formatNumber, getAssetPath } from '@/lib/utils';
+import { formatNumber } from '@/lib/utils';
 
 interface MapViewProps {
 	gameState: GameState | null;
@@ -75,7 +75,6 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 							
 							// Adjust scale for mobile - smaller buildings
 							const mobileScale = (b.scale || 1) * 0.7;
-							const desktopScale = b.scale || 1;
 							
 							return (
 								<Tooltip key={b.id}>

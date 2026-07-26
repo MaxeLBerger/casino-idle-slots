@@ -8,6 +8,22 @@ import { Progress } from '@/components/ui/progress'
 import { AssetImage } from '@/components/ui/asset-image'
 import { DailyChallenge } from '@/lib/achievements'
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants'
+import { CHALLENGE_ICON_ASSETS } from '@/constants/ui.constants'
+
+// Helper function to map challenge titles to icon assets
+function getChallengeIcon(title: string): string {
+  const titleToKey: Record<string, keyof typeof CHALLENGE_ICON_ASSETS> = {
+    'Spin Frenzy': 'spinFrenzy',
+    'Win Streak': 'winStreak',
+    'Coin Collector': 'coinCollector',
+    'Big Win Challenge': 'bigWin',
+    'Spin Master': 'spinMaster',
+    'Lucky Day': 'luckyDay',
+    'Fortune Seeker': 'fortuneSeeker',
+  }
+  const key = titleToKey[title]
+  return key ? CHALLENGE_ICON_ASSETS[key] : CHALLENGE_ICON_ASSETS.spinFrenzy
+}
 
 interface DailyChallengesProps {
   open: boolean
@@ -59,7 +75,11 @@ export function DailyChallenges({
             )}
 
             <div className="flex items-start gap-4 mb-4">
-              <div className="text-5xl">{dailyChallenge.icon}</div>
+              <AssetImage 
+                src={getChallengeIcon(dailyChallenge.title)} 
+                alt={dailyChallenge.title}
+                className="w-12 h-12 object-contain flex-shrink-0"
+              />
               <div className="flex-1">
                 <h3 className="text-2xl font-bold orbitron mb-1">{dailyChallenge.title}</h3>
                 <p className="text-muted-foreground">{dailyChallenge.description}</p>
@@ -164,7 +184,11 @@ export function DailyChallengeCard({
         onClick={onClick}
       >
         <div className="flex items-center gap-3 mb-3">
-          <div className="text-3xl">{dailyChallenge.icon}</div>
+          <AssetImage 
+            src={getChallengeIcon(dailyChallenge.title)} 
+            alt={dailyChallenge.title}
+            className="w-8 h-8 object-contain flex-shrink-0"
+          />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-bold text-sm truncate">{dailyChallenge.title}</h3>
@@ -192,8 +216,9 @@ export function DailyChallengeCard({
               <span className="text-muted-foreground tabular-nums">
                 {challengeProgress} / {dailyChallenge.target}
               </span>
-              <Badge variant="secondary" className="text-xs">
-                +{dailyChallenge.reward} 💰
+              <Badge variant="secondary" className="text-xs flex items-center gap-1">
+                +{dailyChallenge.reward}
+                <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-3.5 h-3.5 object-contain" />
               </Badge>
             </div>
           </>
@@ -201,8 +226,9 @@ export function DailyChallengeCard({
 
         {challengeCompleted && (
           <div className="text-center py-1">
-            <Badge className="bg-primary text-primary-foreground">
-              Completed! 🎉
+            <Badge className="bg-primary text-primary-foreground flex items-center gap-1">
+              <Check size={14} weight="bold" />
+              Completed!
             </Badge>
           </div>
         )}

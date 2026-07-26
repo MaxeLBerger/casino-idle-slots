@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
+import { AssetImage } from '@/components/ui/asset-image'
+import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants'
 import { 
   getLeaderboard, 
   LeaderboardEntry, 
   LeaderboardCategory,
   getCategoryLabel,
-  getCategoryIcon,
   formatScore,
   getPlayerRank
 } from '@/lib/leaderboard'
@@ -94,9 +95,13 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
               </SelectTrigger>
               <SelectContent>
                 {CATEGORIES.map(category => (
-                  <SelectItem key={category} value={category}>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{getCategoryIcon(category)}</span>
+                  <SelectItem key={category} value={category} className="min-h-11">
+                    <div className="flex items-center gap-2 py-1">
+                      <AssetImage 
+                        src={CATEGORY_ICON_ASSETS[category]} 
+                        alt={getCategoryLabel(category)} 
+                        className="w-5 h-5 object-contain" 
+                      />
                       <span className="font-medium">{getCategoryLabel(category)}</span>
                     </div>
                   </SelectItem>
@@ -154,7 +159,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ delay: index * 0.03 }}
                           >
-                            <Card className={`p-2 sm:p-4 ${isCurrentUser ? 'border-2 border-accent bg-accent/5' : ''} ${rank <= 3 ? 'shadow-lg' : ''}`}>
+                            <Card className={`p-2 sm:p-4 min-h-11 ${isCurrentUser ? 'border-2 border-accent bg-accent/5' : ''} ${rank <= 3 ? 'shadow-lg' : ''}`}>
                               <div className="flex items-center gap-2 sm:gap-4">
                                 {/* Rank */}
                                 <div className={`flex items-center justify-center w-6 h-6 sm:w-12 sm:h-12 rounded-full ${getRankColor(rank)} flex-shrink-0 shadow-sm`}>

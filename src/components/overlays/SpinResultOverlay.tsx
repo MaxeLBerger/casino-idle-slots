@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { AssetImage } from '@/components/ui/asset-image';
 import { Confetti } from '@/components/Confetti';
+import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { formatNumber } from '@/lib/utils';
 import type { WinTier } from '@/types';
 
@@ -108,9 +110,9 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
-              className="text-3xl sm:text-5xl font-bold text-white drop-shadow-md"
+              className="text-3xl sm:text-5xl font-bold text-white drop-shadow-md flex items-center"
             >
-              <span className="text-amber-400 mr-2">🪙</span>
+              <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-10 h-10 sm:w-14 sm:h-14 mr-2" />
               <CountUp value={winAmount} />
             </motion.div>
 
