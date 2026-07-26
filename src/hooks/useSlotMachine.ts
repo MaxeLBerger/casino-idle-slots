@@ -23,8 +23,11 @@ const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const AUTO_SPIN_GAP_MS = 250;
 
 const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotReelView[] => {
-  const placeholder = config.symbols[0] ?? 'seven';
   return Array.from({ length: config.reels }, (_, index) => {
+    // Im Ruhezustand pro Walze ein anderes Symbol. Vorher startete jede Walze
+    // auf symbols[0], was wie ein Volltreffer aussah, bevor überhaupt gespielt
+    // wurde.
+    const placeholder = config.symbols[index % config.symbols.length] ?? 'seven';
     const prevSymbol = previous?.[index]?.symbol ?? placeholder;
     return {
       id: `reel-${index}`,

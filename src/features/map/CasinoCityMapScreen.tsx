@@ -175,8 +175,19 @@ export function CasinoCityMapScreen() {
         }}
       />
 
-      {/* === Building Layer === */}
-      <div className="absolute inset-0">
+      {/*
+        === Building Layer ===
+        Der Blend-Modus sitzt auf der Ebene, nicht auf den einzelnen Bildern:
+        jeder animierte Button bildet durch seinen Framer-Motion-Transform einen
+        eigenen Stacking-Context, gegen den ein `mix-blend-mode` am Bild nur
+        Transparenz vorfindet — die schwarzen PNG-Hintergründe blieben dadurch
+        als Kästen stehen. Diese Ebene hat weder z-index noch Transform und
+        blendet deshalb gegen den Himmel darunter.
+
+        Alles, was lesbar bleiben muss (Schloss, Badge, Name), liegt in der
+        Overlay-Ebene weiter unten und wird bewusst nicht mitgeblendet.
+      */}
+      <div className="absolute inset-0" style={{ mixBlendMode: 'screen' }}>
         {sortedBuildings.map((building, index) => {
           const layout = BUILDING_LAYOUT[building.id];
           if (!layout) return null;
@@ -224,13 +235,12 @@ export function CasinoCityMapScreen() {
                 aria-disabled={isLocked}
                 title={lockReason ?? building.description}
               >
-                {/* Building PNG */}
                 <AssetImage
                   src={building.assetName}
-                  alt={building.name}
+                  alt=""
                   className={`w-full h-full object-contain transition-all duration-300 ${
                     isLocked
-                      ? 'brightness-[0.35] saturate-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)]'
+                      ? 'brightness-[0.45] saturate-0'
                       : `drop-shadow-[0_6px_16px_rgba(0,0,0,0.7)] ${depthBrightness}`
                   } ${
                     !isLocked
@@ -251,43 +261,98 @@ export function CasinoCityMapScreen() {
                     }}
                   />
                 )}
-
-                {/* Active badge */}
-                {isActive && !isLocked && (
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 text-[10px] font-bold bg-linear-to-r from-amber-400 to-orange-400 text-black rounded-full shadow-lg whitespace-nowrap z-30 animate-pulse">
-                    Active
-                  </div>
-                )}
-
-                {/* Lock overlay */}
-                {isLocked && (
-                  <div className="absolute inset-0 flex items-center justify-center z-20">
-                    <div className="bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 shadow-lg border border-white/10">
-                      <Lock weight="fill" className="w-3.5 h-3.5 text-gray-400" />
-                      <span className="text-[10px] font-medium text-gray-300">Locked</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Building name label */}
-                <span
-                  className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-none z-10 text-[9px] sm:text-[11px] font-semibold tracking-wide uppercase"
-                  style={{ top: '100%', marginTop: '2px' }}
-                >
-                  <span
-                    className={`px-2 py-0.5 rounded-sm ${
-                      isLocked
-                        ? 'text-gray-500'
-                        : isActive
-                          ? 'text-amber-300 drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]'
-                          : 'text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]'
-                    }`}
-                  >
-                    {building.name}
-                  </span>
-                </span>
               </motion.button>
             </div>
+          );
+        })}
+      </div>
+
+      {/*
+        === Overlay-Ebene ===
+        Name, Schloss und Aktiv-Badge liegen bewusst außerhalb der geblendeten
+        Gebäude-Ebene: `mix-blend-mode: screen` würde ihre dunklen Hintergründe
+        wegrechnen und sie unlesbar machen.
+
+        Zweiter Grund für die eigene Ebene: die Namen lagen früher im Button des
+        jeweiligen Gebäudes, und weil die Geschwister höhere z-Indizes haben,
+        malten sie komplett darüber — "WORKER HQ", "GOLDEN DRAGON" und
+        "CLASSIC LOUNGE" waren abgeschnitten.
+      */}
+      <div className="absolute inset-0 pointer-events-none z-[60]">
+        {sortedBuildings.map((building) => {
+          const layout = BUILDING_LAYOUT[building.id];
+          if (!layout) return null;
+
+          const isLocked = Boolean(getBuildingLockReason(building, gameState));
+          const isActive = Boolean(
+            building.type === 'casino' &&
+              typeof building.slotMachineIndex === 'number' &&
+              gameState?.currentSlotMachine === building.slotMachineIndex,
+          );
+
+          return (
+            <div key={`${building.id}-marker`}>
+              {/* Aktiv-Badge über dem Gebäude */}
+              {isActive && !isLocked && (
+                <div
+                  className="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-0.5 text-[10px] font-bold bg-linear-to-r from-amber-400 to-orange-400 text-black rounded-full shadow-lg whitespace-nowrap animate-pulse"
+                  style={{ left: `${layout.x}%`, top: `${layout.y - layout.h / 2}%` }}
+                >
+                  Active
+                </div>
+              )}
+
+              {/* Schloss mittig auf dem Gebäude */}
+              {isLocked && (
+                <div
+                  className="absolute -translate-x-1/2 -translate-y-1/2 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 shadow-lg border border-white/10"
+                  style={{ left: `${layout.x}%`, top: `${layout.y}%` }}
+                >
+                  <Lock weight="fill" className="w-3.5 h-3.5 text-gray-400" />
+                  <span className="text-[10px] font-medium text-gray-300">Locked</span>
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        {/*
+          Namen in einem zweiten Durchgang, damit sie über allen Schildern und
+          Badges liegen — sonst verdeckte etwa das "Locked" von Emerald Suite
+          das erste Zeichen von "GOLDEN DRAGON".
+        */}
+        {sortedBuildings.map((building) => {
+          const layout = BUILDING_LAYOUT[building.id];
+          if (!layout) return null;
+
+          const isLocked = Boolean(getBuildingLockReason(building, gameState));
+          const isActive = Boolean(
+            building.type === 'casino' &&
+              typeof building.slotMachineIndex === 'number' &&
+              gameState?.currentSlotMachine === building.slotMachineIndex,
+          );
+
+          return (
+            <span
+              key={`${building.id}-label`}
+              className="absolute -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[11px] font-semibold tracking-wide uppercase"
+              style={{
+                left: `${layout.x}%`,
+                top: `calc(${layout.y + layout.h / 2}% + 2px)`,
+              }}
+            >
+              <span
+                className={`px-1.5 py-0.5 rounded-sm bg-[#05011a]/80 ${
+                  isLocked
+                    ? 'text-gray-400'
+                    : isActive
+                      ? 'text-amber-300 drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]'
+                      : 'text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]'
+                }`}
+              >
+                {building.name}
+              </span>
+            </span>
           );
         })}
       </div>
