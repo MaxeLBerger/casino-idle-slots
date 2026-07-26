@@ -19,8 +19,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, className }) =
       {/* Content Container */}
       <div className={cn('relative z-10 w-full h-full flex flex-col', className)}>
         <TopBar />
-        
-        <main className='flex-1 relative overflow-hidden'>
+
+        {/*
+          Die TopBar ist `fixed` und damit aus dem Flow — ohne dieses
+          Padding lagen die obersten 64 px jedes Screens unter der Leiste.
+          `overflow-hidden` hier wäre falsch: die Screens bringen ihren
+          eigenen Scroll-Container mit.
+        */}
+        <main className='flex-1 relative min-h-0 pt-16'>
           {children}
         </main>
       </div>

@@ -2,6 +2,7 @@
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { AssetImage } from '@/components/ui/asset-image';
 import { GameState } from '@/types';
 import { canUnlockWorker } from '@/hooks/game/useGameLoop';
 import { Lock, TrendingUp, Coins } from 'lucide-react';
@@ -89,7 +90,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
           {isLocked ? (
             <Lock className="w-6 h-6 text-slate-500" />
           ) : icon ? (
-            <img src={icon} alt={config.name} className="w-8 h-8 object-contain icon-blend" loading="lazy" />
+            <AssetImage src={icon} alt={config.name} className="w-8 h-8 object-contain icon-blend" loading="lazy" />
           ) : null}
         </div>
         <div className="flex-1 min-w-0">
@@ -135,7 +136,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
         size="sm" 
         disabled={buttonDisabled} 
         onClick={buttonAction ?? undefined} 
-        className={`w-full h-9 text-xs font-semibold tracking-wide ${btnClasses}`}
+        className={`w-full h-11 min-h-11 text-xs font-semibold tracking-wide ${btnClasses}`}
       >   
         {isLocked && <Lock className="w-3.5 h-3.5 mr-1.5" />}
         {buttonText}

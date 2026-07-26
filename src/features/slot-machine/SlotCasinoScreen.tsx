@@ -8,7 +8,7 @@ import { SlotReels, FeatureStrip } from './SlotReels';
 import { useGame } from '@/contexts/GameContext';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
 import { SpinResultOverlay } from '@/components/overlays/SpinResultOverlay';
-import { formatNumber, cn } from '@/lib/utils';
+import { formatNumber, cn, getAssetPath } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -21,16 +21,12 @@ function getActionAsset(id: ActionUiId) {
 
 export function SlotCasinoScreen() {
   const { gameState, setGameState } = useGame();
-  const { spin, isSpinning, lastWin, lastWinTier, lastWinMultiplier, reels } = useSlotMachine();
+  const { spin, isSpinning, lastWin, lastWinTier, lastWinMultiplier, reels, currentBet, betOptions } =
+    useSlotMachine();
 
   const currentIndex = gameState?.currentSlotMachine ?? 0;
   const machine = SLOT_MACHINE_CONFIGS[currentIndex] ?? SLOT_MACHINE_CONFIGS[0];
   const tier = machine.tier;
-  const betOptions = useMemo(() => machine.betOptions ?? [10], [machine]);
-  const currentBet = useMemo(() => {
-    if (!gameState) return betOptions[0];
-    return betOptions.includes(gameState.currentBet) ? gameState.currentBet : betOptions[0];
-  }, [betOptions, gameState]);
 
   const sessionStats = useMemo(() => {
     if (!gameState) {
@@ -81,12 +77,13 @@ export function SlotCasinoScreen() {
     });
   };
 
-  const backgroundUrl = `${machine.assetBasePath}/${machine.backgroundImage}`;
+  const backgroundUrl = getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`);
   const canSpin = Boolean(gameState && gameState.coins >= currentBet && !isSpinning);
   const isBigWin = lastWinTier && ['big', 'mega', 'jackpot', 'ultra'].includes(lastWinTier);
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-3 py-6">
+    <div className="h-full overflow-y-auto overscroll-contain">
+      <div className="w-full max-w-2xl mx-auto px-3 py-6 pb-24">
       <div className="relative rounded-[32px] border border-white/10 shadow-[0_25px_60px_rgba(5,3,23,0.65)] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -148,7 +145,7 @@ export function SlotCasinoScreen() {
                     type="button"
                     onClick={() => handleBetChange(bet)}
                     className={cn(
-                      'px-3 py-1.5 rounded-full text-sm font-semibold border transition-colors',
+                      'min-h-11 min-w-11 px-4 py-2.5 rounded-full text-sm font-semibold border transition-colors',
                       currentBet === bet
                         ? 'bg-white text-[#050317] border-white'
                         : 'text-white/70 border-white/20 hover:border-white/40'
@@ -199,6 +196,7 @@ export function SlotCasinoScreen() {
         </motion.div>
 
         <SpinResultOverlay winAmount={lastWin} winTier={lastWinTier} multiplier={lastWinMultiplier} />
+      </div>
       </div>
     </div>
   );

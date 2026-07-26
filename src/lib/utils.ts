@@ -67,13 +67,15 @@ export function ratioToTier(multiplier?: number): WinTier | null {
  * @returns The correctly prefixed asset path
  */
 export function getAssetPath(path: string): string {
+  // Bereits absolute URLs unverändert durchreichen
+  if (/^[a-z]+:\/\//i.test(path) || path.startsWith('data:')) return path;
+
   // Remove leading slash if present for consistent handling
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  
+  const cleanPath = path.replace(/^\/+/, '');
+
   // In production, Vite sets import.meta.env.BASE_URL to '/CasinoIdleSlots/'
   // In development, it's '/'
   const base = import.meta.env.BASE_URL || '/';
-  
-  // Ensure no double slashes
-  return `${base}${cleanPath}`.replace(/\/\//g, '/');
+
+  return `${base.endsWith('/') ? base : `${base}/`}${cleanPath}`;
 }

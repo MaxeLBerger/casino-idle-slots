@@ -9,33 +9,37 @@ export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children
   const [params, setParams] = useState<NavigationParams | undefined>(undefined);
 
   const navigateTo = useCallback((screen: GameScreen, newParams?: NavigationParams) => {
-    setHistory((prev) => [...prev, { screen: currentScreen, params }]);
+    if (screen === currentScreen) {
+      setParams(newParams);
+      return;
+    }
+
+    // 'LOADING' ist kein echtes Ziel — landete es im Verlauf, konnte "Zurück"
+    // im Ladescreen enden, aus dem es keinen Weg zurück gibt.
+    if (currentScreen !== 'LOADING') {
+      setHistory((prev) => [...prev, { screen: currentScreen, params }]);
+    }
     setCurrentScreen(screen);
     setParams(newParams);
   }, [currentScreen, params]);
 
   const goBack = useCallback(() => {
-    setHistory((prev) => {
-      if (prev.length === 0) {
-        // If no history, default to CITY_MAP if not already there
-        if (currentScreen !== 'CITY_MAP') {
-          setCurrentScreen('CITY_MAP');
-          setParams(undefined);
-        }
-        return prev;
-      }
+    // Bewusst ohne Seiteneffekte im State-Updater: unter StrictMode werden
+    // Updater doppelt ausgeführt, was hier zu doppelter Navigation führte.
+    const previousEntry = history[history.length - 1];
 
-      const newHistory = [...prev];
-      const previousEntry = newHistory.pop();
-      
-      if (previousEntry) {
-        setCurrentScreen(previousEntry.screen);
-        setParams(previousEntry.params);
+    if (!previousEntry) {
+      if (currentScreen !== 'CITY_MAP') {
+        setCurrentScreen('CITY_MAP');
+        setParams(undefined);
       }
-      
-      return newHistory;
-    });
-  }, [currentScreen]);
+      return;
+    }
+
+    setHistory((prev) => prev.slice(0, -1));
+    setCurrentScreen(previousEntry.screen);
+    setParams(previousEntry.params);
+  }, [currentScreen, history]);
 
   return (
     <NavigationContext.Provider value={{ currentScreen, history, params, navigateTo, goBack }}>
