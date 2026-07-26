@@ -83,8 +83,8 @@ export const DEFAULT_GAME_STATE: GameState = {
   // Upgrades
   spinPowerLevel: 0,
   spinMultiplier: 1,
-  idleIncomeLevel: 1,
-  idleIncomePerSecond: 1,
+  idleIncomeLevel: 0,
+  idleIncomePerSecond: 0,
   reelSpeedLevel: 0,
   jackpotChanceLevel: 0,
   workerEfficiencyLevel: 0,
@@ -102,8 +102,11 @@ export const DEFAULT_GAME_STATE: GameState = {
   dailyChallengeDate: '',
   dailyChallengeProgress: 0,
   dailyChallengeCompleted: false,
+  dailyChallengeClaimed: false,
+  dailyChallengeBaseline: { spins: 0, wins: 0, earnings: 0 },
   avatarId: 'highRoller',
   preferences: { ...DEFAULT_PLAYER_PREFERENCES },
+  hasCompletedOnboarding: false,
   
   // Workers - Record of workerId to level (0 = not hired, starts empty)
   workers: {},
@@ -136,7 +139,8 @@ export const UPGRADE_SCALING = {
 // LEVEL & EXPERIENCE
 // ============================================================================
 
-export const XP_PER_LEVEL = 100;
+// Die XP-Kurve selbst lebt in lib/progression (getXpForNextLevel) — sie wächst
+// pro Level und lässt sich nicht als eine Konstante ausdrücken.
 export const XP_REWARDS = {
   SPIN: 2,
   WIN: 10,
@@ -176,14 +180,20 @@ export const PRESTIGE_CONFIG = {
 
 // ============================================================================
 // PRESTIGE RANK ASSETS
+// Maps all 9 prestige ranks to available badge assets.
+// Note: novice uses bronze, master/grandmaster/legend use diamond until proper assets exist.
 // ============================================================================
 
 export const PRESTIGE_RANK_ASSETS = {
+  novice: '/assets/ranks/rank_bronze.png',      // Starter rank uses bronze
   bronze: '/assets/ranks/rank_bronze.png',
   silver: '/assets/ranks/rank_silver.png',
   gold: '/assets/ranks/rank_gold.png',
   platinum: '/assets/ranks/rank_platin.png',
   diamond: '/assets/ranks/rank_diamond.png',
+  master: '/assets/ranks/rank_diamond.png',     // TODO: Add rank_master.png
+  grandmaster: '/assets/ranks/rank_diamond.png', // TODO: Add rank_grandmaster.png
+  legend: '/assets/ranks/rank_diamond.png',     // TODO: Add rank_legend.png
 } as const;
 
 // ============================================================================

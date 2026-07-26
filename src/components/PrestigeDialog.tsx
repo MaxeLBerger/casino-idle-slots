@@ -8,7 +8,8 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Progress } from '@/components/ui/progress'
 import { AssetImage } from '@/components/ui/asset-image'
-import { PRESTIGE_RANK_ASSETS } from '@/constants/game.constants'
+import { PRESTIGE_RANK_ASSETS, GAME_CONFIG } from '@/constants/game.constants'
+import { formatNumber } from '@/lib/utils'
 import {
   calculatePrestigeReward,
   calculatePrestigeMultiplier,
@@ -26,6 +27,8 @@ interface PrestigeDialogProps {
   totalEarnings: number
   currentCoins: number
   level: number
+  /** Ob die Mindest-Einnahmen dieses Laufs erreicht sind. */
+  canPrestige: boolean
   onConfirm: () => void
 }
 
@@ -36,11 +39,14 @@ export function PrestigeDialog({
   totalEarnings,
   currentCoins,
   level,
+  canPrestige,
   onConfirm,
 }: PrestigeDialogProps) {
   const [confirming, setConfirming] = useState(false)
 
-  const prestigeReward = calculatePrestigeReward(totalEarnings)
+  const prestigeReward = canPrestige ? calculatePrestigeReward(totalEarnings) : 0
+  const earningsRequirement = GAME_CONFIG.PRESTIGE_EARNINGS_REQUIREMENT
+  const requirementProgress = Math.min((totalEarnings / earningsRequirement) * 100, 100)
   const newPrestigeTotal = currentPrestigePoints + prestigeReward
   const currentMultiplier = calculatePrestigeMultiplier(currentPrestigePoints)
   const newMultiplier = calculatePrestigeMultiplier(newPrestigeTotal)
@@ -88,6 +94,24 @@ export function PrestigeDialog({
         </DialogHeader>
 
         <div className="space-y-4 py-4">
+          {/* Voraussetzung — vorher konnte man ohne jede Bedingung prestigen,
+              was pro Klick Startguthaben und Prestigepunkte geschenkt hat. */}
+          {!canPrestige && (
+            <Card className="p-4 bg-amber-500/10 border-amber-500/40">
+              <div className="flex items-center gap-2 mb-2">
+                <Warning size={18} weight="fill" className="text-amber-400" />
+                <span className="text-sm font-bold text-amber-300">Noch nicht bereit</span>
+              </div>
+              <p className="text-sm text-muted-foreground mb-3">
+                Du brauchst {formatNumber(earningsRequirement)} Einnahmen in diesem Lauf, um zu prestigen.
+              </p>
+              <Progress value={requirementProgress} className="h-2" />
+              <p className="text-xs text-muted-foreground mt-2 text-right">
+                {formatNumber(totalEarnings)} / {formatNumber(earningsRequirement)}
+              </p>
+            </Card>
+          )}
+
           {/* Prestige Reward */}
           <Card className="p-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/50 relative overflow-hidden">
             {newRankBadge && (
@@ -290,9 +314,10 @@ export function PrestigeDialog({
                   <Button
                     className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
                     onClick={handleConfirm}
+                    disabled={!canPrestige}
                   >
                     <Trophy size={20} weight="fill" className="mr-2" />
-                    Prestige Now
+                    {canPrestige ? 'Prestige Now' : 'Voraussetzung offen'}
                   </Button>
                 </motion.div>
               ) : (

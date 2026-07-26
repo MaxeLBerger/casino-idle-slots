@@ -3,7 +3,8 @@ import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { UI_ICON_ASSETS } from '@/constants/ui.constants';
-import { XP_PER_LEVEL, XP_REWARDS } from '@/constants/game.constants';
+import { XP_REWARDS } from '@/constants/game.constants';
+import { getLevelProgress } from '@/lib/progression';
 import { formatNumber } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { Star, Lightning, Trophy } from '@phosphor-icons/react';
@@ -34,9 +35,11 @@ interface LevelDialogProps {
 }
 
 const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, experience }) => {
-  const xpInCurrentLevel = experience % XP_PER_LEVEL;
-  const xpProgress = (xpInCurrentLevel / XP_PER_LEVEL) * 100;
-  const xpNeeded = XP_PER_LEVEL - xpInCurrentLevel;
+  // Die XP-Kurve wächst pro Level — die alte Rechnung `experience % 100` hätte
+  // ab Level 2 einen falschen Fortschritt angezeigt.
+  const { xpIntoLevel, xpForNext, progress } = getLevelProgress(experience, level);
+  const xpProgress = progress * 100;
+  const xpNeeded = xpForNext - xpIntoLevel;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -66,7 +69,7 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium">Experience</span>
               <span className="text-sm text-muted-foreground">
-                {xpInCurrentLevel} / {XP_PER_LEVEL} XP
+                {xpIntoLevel} / {xpForNext} XP
               </span>
             </div>
             <Progress value={xpProgress} className="h-3" />
@@ -128,6 +131,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
 
   const navItems = [
     { id: 'map', icon: UI_ICON_ASSETS.map, label: 'City Map', screen: 'CITY_MAP' as const },
+    { id: 'achievements', icon: UI_ICON_ASSETS.prestige, label: 'Achievements', screen: 'ACHIEVEMENTS' as const },
     { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistics', screen: 'STATISTICS' as const },
     { id: 'shop', icon: UI_ICON_ASSETS.shop, label: 'Shop', screen: 'MAIN_SHOP' as const },
   ];

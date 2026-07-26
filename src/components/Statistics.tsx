@@ -19,7 +19,7 @@ import { BackButton } from '@/components/ui/BackButton';
 import { AssetImage } from '@/components/ui/asset-image';
 import { formatNumber } from '@/lib/utils';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
-import { XP_PER_LEVEL } from '@/constants/game.constants';
+import { getLevelProgress } from '@/lib/progression';
 
 interface StatCardProps {
   icon: React.ReactNode;
@@ -55,8 +55,10 @@ export const Statistics: React.FC = () => {
     ? (((gameState.lifetimeWins ?? 0) / (gameState.lifetimeSpins ?? 1)) * 100).toFixed(1)
     : '0.0';
 
-  const xpProgress = gameState.experience % XP_PER_LEVEL;
-  const xpNeeded = XP_PER_LEVEL;
+  const { xpIntoLevel: xpProgress, xpForNext: xpNeeded } = getLevelProgress(
+    gameState.experience,
+    gameState.level,
+  );
 
   return (
     <ScrollArea className="h-[calc(100vh-4rem)] w-full">

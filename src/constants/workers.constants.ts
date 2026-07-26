@@ -1,19 +1,21 @@
 ﻿// Worker asset paths (for avatar/visual display)
 export const WORKER_ROLE_ASSETS: Record<string, string> = {
-  cashier: '/assets/avatars/worker_cashier.png',
-  host: '/assets/avatars/worker_host.png',
-  security: '/assets/avatars/worker_security.png',
-  analyst: '/assets/avatars/worker_analyst.png',
-  vip_concierge: '/assets/avatars/worker_vip_concierge.png',
-  marketing: '/assets/avatars/worker_marketing.png',
-  technician: '/assets/avatars/worker_technician.png',
-  manager: '/assets/avatars/worker_manager.png',
+  cashier: '/assets/ui_items/ui_worker_dealer.png',
+  host: '/assets/ui_items/ui_worker_host.png',
+  security: '/assets/ui_items/ui_worker_security.png',
+  analyst: '/assets/ui_items/ui_worker_analyst.png',
+  vip_concierge: '/assets/ui_items/ui_worker_vip_concierge.png',
+  marketing: '/assets/ui_items/ui_worker_marketing.png',
+  technician: '/assets/ui_items/ui_worker_technician.png',
+  manager: '/assets/ui_items/ui_worker_elegant.png',
 };
 
-import type { WorkerConfig } from '@/types/game.types';
+import type { WorkerConfig, WorkerRoleId } from '@/types/game.types';
 
-// Full worker configuration with economics
-export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
+// Full worker configuration with economics.
+// Der Record-Key ist an WorkerRoleId gebunden, damit Union und Konfiguration
+// nicht wieder auseinanderlaufen können.
+export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   cashier: {
     roleId: 'cashier',
     name: 'Cashier',
@@ -105,7 +107,7 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
 };
 
 // Order in which workers appear in the UI
-export const WORKER_ORDER = [
+export const WORKER_ORDER: WorkerRoleId[] = [
   'cashier',
   'host',
   'security',
@@ -114,7 +116,7 @@ export const WORKER_ORDER = [
   'marketing',
   'technician',
   'manager',
-] as const;
+];
 
 // Calculate the cost to upgrade a worker to the next level
 export function getWorkerUpgradeCost(workerId: string, currentLevel: number): number {

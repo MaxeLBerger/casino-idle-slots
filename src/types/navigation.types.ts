@@ -10,6 +10,7 @@ export type GameScreen =
   | 'SOCIAL_HUB'
   | 'SETTINGS'
   | 'ACHIEVEMENTS'
+  | 'DAILY_CHALLENGES'
   | 'STATISTICS';
 
 export interface NavigationParams {

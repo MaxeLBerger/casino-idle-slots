@@ -24,110 +24,131 @@ export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
   facility_event: '/assets/buildings/building_event_plaza.png',
 };
 
+/**
+ * Building Positions - Precisely aligned to integrated background image
+ * Measured from actual screenshot - each building has distinct position
+ */
 export const MAP_BUILDINGS: MapBuilding[] = [
-  // --- CASINOS ---
-  {
-    id: 'casino_classic',
-    name: 'Classic Lounge',
-    description: 'Where it all began. Retro vibes and classic wins.',
-    type: 'casino',
-    position: { x: 15, y: 60 },
-    scale: 1,
-    assetName: MAP_BUILDING_ASSETS.casino_classic,
-    slotMachineIndex: 0,
-    requiredPrestige: 0,
-  },
+  // === SAPPHIRE - Tall cyan tower (top-left) ===
   {
     id: 'casino_sapphire',
     name: 'Sapphire Room',
     description: 'Modern luxury with a cool touch.',
     type: 'casino',
-    position: { x: 35, y: 50 },
-    scale: 1,
+    position: { x: 20, y: 15 },
+    scale: 1.0,
     assetName: MAP_BUILDING_ASSETS.casino_sapphire,
     slotMachineIndex: 1,
     requiredPrestige: 5,
   },
-  {
-    id: 'casino_emerald',
-    name: 'Emerald Suite',
-    description: 'High stakes for the serious player.',
-    type: 'casino',
-    position: { x: 55, y: 45 },
-    scale: 1,
-    assetName: MAP_BUILDING_ASSETS.casino_emerald,
-    slotMachineIndex: 2,
-    requiredPrestige: 10,
-  },
+
+  // === ROYAL - CASINO SLOTS neon building (top-right) ===
   {
     id: 'casino_royal',
     name: 'Royal Palace',
     description: 'Fit for a king. Majestic rewards await.',
     type: 'casino',
-    position: { x: 75, y: 40 },
+    position: { x: 74, y: 20 },
     scale: 1.1,
     assetName: MAP_BUILDING_ASSETS.casino_royal,
     slotMachineIndex: 3,
     requiredPrestige: 15,
   },
-  {
-    id: 'casino_celestial',
-    name: 'Celestial Deck',
-    description: 'Wins that are out of this world.',
-    type: 'casino',
-    position: { x: 85, y: 20 },
-    scale: 1.2,
-    assetName: MAP_BUILDING_ASSETS.casino_celestial,
-    slotMachineIndex: 4,
-    requiredPrestige: 20,
-  },
+
+  // === DRAGON - Golden temple (center) ===
   {
     id: 'casino_dragon',
     name: 'Golden Dragon',
     description: 'Legendary luck and fortune.',
     type: 'casino',
-    position: { x: 50, y: 20 }, // Central/Top position
+    position: { x: 50, y: 37 },
     scale: 1.3,
     assetName: MAP_BUILDING_ASSETS.casino_dragon,
-    slotMachineIndex: 5, // Event slot
+    slotMachineIndex: 5,
     requiredPrestige: 50,
   },
 
-  // --- FACILITIES ---
+  // === EMERALD - Gray buildings (left of dragon, behind) ===
+  {
+    id: 'casino_emerald',
+    name: 'Emerald Suite',
+    description: 'High stakes for the serious player.',
+    type: 'casino',
+    position: { x: 36, y: 50 },
+    scale: 1.05,
+    assetName: MAP_BUILDING_ASSETS.casino_emerald,
+    slotMachineIndex: 2,
+    requiredPrestige: 10,
+  },
+
+  // === CELESTIAL - Purple galaxy dome (right side) ===
+  {
+    id: 'casino_celestial',
+    name: 'Celestial Deck',
+    description: 'Wins that are out of this world.',
+    type: 'casino',
+    position: { x: 84, y: 44 },
+    scale: 1.15,
+    assetName: MAP_BUILDING_ASSETS.casino_celestial,
+    slotMachineIndex: 4,
+    requiredPrestige: 20,
+  },
+
+  // === CLASSIC - Red/gold neon (bottom-left) ===
+  {
+    id: 'casino_classic',
+    name: 'Classic Lounge',
+    description: 'Where it all began. Retro vibes and classic wins.',
+    type: 'casino',
+    position: { x: 24, y: 70 },
+    scale: 1.0,
+    assetName: MAP_BUILDING_ASSETS.casino_classic,
+    slotMachineIndex: 0,
+    requiredPrestige: 0,
+  },
+
+  // === WORKER HQ - Office buildings (left side, middle) ===
   {
     id: 'facility_worker_hq',
     name: 'Worker HQ',
     description: 'Manage your idle workforce here.',
     type: 'facility',
-    position: { x: 10, y: 30 },
-    scale: 0.9,
+    position: { x: 14, y: 49 },
+    scale: 0.85,
     assetName: MAP_BUILDING_ASSETS.facility_worker_hq,
   },
-  {
-    id: 'facility_boutique',
-    name: 'Luxury Boutique',
-    description: 'Spend your diamonds on exclusive items.',
-    type: 'facility',
-    position: { x: 25, y: 80 },
-    scale: 0.8,
-    assetName: MAP_BUILDING_ASSETS.facility_boutique,
-  },
-  {
-    id: 'facility_vip',
-    name: 'VIP Lounge',
-    description: 'Exclusive club for top-tier players.',
-    type: 'facility',
-    position: { x: 90, y: 70 },
-    scale: 0.9,
-    assetName: MAP_BUILDING_ASSETS.facility_vip,
-  },
+
+  // === EVENT PLAZA - Blue fountain (bottom-center) ===
   {
     id: 'facility_event',
     name: 'Event Plaza',
     description: 'Check out current events and challenges.',
     type: 'facility',
-    position: { x: 50, y: 75 },
-    scale: 1.2,
+    position: { x: 52, y: 68 },
+    scale: 1.1,
     assetName: MAP_BUILDING_ASSETS.facility_event,
   },
+
+  // === VIP - Gold archway (bottom-right) ===
+  {
+    id: 'facility_vip',
+    name: 'VIP Lounge',
+    description: 'Exclusive club for top-tier players.',
+    type: 'facility',
+    position: { x: 84, y: 76 },
+    scale: 0.95,
+    assetName: MAP_BUILDING_ASSETS.facility_vip,
+  },
+
+  // === BOUTIQUE - Small purple shop (bottom, between classic and fountain) ===
+  {
+    id: 'facility_boutique',
+    name: 'Luxury Boutique',
+    description: 'Spend your diamonds on exclusive items.',
+    type: 'facility',
+    position: { x: 38, y: 80 },
+    scale: 0.9,
+    assetName: MAP_BUILDING_ASSETS.facility_boutique,
+  },
 ];
+
