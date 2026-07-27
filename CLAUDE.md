@@ -108,9 +108,22 @@ Asset paths are centralized as constants, not inlined: `asset.constants.ts` (slo
 
 Many source PNGs have black backgrounds; the `.icon-blend` class (`mix-blend-mode: screen`, defined in [index.css](src/index.css)) makes them read as transparent. Apply it to game-art icons rendered on dark surfaces.
 
+**`.icon-blend` has two failure modes worth knowing**, both hit on the city map:
+
+- It blends against the nearest *stacking context*, not the page. A Framer Motion transform on any ancestor creates one, so the blend finds only transparency and the background stays visible. Move the blend to an ancestor that has neither `z-index` nor a transform.
+- It only hides backgrounds *darker* than what they sit on. The building PNGs are dark violet (luminance 0.15–0.31), not black, so on the map they stayed visible as rectangles.
+
+The map buildings therefore use genuinely cut-out assets in `public/assets/buildings/cutout/`, produced by [scripts/cutout-buildings.mjs](scripts/cutout-buildings.mjs) — an edge-limited flood fill from the image border (colour distance alone punches holes through dark walls; the Sobel edge stops it at the silhouette), downscaled to 512 px. The uncut originals stay in `buildings/` as the source. Re-run the script if the source art changes; per-asset threshold overrides live at the top of its algorithm block.
+
 ### City map
 
-[CasinoCityMapScreen.tsx](src/features/map/CasinoCityMapScreen.tsx) composites individual building PNGs over a CSS gradient sky — there is no background image and no invisible hotspot overlay anymore. `BUILDING_LAYOUT` holds center-based `x/y/w/h/z` percentages against a 9:16 container, painter's-algorithm z-ordering, and aspect-ratio rules documented in-file (`h = w × 0.5625` for 1:1 art, `× 0.84375` for 2:3). Building metadata (names, unlock requirements, target screen) lives in `MAP_BUILDINGS` in [map.constants.ts](src/constants/map.constants.ts).
+[CasinoCityMapScreen.tsx](src/features/map/CasinoCityMapScreen.tsx) composites individual building PNGs over a built stage: night sky, a distant skyline silhouette, a horizon glow, and an **isometric** ground grid at 26.57° that matches the 2:1 isometry of the building art. A perspective/vanishing-point grid works against those base plates — don't swap it back. `HORIZON_Y` sits high (13 %) because the ground plane carries almost the whole frame; move it down and the upper buildings float in the sky.
+
+`BUILDING_LAYOUT` holds center-based `x/y/w/h/z` percentages against a 9:16 container, painter's-algorithm z-ordering, and aspect-ratio rules documented in-file (`h = w × 0.5625` for 1:1 art, `× 0.84375` for 2:3). Buildings are arranged in **four depth bands** that must not overlap within a band — the previous free-scattered values ran Worker HQ, Emerald and Dragon into each other. Building metadata (names, unlock requirements, target screen) lives in `MAP_BUILDINGS` in [map.constants.ts](src/constants/map.constants.ts).
+
+Labels, lock pills and badges live in a **separate overlay layer above every building**, with names drawn in a second pass. Inside a building's own button they were painted over by higher-z neighbours; the second pass keeps a neighbour's lock pill off a name.
+
+`public/assets/buildings/map_background.png` is a fully illustrated 1600×2848 isometric casino city — the painted original this map used to sit on, with all buildings already in the artwork. It is currently unused (the icon set is the interactive layer instead). If it is ever reinstated, the `position` values in `MAP_BUILDINGS` were measured against it and are roughly, but not exactly, aligned.
 
 **Framer Motion gotcha, already fixed once:** never put CSS `transform: translate(-50%, -50%)` on a `motion.*` element that also animates `x/y/scale` — Motion overwrites the whole transform and the centering is lost. Keep positioning on an outer plain `<div>` and animation on the inner `motion` element.
 

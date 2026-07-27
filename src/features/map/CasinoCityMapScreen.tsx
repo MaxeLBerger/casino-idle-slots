@@ -33,22 +33,29 @@ interface BuildingLayout {
   z: number;
 }
 
+// Vier Tiefenbänder statt frei gestreuter Positionen. Innerhalb eines Bandes
+// überlappen sich die Gebäude nicht mehr — die alten Werte ließen Worker HQ,
+// Emerald und Dragon sowie Classic und Boutique ineinanderlaufen, was den
+// "zusammengewürfelten" Eindruck ausgemacht hat. Die Breite wächst nach vorn,
+// das liefert die Tiefenstaffelung.
 const BUILDING_LAYOUT: Record<MapBuildingId, BuildingLayout> = {
-  // === TOP ROW — furthest away ===
-  casino_sapphire:    { x: 17, y: 16, w: 30, h: 17,   z: 10 },
-  casino_royal:       { x: 74, y: 15, w: 36, h: 20,   z: 10 },
+  // === Band A — am weitesten entfernt ===
+  casino_sapphire:    { x: 22, y: 20, w: 27, h: 15.2, z: 10 },
+  casino_royal:       { x: 76, y: 20, w: 30, h: 16.9, z: 12 },
 
-  // === MIDDLE ROW ===
-  facility_worker_hq: { x: 13, y: 42, w: 24, h: 14,   z: 20 },
-  casino_dragon:      { x: 48, y: 34, w: 42, h: 24,   z: 25 },
-  casino_emerald:     { x: 30, y: 48, w: 24, h: 14,   z: 30 },
-  casino_celestial:   { x: 84, y: 40, w: 26, h: 22,   z: 20 },  // portrait 2:3
+  // === Band B ===
+  facility_worker_hq: { x: 14, y: 40, w: 24, h: 13.5, z: 20 },
+  casino_dragon:      { x: 50, y: 40, w: 34, h: 19.1, z: 22 },
+  casino_celestial:   { x: 86, y: 40, w: 24, h: 20.3, z: 24 },  // portrait 2:3
 
-  // === BOTTOM ROW — closest to viewer ===
-  casino_classic:     { x: 20, y: 66, w: 30, h: 17,   z: 40 },
-  facility_boutique:  { x: 40, y: 76, w: 22, h: 12,   z: 50 },
-  facility_event:     { x: 56, y: 64, w: 28, h: 16,   z: 40 },
-  facility_vip:       { x: 84, y: 72, w: 28, h: 16,   z: 45 },
+  // === Band C ===
+  casino_emerald:     { x: 28, y: 58, w: 26, h: 14.6, z: 30 },
+  facility_event:     { x: 62, y: 58, w: 27, h: 15.2, z: 32 },
+
+  // === Band D — am nächsten am Betrachter ===
+  casino_classic:     { x: 20, y: 76, w: 29, h: 16.3, z: 40 },
+  facility_boutique:  { x: 48, y: 76, w: 23, h: 12.9, z: 42 },
+  facility_vip:       { x: 80, y: 76, w: 28, h: 15.8, z: 44 },
 };
 
 // ============================================================================
@@ -59,10 +66,57 @@ const STARS = Array.from({ length: 25 }, (_, i) => ({
   id: i,
   size: 1 + ((i * 7 + 3) % 3),
   left: ((i * 37 + 11) % 100),
-  top: ((i * 23 + 7) % 40),
+  top: ((i * 11 + 2) % 12),
   delay: ((i * 13) % 30) / 10,
   duration: 2 + ((i * 11) % 30) / 10,
 }));
+
+// ============================================================================
+// Bühne
+// ============================================================================
+// Die Gebäude-Assets sind isometrisch mit eigener Sockelplatte gezeichnet. Ohne
+// Bodenebene standen sie vor einem leeren Verlauf und wirkten wie aufgeklebte
+// Sticker. Horizont, Skyline und Raster geben ihnen einen Raum.
+//
+// Der Horizont liegt bewusst weit oben: bei einer Aufsicht von schräg oben
+// nimmt die Bodenebene fast das ganze Bild ein — läge er in der Mitte, würde
+// die obere Gebäudereihe im Himmel schweben.
+
+const HORIZON_Y = 13; // % der Containerhöhe
+
+/** Deterministische Skyline-Silhouette (viewBox 100×20, Grundlinie unten). */
+const SKYLINE_PATH = (() => {
+  const heights = [7, 11, 5, 14, 9, 17, 6, 12, 8, 15, 4, 10, 13, 6, 16, 8, 11, 5];
+  const w = 100 / heights.length;
+  let d = 'M 0 20';
+  heights.forEach((h, i) => {
+    const x0 = i * w;
+    d += ` L ${x0.toFixed(2)} ${(20 - h).toFixed(2)} L ${(x0 + w).toFixed(2)} ${(20 - h).toFixed(2)}`;
+  });
+  return `${d} L 100 20 Z`;
+})();
+
+/**
+ * Isometrisches Straßenraster.
+ *
+ * Bewusst kein Fluchtpunkt-Raster: die Gebäude-Assets sind in 2:1-Isometrie
+ * gezeichnet, deren Kanten unter 26,57° laufen. Ein perspektivisches Raster
+ * hätte gegen diese Kanten gearbeitet. Zwei Scharen paralleler Linien unter
+ * genau diesem Winkel decken sich dagegen mit den Sockelplatten.
+ */
+const ISO_ANGLE_DEG = 26.57;
+const ISO_CELL_PX = 46;
+
+const GROUND_GRID_STYLE = {
+  backgroundImage: [
+    `repeating-linear-gradient(${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, rgba(167,139,250,0.16) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
+    `repeating-linear-gradient(-${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, rgba(103,232,249,0.13) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
+  ].join(','),
+  // Zum Horizont hin ausblenden, damit das Raster Tiefe suggeriert
+  maskImage: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 12%, #000 45%, #000 100%)',
+  WebkitMaskImage:
+    'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 12%, #000 45%, #000 100%)',
+} as const;
 
 // ============================================================================
 // Component
@@ -120,11 +174,13 @@ export function CasinoCityMapScreen() {
 
   return (
     <motion.div
-      className="relative w-full mx-auto overflow-hidden"
+      // Füllt die verfügbare Höhe aus und behält dabei 9:16. Vorher blieb unter
+      // der Karte ein toter schwarzer Streifen stehen.
+      className="relative mx-auto my-auto overflow-hidden max-w-full max-h-full"
       style={{
         aspectRatio: '9 / 16',
-        maxWidth: '600px',
-        maxHeight: '90vh',
+        height: '100%',
+        maxWidth: 'min(600px, 100%)',
       }}
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -135,7 +191,7 @@ export function CasinoCityMapScreen() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #05011a 0%, #0b0326 25%, #100630 45%, #0d0425 65%, #08021c 85%, #030110 100%)',
+            'linear-gradient(180deg, #05011a 0%, #0a0325 22%, #150a3a 40%, #1b0d42 48%, #12072e 58%, #0a0320 74%, #050112 100%)',
         }}
       />
 
@@ -157,37 +213,86 @@ export function CasinoCityMapScreen() {
         ))}
       </div>
 
-      {/* === Atmospheric fog / glow at middle === */}
+      {/*
+        === Ferne Skyline ===
+        Eine dunklere Silhouette am Horizont. Sie gibt der Szene Tiefe und einen
+        Bezugspunkt — vorher standen die Gebäude vor einem leeren Verlauf und
+        wirkten dadurch wie aufgeklebt.
+      */}
+      <svg
+        className="absolute left-0 right-0 w-full pointer-events-none"
+        style={{ top: `${HORIZON_Y - 9}%`, height: '11%' }}
+        viewBox="0 0 100 20"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <defs>
+          <linearGradient id="skylineFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2a1758" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#150a33" stopOpacity="0.9" />
+          </linearGradient>
+        </defs>
+        <path d={SKYLINE_PATH} fill="url(#skylineFar)" />
+      </svg>
+
+      {/* === Horizontglühen: die Stadt leuchtet von unten in den Himmel === */}
+      <div
+        className="absolute inset-x-0 pointer-events-none"
+        style={{
+          top: `${HORIZON_Y - 10}%`,
+          height: '26%',
+          background:
+            'radial-gradient(ellipse 70% 70% at 50% 38%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.12) 50%, transparent 100%)',
+        }}
+      />
+
+      {/*
+        === Bodenebene mit isometrischem Straßenraster ===
+        Die Gebäude-Assets sind isometrisch gezeichnet und haben eigene
+        Sockelplatten. Ein passendes Raster darunter lässt sie auf etwas stehen,
+        statt frei im Bild zu schweben. Die Linien laufen zum Horizont hin
+        zusammen und verblassen dorthin.
+      */}
+      <div
+        className="absolute inset-x-0 bottom-0 pointer-events-none overflow-hidden"
+        style={{ top: `${HORIZON_Y}%` }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #1a0d3d 0%, #140a2f 25%, #0d0620 60%, #070214 100%)',
+          }}
+        />
+
+        <div className="absolute inset-0" style={GROUND_GRID_STYLE} />
+
+        {/* Nasser Asphalt: eine Aufhellung direkt hinter der vordersten Reihe */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-2/3"
+          style={{
+            background:
+              'linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.05) 30%, rgba(4, 1, 12, 0.75) 100%)',
+          }}
+        />
+      </div>
+
+      {/* === Vignette, damit die Ränder nicht ausfransen === */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 80% 30% at 50% 50%, rgba(100, 60, 180, 0.08) 0%, transparent 100%)',
-        }}
-      />
-
-      {/* === Ground gradient at bottom === */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-[20%] pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 0%, rgba(8,3,15,0.5) 40%, rgba(12,5,25,0.85) 100%)',
+            'radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, rgba(3,1,10,0.55) 100%)',
         }}
       />
 
       {/*
         === Building Layer ===
-        Der Blend-Modus sitzt auf der Ebene, nicht auf den einzelnen Bildern:
-        jeder animierte Button bildet durch seinen Framer-Motion-Transform einen
-        eigenen Stacking-Context, gegen den ein `mix-blend-mode` am Bild nur
-        Transparenz vorfindet — die schwarzen PNG-Hintergründe blieben dadurch
-        als Kästen stehen. Diese Ebene hat weder z-index noch Transform und
-        blendet deshalb gegen den Himmel darunter.
-
-        Alles, was lesbar bleiben muss (Schloss, Badge, Name), liegt in der
-        Overlay-Ebene weiter unten und wird bewusst nicht mitgeblendet.
+        Die Assets haben echtes Alpha (buildings/cutout/), deshalb braucht es
+        hier weder mix-blend-mode noch Kontrast-Tricks, um die früheren
+        PNG-Hintergründe loszuwerden.
       */}
-      <div className="absolute inset-0" style={{ mixBlendMode: 'screen' }}>
+      <div className="absolute inset-0">
         {sortedBuildings.map((building, index) => {
           const layout = BUILDING_LAYOUT[building.id];
           if (!layout) return null;
@@ -235,13 +340,32 @@ export function CasinoCityMapScreen() {
                 aria-disabled={isLocked}
                 title={lockReason ?? building.description}
               >
+                {/*
+                  Lichtschein auf dem Boden. Ohne ihn sitzen die Sockelplatten
+                  hart auf dem Raster auf; der Schein bindet sie an die Fläche
+                  und wirkt wie Neonlicht auf nassem Asphalt.
+                */}
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+                  style={{
+                    bottom: '-14%',
+                    width: '120%',
+                    height: '34%',
+                    background: isLocked
+                      ? 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(148,163,184,0.14) 0%, transparent 70%)'
+                      : isActive
+                        ? 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251,191,36,0.45) 0%, rgba(251,191,36,0.12) 45%, transparent 75%)'
+                        : 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(56,189,248,0.10) 45%, transparent 75%)',
+                  }}
+                />
+
                 <AssetImage
                   src={building.assetName}
                   alt=""
-                  className={`w-full h-full object-contain transition-all duration-300 ${
+                  className={`relative w-full h-full object-contain transition-all duration-300 ${
                     isLocked
-                      ? 'brightness-[0.45] saturate-0'
-                      : `drop-shadow-[0_6px_16px_rgba(0,0,0,0.7)] ${depthBrightness}`
+                      ? 'brightness-[0.45] saturate-[0.2]'
+                      : `drop-shadow-[0_10px_20px_rgba(0,0,0,0.55)] ${depthBrightness}`
                   } ${
                     !isLocked
                       ? 'group-hover:brightness-110 group-hover:drop-shadow-[0_6px_24px_rgba(200,180,255,0.2)]'
@@ -251,16 +375,12 @@ export function CasinoCityMapScreen() {
                   loading="eager"
                 />
 
-                {/* Active glow behind building */}
-                {isActive && !isLocked && (
-                  <div
-                    className="absolute -inset-1.5 rounded-xl pointer-events-none animate-pulse"
-                    style={{
-                      boxShadow:
-                        '0 0 24px 8px rgba(251, 191, 36, 0.35), 0 0 48px 16px rgba(251, 191, 36, 0.15)',
-                    }}
-                  />
-                )}
+                {/*
+                  Kein Rahmen um die Button-Box mehr: der zeichnete ein
+                  abgerundetes Rechteck um das Gebäude und sah aus wie eine
+                  Karte statt wie ein Haus an einer Straße. Der aktive Zustand
+                  läuft jetzt allein über den Bodenschein und das goldene Label.
+                */}
               </motion.button>
             </div>
           );
@@ -284,23 +404,14 @@ export function CasinoCityMapScreen() {
           if (!layout) return null;
 
           const isLocked = Boolean(getBuildingLockReason(building, gameState));
-          const isActive = Boolean(
-            building.type === 'casino' &&
-              typeof building.slotMachineIndex === 'number' &&
-              gameState?.currentSlotMachine === building.slotMachineIndex,
-          );
 
           return (
             <div key={`${building.id}-marker`}>
-              {/* Aktiv-Badge über dem Gebäude */}
-              {isActive && !isLocked && (
-                <div
-                  className="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-0.5 text-[10px] font-bold bg-linear-to-r from-amber-400 to-orange-400 text-black rounded-full shadow-lg whitespace-nowrap animate-pulse"
-                  style={{ left: `${layout.x}%`, top: `${layout.y - layout.h / 2}%` }}
-                >
-                  Active
-                </div>
-              )}
+              {/*
+                Kein separates "Active"-Badge mehr — es stieß mit dem Label des
+                Nachbargebäudes zusammen, und der goldene Bodenschein plus das
+                goldene Label sagen dasselbe bereits deutlich genug.
+              */}
 
               {/* Schloss mittig auf dem Gebäude */}
               {isLocked && (

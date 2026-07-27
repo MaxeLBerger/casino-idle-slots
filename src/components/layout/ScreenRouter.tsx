@@ -96,7 +96,20 @@ export const ScreenRouter: React.FC = () => {
     case 'LOADING':
       return <div className='flex items-center justify-center h-full text-gold-400'>Loading Casino...</div>;
     case 'CITY_MAP':
-      return <CasinoCityMapScreen />;
+      // Auf breiten Screens steht die 9:16-Karte als Säule in der Mitte. Der
+      // Schein dahinter lässt die freien Seiten wie beabsichtigt wirken statt
+      // wie abgeschnittener Hintergrund.
+      return (
+        <div
+          className="h-full flex items-center justify-center overflow-hidden"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(76, 29, 149, 0.35) 0%, rgba(20, 8, 48, 0.5) 45%, rgba(4, 1, 12, 0.9) 100%)',
+          }}
+        >
+          <CasinoCityMapScreen />
+        </div>
+      );
     case 'SLOT_MACHINE':
       return <SlotCasinoScreen />;
     case 'WORKERS_HQ':

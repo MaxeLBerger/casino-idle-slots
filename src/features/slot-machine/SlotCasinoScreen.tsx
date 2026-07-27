@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
+import { getBuildingAssetForSlot } from '@/constants/map.constants';
 import { ActionUiId } from '@/types';
 import { ACTION_UI_ASSETS } from '@/constants/ui.constants';
 import { SlotReels, FeatureStrip } from './SlotReels';
@@ -27,6 +28,7 @@ export function SlotCasinoScreen() {
   const currentIndex = gameState?.currentSlotMachine ?? 0;
   const machine = SLOT_MACHINE_CONFIGS[currentIndex] ?? SLOT_MACHINE_CONFIGS[0];
   const tier = machine.tier;
+  const buildingIcon = getBuildingAssetForSlot(currentIndex);
 
   const sessionStats = useMemo(() => {
     if (!gameState) {
@@ -98,6 +100,15 @@ export function SlotCasinoScreen() {
         >
           <div className="flex items-center justify-between gap-3">
             <BackButton />
+            {/* Das Gebäude von der Karte als Wiedererkennung im Header */}
+            {buildingIcon && (
+              <AssetImage
+                src={buildingIcon}
+                alt=""
+                className="w-12 h-12 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)]"
+                loading="lazy"
+              />
+            )}
             <div className="text-right">
               <p className="text-[11px] uppercase tracking-[0.3em] text-cyan-200/70">Current Machine</p>
               <p className="text-xl font-semibold text-white drop-shadow-[0_0_14px_rgba(255,255,255,0.35)]">
