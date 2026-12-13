@@ -6,7 +6,6 @@ import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { XP_REWARDS } from '@/constants/game.constants';
 import {
   playBigWinSound,
-  playReelStopSound,
   playSmallWinSound,
   playSpinSound,
   vibrate,
@@ -21,6 +20,10 @@ const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 /** Pause zwischen zwei Spins eines Auto-Spin-Durchlaufs. */
 const AUTO_SPIN_GAP_MS = 250;
+/** Dauer der Landebewegung einer Walze (siehe .reel-land in index.css). */
+export const REEL_LAND_MS = 320;
+/** Zusätzliche Drehzeit der letzten Walze, wenn alle anderen gleich sind. */
+const TENSION_MS = 900;
 
 const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotReelView[] => {
   return Array.from({ length: config.reels }, (_, index) => {
@@ -49,7 +52,8 @@ export const useSlotMachine = () => {
   const { gameState, setGameState, saveGame } = useGame();
   const [isSpinning, setIsSpinning] = useState(false);
   const [reels, setReels] = useState<SlotReelView[]>(() => buildReels(SLOT_MACHINE_CONFIGS[0]));
-  const [lastWinMeta, setLastWinMeta] = useState<{ amount: number; multiplier: number; tier: WinTier | null }>({
+  const [lastWinMeta, setLastWinMeta] = useState<{ amount: number; multiplier: number; tier: WinTier | null; revealed: boolean }>({
+    revealed: false,
     amount: 0,
     multiplier: 0,
     tier: null,
@@ -101,12 +105,13 @@ export const useSlotMachine = () => {
 
     isSpinningRef.current = true;
     setIsSpinning(true);
-    setLastWinMeta({ amount: 0, multiplier: 0, tier: null });
+    setLastWinMeta({ amount: 0, multiplier: 0, tier: null, revealed: false });
     setReels(prev =>
       prev.map((reel, index) => ({
         ...reel,
         phase: 'spin',
         isWinning: false,
+        isTense: false,
         delayMs: index * animation.reelLagMs,
       }))
     );
@@ -127,16 +132,24 @@ export const useSlotMachine = () => {
 
     const outcome = evaluateSpin(config, betAmount);
 
+    const others = outcome.symbols.slice(0, -1);
+    const tension = others.length > 1 && others.every(symbol => symbol === others[0]) ? TENSION_MS * speed : 0;
+    const lastIndex = config.reels - 1;
+    const delayFor = (index: number) => index * animation.reelLagMs + (index === lastIndex ? tension : 0);
+
     setReels(prev =>
       prev.map((reel, index) => ({
         ...reel,
         symbol: outcome.symbols[index] ?? reel.symbol,
         phase: outcome.winningIndices.includes(index) ? 'win' : 'stop',
         isWinning: outcome.winningIndices.includes(index),
-        delayMs: index * animation.reelLagMs,
+        isTense: index === lastIndex && tension > 0,
+        delayMs: delayFor(index),
       }))
     );
-    playReelStopSound();
+
+    // Gutschrift und Jubel erst, wenn die letzte Walze steht.
+    await wait(delayFor(lastIndex) + REEL_LAND_MS);
 
     const spinResult: SpinResult = {
       id: uuidv4(),
@@ -201,13 +214,14 @@ export const useSlotMachine = () => {
     }
 
     setLastWinMeta({
+      revealed: true,
       amount: outcome.winAmount,
       multiplier: outcome.multiplier,
       tier: outcome.tier,
     });
 
     await wait(animation.celebrationDurationMs);
-    setReels(prev => prev.map(reel => ({ ...reel, phase: 'idle', isWinning: false })));
+    setReels(prev => prev.map(reel => ({ ...reel, phase: 'idle', isWinning: false, isTense: false })));
     isSpinningRef.current = false;
     setIsSpinning(false);
     saveGame();
@@ -256,6 +270,7 @@ export const useSlotMachine = () => {
     reels,
     currentBet,
     betOptions,
+    revealed: lastWinMeta.revealed,
     lastWin: lastWinMeta.amount,
     lastWinTier: lastWinMeta.tier,
     lastWinMultiplier: lastWinMeta.multiplier,

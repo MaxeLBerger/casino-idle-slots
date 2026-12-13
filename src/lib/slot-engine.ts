@@ -94,13 +94,17 @@ export const evaluateSpin = (
     }
   }
 
+  // Jackpots zahlen unabhängig von den Walzen. Damit man den Treffer auch
+  // sieht, zeigen dann alle Walzen das passende Sondersymbol.
+  const shown = isUltraJackpot ? reels.map(() => 'ultra') : isJackpot ? reels.map(() => 'wild') : reels;
+
   const multiplier = betAmount > 0 && winAmount > 0 ? Number((winAmount / betAmount).toFixed(2)) : 0;
   if (!tier) {
     tier = ratioToTier(multiplier);
   }
 
   return {
-    symbols: reels,
+    symbols: shown,
     winAmount,
     multiplier,
     tier,
