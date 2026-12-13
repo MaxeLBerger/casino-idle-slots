@@ -144,7 +144,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
-          backgroundImage: `url(${getAssetPath('/assets/buildings/map_background.png')})`,
+          backgroundImage: `url(${getAssetPath('/assets/buildings/map_background.webp')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

@@ -6,7 +6,7 @@
  * maintains the same 9:16 aspect ratio as the background image.
  * 
  * HOW TO MEASURE:
- * 1. Open map_background.png in an image editor
+ * 1. Open map_background.webp in an image editor
  * 2. Find the CENTER of each building
  * 3. Convert pixel coordinates to percentages:
  *    x% = (pixelX / imageWidth) * 100
@@ -31,7 +31,7 @@ export const MAP_CONFIG: MapConfig = {
   /** Original image height in pixels (for reference only) */
   height: 1920,
   /** Path to background image */
-  backgroundAsset: '/assets/buildings/map_background.png',
+  backgroundAsset: '/assets/buildings/map_background.webp',
 };
 
 /** Aspect ratio of the map (width:height) */
@@ -42,16 +42,16 @@ export const MAP_ASPECT_RATIO = '9/16';
 // ============================================================================
 
 export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
-  casino_classic: '/assets/buildings/building_classic.png',
-  casino_sapphire: '/assets/buildings/building_sapphire.png',
-  casino_emerald: '/assets/buildings/building_emerald.png',
-  casino_royal: '/assets/buildings/building_royal.png',
-  casino_celestial: '/assets/buildings/building_celestial.png',
-  casino_dragon: '/assets/buildings/building_dragon.png',
-  facility_worker_hq: '/assets/buildings/building_worker_hq.png',
-  facility_boutique: '/assets/buildings/building_boutique.png',
-  facility_vip: '/assets/buildings/building_vip_lounge.png',
-  facility_event: '/assets/buildings/building_event_plaza.png',
+  casino_classic: '/assets/buildings/building_classic.webp',
+  casino_sapphire: '/assets/buildings/building_sapphire.webp',
+  casino_emerald: '/assets/buildings/building_emerald.webp',
+  casino_royal: '/assets/buildings/building_royal.webp',
+  casino_celestial: '/assets/buildings/building_celestial.webp',
+  casino_dragon: '/assets/buildings/building_dragon.webp',
+  facility_worker_hq: '/assets/buildings/building_worker_hq.webp',
+  facility_boutique: '/assets/buildings/building_boutique.webp',
+  facility_vip: '/assets/buildings/building_vip_lounge.webp',
+  facility_event: '/assets/buildings/building_event_plaza.webp',
 };
 
 // ============================================================================

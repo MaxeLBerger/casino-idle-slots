@@ -185,15 +185,15 @@ export const PRESTIGE_CONFIG = {
 // ============================================================================
 
 export const PRESTIGE_RANK_ASSETS = {
-  novice: '/assets/ranks/rank_bronze.png',      // Starter rank uses bronze
-  bronze: '/assets/ranks/rank_bronze.png',
-  silver: '/assets/ranks/rank_silver.png',
-  gold: '/assets/ranks/rank_gold.png',
-  platinum: '/assets/ranks/rank_platin.png',
-  diamond: '/assets/ranks/rank_diamond.png',
-  master: '/assets/ranks/rank_diamond.png',     // TODO: Add rank_master.png
-  grandmaster: '/assets/ranks/rank_diamond.png', // TODO: Add rank_grandmaster.png
-  legend: '/assets/ranks/rank_diamond.png',     // TODO: Add rank_legend.png
+  novice: '/assets/ranks/rank_bronze.webp',      // Starter rank uses bronze
+  bronze: '/assets/ranks/rank_bronze.webp',
+  silver: '/assets/ranks/rank_silver.webp',
+  gold: '/assets/ranks/rank_gold.webp',
+  platinum: '/assets/ranks/rank_platin.webp',
+  diamond: '/assets/ranks/rank_diamond.webp',
+  master: '/assets/ranks/rank_diamond.webp',     // TODO: Add rank_master.png
+  grandmaster: '/assets/ranks/rank_diamond.webp', // TODO: Add rank_grandmaster.png
+  legend: '/assets/ranks/rank_diamond.webp',     // TODO: Add rank_legend.png
 } as const;
 
 // ============================================================================

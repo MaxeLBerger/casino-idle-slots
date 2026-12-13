@@ -20,7 +20,11 @@ export function formatNumber(value: number): string {
   return value.toLocaleString("en-US")
 }
 
-export function pickWeightedValue(weights: Record<string, number>, fallback?: string) {
+export function pickWeightedValue(
+  weights: Record<string, number>,
+  fallback?: string,
+  random: () => number = Math.random,
+) {
   const entries = Object.entries(weights).filter(([, weight]) => weight > 0)
   if (entries.length === 0) {
     return fallback ?? ''
@@ -29,7 +33,7 @@ export function pickWeightedValue(weights: Record<string, number>, fallback?: st
   if (total <= 0) {
     return fallback ?? entries[0][0]
   }
-  let roll = Math.random() * total
+  let roll = random() * total
   for (const [value, weight] of entries) {
     roll -= weight
     if (roll <= 0) {

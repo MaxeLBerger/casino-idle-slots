@@ -13,7 +13,7 @@ import {
 } from '@/lib/sounds';
 import { getDiamondChance, getReelSpeedFactor } from '@/lib/upgrades';
 import { grantXp, updateDailyChallengeProgress } from '@/lib/progression';
-import { pickWeightedValue, ratioToTier } from '@/lib/utils';
+import { evaluateSpin } from '@/lib/slot-engine';
 import type { GameState, SpinResult } from '@/types/game.types';
 import type { SlotMachineConfig, SlotReelView, WinTier } from '@/types';
 
@@ -37,107 +37,6 @@ const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotR
       delayMs: index * config.animationProfile.reelLagMs,
     };
   });
-};
-
-interface SpinOutcome {
-  symbols: string[];
-  winAmount: number;
-  multiplier: number;
-  tier: WinTier | null;
-  winningIndices: number[];
-  isJackpot: boolean;
-  isUltraJackpot: boolean;
-}
-
-const evaluateSpin = (config: SlotMachineConfig, betAmount: number): SpinOutcome => {
-  const fallbackSymbol = config.symbols[0] ?? 'seven';
-  const availableWeights = config.symbols.reduce<Record<string, number>>((map, symbol) => {
-    map[symbol] = config.payoutProfile.symbolWeights[symbol] ?? 1;
-    return map;
-  }, {});
-
-  const reels = Array.from({ length: config.reels }, () => pickWeightedValue(availableWeights, fallbackSymbol));
-  const counts = new Map<string, number>();
-  reels.forEach(symbol => counts.set(symbol, (counts.get(symbol) ?? 0) + 1));
-
-  let bestSymbol: string | null = null;
-  let bestMultiplier = 0;
-  let bestMatchCount = 0;
-
-  counts.forEach((count, symbol) => {
-    const paytable = config.payoutProfile.paytable[symbol];
-    if (!paytable) return;
-    const matches = Object.keys(paytable)
-      .map(Number)
-      .filter(match => count >= match)
-      .sort((a, b) => b - a);
-    if (!matches.length) return;
-    const bestMatch = matches[0];
-    const multiplier = paytable[bestMatch];
-    if (multiplier > bestMultiplier) {
-      bestMultiplier = multiplier;
-      bestSymbol = symbol;
-      bestMatchCount = bestMatch;
-    }
-  });
-
-  let winAmount = 0;
-  let tier: WinTier | null = null;
-  let winningIndices: number[] = [];
-  let isJackpot = false;
-  let isUltraJackpot = false;
-
-  const profile = config.payoutProfile;
-  const rollUltra = Math.random() < profile.ultraJackpotChance;
-  const rollJackpot = Math.random() < profile.jackpotChance;
-
-  if (rollUltra) {
-    winAmount = Math.round(betAmount * profile.ultraJackpotMultiplier);
-    tier = 'ultra';
-    winningIndices = reels.map((_, index) => index);
-    isUltraJackpot = true;
-  } else if (rollJackpot) {
-    winAmount = Math.round(betAmount * profile.jackpotMultiplier);
-    tier = 'jackpot';
-    winningIndices = reels.map((_, index) => index);
-    isJackpot = true;
-  } else if (bestSymbol && bestMultiplier > 0) {
-    winAmount = Math.round(betAmount * bestMultiplier);
-    const indices = reels.reduce<number[]>((acc, symbol, index) => {
-      if (symbol === bestSymbol) {
-        acc.push(index);
-      }
-      return acc;
-    }, []);
-    winningIndices = indices.slice(0, Math.min(bestMatchCount, indices.length));
-  } else {
-    const hasPair = Array.from(counts.values()).some(count => count === 2);
-    if (hasPair && profile.consolationMultiplier > 0) {
-      winAmount = Math.round(betAmount * profile.consolationMultiplier);
-      const pairSymbol = Array.from(counts.entries()).find(([, count]) => count === 2)?.[0];
-      winningIndices = reels.reduce<number[]>((acc, symbol, index) => {
-        if (symbol === pairSymbol) {
-          acc.push(index);
-        }
-        return acc;
-      }, []).slice(0, 2);
-    }
-  }
-
-  const multiplier = betAmount > 0 && winAmount > 0 ? Number((winAmount / betAmount).toFixed(2)) : 0;
-  if (!tier) {
-    tier = ratioToTier(multiplier);
-  }
-
-  return {
-    symbols: reels,
-    winAmount,
-    multiplier,
-    tier,
-    winningIndices,
-    isJackpot,
-    isUltraJackpot,
-  };
 };
 
 const resolveBetFor = (state: GameState, config: SlotMachineConfig, override?: number): number => {

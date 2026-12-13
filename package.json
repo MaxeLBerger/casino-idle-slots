@@ -16,6 +16,7 @@
         "check": "npm run typecheck && npm run lint",
         "verify:logic": "npx --yes tsx@4 scripts/verify-logic.ts",
         "verify:rtp": "node scripts/solve-rtp.mjs",
+        "verify:assets": "node scripts/verify-assets.mjs",
         "optimize": "vite optimize",
         "preview": "vite preview"
     },

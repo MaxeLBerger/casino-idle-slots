@@ -35,6 +35,7 @@ import {
 } from '@/lib/progression';
 import { calculatePrestigeReward, calculatePrestigeMultiplier, applyPrestige } from '@/lib/prestige';
 import { ACHIEVEMENTS } from '@/lib/achievements';
+import { evaluateSpin } from '@/lib/slot-engine';
 import type { GameState } from '@/types/game.types';
 
 let failures = 0;
@@ -402,6 +403,43 @@ section('Slot-Konfiguration');
     const missingWeights = m.symbols.filter(s => !(s in m.payoutProfile.symbolWeights));
     check(`${m.name}: jedes Symbol hat ein Gewicht`, missingWeights.length === 0,
       missingWeights.length ? `ohne Gewicht: ${missingWeights.join(',')}` : '');
+  }
+}
+
+// ---------------------------------------------------------------------------
+section('Auszahlungsquote: exakt über alle Walzenstellungen');
+{
+  const BET = 10_000;
+  for (const m of SLOT_MACHINE_CONFIGS) {
+    const profile = m.payoutProfile;
+    const weights = m.symbols.map(s => profile.symbolWeights[s] ?? 1);
+    const total = weights.reduce((a, b) => a + b, 0);
+    // Zufallswert in der Mitte des Gewichtsbereichs eines Symbols
+    const rolls = weights.map((w, i) => (weights.slice(0, i).reduce((a, b) => a + b, 0) + w / 2) / total);
+
+    let expected = 0;
+    for (let combo = 0; combo < m.symbols.length ** m.reels; combo++) {
+      let rest = combo;
+      let prob = 1;
+      const queue: number[] = [];
+      for (let r = 0; r < m.reels; r++) {
+        const i = rest % m.symbols.length;
+        rest = Math.floor(rest / m.symbols.length);
+        prob *= weights[i] / total;
+        queue.push(rolls[i]);
+      }
+      queue.push(0.999999, 0.999999); // weder Ultra noch Jackpot
+      expected += prob * (evaluateSpin(m, BET, () => queue.shift() ?? 0.999999).winAmount / BET);
+    }
+
+    const a = profile.ultraJackpotChance;
+    const rtp = a * profile.ultraJackpotMultiplier
+      + (1 - a) * profile.jackpotChance * profile.jackpotMultiplier
+      + (1 - a) * (1 - profile.jackpotChance) * expected;
+
+    check(`${m.name}: Quote unter 100 % und nah am Ziel`,
+      rtp < 1 && Math.abs(rtp - profile.rtpTarget) < 0.005,
+      `${(rtp * 100).toFixed(2)} % bei Ziel ${(profile.rtpTarget * 100).toFixed(1)} %`);
   }
 }
 

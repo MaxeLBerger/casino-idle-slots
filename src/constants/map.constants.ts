@@ -8,7 +8,7 @@ import { MapBuilding, MapBuildingId, MapConfig } from '@/types/map.types';
 export const MAP_CONFIG: MapConfig = {
   width: 1920,
   height: 1080,
-  backgroundAsset: '/assets/buildings/map_background.png',
+  backgroundAsset: '/assets/buildings/map_background.webp',
 };
 
 /**
@@ -21,16 +21,16 @@ export const MAP_CONFIG: MapConfig = {
  * Originale bleiben als Quelle liegen.
  */
 export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
-  casino_classic: '/assets/buildings/cutout/building_classic.png',
-  casino_sapphire: '/assets/buildings/cutout/building_sapphire.png',
-  casino_emerald: '/assets/buildings/cutout/building_emerald.png',
-  casino_royal: '/assets/buildings/cutout/building_royal.png',
-  casino_celestial: '/assets/buildings/cutout/building_celestial.png',
-  casino_dragon: '/assets/buildings/cutout/building_dragon.png',
-  facility_worker_hq: '/assets/buildings/cutout/building_worker_hq.png',
-  facility_boutique: '/assets/buildings/cutout/building_boutique.png',
-  facility_vip: '/assets/buildings/cutout/building_vip_lounge.png',
-  facility_event: '/assets/buildings/cutout/building_event_plaza.png',
+  casino_classic: '/assets/buildings/cutout/building_classic.webp',
+  casino_sapphire: '/assets/buildings/cutout/building_sapphire.webp',
+  casino_emerald: '/assets/buildings/cutout/building_emerald.webp',
+  casino_royal: '/assets/buildings/cutout/building_royal.webp',
+  casino_celestial: '/assets/buildings/cutout/building_celestial.webp',
+  casino_dragon: '/assets/buildings/cutout/building_dragon.webp',
+  facility_worker_hq: '/assets/buildings/cutout/building_worker_hq.webp',
+  facility_boutique: '/assets/buildings/cutout/building_boutique.webp',
+  facility_vip: '/assets/buildings/cutout/building_vip_lounge.webp',
+  facility_event: '/assets/buildings/cutout/building_event_plaza.webp',
 };
 
 /**
