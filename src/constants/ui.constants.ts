@@ -23,9 +23,9 @@ export const UI_ICON_ASSETS: Record<UiIconId, string> = {
 // (Spin-Button, Auto-Spin-Toggle, Tooltip-Panel, Notification-Toast, Loading-Spinner)
 
 export const ACTION_UI_ASSETS: Record<ActionUiId, string> = {
-  spinButton: '/assets/actions/spin_button.png',
-  autoSpinToggle: '/assets/actions/auto_spin_toggle.png',
-  tooltipPanel: '/assets/actions/tooltip_panel.png',
-  notificationToast: '/assets/actions/notification_toast.png',
-  loadingSpinner: '/assets/actions/loading_spinner.png',
+  spinButton: '/assets/actions/action_spin_button.png',
+  autoSpinToggle: '/assets/actions/action_autospintoggle.png',
+  tooltipPanel: '/assets/actions/action_tooltip_panel.png',
+  notificationToast: '/assets/actions/action_notification_toast.png',
+  loadingSpinner: '/assets/actions/action_loading_spinner.png',
 };

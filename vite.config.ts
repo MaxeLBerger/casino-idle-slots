@@ -7,8 +7,8 @@ const projectRoot = process.env.PROJECT_ROOT || import.meta.dirname
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Base URL für Deployment auf https://maximilianhaak.de/CasinoIdleSlots/
-  base: process.env.NODE_ENV === 'production' ? '/CasinoIdleSlots/' : '/',
+  // Base URL für Deployment auf https://maximilianhaak.de/casino-idle-slots/
+  base: process.env.NODE_ENV === 'production' ? '/casino-idle-slots/' : '/',
   
   plugins: [
     react(),

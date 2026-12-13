@@ -22,7 +22,7 @@ Siehe **[PORTFOLIO_INTEGRATION.md](./PORTFOLIO_INTEGRATION.md)** für die vollst
 Die Base-URL ist bereits korrekt konfiguriert für das Subdirectory:
 
 \\\	ypescript
-base: process.env.NODE_ENV === 'production' ? '/CasinoIdleSlots/' : '/'
+base: process.env.NODE_ENV === 'production' ? '/casino-idle-slots/' : '/'
 \\\
 
 ### GitHub Actions Workflow
@@ -50,7 +50,7 @@ Die Deployment-Pipeline ist in `.github/workflows/update-portfolio.yml` definier
          
 6. Deployment zu GitHub Pages
          
-7. Live auf maximilianhaak.de/CasinoIdleSlots/ (~3 Minuten)
+7. Live auf maximilianhaak.de/casino-idle-slots/ (~3 Minuten)
 \\\
 
 ### Push und Deploy
@@ -74,8 +74,8 @@ Auf deinem Server (maximilianhaak.de) muss ein Reverse Proxy konfiguriert sein:
 **Nginx Beispiel:**
 \\\
 ginx
-location /CasinoIdleSlots/ {
-    proxy_pass https://maxeleberger.github.io/CasinoIdleSlots/;
+location /casino-idle-slots/ {
+    proxy_pass https://maxeleberger.github.io/casino-idle-slots/;
     proxy_set_header Host maxeleberger.github.io;
     proxy_set_header X-Real-IP \;
 }
@@ -83,16 +83,16 @@ location /CasinoIdleSlots/ {
 
 **Apache Beispiel:**
 \\\pache
-<Location /CasinoIdleSlots/>
-    ProxyPass https://maxeleberger.github.io/CasinoIdleSlots/
-    ProxyPassReverse https://maxeleberger.github.io/CasinoIdleSlots/
+<Location /casino-idle-slots/>
+    ProxyPass https://maxeleberger.github.io/casino-idle-slots/
+    ProxyPassReverse https://maxeleberger.github.io/casino-idle-slots/
 </Location>
 \\\
 
 ### Direct Access URLs
 
-- **Via Custom Domain**: https://maximilianhaak.de/CasinoIdleSlots/
-- **Direct GitHub Pages**: https://maxeleberger.github.io/CasinoIdleSlots/
+- **Via Custom Domain**: https://maximilianhaak.de/casino-idle-slots/
+- **Direct GitHub Pages**: https://maxeleberger.github.io/casino-idle-slots/
 
 ##  Deployment Verification
 
@@ -112,14 +112,14 @@ Nach erfolgreichem Push:
 ### 3. Verify Deployment
 \\\ash
 # Check if site is live
-curl -I https://maxeleberger.github.io/CasinoIdleSlots/
+curl -I https://maxeleberger.github.io/casino-idle-slots/
 
 # Should return: HTTP/2 200
 \\\
 
 ### 4. Test in Browser
 - Clear cache: Ctrl+Shift+R (Windows) / Cmd+Shift+R (Mac)
-- Visit: https://maximilianhaak.de/CasinoIdleSlots/
+- Visit: https://maximilianhaak.de/casino-idle-slots/
 - Changes should be live in ~3 minutes
 
 ##  Troubleshooting
@@ -152,7 +152,7 @@ curl -I https://maxeleberger.github.io/CasinoIdleSlots/
 
 ### Problem: 404 Error auf Subdirectory
 **Check:**
-1. Ist `base: '/CasinoIdleSlots/'` in `vite.config.ts` gesetzt?
+1. Ist `base: '/casino-idle-slots/'` in `vite.config.ts` gesetzt?
 2. Buildet Vite mit korrekter base URL?
 3. Sind Assets mit korrektem Pfad referenziert?
 

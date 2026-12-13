@@ -1,13 +1,13 @@
 ﻿// Worker asset paths (for avatar/visual display)
 export const WORKER_ROLE_ASSETS: Record<string, string> = {
-  cashier: '/assets/avatars/worker_cashier.png',
-  host: '/assets/avatars/worker_host.png',
-  security: '/assets/avatars/worker_security.png',
-  analyst: '/assets/avatars/worker_analyst.png',
-  vip_concierge: '/assets/avatars/worker_vip_concierge.png',
-  marketing: '/assets/avatars/worker_marketing.png',
-  technician: '/assets/avatars/worker_technician.png',
-  manager: '/assets/avatars/worker_manager.png',
+  cashier: '/assets/ui_items/ui_worker_dealer.png',
+  host: '/assets/ui_items/ui_worker_host.png',
+  security: '/assets/ui_items/ui_worker_security.png',
+  analyst: '/assets/ui_items/ui_worker_analyst.png',
+  vip_concierge: '/assets/ui_items/ui_worker_vip_concierge.png',
+  marketing: '/assets/ui_items/ui_worker_marketing.png',
+  technician: '/assets/ui_items/ui_worker_technician.png',
+  manager: '/assets/ui_items/ui_worker_elegant.png',
 };
 
 import type { WorkerConfig } from '@/types/game.types';
