@@ -4,7 +4,7 @@
 
 CasinoIdleSlots is a browser-based idle casino game built with React and TypeScript. The game features slot machines, a city map, workers, prestige system, and various progression mechanics.
 
-**Live URL:** https://maximilianhaak.de/CasinoIdleSlots/
+**Live URL:** https://maximilianhaak.de/casino-idle-slots/
 
 ---
 
@@ -139,7 +139,7 @@ Each feature is self-contained in `/src/features/`:
 
 ### 3. Asset Path Resolution
 
-For production deployment at `/CasinoIdleSlots/`, we use:
+For production deployment at `/casino-idle-slots/`, we use:
 - `getAssetPath()` utility in `src/lib/utils.ts`
 - `AssetImage` component wrapper for all images
 - Vite's `base` config for correct path resolution
@@ -238,9 +238,9 @@ npm run preview      # Preview production build
 Deployed via GitHub Pages through portfolio repository:
 1. Build outputs to `/dist`
 2. Portfolio's GitHub Actions copies to `gh-pages` branch
-3. Live at `https://maximilianhaak.de/CasinoIdleSlots/`
+3. Live at `https://maximilianhaak.de/casino-idle-slots/`
 
-**Important:** Vite `base` config must be `/CasinoIdleSlots/` for production.
+**Important:** Vite `base` config must be `/casino-idle-slots/` for production.
 
 ---
 

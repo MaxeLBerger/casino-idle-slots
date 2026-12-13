@@ -8,7 +8,7 @@ import { SlotReels, FeatureStrip } from './SlotReels';
 import { useGame } from '@/contexts/GameContext';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
 import { SpinResultOverlay } from '@/components/overlays/SpinResultOverlay';
-import { formatNumber, cn } from '@/lib/utils';
+import { formatNumber, cn, getAssetPath } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -81,7 +81,7 @@ export function SlotCasinoScreen() {
     });
   };
 
-  const backgroundUrl = `${machine.assetBasePath}/${machine.backgroundImage}`;
+  const backgroundUrl = getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`);
   const canSpin = Boolean(gameState && gameState.coins >= currentBet && !isSpinning);
   const isBigWin = lastWinTier && ['big', 'mega', 'jackpot', 'ultra'].includes(lastWinTier);
 

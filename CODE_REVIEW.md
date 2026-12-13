@@ -275,7 +275,7 @@ function upgradeSpin(level: number) {
    - /services - Business Logic Layer
 
 2. **Vite Configuration**
-   - Base URL für /CasinoIdleSlots/ Subdirectory
+   - Base URL für /casino-idle-slots/ Subdirectory
    - Build-Optimierungen (Code-Splitting, Minification)
    - Production-spezifische Settings
 

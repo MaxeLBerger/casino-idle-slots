@@ -16,7 +16,7 @@ interface AssetImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  * <AssetImage src="/assets/ui_items/ui_coin.png" alt="Coin" />
  * 
  * This component will automatically prepend the correct base path
- * in production (/CasinoIdleSlots/) while working normally in development.
+ * in production (/casino-idle-slots/) while working normally in development.
  */
 export const AssetImage = forwardRef<HTMLImageElement, AssetImageProps>(
   ({ src, alt, className, fallback, onError, ...props }, ref) => {

@@ -62,7 +62,7 @@ export async function signInWithGitHub(): Promise<boolean> {
     const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     const redirectTo = isLocalhost 
       ? window.location.origin + window.location.pathname
-      : 'https://maximilianhaak.de/CasinoIdleSlots/'
+      : 'https://maximilianhaak.de/casino-idle-slots/'
     
     console.log('[Auth] Signing in with GitHub, redirect to:', redirectTo)
     
