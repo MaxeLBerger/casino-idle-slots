@@ -235,10 +235,7 @@ npm run preview      # Preview production build
 
 ### Deployment
 
-Deployed via GitHub Pages through portfolio repository:
-1. Build outputs to `/dist`
-2. Portfolio's GitHub Actions copies to `gh-pages` branch
-3. Live at `https://maximilianhaak.de/casino-idle-slots/`
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds `/dist` and publishes it to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 **Important:** Vite `base` config must be `/casino-idle-slots/` for production.
 
