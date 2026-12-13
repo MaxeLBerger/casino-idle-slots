@@ -10,6 +10,10 @@ import { useNavigation } from '@/contexts/NavigationContext';
 import { MapBuilding, MapBuildingId } from '@/types/map.types';
 import { GameScreen } from '@/types/navigation.types';
 import { AssetImage } from '@/components/ui/asset-image';
+import { WORKER_CONFIGS, getWorkerUpgradeCost } from '@/constants/workers.constants';
+import { canUnlockWorker } from '@/hooks/game/useGameLoop';
+import { canPrestige } from '@/lib/prestige';
+import { MapHud } from './MapHud';
 
 // ============================================================================
 // Building Layout Configuration
@@ -123,7 +127,7 @@ const GROUND_GRID_STYLE = {
 // ============================================================================
 
 export function CasinoCityMapScreen() {
-  const { gameState, setGameState } = useGame();
+  const { gameState, setGameState, currentCPS } = useGame();
   const avatarId: AvatarId = gameState?.avatarId ?? 'highRoller';
   const avatarSrc = AVATAR_ASSETS[avatarId];
   const { navigateTo } = useNavigation();
@@ -336,7 +340,7 @@ export function CasinoCityMapScreen() {
                 }}
                 whileTap={isLocked ? undefined : { scale: 0.93 }}
                 whileHover={isLocked ? undefined : { scale: 1.06, y: -3 }}
-                aria-label={`${building.name}${isLocked ? ' (locked)' : ''}`}
+                aria-label={`${building.name}${isLocked ? ` (${lockReason})` : ''}`}
                 aria-disabled={isLocked}
                 title={lockReason ?? building.description}
               >
@@ -404,9 +408,26 @@ export function CasinoCityMapScreen() {
           if (!layout) return null;
 
           const isLocked = Boolean(getBuildingLockReason(building, gameState));
+          const badge = isLocked ? null : getBuildingBadge(building.id, gameState);
 
           return (
             <div key={`${building.id}-marker`}>
+              {badge && (
+                <span
+                  className="absolute -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-bold text-[#1a0930] shadow-lg"
+                  style={{ left: `${layout.x}%`, top: `${layout.y - layout.h / 2 - 1}%` }}
+                >
+                  {badge}
+                </span>
+              )}
+              {/* Münzen steigen auf, solange das Personal verdient */}
+              {building.id === 'facility_worker_hq' && currentCPS > 0 && (
+                <span
+                  aria-hidden
+                  className="map-coin absolute"
+                  style={{ left: `${layout.x + layout.w / 3}%`, top: `${layout.y}%` }}
+                />
+              )}
               {/*
                 Kein separates "Active"-Badge mehr — es stieß mit dem Label des
                 Nachbargebäudes zusammen, und der goldene Bodenschein plus das
@@ -420,7 +441,7 @@ export function CasinoCityMapScreen() {
                   style={{ left: `${layout.x}%`, top: `${layout.y}%` }}
                 >
                   <Lock weight="fill" className="w-3.5 h-3.5 text-gray-400" />
-                  <span className="text-[10px] font-medium text-gray-300">Locked</span>
+                  <span className="text-[10px] font-medium text-gray-300">{getBuildingLockReason(building, gameState)}</span>
                 </div>
               )}
             </div>
@@ -468,6 +489,8 @@ export function CasinoCityMapScreen() {
         })}
       </div>
 
+      <MapHud />
+
       {/* === Subtle ground detail lines === */}
       <div className="absolute bottom-[8%] left-[5%] right-[5%] h-px bg-white/4 pointer-events-none" />
       <div className="absolute bottom-[12%] left-[10%] right-[10%] h-px bg-white/3 pointer-events-none" />
@@ -513,11 +536,30 @@ function getBuildingLockReason(
 ) {
   if (!gameState) return 'Initializing...';
   if (building.requiredPrestige && gameState.prestigePoints < building.requiredPrestige) {
-    return `Requires Prestige ${building.requiredPrestige}`;
+    return `Prestige ${building.requiredPrestige}`;
   }
   if (building.requiredLevel && gameState.level < building.requiredLevel) {
-    return `Requires Level ${building.requiredLevel}`;
+    return `Level ${building.requiredLevel}`;
   }
   return null;
 }
 
+/** Hinweis über einem Gebäude, wenn dort gerade etwas zu tun ist. */
+function getBuildingBadge(
+  id: MapBuildingId,
+  gameState: ReturnType<typeof useGame>['gameState'],
+): string | null {
+  if (id === 'facility_worker_hq') {
+    const affordable = Object.keys(WORKER_CONFIGS).some((workerId) => {
+      const level = gameState.workers[workerId] ?? 0;
+      if (level === 0 && !canUnlockWorker(workerId, gameState.workers, gameState.prestigePoints)) return false;
+      return gameState.coins >= getWorkerUpgradeCost(workerId, level);
+    });
+    return affordable ? 'Ausbau möglich' : null;
+  }
+  if (id === 'facility_event' && gameState.dailyChallengeCompleted && !gameState.dailyChallengeClaimed) {
+    return 'Belohnung';
+  }
+  if (id === 'facility_vip' && canPrestige(gameState)) return 'Prestige bereit';
+  return null;
+}

@@ -36,6 +36,7 @@ import {
 import { calculatePrestigeReward, calculatePrestigeMultiplier, applyPrestige } from '@/lib/prestige';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { evaluateSpin } from '@/lib/slot-engine';
+import { GOALS, getNextGoal } from '@/lib/goals';
 import type { GameState } from '@/types/game.types';
 
 let failures = 0;
@@ -404,6 +405,23 @@ section('Slot-Konfiguration');
     check(`${m.name}: jedes Symbol hat ein Gewicht`, missingWeights.length === 0,
       missingWeights.length ? `ohne Gewicht: ${missingWeights.join(',')}` : '');
   }
+}
+
+// ---------------------------------------------------------------------------
+section('Chronik: immer ein nächstes Ziel');
+{
+  check('neues Spiel beginnt beim ersten Spin', getNextGoal(fresh())?.goal.id === 'first-spin');
+
+  const spun = { ...fresh(), lifetimeSpins: 1 };
+  check('nach dem ersten Spin folgt das Personal', getNextGoal(spun)?.goal.id === 'first-worker');
+
+  const veteranState = { ...fresh(), lifetimeSpins: 500, prestigeLevel: 1, prestigePoints: 1 };
+  check('nach Prestige keine Lehrschritte mehr', getNextGoal(veteranState)?.goal.id === 'open-casino_sapphire');
+
+  const done = { ...veteranState, prestigePoints: 50 };
+  check('mit 50 Prestigepunkten ist die Chronik fertig', getNextGoal(done) === null);
+
+  check('jedes Ziel hat ein positives Maß', GOALS.every(g => g.target > 0));
 }
 
 // ---------------------------------------------------------------------------
