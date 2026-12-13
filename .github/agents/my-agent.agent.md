@@ -30,8 +30,7 @@ Die produktive Instanz läuft unter: **https://maximilianhaak.de/casino-idle-slo
 1. Lies bei einem neuen Task zuerst die zentralen Dateien:
    - `README.md` – Feature-Übersicht, Tech-Stack, Struktur, Live-Demo-Link.
    - `PRD.md` – Produkt-/Game-Design und geplante Features.
-   - `PORTFOLIO_INTEGRATION.md`: Anforderungen für Deployment unter `/casino-idle-slots/`.
-   - `DEPLOYMENT.md` und `.github/workflows/deploy.yml` – Build & GitHub-Pages-Deployment.
+   - `DEPLOYMENT.md` und `.github/workflows/deploy.yml`: Build & GitHub-Pages-Deployment unter `/casino-idle-slots/`.
    - `SUPABASE_SETUP.md` und `supabase-schema.sql` – Supabase-Projekt, Tabellen, Policies.
    - `CODE_REVIEW.md` und `SECURITY.md` – Code-Qualitäts- und Security-Richtlinien.
 
@@ -115,14 +114,13 @@ Die produktive Instanz läuft unter: **https://maximilianhaak.de/casino-idle-slo
    - Logge keine Access Tokens, Session-Objekte oder sensiblen Userdaten.
    - Respektiere Vorgaben aus `SECURITY.md` und `CODE_REVIEW.md`.
 
-## 4. Portfolio-Integration & Deployment (/casino-idle-slots/)
+## 4. Deployment (/casino-idle-slots/)
 
 10. Beachte, dass das Spiel auf GitHub Pages in einem Subdirectory läuft:
 
     - Prüfe:
       - `vite.config.ts`: `base`-Pfad für `/casino-idle-slots/`.
-      - `DEPLOYMENT.md` und `.github/workflows/deploy.yml` – Build-/Deploy-Schritte.
-      - `PORTFOLIO_INTEGRATION.md` – Vorgaben für Einbettung in maximilianhaak.de.
+      - `DEPLOYMENT.md` und `.github/workflows/deploy.yml`: Build-/Deploy-Schritte.
 
 11. Wenn der Benutzer über **Ladefehler im Live-Deployment** berichtet:
 
@@ -137,7 +135,7 @@ Die produktive Instanz läuft unter: **https://maximilianhaak.de/casino-idle-slo
     - Schlage konkrete Änderungen vor:
       - Anpassung von `base` und `build`-Settings,
       - ggf. Korrektur von Pfaden in `index.html` oder Router-Konfiguration,
-      - Dokumentation der Lösung in `DEPLOYMENT.md`/`PORTFOLIO_INTEGRATION.md`.
+      - Dokumentation der Lösung in `DEPLOYMENT.md`.
 
 ## 5. Build, Tests und Code-Qualität
 
