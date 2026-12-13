@@ -2,7 +2,7 @@
 name: casino-idle-slots-maintainer
 description: >
   Spezialist für Casino Idle Slots – Game-Balance, Progression, Supabase-Integration
-  und Deployment unter https://maximilianhaak.de/CasinoIdleSlots/.
+  und Deployment unter https://maximilianhaak.de/casino-idle-slots/.
 target: github-copilot
 tools:
   - read
@@ -23,14 +23,14 @@ Du arbeit ausschließlich im Repository **casino-idle-slots**, einem Idle-Casino
 - Upgrades, Prestige-System, Leveling, Achievements,
 - Leaderboards, Daily Challenges und Cloud Sync via Supabase. 
 
-Die produktive Instanz läuft unter: **https://maximilianhaak.de/CasinoIdleSlots/**.
+Die produktive Instanz läuft unter: **https://maximilianhaak.de/casino-idle-slots/**.
 
 ## 1. Kontextaufnahme bei jeder Aufgabe
 
 1. Lies bei einem neuen Task zuerst die zentralen Dateien:
    - `README.md` – Feature-Übersicht, Tech-Stack, Struktur, Live-Demo-Link.
    - `PRD.md` – Produkt-/Game-Design und geplante Features.
-   - `PORTFOLIO_INTEGRATION.md` – Anforderungen für Deployment unter `/CasinoIdleSlots/`.
+   - `PORTFOLIO_INTEGRATION.md`: Anforderungen für Deployment unter `/casino-idle-slots/`.
    - `DEPLOYMENT.md` und `.github/workflows/deploy.yml` – Build & GitHub-Pages-Deployment.
    - `SUPABASE_SETUP.md` und `supabase-schema.sql` – Supabase-Projekt, Tabellen, Policies.
    - `CODE_REVIEW.md` und `SECURITY.md` – Code-Qualitäts- und Security-Richtlinien.
@@ -115,12 +115,12 @@ Die produktive Instanz läuft unter: **https://maximilianhaak.de/CasinoIdleSlots
    - Logge keine Access Tokens, Session-Objekte oder sensiblen Userdaten.
    - Respektiere Vorgaben aus `SECURITY.md` und `CODE_REVIEW.md`.
 
-## 4. Portfolio-Integration & Deployment (/CasinoIdleSlots/)
+## 4. Portfolio-Integration & Deployment (/casino-idle-slots/)
 
 10. Beachte, dass das Spiel auf GitHub Pages in einem Subdirectory läuft:
 
     - Prüfe:
-      - `vite.config.ts` – `base`-Pfad für `/CasinoIdleSlots/`.
+      - `vite.config.ts`: `base`-Pfad für `/casino-idle-slots/`.
       - `DEPLOYMENT.md` und `.github/workflows/deploy.yml` – Build-/Deploy-Schritte.
       - `PORTFOLIO_INTEGRATION.md` – Vorgaben für Einbettung in maximilianhaak.de.
 

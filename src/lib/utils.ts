@@ -60,7 +60,7 @@ export function ratioToTier(multiplier?: number): WinTier | null {
 
 /**
  * Gets the correct asset path that works in both development and production.
- * In production on GitHub Pages, assets are served from /CasinoIdleSlots/assets/...
+ * In production on GitHub Pages, assets are served from /casino-idle-slots/assets/...
  * In development, they're served from /assets/...
  * 
  * @param path - The asset path starting with /assets/ or just the filename
@@ -73,7 +73,7 @@ export function getAssetPath(path: string): string {
   // Remove leading slash if present for consistent handling
   const cleanPath = path.replace(/^\/+/, '');
 
-  // In production, Vite sets import.meta.env.BASE_URL to '/CasinoIdleSlots/'
+  // In production, Vite sets import.meta.env.BASE_URL to '/casino-idle-slots/'
   // In development, it's '/'
   const base = import.meta.env.BASE_URL || '/';
 

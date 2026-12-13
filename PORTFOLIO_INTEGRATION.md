@@ -10,7 +10,7 @@ When you push to main branch in this repo:
 2. **Repository dispatch**  Sends event to portfolio repo
 3. **Portfolio updates**  Submodule reference updated to latest commit
 4. **Build & Deploy**  Portfolio rebuilds with your latest changes
-5. **Live in 3 minutes**  Changes appear at [maximilianhaak.de/CasinoIdleSlots](https://maximilianhaak.de/CasinoIdleSlots/)
+5. **Live in 3 minutes**  Changes appear at [maximilianhaak.de/casino-idle-slots](https://maximilianhaak.de/casino-idle-slots/)
 
 ##  Required Setup
 
@@ -43,7 +43,7 @@ After adding the secret:
 4. Workflow should trigger successfully
 5. Check portfolio Actions: https://github.com/MaxeLBerger/MaxeLBerger.github.io/actions
 6. Portfolio should auto-update and redeploy
-7. Visit https://maximilianhaak.de/CasinoIdleSlots/ in ~3 minutes
+7. Visit https://maximilianhaak.de/casino-idle-slots/ in ~3 minutes
 
 ##  Deployment Architecture
 
@@ -68,14 +68,14 @@ After adding the secret:
                    maximilianhaak.de
                 (Reverse Proxy on your server)
                             
-              /CasinoIdleSlots/  GitHub Pages
+              /casino-idle-slots/  GitHub Pages
 \\\
 
 ##  Build Configuration
 
 This project builds with **Vite** and uses:
 
-- **Base URL**: /CasinoIdleSlots/ (configured in ite.config.ts)
+- **Base URL**: /casino-idle-slots/ (configured in ite.config.ts)
 - **Build Command**: 
 pm run build
 - **Output Directory**: dist/
@@ -87,7 +87,7 @@ The portfolio workflow:
 pm ci to install dependencies
 3. Runs 
 pm run build with NODE_ENV=production
-4. Copies dist/* to dist/CasinoIdleSlots/ in portfolio
+4. Copies dist/* to dist/casino-idle-slots/ in portfolio
 5. Deploys to GitHub Pages
 
 ##  Troubleshooting
