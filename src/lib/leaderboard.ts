@@ -78,7 +78,7 @@ export async function getLeaderboard(category: LeaderboardCategory): Promise<Lea
 
       return {
         userId: row.id,
-        username: row.username || row.display_name || 'Anonymous',
+        username: row.username || row.display_name || 'Anonym',
         avatarUrl: row.avatar || '',
         score,
         level: row.level || 1,
@@ -114,13 +114,13 @@ export async function getPlayerRank(category: LeaderboardCategory, userId: strin
 
 export function getCategoryLabel(category: LeaderboardCategory): string {
   const labels: Record<LeaderboardCategory, string> = {
-    coins: 'Current Coins',
-    totalSpins: 'Lifetime Spins',
-    biggestWin: 'Lifetime Biggest Win',
-    totalEarnings: 'Lifetime Earnings',
-    level: 'Highest Level',
-    prestigePoints: 'Prestige Points',
-    diamonds: 'Diamonds'
+    coins: 'Aktuelle Coins',
+    totalSpins: 'Spins insgesamt',
+    biggestWin: 'Größter Gewinn aller Zeiten',
+    totalEarnings: 'Einnahmen insgesamt',
+    level: 'Höchstes Level',
+    prestigePoints: 'Prestigepunkte',
+    diamonds: 'Diamanten'
   }
   return labels[category]
 }
@@ -142,5 +142,5 @@ export function formatScore(category: LeaderboardCategory, score: number): strin
   if (category === 'level') {
     return `Level ${score}`
   }
-  return score.toLocaleString()
+  return score.toLocaleString('de-DE')
 }

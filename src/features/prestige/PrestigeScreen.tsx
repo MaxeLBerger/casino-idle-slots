@@ -24,7 +24,7 @@ export const PrestigeScreen: React.FC = () => {
       {/* Header */}
       <div className='flex items-center justify-between p-4 bg-black/40 border-b border-white/10'>
         <button onClick={goBack} className='min-h-11 min-w-11 px-4 py-2.5 bg-white/10 rounded-full text-white hover:bg-white/20'>
-          Back
+          Zurück
         </button>
         <h1 className='text-xl font-bold text-purple-400 tracking-widest uppercase'>VIP Lounge</h1>
         <div className='w-16' /> {/* Spacer */}

@@ -73,7 +73,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
         <div className="flex-1 min-w-0">
           <p className="font-bold text-foreground truncate">
             {entry.username}
-            {isCurrentUser && <Badge className="ml-2 text-[10px]">You</Badge>}
+            {isCurrentUser && <Badge className="ml-2 text-[10px]">Du</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">Level {entry.level}</p>
         </div>
@@ -118,9 +118,9 @@ export const SocialHubScreen: React.FC = () => {
         <div>
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
             <Users size={28} weight="fill" className="text-primary" />
-            Social Hub
+            Community
           </h1>
-          <p className="text-sm text-muted-foreground">Compete & connect with players</p>
+          <p className="text-sm text-muted-foreground">Miss dich mit anderen Spielern</p>
         </div>
       </div>
 
@@ -128,10 +128,10 @@ export const SocialHubScreen: React.FC = () => {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="w-full mb-4 bg-card/50">
           <TabsTrigger value="leaderboard" className="flex-1 gap-1">
-            <Trophy size={16} weight="fill" /> Leaderboard
+            <Trophy size={16} weight="fill" /> Bestenliste
           </TabsTrigger>
           <TabsTrigger value="friends" className="flex-1 gap-1">
-            <Users size={16} weight="fill" /> Friends
+            <Users size={16} weight="fill" /> Freunde
           </TabsTrigger>
         </TabsList>
 
@@ -140,7 +140,7 @@ export const SocialHubScreen: React.FC = () => {
           {/* Category Selector */}
           <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as LeaderboardCategory)}>
             <SelectTrigger className="w-full h-12 bg-card/50">
-              <SelectValue placeholder="Select Category" />
+              <SelectValue placeholder="Kategorie wählen" />
             </SelectTrigger>
             <SelectContent>
               {CATEGORIES.map(category => (
@@ -179,9 +179,9 @@ export const SocialHubScreen: React.FC = () => {
           ) : (
             <Card className="p-8 bg-card/50 text-center">
               <Trophy size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-              <h3 className="font-bold text-foreground mb-1">No Data Yet</h3>
+              <h3 className="font-bold text-foreground mb-1">Noch keine Daten</h3>
               <p className="text-sm text-muted-foreground">
-                Connect to Supabase to see global leaderboards
+                Verbinde Supabase, um die weltweiten Bestenlisten zu sehen
               </p>
             </Card>
           )}
@@ -191,13 +191,13 @@ export const SocialHubScreen: React.FC = () => {
         <TabsContent value="friends" className="mt-0">
           <Card className="p-8 bg-card/50 text-center">
             <UserCirclePlus size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-bold text-foreground mb-1">Friends Coming Soon</h3>
+            <h3 className="font-bold text-foreground mb-1">Freunde kommen bald</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Add friends and compete together!
+              Bald kannst du Freunde hinzufügen und gegen sie antreten!
             </p>
             <Button variant="outline" disabled>
               <MagnifyingGlass size={16} className="mr-2" />
-              Find Friends
+              Freunde suchen
             </Button>
           </Card>
         </TabsContent>

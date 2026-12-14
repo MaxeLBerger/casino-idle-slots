@@ -69,9 +69,9 @@ export const Statistics: React.FC = () => {
         <div>
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
             <ChartBar size={28} weight="fill" className="text-primary" />
-            Statistics
+            Statistik
           </h1>
-          <p className="text-sm text-muted-foreground">Your casino performance</p>
+          <p className="text-sm text-muted-foreground">Deine Casino-Bilanz</p>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export const Statistics: React.FC = () => {
         </div>
         <Progress value={(xpProgress / xpNeeded) * 100} className="h-2" />
         <p className="text-xs text-muted-foreground mt-2">
-          {xpNeeded - xpProgress} XP until Level {gameState.level + 1}
+          {xpNeeded - xpProgress} XP bis Level {gameState.level + 1}
         </p>
       </Card>
 
@@ -105,8 +105,8 @@ export const Statistics: React.FC = () => {
           <p className="font-bold text-purple-400">{formatNumber(gameState.prestigePoints)}</p>
         </Card>
         <Card className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamonds" className="w-8 h-8 mx-auto mb-1 icon-blend" />
-          <p className="text-xs text-muted-foreground">Diamonds</p>
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1 icon-blend" />
+          <p className="text-xs text-muted-foreground">Diamanten</p>
           <p className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</p>
         </Card>
       </div>
@@ -114,31 +114,31 @@ export const Statistics: React.FC = () => {
       {/* Current Run Stats */}
       <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
         <Lightning size={20} weight="fill" className="text-accent" />
-        Current Run
+        Aktueller Lauf
       </h2>
       <div className="grid grid-cols-2 gap-3 mb-6">
         <StatCard
           icon={<Target size={20} weight="fill" />}
-          label="Total Spins"
+          label="Spins"
           value={formatNumber(gameState.totalSpins)}
           color="text-blue-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
-          label="Total Wins"
+          label="Gewinne"
           value={formatNumber(gameState.totalWins)}
-          subValue={`${winRate}% win rate`}
+          subValue={`${winRate}% Gewinnquote`}
           color="text-green-400"
         />
         <StatCard
           icon={<Coins size={20} weight="fill" />}
-          label="Total Earnings"
+          label="Einnahmen"
           value={formatNumber(gameState.totalEarnings)}
           color="text-primary"
         />
         <StatCard
           icon={<Crown size={20} weight="fill" />}
-          label="Biggest Win"
+          label="Größter Gewinn"
           value={formatNumber(gameState.biggestWin)}
           color="text-yellow-400"
         />
@@ -149,31 +149,31 @@ export const Statistics: React.FC = () => {
       {/* Lifetime Stats */}
       <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
         <TrendUp size={20} weight="fill" className="text-purple-400" />
-        Lifetime Stats
+        Gesamtstatistik
       </h2>
       <div className="grid grid-cols-2 gap-3 mb-6">
         <StatCard
           icon={<Target size={20} weight="fill" />}
-          label="Lifetime Spins"
+          label="Spins gesamt"
           value={formatNumber(gameState.lifetimeSpins ?? 0)}
           color="text-blue-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
-          label="Lifetime Wins"
+          label="Gewinne gesamt"
           value={formatNumber(gameState.lifetimeWins ?? 0)}
-          subValue={`${lifetimeWinRate}% win rate`}
+          subValue={`${lifetimeWinRate}% Gewinnquote`}
           color="text-green-400"
         />
         <StatCard
           icon={<Coins size={20} weight="fill" />}
-          label="Lifetime Earnings"
+          label="Einnahmen gesamt"
           value={formatNumber(gameState.lifetimeEarnings ?? 0)}
           color="text-primary"
         />
         <StatCard
           icon={<Crown size={20} weight="fill" />}
-          label="Lifetime Biggest Win"
+          label="Größter Gewinn aller Zeiten"
           value={formatNumber(gameState.lifetimeBiggestWin ?? 0)}
           color="text-yellow-400"
         />
@@ -184,30 +184,30 @@ export const Statistics: React.FC = () => {
       {/* Streaks & Records */}
       <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
         <Star size={20} weight="fill" className="text-yellow-400" />
-        Records & Streaks
+        Rekorde und Serien
       </h2>
       <div className="grid grid-cols-2 gap-3">
         <StatCard
           icon={<Lightning size={20} weight="fill" />}
-          label="Current Win Streak"
+          label="Aktuelle Gewinnserie"
           value={gameState.winStreak}
           color="text-orange-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
-          label="Max Win Streak"
+          label="Längste Gewinnserie"
           value={gameState.maxWinStreak}
           color="text-yellow-400"
         />
         <StatCard
           icon={<Clock size={20} weight="fill" />}
-          label="Login Streak"
-          value={`${gameState.loginStreak} days`}
+          label="Login-Serie"
+          value={`${gameState.loginStreak} ${gameState.loginStreak === 1 ? 'Tag' : 'Tage'}`}
           color="text-cyan-400"
         />
         <StatCard
           icon={<TrendUp size={20} weight="fill" />}
-          label="Total Upgrades"
+          label="Gekaufte Upgrades"
           value={gameState.totalUpgrades}
           color="text-purple-400"
         />

@@ -13,13 +13,13 @@ import { CHALLENGE_ICON_ASSETS } from '@/constants/ui.constants'
 // Helper function to map challenge titles to icon assets
 function getChallengeIcon(title: string): string {
   const titleToKey: Record<string, keyof typeof CHALLENGE_ICON_ASSETS> = {
-    'Spin Frenzy': 'spinFrenzy',
-    'Win Streak': 'winStreak',
-    'Coin Collector': 'coinCollector',
-    'Big Win Challenge': 'bigWin',
-    'Spin Master': 'spinMaster',
-    'Lucky Day': 'luckyDay',
-    'Fortune Seeker': 'fortuneSeeker',
+    'Dreh-Rausch': 'spinFrenzy',
+    'Gewinnserie': 'winStreak',
+    'Coin-Sammler': 'coinCollector',
+    'Großgewinn-Jagd': 'bigWin',
+    'Spin-Meister': 'spinMaster',
+    'Glückstag': 'luckyDay',
+    'Glücksritter': 'fortuneSeeker',
   }
   const key = titleToKey[title]
   return key ? CHALLENGE_ICON_ASSETS[key] : CHALLENGE_ICON_ASSETS.spinFrenzy
@@ -55,11 +55,11 @@ export function DailyChallenges({
         <DialogHeader>
           <DialogTitle className="text-2xl flex items-center gap-2">
             <Calendar size={28} weight="fill" className="text-accent" />
-            Daily Challenge
+            Tagesaufgabe
           </DialogTitle>
           <DialogDescription className="flex items-center gap-2">
             <Clock size={16} />
-            Resets in {timeUntilReset}
+            Neu in {timeUntilReset}
           </DialogDescription>
         </DialogHeader>
 
@@ -69,7 +69,7 @@ export function DailyChallenges({
               <div className="absolute top-3 right-3">
                 <Badge className="bg-primary text-primary-foreground">
                   <Check size={14} weight="bold" className="mr-1" />
-                  Completed
+                  Geschafft
                 </Badge>
               </div>
             )}
@@ -89,7 +89,7 @@ export function DailyChallenges({
             {!challengeCompleted && (
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between text-sm">
-                  <span className="font-semibold">Progress</span>
+                  <span className="font-semibold">Fortschritt</span>
                   <span className="text-muted-foreground tabular-nums">
                     {challengeProgress} / {dailyChallenge.target}
                   </span>
@@ -108,7 +108,7 @@ export function DailyChallenges({
                     loading="lazy"
                   />
                 )}
-                <span>+{dailyChallenge.reward.toLocaleString()} Coins</span>
+                <span>+{dailyChallenge.reward.toLocaleString('de-DE')} Coins</span>
               </Badge>
               {dailyChallenge.rewardPrestige && (
                 <Badge className="bg-accent/15 text-accent flex items-center gap-1">
@@ -125,14 +125,14 @@ export function DailyChallenges({
                 className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
               >
                 <Trophy size={20} weight="fill" className="mr-2" />
-                Claim Reward
+                Belohnung abholen
               </Button>
             )}
 
             {challengeCompleted && (
               <div className="text-center py-2">
                 <p className="text-sm text-muted-foreground">
-                  Come back tomorrow for a new challenge!
+                  Komm morgen für eine neue Aufgabe wieder!
                 </p>
               </div>
             )}
@@ -141,13 +141,13 @@ export function DailyChallenges({
           <Card className="p-4 bg-muted/50">
             <h4 className="font-semibold mb-2 flex items-center gap-2">
               <Calendar size={18} weight="fill" />
-              About Daily Challenges
+              Über Tagesaufgaben
             </h4>
             <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• Complete challenges to earn bonus rewards</li>
-              <li>• New challenge available every 24 hours</li>
-              <li>• Challenges reset at midnight UTC</li>
-              <li>• Progress is tracked automatically</li>
+              <li>• Schließe Aufgaben ab und hol dir Bonusbelohnungen</li>
+              <li>• Alle 24 Stunden gibt es eine neue Aufgabe</li>
+              <li>• Aufgaben wechseln um Mitternacht (UTC)</li>
+              <li>• Dein Fortschritt wird automatisch gezählt</li>
             </ul>
           </Card>
         </div>
@@ -199,7 +199,7 @@ export function DailyChallengeCard({
               )}
               {canClaim && (
                 <Badge className="bg-accent text-accent-foreground text-xs">
-                  Claim!
+                  Abholen!
                 </Badge>
               )}
             </div>
@@ -228,7 +228,7 @@ export function DailyChallengeCard({
           <div className="text-center py-1">
             <Badge className="bg-primary text-primary-foreground flex items-center gap-1">
               <Check size={14} weight="bold" />
-              Completed!
+              Geschafft!
             </Badge>
           </div>
         )}

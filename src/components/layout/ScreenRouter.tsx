@@ -94,7 +94,7 @@ export const ScreenRouter: React.FC = () => {
 
   switch (currentScreen) {
     case 'LOADING':
-      return <div className='flex items-center justify-center h-full text-gold-400'>Loading Casino...</div>;
+      return <div className='flex items-center justify-center h-full text-gold-400'>Casino wird geladen ...</div>;
     case 'CITY_MAP':
       // Auf breiten Screens steht die 9:16-Karte als Säule in der Mitte. Der
       // Schein dahinter lässt die freien Seiten wie beabsichtigt wirken statt
@@ -133,6 +133,6 @@ export const ScreenRouter: React.FC = () => {
     case 'STATISTICS':
       return <Statistics />;
     default:
-      return <div className='text-white'>Screen not found: {currentScreen}</div>;
+      return <div className='text-white'>Bildschirm nicht gefunden: {currentScreen}</div>;
   }
 };

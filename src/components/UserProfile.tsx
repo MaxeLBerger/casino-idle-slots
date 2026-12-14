@@ -62,35 +62,35 @@ export function UserProfile({
     
     if (success) {
       setJustSaved(true)
-      toast.success('Progress saved successfully!', {
+      toast.success('Fortschritt gespeichert!', {
         icon: '💾'
       })
       setTimeout(() => setJustSaved(false), 2000)
     } else {
-      toast.error('Failed to save progress')
+      toast.error('Speichern fehlgeschlagen')
     }
   }
 
-  const [timeSinceSave, setTimeSinceSave] = useState<string>('Never')
+  const [timeSinceSave, setTimeSinceSave] = useState<string>('Nie')
 
   useEffect(() => {
     const updateTime = () => {
       if (!lastSaveTime) {
-        setTimeSinceSave('Never')
+        setTimeSinceSave('Nie')
         return
       }
       const seconds = Math.floor((Date.now() - lastSaveTime) / 1000)
       if (seconds < 60) {
-        setTimeSinceSave(`${seconds}s ago`)
+        setTimeSinceSave(`vor ${seconds} s`)
         return
       }
       const minutes = Math.floor(seconds / 60)
       if (minutes < 60) {
-        setTimeSinceSave(`${minutes}m ago`)
+        setTimeSinceSave(`vor ${minutes} min`)
         return
       }
       const hours = Math.floor(minutes / 60)
-      setTimeSinceSave(`${hours}h ago`)
+      setTimeSinceSave(`vor ${hours} h`)
     }
 
     updateTime()
@@ -107,8 +107,8 @@ export function UserProfile({
         className="bg-primary hover:bg-primary/90 text-primary-foreground"
       >
         <User size={20} weight="fill" className="mr-2" />
-        <span className="hidden sm:inline">Login with GitHub</span>
-        <span className="sm:hidden">Login</span>
+        <span className="hidden sm:inline">Mit GitHub anmelden</span>
+        <span className="sm:hidden">Anmelden</span>
       </Button>
     )
   }
@@ -129,7 +129,7 @@ export function UserProfile({
         </Avatar>
         <div className="hidden md:flex flex-col items-start">
           <span className="text-sm font-bold">{username}</span>
-          <span className={`text-xs ${prestigeRank.color}`}>{prestigeRank.name}</span>
+          <span className={`text-xs ${prestigeRank.color}`}>{prestigeRank.label}</span>
         </div>
       </Button>
 
@@ -138,9 +138,9 @@ export function UserProfile({
           <DialogHeader className="text-left">
             <DialogTitle className="text-xl sm:text-2xl flex items-center gap-2">
               <User size={24} weight="fill" className="text-primary sm:w-7 sm:h-7" />
-              Player Profile
+              Spielerprofil
             </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm">Your casino stats and progress</DialogDescription>
+            <DialogDescription className="text-xs sm:text-sm">Deine Casino-Werte und dein Fortschritt</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 sm:space-y-6 py-2 sm:py-4">
@@ -152,20 +152,20 @@ export function UserProfile({
               <h2 className="text-xl sm:text-2xl font-bold mb-1">{username}</h2>
               <Badge variant="outline" className={`mb-4 sm:mb-6 ${prestigeRank.color} border-current`}>
                 <Crown size={14} weight="fill" className="mr-1" />
-                {prestigeRank.name} Rank
+                Rang: {prestigeRank.label}
               </Badge>
             </div>
 
             <Card className="p-3 sm:p-4 bg-muted/50">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xs sm:text-sm font-semibold">Experience</span>
+                <span className="text-xs sm:text-sm font-semibold">Erfahrung</span>
                 <span className="text-[10px] sm:text-xs text-muted-foreground">
                   {experience} / {experienceToNextLevel}
                 </span>
               </div>
               <Progress value={progressPercent} className="h-2 sm:h-3" />
               <p className="text-[10px] sm:text-xs text-muted-foreground mt-2">
-                {experienceToNextLevel - experience} XP to Level {level + 1}
+                {experienceToNextLevel - experience} XP bis Level {level + 1}
               </p>
             </Card>
 
@@ -176,7 +176,7 @@ export function UserProfile({
                   <span className="text-xs sm:text-sm font-semibold">Coins</span>
                 </div>
                 <div className="text-lg sm:text-2xl font-bold orbitron tabular-nums truncate">
-                  {coins.toLocaleString()}
+                  {coins.toLocaleString('de-DE')}
                 </div>
               </Card>
 
@@ -193,10 +193,10 @@ export function UserProfile({
               <Card className="p-3 sm:p-4 bg-card border-secondary/20 col-span-1 sm:col-span-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Lightning size={16} weight="fill" className="text-secondary sm:w-5 sm:h-5" />
-                  <span className="text-xs sm:text-sm font-semibold">Current Run Spins</span>
+                  <span className="text-xs sm:text-sm font-semibold">Spins im aktuellen Lauf</span>
                 </div>
                 <div className="text-lg sm:text-2xl font-bold orbitron tabular-nums truncate">
-                  {totalSpins.toLocaleString()}
+                  {totalSpins.toLocaleString('de-DE')}
                 </div>
               </Card>
             </div>
@@ -204,24 +204,24 @@ export function UserProfile({
             <div className="space-y-3">
               <h3 className="text-xs sm:text-sm font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
                 <Sparkle size={16} weight="fill" />
-                Lifetime Statistics
+                Gesamtstatistik
               </h3>
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Total Spins</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeSpins.toLocaleString()}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Spins gesamt</div>
+                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeSpins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Total Wins</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeWins.toLocaleString()}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Gewinne gesamt</div>
+                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeWins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Biggest Win</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-yellow-500 truncate">{lifetimeBiggestWin.toLocaleString()}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Größter Gewinn</div>
+                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-yellow-500 truncate">{lifetimeBiggestWin.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Total Earnings</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-primary truncate">{lifetimeEarnings.toLocaleString()}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Einnahmen gesamt</div>
+                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-primary truncate">{lifetimeEarnings.toLocaleString('de-DE')}</div>
                 </Card>
               </div>
             </div>
@@ -230,9 +230,9 @@ export function UserProfile({
               <Card className="p-4 bg-muted/50">
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <div className="text-sm font-semibold mb-1">Game Progress</div>
+                    <div className="text-sm font-semibold mb-1">Spielstand</div>
                     <div className="text-xs text-muted-foreground">
-                      Last saved: {getTimeSinceLastSave()}
+                      Zuletzt gespeichert: {getTimeSinceLastSave()}
                     </div>
                   </div>
                   {justSaved && (
@@ -260,10 +260,10 @@ export function UserProfile({
                   ) : (
                     <FloppyDisk size={20} weight="fill" className="mr-2" />
                   )}
-                  {isSaving ? 'Saving...' : 'Save Progress'}
+                  {isSaving ? 'Speichert ...' : 'Fortschritt speichern'}
                 </Button>
                 <p className="text-xs text-muted-foreground text-center mt-2">
-                  Auto-saves on every action & page close
+                  Speichert automatisch bei jeder Aktion und beim Schließen der Seite
                 </p>
               </Card>
             )}
@@ -274,7 +274,7 @@ export function UserProfile({
               className="w-full"
             >
               <SignOut size={20} className="mr-2" />
-              Logout
+              Abmelden
             </Button>
           </div>
         </DialogContent>

@@ -53,10 +53,10 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
             <Star size={24} weight="fill" className="text-primary" />
-            Level Progress
+            Level-Fortschritt
           </DialogTitle>
           <DialogDescription>
-            Your current level and XP progress
+            Dein aktuelles Level und dein XP-Fortschritt
           </DialogDescription>
         </DialogHeader>
 
@@ -73,14 +73,14 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
           {/* XP Progress */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Experience</span>
+              <span className="text-sm font-medium">Erfahrung</span>
               <span className="text-sm text-muted-foreground">
                 {xpIntoLevel} / {xpForNext} XP
               </span>
             </div>
             <Progress value={xpProgress} className="h-3" />
             <p className="text-xs text-muted-foreground mt-1 text-center">
-              {xpNeeded} XP until Level {level + 1}
+              Noch {xpNeeded} XP bis Level {level + 1}
             </p>
           </div>
 
@@ -88,23 +88,23 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
           <Card className="p-3 bg-card/50 border-border/50">
             <h4 className="text-sm font-bold mb-2 flex items-center gap-1">
               <Lightning size={14} weight="fill" className="text-accent" />
-              How to Earn XP
+              So bekommst du XP
             </h4>
             <div className="space-y-1 text-xs">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Each Spin</span>
+                <span className="text-muted-foreground">Jeder Spin</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.SPIN} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Each Win</span>
+                <span className="text-muted-foreground">Jeder Gewinn</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.WIN} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Upgrade Purchase</span>
+                <span className="text-muted-foreground">Upgrade-Kauf</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.UPGRADE} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Achievement</span>
+                <span className="text-muted-foreground">Erfolg</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
               </div>
               <div className="flex justify-between">
@@ -119,8 +119,8 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
             <div className="flex items-center gap-2">
               <Trophy size={20} weight="fill" className="text-accent" />
               <div>
-                <p className="text-sm font-bold">Level {level + 1} Reward</p>
-                <p className="text-xs text-muted-foreground">Unlock new features & bonuses!</p>
+                <p className="text-sm font-bold">Belohnung für Level {level + 1}</p>
+                <p className="text-xs text-muted-foreground">Schalte neue Funktionen und Boni frei!</p>
               </div>
             </div>
           </Card>
@@ -139,14 +139,14 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
   // Zeile — Shop und Settings fielen dort komplett aus der Leiste. Sichtbar
   // bleiben die beiden häufigsten Ziele, der Rest liegt im Overflow-Menü.
   const primaryNav = [
-    { id: 'map', icon: UI_ICON_ASSETS.map, label: 'City Map', screen: 'CITY_MAP' as const },
+    { id: 'map', icon: UI_ICON_ASSETS.map, label: 'Stadtkarte', screen: 'CITY_MAP' as const },
     { id: 'shop', icon: UI_ICON_ASSETS.shop, label: 'Shop', screen: 'MAIN_SHOP' as const },
   ];
 
   const overflowNav = [
-    { id: 'achievements', icon: UI_ICON_ASSETS.prestige, label: 'Achievements', screen: 'ACHIEVEMENTS' as const },
-    { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistics', screen: 'STATISTICS' as const },
-    { id: 'settings', icon: UI_ICON_ASSETS.settings, label: 'Settings', screen: 'SETTINGS' as const },
+    { id: 'achievements', icon: UI_ICON_ASSETS.prestige, label: 'Erfolge', screen: 'ACHIEVEMENTS' as const },
+    { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistik', screen: 'STATISTICS' as const },
+    { id: 'settings', icon: UI_ICON_ASSETS.settings, label: 'Einstellungen', screen: 'SETTINGS' as const },
   ];
 
   const overflowActive = overflowNav.some((item) => item.screen === currentScreen);
@@ -167,7 +167,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
               </button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Level {gameState.level} - Click for details</p>
+              <p>Level {gameState.level}: Tippe für Details</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -203,7 +203,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           {/* Diamonds -> Shop */}
           <button
             onClick={() => navigateTo('MAIN_SHOP', { shopTab: 'diamonds' })}
-            aria-label='Diamonds'
+            aria-label='Diamanten'
             className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
@@ -238,7 +238,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                aria-label='More'
+                aria-label='Mehr'
                 className={cn(
                   'w-11 h-11 flex items-center justify-center rounded-full transition-colors',
                   overflowActive ? 'bg-primary/20' : 'hover:bg-card'

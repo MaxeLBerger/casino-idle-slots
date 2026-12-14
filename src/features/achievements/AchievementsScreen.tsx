@@ -45,7 +45,7 @@ export const AchievementsScreen: React.FC = () => {
           <div>
             <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
               <Trophy size={26} weight="fill" className="text-primary" />
-              Achievements
+              Erfolge
             </h1>
             <p className="text-sm text-muted-foreground">
               {unlocked.size} von {ACHIEVEMENTS.length} freigeschaltet

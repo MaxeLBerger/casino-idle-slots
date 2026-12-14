@@ -111,7 +111,7 @@ export const DailyChallengeScreen: React.FC = () => {
               Login-Serie: {gameState.loginStreak ?? 0} {gameState.loginStreak === 1 ? 'Tag' : 'Tage'}
             </p>
             <p className="text-xs text-muted-foreground">
-              Komm täglich zurück — nach 7 Tagen in Folge gibt es ein Achievement.
+              Komm täglich zurück: nach 7 Tagen in Folge gibt es einen Erfolg.
             </p>
           </div>
         </Card>

@@ -25,7 +25,7 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
   idleIncome: {
     id: 'idleIncome',
     stateKey: 'idleIncomeLevel',
-    name: 'Idle Income',
+    name: 'Passives Einkommen',
     description: 'Deine Lounge wirft dauerhaft mehr Coins pro Sekunde ab.',
     baseCost: 150,
     costScaling: 1.25,
@@ -36,18 +36,18 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
   workerEfficiency: {
     id: 'workerEfficiency',
     stateKey: 'workerEfficiencyLevel',
-    name: 'Worker Efficiency',
+    name: 'Personal-Effizienz',
     description: 'Dein gesamtes Personal arbeitet effizienter.',
     baseCost: 5000,
     costScaling: 1.3,
     benefitPerLevel: 0.05,
     maxLevel: 40,
-    format: (level) => `+${(level * 5).toFixed(0)}% Worker-CPS`,
+    format: (level) => `+${(level * 5).toFixed(0)}% Personal-Einkommen`,
   },
   spinPower: {
     id: 'spinPower',
     stateKey: 'spinPowerLevel',
-    name: 'Spin Power',
+    name: 'Spin-Kraft',
     description: 'Jeder Spin bringt deutlich mehr Erfahrung.',
     baseCost: 250,
     costScaling: 1.35,
@@ -58,7 +58,7 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
   luckyCharm: {
     id: 'luckyCharm',
     stateKey: 'jackpotChanceLevel',
-    name: 'Lucky Charm',
+    name: 'Glücksbringer',
     description: 'Erhöht die Chance, beim Spin einen Diamanten zu finden.',
     baseCost: 1200,
     costScaling: 1.4,
@@ -69,7 +69,7 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
   offlineEarnings: {
     id: 'offlineEarnings',
     stateKey: 'offlineEarningsLevel',
-    name: 'Night Shift',
+    name: 'Nachtschicht',
     description: 'Längere Offline-Laufzeit und ein höherer Offline-Satz.',
     baseCost: 2000,
     costScaling: 1.4,
@@ -81,7 +81,7 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
   reelSpeed: {
     id: 'reelSpeed',
     stateKey: 'reelSpeedLevel',
-    name: 'Reel Speed',
+    name: 'Walzentempo',
     description: 'Die Walzen kommen schneller zum Stehen.',
     baseCost: 500,
     costScaling: 1.5,

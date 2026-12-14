@@ -89,7 +89,7 @@ export const ResponsiveMapContainer = forwardRef<HTMLDivElement, ResponsiveMapCo
     {
       backgroundSrc,
       aspectRatio = '9/16',
-      alt = 'Map background',
+      alt = 'Kartenhintergrund',
       maxWidth = '600px',
       maxHeight = '100vh',
       className,

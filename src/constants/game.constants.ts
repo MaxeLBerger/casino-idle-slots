@@ -171,10 +171,10 @@ export const PRESTIGE_CONFIG = {
   ],
   // Milestone bonuses
   MILESTONES: [
-    { points: 5, bonus: 'Extra slot machine unlocked', multiplier: 0.50 },
-    { points: 10, bonus: 'Jackpot chance increased', multiplier: 1.00 },
-    { points: 25, bonus: 'Ultra rare symbols unlocked', multiplier: 2.50 },
-    { points: 50, bonus: 'Master prestige benefits', multiplier: 5.00 },
+    { points: 5, bonus: 'Zusätzlicher Automat freigeschaltet', multiplier: 0.50 },
+    { points: 10, bonus: 'Höhere Jackpot-Chance', multiplier: 1.00 },
+    { points: 25, bonus: 'Ultraseltene Symbole freigeschaltet', multiplier: 2.50 },
+    { points: 50, bonus: 'Meister-Vorteile beim Prestige', multiplier: 5.00 },
   ],
 } as const;
 

@@ -124,8 +124,8 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setGameState(() => evaluated);
     playAchievementSound();
     for (const achievement of unlocked) {
-      toast.success(`Achievement: ${achievement.title}`, {
-        description: `${achievement.description} · +${achievement.rewardCoins.toLocaleString()} Coins`,
+      toast.success(`Erfolg: ${achievement.title}`, {
+        description: `${achievement.description} · +${achievement.rewardCoins.toLocaleString('de-DE')} Coins`,
       });
     }
   }, [safeGameState, isLoading, setGameState]);
@@ -249,7 +249,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (!claimed) return prev;
       success = true;
       toast.success('Tagesaufgabe abgeschlossen!', {
-        description: `+${claimed.reward.toLocaleString()} Coins · +10 Diamanten`,
+        description: `+${claimed.reward.toLocaleString('de-DE')} Coins · +10 Diamanten`,
       });
       return state;
     });

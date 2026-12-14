@@ -86,10 +86,10 @@ export function PrestigeDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl">
             <Trophy size={28} weight="fill" className="text-primary" />
-            Prestige Confirmation
+            Prestige bestätigen
           </DialogTitle>
           <DialogDescription>
-            Review what you'll gain and lose before prestiging
+            Prüf vor dem Prestige, was du gewinnst und was du verlierst
           </DialogDescription>
         </DialogHeader>
 
@@ -118,7 +118,7 @@ export function PrestigeDialog({
               <div className="absolute -right-2 -top-4 opacity-40">
                 <AssetImage
                   src={newRankBadge}
-                  alt={newRank.name}
+                  alt={newRank.label}
                   className="w-16 h-16 object-contain drop-shadow-[0_0_16px_rgba(251,191,36,0.9)] icon-blend"
                   loading="lazy"
                 />
@@ -128,9 +128,9 @@ export function PrestigeDialog({
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2">
                   <Sparkle size={20} weight="fill" className="text-primary" />
-                  Prestige Reward
+                  Prestige-Belohnung
                 </h3>
-                <p className="text-sm text-muted-foreground">Based on your earnings</p>
+                <p className="text-sm text-muted-foreground">Richtet sich nach deinen Einnahmen</p>
               </div>
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
@@ -138,20 +138,20 @@ export function PrestigeDialog({
                 className="text-right"
               >
                 <div className="text-4xl font-bold text-primary">+{prestigeReward}</div>
-                <div className="text-sm text-muted-foreground">Prestige Points</div>
+                <div className="text-sm text-muted-foreground">Prestigepunkte</div>
               </motion.div>
             </div>
             <div className="flex items-center gap-3 text-sm mt-2">
               {currentRankBadge && (
                 <AssetImage
                   src={currentRankBadge}
-                  alt={currentRank.name}
+                  alt={currentRank.label}
                   className="w-8 h-8 object-contain drop-shadow-[0_0_10px_rgba(148,163,184,0.8)] icon-blend"
                   loading="lazy"
                 />
               )}
               <div className="flex items-center gap-2 flex-1">
-                <span className="text-muted-foreground">Total Prestige Points:</span>
+                <span className="text-muted-foreground">Prestigepunkte gesamt:</span>
                 <span className={`font-bold ${currentRank.color}`}>{currentPrestigePoints}</span>
                 <ArrowRight size={16} weight="bold" />
                 <span className={`font-bold ${newRank.color}`}>{newPrestigeTotal}</span>
@@ -162,13 +162,13 @@ export function PrestigeDialog({
                 {newRankBadge && (
                   <AssetImage
                     src={newRankBadge}
-                    alt={newRank.name}
+                    alt={newRank.label}
                     className="w-7 h-7 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.9)] icon-blend"
                     loading="lazy"
                   />
                 )}
                 <Crown size={16} weight="fill" className={newRank.color} />
-                <span className="text-sm font-bold">Rank Up: <span className={newRank.color}>{newRank.name}</span></span>
+                <span className="text-sm font-bold">Rangaufstieg: <span className={newRank.color}>{newRank.label}</span></span>
               </div>
             )}
           </Card>
@@ -178,15 +178,15 @@ export function PrestigeDialog({
             <Card className="p-4 bg-card/50 border-border">
               <h3 className="text-base font-bold flex items-center gap-2 mb-2">
                 <Lightning size={18} weight="fill" className="text-accent" />
-                Multiplier Boost
+                Multiplikator-Schub
               </h3>
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Current:</span>
+                  <span className="text-muted-foreground">Aktuell:</span>
                   <span className="font-bold">{currentMultiplier.toFixed(2)}x</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">New:</span>
+                  <span className="text-muted-foreground">Neu:</span>
                   <span className="font-bold text-accent">{newMultiplier.toFixed(2)}x</span>
                 </div>
                 <Separator className="my-2" />
@@ -202,15 +202,15 @@ export function PrestigeDialog({
             <Card className="p-4 bg-card/50 border-border">
               <h3 className="text-base font-bold flex items-center gap-2 mb-2">
                 <Coins size={18} weight="fill" className="text-primary" />
-                Fresh Start
+                Neustart
               </h3>
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Coins:</span>
-                  <span className="font-bold text-primary">{newStartingCoins.toLocaleString()}</span>
+                  <span className="font-bold text-primary">{newStartingCoins.toLocaleString('de-DE')}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Multiplier:</span>
+                  <span className="text-muted-foreground">Multiplikator:</span>
                   <span className="font-bold text-accent">{formatPrestigeBonus(newPrestigeTotal)}</span>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export function PrestigeDialog({
             <Card className="p-6 bg-gradient-to-br from-accent/20 to-primary/10 border-accent/50">
               <h3 className="text-lg font-bold flex items-center gap-2 mb-3">
                 <Crown size={20} weight="fill" className="text-accent" />
-                New Milestones Unlocked!
+                Neue Meilensteine freigeschaltet!
               </h3>
               <div className="space-y-2">
                 {newlyUnlockedMilestones.map((milestone) => (
@@ -236,7 +236,7 @@ export function PrestigeDialog({
                     <div className="flex-1">
                       <div className="font-semibold">{milestone.bonus}</div>
                       <div className="text-xs text-muted-foreground">
-                        +{(milestone.multiplier * 100).toFixed(0)}% permanent bonus
+                        +{(milestone.multiplier * 100).toFixed(0)}% dauerhafter Bonus
                       </div>
                     </div>
                   </motion.div>
@@ -249,7 +249,7 @@ export function PrestigeDialog({
           {nextMilestone && (
             <Card className="p-4 bg-card/50 border-border">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold">Next Milestone</span>
+                <span className="text-sm font-semibold">Nächster Meilenstein</span>
                 <span className="text-sm text-muted-foreground">
                   {newPrestigeTotal}/{nextMilestone.points} PP
                 </span>
@@ -266,29 +266,29 @@ export function PrestigeDialog({
           <Card className="p-6 bg-destructive/10 border-destructive/50">
             <h3 className="text-lg font-bold flex items-center gap-2 mb-3 text-destructive">
               <Warning size={20} weight="fill" />
-              What You'll Reset
+              Das wird zurückgesetzt
             </h3>
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Coins:</span>
-                <span className="font-mono">{currentCoins.toLocaleString()}</span>
+                <span className="font-mono">{currentCoins.toLocaleString('de-DE')}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">All Upgrades:</span>
-                <span>Reset to 0</span>
+                <span className="text-muted-foreground">Alle Upgrades:</span>
+                <span>Zurück auf 0</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Slot Machines:</span>
-                <span>Back to Classic</span>
+                <span className="text-muted-foreground">Automaten:</span>
+                <span>Zurück zur Classic Lounge</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-green-500">
                 <span>Level & XP:</span>
-                <span className="font-bold">✓ Kept (Level {level})</span>
+                <span className="font-bold">✓ Bleibt (Level {level})</span>
               </div>
               <div className="flex items-center justify-between text-green-500">
-                <span>Achievements:</span>
-                <span className="font-bold">✓ Kept</span>
+                <span>Erfolge:</span>
+                <span className="font-bold">✓ Bleiben</span>
               </div>
             </div>
           </Card>
@@ -300,7 +300,7 @@ export function PrestigeDialog({
               className="flex-1"
               onClick={handleCancel}
             >
-              Cancel
+              Abbrechen
             </Button>
             <AnimatePresence mode="wait">
               {!confirming ? (
@@ -317,7 +317,7 @@ export function PrestigeDialog({
                     disabled={!canPrestige}
                   >
                     <Trophy size={20} weight="fill" className="mr-2" />
-                    {canPrestige ? 'Prestige Now' : 'Voraussetzung offen'}
+                    {canPrestige ? 'Jetzt Prestige machen' : 'Voraussetzung offen'}
                   </Button>
                 </motion.div>
               ) : (
@@ -334,7 +334,7 @@ export function PrestigeDialog({
                     onClick={handleConfirm}
                   >
                     <Warning size={20} weight="fill" className="mr-2" />
-                    Confirm Reset
+                    Zurücksetzen bestätigen
                   </Button>
                 </motion.div>
               )}

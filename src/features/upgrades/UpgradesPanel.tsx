@@ -44,7 +44,7 @@ function UpgradeItem({
         <div className="flex items-center justify-between gap-2 mb-0.5">
           <span className="text-sm font-semibold text-white truncate">{title}</span>
           <span className="text-[11px] text-cyan-200/80 shrink-0">
-            Lv. {level}/{maxLevel}
+            Stufe {level}/{maxLevel}
           </span>
         </div>
         <p className="text-[11px] text-slate-300/80 line-clamp-2">{description}</p>

@@ -18,8 +18,8 @@ import type { WorkerConfig, WorkerRoleId } from '@/types/game.types';
 export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   cashier: {
     roleId: 'cashier',
-    name: 'Cashier',
-    description: 'Handles basic transactions. A reliable earner.',
+    name: 'Kassierer',
+    description: 'Wickelt die Kasse ab. Verdient zuverlässig.',
     baseCost: 50,
     costMultiplier: 1.15,
     baseIncome: 1,
@@ -30,7 +30,7 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   host: {
     roleId: 'host',
     name: 'Floor Host',
-    description: 'Welcomes guests and keeps them happy.',
+    description: 'Begrüßt Gäste und hält sie bei Laune.',
     baseCost: 200,
     costMultiplier: 1.18,
     baseIncome: 4,
@@ -40,8 +40,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   security: {
     roleId: 'security',
-    name: 'Security Guard',
-    description: 'Keeps the casino safe and orderly.',
+    name: 'Sicherheitsdienst',
+    description: 'Sorgt für Sicherheit und Ordnung im Casino.',
     baseCost: 1000,
     costMultiplier: 1.20,
     baseIncome: 15,
@@ -51,8 +51,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   analyst: {
     roleId: 'analyst',
-    name: 'Data Analyst',
-    description: 'Optimizes operations with insights.',
+    name: 'Datenanalyst',
+    description: 'Optimiert den Betrieb mit klugen Analysen.',
     baseCost: 5000,
     costMultiplier: 1.22,
     baseIncome: 50,
@@ -62,8 +62,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   vip_concierge: {
     roleId: 'vip_concierge',
-    name: 'VIP Concierge',
-    description: 'Caters to high-rollers exclusively.',
+    name: 'VIP-Concierge',
+    description: 'Kümmert sich nur um die High Roller.',
     baseCost: 25000,
     costMultiplier: 1.25,
     baseIncome: 200,
@@ -73,8 +73,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   marketing: {
     roleId: 'marketing',
-    name: 'Marketing Specialist',
-    description: 'Attracts new customers to the casino.',
+    name: 'Marketing-Profi',
+    description: 'Lockt neue Gäste ins Casino.',
     baseCost: 100000,
     costMultiplier: 1.25,
     baseIncome: 750,
@@ -84,8 +84,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   technician: {
     roleId: 'technician',
-    name: 'Slot Technician',
-    description: 'Maintains and upgrades slot machines.',
+    name: 'Automatentechniker',
+    description: 'Wartet und verbessert die Automaten.',
     baseCost: 500000,
     costMultiplier: 1.28,
     baseIncome: 3000,
@@ -95,8 +95,8 @@ export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   },
   manager: {
     roleId: 'manager',
-    name: 'Casino Manager',
-    description: 'Oversees all operations. The ultimate hire.',
+    name: 'Casino-Manager',
+    description: 'Hat alles im Griff. Die beste Einstellung überhaupt.',
     baseCost: 2500000,
     costMultiplier: 1.30,
     baseIncome: 12000,
