@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import { useEffect, useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { AuthProvider } from './contexts/AuthContext'
 import { GameProvider, useGame } from './contexts/GameContext'
@@ -6,6 +6,7 @@ import { NavigationProvider, useNavigation } from './contexts/NavigationContext'
 import { MainLayout } from './components/layout/MainLayout'
 import { ScreenRouter } from './components/layout/ScreenRouter'
 import StoryIntro from './features/onboarding/StoryIntro'
+import { StartScreen } from './features/start/StartScreen'
 import { Card } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog'
@@ -41,7 +42,8 @@ function OfflineEarningsDialog() {
 }
 
 function AppShell() {
-  const { gameState, setGameState, isLoading, saveGame } = useGame()
+  const { gameState, setGameState, isLoading, saveGame, resetGame, currentCPS } = useGame()
+  const [started, setStarted] = useState(false)
   const { currentScreen, navigateTo } = useNavigation()
 
   const handleOnboardingComplete = useCallback(() => {
@@ -56,14 +58,14 @@ function AppShell() {
   }, [setGameState, saveGame, navigateTo])
 
   useEffect(() => {
-    if (!isLoading && gameState && currentScreen === 'LOADING') {
+    if (started && !isLoading && gameState && currentScreen === 'LOADING') {
       // If onboarding not completed, stay on LOADING (will show StoryIntro)
       // Otherwise go straight to city map
       if (gameState.hasCompletedOnboarding) {
         navigateTo('CITY_MAP')
       }
     }
-  }, [isLoading, gameState, currentScreen, navigateTo])
+  }, [started, isLoading, gameState, currentScreen, navigateTo])
 
   if (isLoading) {
     return (
@@ -76,15 +78,28 @@ function AppShell() {
           >
             <Sparkle size={48} weight="fill" className="text-primary" />
           </motion.div>
-          <h2 className="text-2xl font-bold orbitron mb-2">Loading Casino...</h2>
-          <p className="text-muted-foreground">Initializing game...</p>
-        </Card>
+          <h2 className="text-2xl font-bold orbitron mb-2">Casino wird geladen …</h2>
+                  </Card>
       </div>
     )
   }
 
   if (!gameState) {
     return null
+  }
+
+  if (!started) {
+    return (
+      <StartScreen
+        gameState={gameState}
+        coinsPerSecond={currentCPS}
+        onContinue={() => setStarted(true)}
+        onNewGame={() => {
+          resetGame()
+          setStarted(true)
+        }}
+      />
+    )
   }
 
   // Show story intro for new players who haven't completed onboarding

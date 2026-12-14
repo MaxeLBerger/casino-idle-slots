@@ -441,7 +441,7 @@ export function CasinoCityMapScreen() {
                   style={{ left: `${layout.x}%`, top: `${layout.y}%` }}
                 >
                   <Lock weight="fill" className="w-3.5 h-3.5 text-gray-400" />
-                  <span className="text-[10px] font-medium text-gray-300">{getBuildingLockReason(building, gameState)}</span>
+                  <span className="whitespace-nowrap text-[10px] font-medium text-gray-300">{getBuildingLockReason(building, gameState)}</span>
                 </div>
               )}
             </div>

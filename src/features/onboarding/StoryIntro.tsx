@@ -16,32 +16,22 @@ interface Scene {
 const SCENES: Scene[] = [
   {
     id: 1,
-    heading: 'The city never sleeps…',
-    body: 'Neon lights carve through the velvet dark. Somewhere beyond the skyline, fortunes are made and lost between heartbeats. Tonight the streets hum with possibility.',
+    heading: 'Die Stadt schläft nie …',
+    body: 'Neonlicht schneidet durch die Nacht. Irgendwo hinter der Skyline werden Vermögen gemacht und verloren, zwischen zwei Herzschlägen.',
   },
   {
     id: 2,
-    heading: 'They say fortune favors the bold…',
-    body: 'Legends whisper of players who turned a single coin into empires — dynasties built on nerve, timing, and the turn of a reel.',
+    heading: 'Ein Schlüssel für dich',
+    body: 'Unter deiner Tür liegt ein goldener Umschlag: die Classic Lounge gehört ab heute dir. Ein Automat, 200 Coins und ein leeres Viertel.',
   },
   {
     id: 3,
-    heading: 'A key arrives…',
-    body: 'A gilded envelope slides under your door. Inside: a platinum invitation to the most exclusive establishment in the city. The Midnight Lounge.',
-  },
-  {
-    id: 4,
-    heading: 'Welcome to the Midnight Lounge.',
-    body: 'Crystal chandeliers scatter light across obsidian floors. The air is thick with ambition. Every machine hums with promise. This is where empires are born.',
-  },
-  {
-    id: 5,
-    heading: 'Your empire begins now.',
-    body: 'The reels await. The city is watching. Show them what a true high-roller looks like.',
+    heading: 'Dein Imperium beginnt jetzt.',
+    body: 'Dreh die Walzen, stell Personal ein und eröffne Haus um Haus. Die Fahne oben auf der Karte zeigt dir immer das nächste Ziel.',
   },
 ];
 
-const TYPEWRITER_SPEED = 40; // ms per character
+const TYPEWRITER_SPEED = 25; // ms per character
 const SCENE_HOLD_DURATION = 1200; // ms to hold after typing finishes
 const FADE_DURATION = 0.6; // seconds for fade transitions
 
@@ -100,6 +90,15 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [headingActive, setHeadingActive] = useState(true);
   const [bodyActive, setBodyActive] = useState(false);
+  const [stars] = useState(() =>
+    Array.from({ length: 40 }, () => ({
+      width: `${1 + Math.random() * 2}px`,
+      height: `${1 + Math.random() * 2}px`,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      animation: `story-star-float ${4 + Math.random() * 6}s ease-in-out ${Math.random() * 5}s infinite alternate`,
+    })),
+  );
 
   const scene = SCENES[sceneIndex];
   const isLastScene = sceneIndex === SCENES.length - 1;
@@ -161,18 +160,8 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
 
       {/* Floating particle stars */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        {Array.from({ length: 40 }).map((_, i) => (
-          <span
-            key={i}
-            className="absolute rounded-full bg-amber-400/60"
-            style={{
-              width: `${1 + Math.random() * 2}px`,
-              height: `${1 + Math.random() * 2}px`,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animation: `story-star-float ${4 + Math.random() * 6}s ease-in-out ${Math.random() * 5}s infinite alternate`,
-            }}
-          />
+        {stars.map((style, i) => (
+          <span key={i} className="absolute rounded-full bg-amber-400/60" style={style} />
         ))}
       </div>
 
@@ -184,7 +173,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
         onClick={onComplete}
         className="absolute top-5 right-5 z-50 text-xs tracking-widest uppercase text-slate-500 hover:text-slate-300 transition-colors duration-300 px-3 py-2"
       >
-        Skip ›
+        Überspringen ›
       </button>
 
       {/* Scene content */}
@@ -242,7 +231,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                   onClick={onComplete}
                   className="group relative inline-flex items-center gap-2 font-[Orbitron] text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-[#02010d] bg-linear-to-r from-amber-400 to-yellow-500 px-8 py-4 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-105 active:scale-95 transition-all duration-300"
                 >
-                  <span>Begin Your Journey</span>
+                  <span>Los geht’s</span>
                   <svg
                     className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                     fill="none"
