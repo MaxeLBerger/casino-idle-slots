@@ -51,11 +51,78 @@ interface GameContextType {
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
+const PERSISTENCE_LOAD_TOAST_ID = 'persistence-load-error';
+const PERSISTENCE_SAVE_TOAST_ID = 'persistence-save-error';
+
 export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately, , lastSeenAt] =
+  const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately, , lastSeenAt, persistence] =
     useSupabaseGameState<GameState>(DEFAULT_GAME_STATE);
 
   const [offlineEarnings, setOfflineEarnings] = useState<number | null>(null);
+
+  // -------------------------------------------------------------------------
+  // Hinweise zum Spielstand: Laden fehlgeschlagen (dann wird nicht gespeichert)
+  // und Speicherfehler (z. B. Browser-Speicher voll)
+  // -------------------------------------------------------------------------
+  const { loadError, canStartOver, saveError, startOver } = persistence;
+  useEffect(() => {
+    if (!loadError) return;
+    // Der Hinweis bleibt stehen, bis die Lage geklärt ist: nicht wegwischbar, kein
+    // Ablauf, und ein Klick auf die Aktion schließt ihn nicht von selbst.
+    const sticky = { id: PERSISTENCE_LOAD_TOAST_ID, duration: Infinity, dismissible: false } as const;
+    const reloadAction = {
+      label: 'Neu laden',
+      onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+        window.location.reload();
+      },
+    };
+    if (loadError === 'corrupt' && canStartOver) {
+      toast.error('Spielstand konnte nicht gelesen werden', {
+        ...sticky,
+        description: 'Er bleibt unverändert gesichert. Bis du dich entscheidest, wird nichts gespeichert.',
+        action: {
+          label: 'Neu anfangen',
+          onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+            event.preventDefault();
+            if (startOver()) {
+              toast.dismiss(PERSISTENCE_LOAD_TOAST_ID);
+              toast.success('Neuer Spielstand wird ab jetzt gespeichert.');
+            } else {
+              toast.error('Neu anfangen nicht möglich', {
+                ...sticky,
+                description:
+                  'Der Spielstand wurde inzwischen verändert, vielleicht in einem anderen Tab. Bitte lade die Seite neu. Es wird weiter nichts gespeichert.',
+                action: reloadAction,
+              });
+            }
+          },
+        },
+      });
+    } else if (loadError === 'corrupt') {
+      toast.error('Spielstand konnte nicht gelesen werden', {
+        ...sticky,
+        description: 'Er bleibt unverändert erhalten. In dieser Sitzung wird nichts gespeichert.',
+        action: reloadAction,
+      });
+    } else {
+      toast.error('Spielstand konnte nicht geladen werden', {
+        ...sticky,
+        description: 'Dein gespeicherter Stand bleibt unangetastet. In dieser Sitzung wird nichts gespeichert.',
+        action: reloadAction,
+      });
+    }
+  }, [loadError, canStartOver, startOver]);
+
+  useEffect(() => {
+    if (!saveError) return;
+    toast.error('Speichern fehlgeschlagen', {
+      id: PERSISTENCE_SAVE_TOAST_ID,
+      description: saveError === 'quota'
+        ? 'Der Browser-Speicher ist voll. Dein Fortschritt wird gerade nicht gesichert.'
+        : 'Dein Fortschritt konnte gerade nicht gesichert werden. Es wird weiter versucht.',
+    });
+  }, [saveError]);
   const sessionStartedRef = useRef(false);
 
   // Ensure we always have a valid gameState (never null)
