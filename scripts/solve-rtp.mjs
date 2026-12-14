@@ -10,48 +10,41 @@
 //     derived from their headline multipliers instead of being hand-tuned.
 //   * The "any pair" consolation gets its own slice and absorbs rounding drift.
 
+// Läuft über tsx (npm run verify:rtp), weil die Konfiguration TypeScript ist.
+import { SLOT_MACHINE_CONFIGS } from '../src/constants/slot.constants.ts';
+
 const JACKPOT_BUDGET = 0.15; // share of RTP paid out by the regular jackpot
 const ULTRA_BUDGET = 0.05;   // share of RTP paid out by the ultra jackpot
 const CONSOLATION_BUDGET = 0.12;
 
-const MACHINES = [
-  {
-    key: 'classic', name: 'Classic', reels: 3, rtpTarget: 0.94,
-    weights: { cherry: 45, bell: 30, seven: 15, bar: 10 },
-    order: ['cherry', 'bell', 'seven', 'bar'],
-    jackpotMultiplier: 180, ultraJackpotMultiplier: 420,
-  },
-  {
-    key: 'sapphire', name: 'Sapphire Room', reels: 3, rtpTarget: 0.952,
-    weights: { gem: 35, ice7: 20, star: 28, cocktail: 17 },
-    order: ['cocktail', 'star', 'gem', 'ice7'],
-    jackpotMultiplier: 220, ultraJackpotMultiplier: 520,
-  },
-  {
-    key: 'emerald', name: 'Emerald Suite', reels: 3, rtpTarget: 0.955,
-    weights: { cash_stack: 33, gold_watch: 25, yacht: 23, emerald_ring: 19 }, // renormalised to 100 (was 96)
-    order: ['cash_stack', 'gold_watch', 'yacht', 'emerald_ring'],
-    jackpotMultiplier: 260, ultraJackpotMultiplier: 620,
-  },
-  {
-    key: 'royal', name: 'Royal Palace', reels: 4, rtpTarget: 0.962,
-    weights: { crown: 32, scepter: 27, throne: 23, faberge_egg: 18 }, // renormalised to 100 (was 88)
-    order: ['crown', 'scepter', 'throne', 'faberge_egg'],
-    jackpotMultiplier: 320, ultraJackpotMultiplier: 740,
-  },
-  {
-    key: 'celestial', name: 'Celestial Deck', reels: 5, rtpTarget: 0.968,
-    weights: { planet: 33, atom: 27, robot: 22, infinity: 18 }, // renormalised to 100 (was 80)
-    order: ['planet', 'atom', 'robot', 'infinity'],
-    jackpotMultiplier: 380, ultraJackpotMultiplier: 880,
-  },
-  {
-    key: 'dragon', name: 'Golden Dragon', reels: 5, rtpTarget: 0.985,
-    weights: { dragon: 12, coin: 34, lantern: 28, firecracker: 26 },
-    order: ['coin', 'lantern', 'firecracker', 'dragon'],
-    jackpotMultiplier: 520, ultraJackpotMultiplier: 1250,
-  },
-];
+// Ausgabereihenfolge der Symbole je Automat (nach Name aus slot.constants.ts).
+// Gewichte, Quotenziel, Walzenzahl und Jackpot-Multiplikatoren kommen aus der Konfiguration.
+const OUTPUT_ORDER = {
+  'Classic': ['cherry', 'bell', 'seven', 'bar'],
+  'Sapphire Room': ['cocktail', 'star', 'gem', 'ice7'],
+  'Emerald Suite': ['cash_stack', 'gold_watch', 'yacht', 'emerald_ring'],
+  'Royal Palace': ['crown', 'scepter', 'throne', 'faberge_egg'],
+  'Celestial Deck': ['planet', 'atom', 'robot', 'infinity'],
+  'Golden Dragon': ['coin', 'lantern', 'firecracker', 'dragon'],
+};
+
+const MACHINES = SLOT_MACHINE_CONFIGS.map(cfg => {
+  const { payoutProfile: pp } = cfg;
+  const order = OUTPUT_ORDER[cfg.name];
+  if (!order) throw new Error(`Keine Ausgabereihenfolge für ${cfg.name} hinterlegt`);
+  if (order.length !== Object.keys(pp.symbolWeights).length || order.some(s => !(s in pp.symbolWeights))) {
+    throw new Error(`Ausgabereihenfolge und symbolWeights von ${cfg.name} passen nicht zusammen`);
+  }
+  return {
+    name: cfg.name,
+    reels: cfg.reels,
+    rtpTarget: pp.rtpTarget,
+    weights: pp.symbolWeights,
+    order,
+    jackpotMultiplier: pp.jackpotMultiplier,
+    ultraJackpotMultiplier: pp.ultraJackpotMultiplier,
+  };
+});
 
 function probs(cfg) {
   const total = Object.values(cfg.weights).reduce((s, w) => s + w, 0);
@@ -160,7 +153,7 @@ for (const r of results) {
 
 console.log('\n===== paste-ready =====\n');
 for (const r of results) {
-  console.log(`// ${r.cfg.name} — exact RTP ${(r.rtp * 100).toFixed(2)}% (target ${(r.cfg.rtpTarget * 100).toFixed(1)}%)`);
+  console.log(`// ${r.cfg.name}: exact RTP ${(r.rtp * 100).toFixed(2)}% (target ${(r.cfg.rtpTarget * 100).toFixed(1)}%)`);
   console.log(`      jackpotChance: ${r.jackpotChance},`);
   console.log(`      ultraJackpotChance: ${r.ultraChance},`);
   console.log(`      consolationMultiplier: ${r.consolation},`);

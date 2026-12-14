@@ -4,8 +4,18 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
 const enableDemoMode = import.meta.env.VITE_ENABLE_DEMO_MODE === 'true'
 
+// Eine Konfiguration zählt nur mit absoluter https-URL. Ein Platzhalter wie
+// "your-project-url.supabase.co" lässt createClient werfen und die Seite leer.
+function isValidSupabaseUrl(url: string): boolean {
+  try {
+    return new URL(url).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
 // Check if running in demo mode (no Supabase configuration)
-export const isDemoMode = !supabaseUrl || !supabaseAnonKey || enableDemoMode
+export const isDemoMode = !isValidSupabaseUrl(supabaseUrl) || !supabaseAnonKey || enableDemoMode
 
 if (isDemoMode) {
   console.warn('⚠️ Casino Idle Slots running in DEMO MODE (localStorage only)')
