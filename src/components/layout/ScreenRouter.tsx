@@ -14,7 +14,7 @@ import { AchievementsScreen } from '@/features/achievements/AchievementsScreen';
 import { DailyChallengeScreen } from '@/features/challenges/DailyChallengeScreen';
 import { Statistics } from '@/components/Statistics';
 import { BackButton } from '@/components/ui/BackButton';
-import { formatNumber } from '@/lib/utils';
+import { formatNumber, formatDecimal } from '@/lib/utils';
 
 /** Gemeinsamer Scroll-Container für die einfachen Panel-Screens. */
 const ScreenScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -33,7 +33,7 @@ const WorkersScreenWrapper = () => {
             <span className="text-sm text-slate-400">Coins pro Sekunde </span>
             <span className="text-lg font-bold text-yellow-400">{formatNumber(currentCPS)}/s</span>
             <p className="text-[11px] text-slate-500">
-              Basis {formatNumber(baseCPS)}/s · Prestige ×{prestigeMultiplier.toFixed(2)}
+              Basis {formatNumber(baseCPS)}/s · Prestige ×{formatDecimal(prestigeMultiplier, 2)}
             </p>
           </div>
         </div>

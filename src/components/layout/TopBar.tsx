@@ -4,7 +4,7 @@ import { useNavigation } from '@/contexts/NavigationContext';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { XP_REWARDS } from '@/constants/game.constants';
-import { getLevelProgress } from '@/lib/progression';
+import { getLevelProgress, getLevelUpDiamonds } from '@/lib/progression';
 import { formatNumber } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { Star, Lightning, Trophy, DotsThreeVertical } from '@phosphor-icons/react';
@@ -67,7 +67,6 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
               <span className="text-2xl font-bold text-white">{level}</span>
             </div>
             <h3 className="text-lg font-bold">Level {level}</h3>
-            <p className="text-sm text-muted-foreground">High Roller</p>
           </Card>
 
           {/* XP Progress */}
@@ -120,7 +119,7 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
               <Trophy size={20} weight="fill" className="text-accent" />
               <div>
                 <p className="text-sm font-bold">Belohnung für Level {level + 1}</p>
-                <p className="text-xs text-muted-foreground">Schalte neue Funktionen und Boni frei!</p>
+                <p className="text-xs text-muted-foreground">+{getLevelUpDiamonds(level + 1)} Diamanten beim Aufstieg</p>
               </div>
             </div>
           </Card>
