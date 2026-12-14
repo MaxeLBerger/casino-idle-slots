@@ -1,4 +1,4 @@
-import React, { createContext, useContext, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { GameState, UpgradeId } from '../types/game.types';
@@ -53,6 +53,42 @@ const GameContext = createContext<GameContextType | undefined>(undefined);
 
 const PERSISTENCE_LOAD_TOAST_ID = 'persistence-load-error';
 const PERSISTENCE_SAVE_TOAST_ID = 'persistence-save-error';
+/** Kürzere Abwesenheiten werden ohne "Willkommen zurück" gutgeschrieben. */
+const OFFLINE_DIALOG_MIN_AWAY_MS = 5 * 60_000;
+
+/**
+ * Die Aktionen als reine Funktionen: unveränderte Referenz heißt "nicht möglich".
+ */
+function prestige(state: GameState): GameState {
+  // Reset-Semantik liegt in lib/prestige und ist dort testbar.
+  const reset = applyPrestige(state);
+  return reset === state ? state : grantXp(reset, XP_REWARDS.PRESTIGE, false).state;
+}
+
+function hire(state: GameState, workerId: string): GameState {
+  if ((state.workers[workerId] || 0) > 0) return state; // Already hired
+  if (!canUnlockWorker(workerId, state.workers, state.prestigePoints)) return state;
+
+  const cost = getWorkerUpgradeCost(workerId, 0);
+  if (state.coins < cost) return state;
+
+  return { ...state, coins: state.coins - cost, workers: { ...state.workers, [workerId]: 1 } };
+}
+
+function promote(state: GameState, workerId: string): GameState {
+  const level = state.workers[workerId] || 0;
+  if (level === 0) return state; // Not hired yet
+
+  const cost = getWorkerUpgradeCost(workerId, level);
+  if (!Number.isFinite(cost) || state.coins < cost) return state; // Max level oder zu teuer
+
+  return { ...state, coins: state.coins - cost, workers: { ...state.workers, [workerId]: level + 1 } };
+}
+
+function upgrade(state: GameState, id: UpgradeId): GameState {
+  const purchased = purchaseUpgrade(state, id);
+  return purchased === state ? state : grantXp(purchased, XP_REWARDS.UPGRADE, false).state;
+}
 
 export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately, , lastSeenAt, persistence] =
@@ -124,9 +160,33 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
   }, [saveError]);
   const sessionStartedRef = useRef(false);
+  /** Der geladene Stand, bevor Offline-Ertrag und Login-Serie gebucht sind. */
+  const preSessionStateRef = useRef<GameState | null>(null);
 
   // Ensure we always have a valid gameState (never null)
   const safeGameState = gameState ?? DEFAULT_GAME_STATE;
+
+  // Aktueller Stand für Aktionen, die sofort wissen müssen, ob sie gelingen.
+  const stateRef = useRef(safeGameState);
+  useLayoutEffect(() => {
+    stateRef.current = safeGameState;
+  }, [safeGameState]);
+
+  /**
+   * Prüft eine Aktion am aktuellen Stand und bucht sie nur, wenn sie möglich ist.
+   * Gebucht wird als funktionaler Updater, damit parallele Änderungen (Idle-Tick,
+   * Spin) nicht überschrieben werden.
+   */
+  const commit = useCallback((action: (state: GameState) => GameState): boolean => {
+    const current = stateRef.current;
+    const next = action(current);
+    if (next === current) return false;
+
+    // Sofort nachführen, damit ein zweiter Aufruf vor dem Rendern richtig rechnet.
+    stateRef.current = next;
+    setGameState(prev => action(prev ?? DEFAULT_GAME_STATE));
+    return true;
+  }, [setGameState]);
 
   // Internal addCoins function for the game loop
   const addCoins = useCallback((amount: number) => {
@@ -156,12 +216,15 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   useEffect(() => {
     if (isLoading || sessionStartedRef.current) return;
     sessionStartedRef.current = true;
+    preSessionStateRef.current = stateRef.current;
 
     setGameState(prev => {
       if (!prev) return DEFAULT_GAME_STATE;
 
       const earned = lastSeenAt > 0 ? calculateOfflineEarnings(prev, lastSeenAt) : 0;
-      if (earned > 0) setOfflineEarnings(earned);
+      if (earned > 0 && Date.now() - lastSeenAt >= OFFLINE_DIALOG_MIN_AWAY_MS) {
+        setOfflineEarnings(earned);
+      }
 
       let next: GameState = earned > 0
         ? {
@@ -183,12 +246,14 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Achievements zentral auswerten, sobald sich der State ändert
   // -------------------------------------------------------------------------
   useEffect(() => {
-    if (isLoading) return;
+    // Erst nach dem Sitzungsstart: sonst fehlen Offline-Ertrag und Login-Serie
+    // im geprüften Stand.
+    if (isLoading || safeGameState === preSessionStateRef.current) return;
 
-    const { state: evaluated, unlocked } = evaluateAchievements(safeGameState);
+    const { unlocked } = evaluateAchievements(safeGameState);
     if (unlocked.length === 0) return;
 
-    setGameState(() => evaluated);
+    setGameState(prev => evaluateAchievements(prev ?? DEFAULT_GAME_STATE).state);
     playAchievementSound();
     for (const achievement of unlocked) {
       toast.success(`Erfolg: ${achievement.title}`, {
@@ -198,7 +263,10 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [safeGameState, isLoading, setGameState]);
 
   const resetGame = useCallback(() => {
-    setGameState({ ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() });
+    const fresh = { ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() };
+    stateRef.current = fresh;
+    setOfflineEarnings(null);
+    setGameState(fresh);
   }, [setGameState]);
 
   // -------------------------------------------------------------------------
@@ -208,120 +276,51 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const prestigeReward = canPrestige ? calculatePrestigeReward(safeGameState.totalEarnings ?? 0) : 0;
 
   const handlePrestige = useCallback((): boolean => {
-    let success = false;
-
-    setGameState(prev => {
-      if (!prev) return DEFAULT_GAME_STATE;
-
-      // Reset-Semantik liegt als reine Funktion in lib/prestige und ist dort
-      // testbar; unveränderte Referenz = Voraussetzung nicht erfüllt.
-      const reset = applyPrestige(prev);
-      if (reset === prev) return prev;
-
-      success = true;
-      return grantXp(reset, XP_REWARDS.PRESTIGE, false).state;
-    });
-
+    const success = commit(prestige);
     if (success) {
       playPrestigeSound();
       toast.success('Prestige!', { description: 'Dein Imperium startet mit dauerhaftem Bonus neu.' });
     }
     return success;
-  }, [setGameState]);
+  }, [commit]);
 
   // -------------------------------------------------------------------------
   // Worker
   // -------------------------------------------------------------------------
   const hireWorker = useCallback((workerId: string): boolean => {
-    let success = false;
-    setGameState(prev => {
-      if (!prev) return DEFAULT_GAME_STATE;
-
-      const currentLevel = prev.workers[workerId] || 0;
-      if (currentLevel > 0) return prev; // Already hired
-
-      if (!canUnlockWorker(workerId, prev.workers, prev.prestigePoints)) {
-        return prev;
-      }
-
-      const cost = getWorkerUpgradeCost(workerId, 0);
-      if (prev.coins < cost) return prev;
-
-      success = true;
-      return {
-        ...prev,
-        coins: prev.coins - cost,
-        workers: {
-          ...prev.workers,
-          [workerId]: 1,
-        },
-      };
-    });
+    const success = commit(state => hire(state, workerId));
     if (success) playUpgradeSound();
     return success;
-  }, [setGameState]);
+  }, [commit]);
 
   const upgradeWorker = useCallback((workerId: string): boolean => {
-    let success = false;
-    setGameState(prev => {
-      if (!prev) return DEFAULT_GAME_STATE;
-
-      const currentLevel = prev.workers[workerId] || 0;
-      if (currentLevel === 0) return prev; // Not hired yet
-
-      const cost = getWorkerUpgradeCost(workerId, currentLevel);
-      if (!Number.isFinite(cost)) return prev; // Max level
-      if (prev.coins < cost) return prev;
-
-      success = true;
-      return {
-        ...prev,
-        coins: prev.coins - cost,
-        workers: {
-          ...prev.workers,
-          [workerId]: currentLevel + 1,
-        },
-      };
-    });
+    const success = commit(state => promote(state, workerId));
     if (success) playUpgradeSound();
     return success;
-  }, [setGameState]);
+  }, [commit]);
 
   // -------------------------------------------------------------------------
   // Upgrades
   // -------------------------------------------------------------------------
   const buyUpgrade = useCallback((id: UpgradeId): boolean => {
-    let success = false;
-    setGameState(prev => {
-      if (!prev) return DEFAULT_GAME_STATE;
-
-      const purchased = purchaseUpgrade(prev, id);
-      if (purchased === prev) return prev; // nicht bezahlbar oder maximal
-
-      success = true;
-      return grantXp(purchased, XP_REWARDS.UPGRADE, false).state;
-    });
+    const success = commit(state => upgrade(state, id));
     if (success) playUpgradeSound();
     return success;
-  }, [setGameState]);
+  }, [commit]);
 
   // -------------------------------------------------------------------------
   // Tagesaufgabe
   // -------------------------------------------------------------------------
   const claimDailyReward = useCallback((): boolean => {
-    let success = false;
-    setGameState(prev => {
-      if (!prev) return DEFAULT_GAME_STATE;
-      const { state, claimed } = claimDailyChallenge(prev);
-      if (!claimed) return prev;
-      success = true;
-      toast.success('Tagesaufgabe abgeschlossen!', {
-        description: `+${claimed.reward.toLocaleString('de-DE')} Coins · +10 Diamanten`,
-      });
-      return state;
+    const { claimed } = claimDailyChallenge(stateRef.current);
+    if (!claimed) return false;
+
+    commit(state => claimDailyChallenge(state).state);
+    toast.success('Tagesaufgabe abgeschlossen!', {
+      description: `+${claimed.reward.toLocaleString('de-DE')} Coins · +10 Diamanten`,
     });
-    return success;
-  }, [setGameState]);
+    return true;
+  }, [commit]);
 
   const dismissOfflineEarnings = useCallback(() => setOfflineEarnings(null), []);
 

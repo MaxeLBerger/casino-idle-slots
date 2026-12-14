@@ -70,9 +70,10 @@ export function PrestigeDialog({
       setConfirming(true)
       return
     }
+    // Das Schließen übernimmt onConfirm (goBack nur bei Erfolg). Ein zusätzliches
+    // onOpenChange(false) würde ein zweites Mal zurücknavigieren.
     onConfirm()
     setConfirming(false)
-    onOpenChange(false)
   }
 
   const handleCancel = () => {

@@ -1,15 +1,15 @@
 {
  "files": 126,
- "totalBytes": 4128095,
+ "totalBytes": 4133084,
  "js": {
   "n": 4,
-  "raw": 758164,
-  "gzip": 230878
+  "raw": 762987,
+  "gzip": 232686
  },
  "css": {
   "n": 1,
-  "raw": 552733,
-  "gzip": 88245
+  "raw": 552899,
+  "gzip": 88303
  },
  "webp": {
   "n": 119,
@@ -19,28 +19,28 @@
  "favicon": 638799,
  "chunks": {
   "assets/index.css": {
-   "raw": 552733,
-   "gzip": 88245
+   "raw": 552899,
+   "gzip": 88303
   },
   "assets/index.js": {
-   "raw": 507406,
-   "gzip": 154387
+   "raw": 512198,
+   "gzip": 156055
   },
   "assets/phosphor-icons.js": {
-   "raw": 78329,
-   "gzip": 19804
+   "raw": 78327,
+   "gzip": 19799
   },
   "assets/react-vendor.js": {
-   "raw": 11794,
-   "gzip": 4207
+   "raw": 9097,
+   "gzip": 3474
   },
   "assets/ui-vendor.js": {
-   "raw": 160635,
-   "gzip": 52480
+   "raw": 163365,
+   "gzip": 53358
   },
   "index.html": {
    "raw": 1209,
-   "gzip": 531
+   "gzip": 532
   }
  },
  "largest": [
@@ -50,15 +50,15 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 552733
+   "raw": 552899
   },
   {
    "file": "assets/index.js",
-   "raw": 507406
+   "raw": 512198
   },
   {
    "file": "assets/ui-vendor.js",
-   "raw": 160635
+   "raw": 163365
   },
   {
    "file": "assets/buildings/map_background.webp",
