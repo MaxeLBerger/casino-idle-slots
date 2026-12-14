@@ -35,10 +35,13 @@ export default defineConfig({
     minify: 'esbuild', // esbuild ist schneller und default in Vite
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'ui-vendor': ['framer-motion', '@radix-ui/react-dialog', '@radix-ui/react-tabs'],
-          'phosphor-icons': ['@phosphor-icons/react'],
+        // Funktionsform: Mit der Objektform wanderte react in ui-vendor, react-vendor blieb leer (vite 6.4.6).
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/node_modules[\\/]react[\\/]/.test(id)) return 'react-vendor';
+          if (/node_modules[\\/](framer-motion|motion-dom|motion-utils|@radix-ui[\\/]react-(dialog|tabs))[\\/]/.test(id)) return 'ui-vendor';
+          if (/node_modules[\\/]@phosphor-icons[\\/]/.test(id)) return 'phosphor-icons';
+          return undefined;
         }
       }
     }
