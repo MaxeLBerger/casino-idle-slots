@@ -1,11 +1,15 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { toast } from 'sonner';
 import { v4 as uuidv4 } from 'uuid';
 
 import { useGame } from '@/contexts/GameContext';
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { XP_REWARDS } from '@/constants/game.constants';
 import {
+  playAchievementSound,
   playBigWinSound,
+  playJackpotSound,
+  playMegaWinSound,
   playSmallWinSound,
   playSpinSound,
   vibrate,
@@ -31,10 +35,11 @@ const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotR
     // auf symbols[0], was wie ein Volltreffer aussah, bevor überhaupt gespielt
     // wurde.
     const placeholder = config.symbols[index % config.symbols.length] ?? 'seven';
-    const prevSymbol = previous?.[index]?.symbol ?? placeholder;
+    // Ein Symbol des vorherigen Automaten hat hier kein Bild.
+    const prevSymbol = previous?.[index]?.symbol;
     return {
       id: `reel-${index}`,
-      symbol: prevSymbol,
+      symbol: prevSymbol && config.symbols.includes(prevSymbol) ? prevSymbol : placeholder,
       isWinning: false,
       phase: 'idle',
       delayMs: index * config.animationProfile.reelLagMs,
@@ -51,7 +56,8 @@ const resolveBetFor = (state: GameState, config: SlotMachineConfig, override?: n
 export const useSlotMachine = () => {
   const { gameState, setGameState, saveGame } = useGame();
   const [isSpinning, setIsSpinning] = useState(false);
-  const [reels, setReels] = useState<SlotReelView[]>(() => buildReels(SLOT_MACHINE_CONFIGS[0]));
+  // Bewusst nicht im Spielstand: Auto-Spin startet nur, wenn man ihn gerade einschaltet.
+  const [autoSpin, setAutoSpin] = useState(false);
   const [lastWinMeta, setLastWinMeta] = useState<{ amount: number; multiplier: number; tier: WinTier | null; revealed: boolean }>({
     revealed: false,
     amount: 0,
@@ -62,6 +68,7 @@ export const useSlotMachine = () => {
   const machineIndex = gameState?.currentSlotMachine ?? 0;
   const machine = SLOT_MACHINE_CONFIGS[machineIndex] ?? SLOT_MACHINE_CONFIGS[0];
   const betOptions = useMemo(() => machine?.betOptions?.length ? machine.betOptions : [10], [machine]);
+  const [reels, setReels] = useState<SlotReelView[]>(() => buildReels(machine));
 
   /**
    * Der aktuelle State als Ref. Dadurch bleibt `spin` referenzstabil — vorher
@@ -164,14 +171,16 @@ export const useSlotMachine = () => {
       winningIndices: outcome.winningIndices,
     };
 
+    // Vor dem Updater gewürfelt, damit die Meldung sicher zum gebuchten Ergebnis passt.
+    // Lucky Charm: Chance auf einen Diamanten pro Spin, die einzige
+    // Diamantenquelle neben Level-Ups und Achievements.
+    const foundDiamond = Math.random() < getDiamondChance(stateRef.current ?? state);
+
     setGameState(prev => {
       if (!prev) return prev;
 
       const isWin = outcome.winAmount > 0;
       const winStreak = isWin ? prev.winStreak + 1 : 0;
-      // Lucky Charm: Chance auf einen Diamanten pro Spin — die einzige
-      // Diamantenquelle neben Level-Ups und Achievements.
-      const foundDiamond = Math.random() < getDiamondChance(prev);
 
       let next: GameState = {
         ...prev,
@@ -204,13 +213,22 @@ export const useSlotMachine = () => {
     });
 
     if (outcome.winAmount > 0) {
-      if (outcome.tier === 'mega' || outcome.tier === 'jackpot' || outcome.tier === 'ultra') {
-        playBigWinSound();
+      if (outcome.tier === 'jackpot' || outcome.tier === 'ultra') {
+        playJackpotSound();
+        vibrate([30, 40, 60]);
+      } else if (outcome.tier === 'mega') {
+        playMegaWinSound();
         vibrate([30, 40, 60]);
       } else {
-        playSmallWinSound();
+        if (outcome.tier === 'big') playBigWinSound();
+        else playSmallWinSound();
         vibrate(20);
       }
+    }
+
+    if (foundDiamond) {
+      toast.success('Diamant gefunden!', { description: '+1 Diamant' });
+      playAchievementSound();
     }
 
     setLastWinMeta({
@@ -231,16 +249,18 @@ export const useSlotMachine = () => {
   // Auto-Spin: läuft genau `autoSpinBatchSize` Spins und schaltet sich dann ab.
   // Der Effekt hängt bewusst nur am Toggle, nicht am Guthaben.
   // ---------------------------------------------------------------------------
-  const autoSpinEnabled = gameState?.preferences?.autoSpinEnabled ?? false;
-
   useEffect(() => {
-    if (!autoSpinEnabled) return;
+    if (!autoSpin) return;
 
     let cancelled = false;
     const batchSize = Math.max(1, stateRef.current?.preferences?.autoSpinBatchSize ?? 10);
 
     const run = async () => {
       for (let i = 0; i < batchSize && !cancelled; i++) {
+        // Ein laufender Spin (von Hand gestartet) zählt nicht als Runde der Serie.
+        while (isSpinningRef.current && !cancelled) await wait(AUTO_SPIN_GAP_MS);
+        if (cancelled) break;
+
         const state = stateRef.current;
         const config = SLOT_MACHINE_CONFIGS[state?.currentSlotMachine ?? 0] ?? SLOT_MACHINE_CONFIGS[0];
         if (!state || state.coins < resolveBetFor(state, config)) break;
@@ -250,23 +270,20 @@ export const useSlotMachine = () => {
         await wait(AUTO_SPIN_GAP_MS);
       }
 
-      if (!cancelled) {
-        setGameState(prev => {
-          if (!prev || !prev.preferences.autoSpinEnabled) return prev;
-          return { ...prev, preferences: { ...prev.preferences, autoSpinEnabled: false } };
-        });
-      }
+      if (!cancelled) setAutoSpin(false);
     };
 
     run();
     return () => {
       cancelled = true;
     };
-  }, [autoSpinEnabled, spin, setGameState]);
+  }, [autoSpin, spin]);
 
   return {
     spin,
     isSpinning,
+    autoSpin,
+    setAutoSpin,
     reels,
     currentBet,
     betOptions,

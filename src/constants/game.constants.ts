@@ -32,7 +32,6 @@ export const DEFAULT_PLAYER_PREFERENCES: PlayerPreferences = {
   soundEnabled: true,
   musicEnabled: true,
   hapticsEnabled: true,
-  autoSpinEnabled: false,
   autoSpinBatchSize: 10,
 };
 
