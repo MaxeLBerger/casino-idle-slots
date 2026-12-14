@@ -2,28 +2,28 @@
  "ungedrosselt": {
   "startbuttonNachMs": 490,
   "erstlade": {
-   "requests": 11,
-   "kB": 1148,
+   "requests": 10,
+   "kB": 481,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
+    "Stylesheet": {
+     "n": 1,
+     "kB": 27
+    },
     "Script": {
      "n": 4,
-     "kB": 228
-    },
-    "Stylesheet": {
-     "n": 2,
-     "kB": 89
-    },
-    "Other": {
-     "n": 1,
-     "kB": 624
+     "kB": 230
     },
     "Image": {
      "n": 1,
      "kB": 148
+    },
+    "Other": {
+     "n": 1,
+     "kB": 15
     },
     "Font": {
      "n": 2,
@@ -31,17 +31,15 @@
     }
    },
    "groesste": [
-    "624 kB favicon.png",
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
-    "88 kB index-A5zgC0J4.css",
-    "52 kB ui-vendor-zIz1T0ND.js",
-    "47 kB UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+    "53 kB ui-vendor-SVgaQ0cl.js",
+    "48 kB inter-latin-wght-normal-B-_oQOMI.woff2",
+    "27 kB index-Dt97QD0P.css",
+    "20 kB phosphor-icons-K-veBL_U.js"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ],
    "fcp": 500,
    "lcp": 612,
@@ -53,28 +51,28 @@
    "heapMB": 5
   },
   "nachKarte": {
-   "requests": 27,
-   "kB": 1964,
+   "requests": 26,
+   "kB": 1296,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
+    "Stylesheet": {
+     "n": 1,
+     "kB": 27
+    },
     "Script": {
      "n": 4,
-     "kB": 228
-    },
-    "Stylesheet": {
-     "n": 2,
-     "kB": 89
-    },
-    "Other": {
-     "n": 1,
-     "kB": 624
+     "kB": 230
     },
     "Image": {
      "n": 17,
      "kB": 964
+    },
+    "Other": {
+     "n": 1,
+     "kB": 15
     },
     "Font": {
      "n": 2,
@@ -82,17 +80,15 @@
     }
    },
    "groesste": [
-    "624 kB favicon.png",
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
     "110 kB building_emerald.webp",
-    "88 kB index-A5zgC0J4.css",
-    "81 kB building_dragon.webp"
+    "81 kB building_dragon.webp",
+    "80 kB building_sapphire.webp",
+    "76 kB building_event_plaza.webp"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ],
    "fcp": 500,
    "lcp": 612,
@@ -120,28 +116,28 @@
    "longTasks": 0
   },
   "gesamt": {
-   "requests": 35,
-   "kB": 2072,
+   "requests": 34,
+   "kB": 1404,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
+    "Stylesheet": {
+     "n": 1,
+     "kB": 27
+    },
     "Script": {
      "n": 4,
-     "kB": 228
-    },
-    "Stylesheet": {
-     "n": 2,
-     "kB": 89
-    },
-    "Other": {
-     "n": 2,
-     "kB": 624
+     "kB": 230
     },
     "Image": {
      "n": 24,
      "kB": 1072
+    },
+    "Other": {
+     "n": 2,
+     "kB": 15
     },
     "Font": {
      "n": 2,
@@ -149,17 +145,15 @@
     }
    },
    "groesste": [
-    "624 kB favicon.png",
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
     "110 kB building_emerald.webp",
-    "88 kB index-A5zgC0J4.css",
-    "81 kB building_dragon.webp"
+    "81 kB building_dragon.webp",
+    "80 kB building_sapphire.webp",
+    "76 kB building_event_plaza.webp"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ]
   },
   "konsole": [
@@ -169,24 +163,24 @@
  "mobil": {
   "startbuttonNachMs": 2361,
   "erstlade": {
-   "requests": 11,
-   "kB": 524,
+   "requests": 10,
+   "kB": 481,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
     "Stylesheet": {
-     "n": 2,
-     "kB": 89
+     "n": 1,
+     "kB": 27
     },
     "Script": {
      "n": 4,
-     "kB": 228
+     "kB": 230
     },
     "Other": {
      "n": 1,
-     "kB": 0
+     "kB": 15
     },
     "Image": {
      "n": 1,
@@ -198,17 +192,15 @@
     }
    },
    "groesste": [
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
-    "88 kB index-A5zgC0J4.css",
-    "52 kB ui-vendor-zIz1T0ND.js",
-    "47 kB UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
-    "20 kB phosphor-icons-CVeEC7V6.js"
+    "53 kB ui-vendor-SVgaQ0cl.js",
+    "48 kB inter-latin-wght-normal-B-_oQOMI.woff2",
+    "27 kB index-Dt97QD0P.css",
+    "20 kB phosphor-icons-K-veBL_U.js"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ],
    "fcp": 2264,
    "lcp": 2464,
@@ -220,24 +212,24 @@
    "heapMB": 5
   },
   "nachKarte": {
-   "requests": 27,
-   "kB": 1964,
+   "requests": 26,
+   "kB": 1296,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
     "Stylesheet": {
-     "n": 2,
-     "kB": 89
+     "n": 1,
+     "kB": 27
     },
     "Script": {
      "n": 4,
-     "kB": 228
+     "kB": 230
     },
     "Other": {
      "n": 1,
-     "kB": 624
+     "kB": 15
     },
     "Image": {
      "n": 17,
@@ -249,17 +241,15 @@
     }
    },
    "groesste": [
-    "624 kB favicon.png",
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
     "110 kB building_emerald.webp",
-    "88 kB index-A5zgC0J4.css",
-    "81 kB building_dragon.webp"
+    "81 kB building_dragon.webp",
+    "80 kB building_sapphire.webp",
+    "76 kB building_event_plaza.webp"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ],
    "fcp": 2264,
    "lcp": 2464,
@@ -287,24 +277,24 @@
    "longTasks": 1
   },
   "gesamt": {
-   "requests": 35,
-   "kB": 2072,
+   "requests": 34,
+   "kB": 1404,
    "byType": {
     "Document": {
      "n": 1,
      "kB": 1
     },
     "Stylesheet": {
-     "n": 2,
-     "kB": 89
+     "n": 1,
+     "kB": 27
     },
     "Script": {
      "n": 4,
-     "kB": 228
+     "kB": 230
     },
     "Other": {
      "n": 2,
-     "kB": 624
+     "kB": 15
     },
     "Image": {
      "n": 24,
@@ -316,17 +306,15 @@
     }
    },
    "groesste": [
-    "624 kB favicon.png",
-    "152 kB index-B11UwvAH.js",
+    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
     "110 kB building_emerald.webp",
-    "88 kB index-A5zgC0J4.css",
-    "81 kB building_dragon.webp"
+    "81 kB building_dragon.webp",
+    "80 kB building_sapphire.webp",
+    "76 kB building_event_plaza.webp"
    ],
    "fremdHosts": [
-    "127.0.0.1:5312",
-    "fonts.gstatic.com",
-    "fonts.googleapis.com"
+    "127.0.0.1:5312"
    ]
   },
   "konsole": [
