@@ -54,14 +54,19 @@ export type ActionUiId =
   | 'autoSpinToggle'
   | 'tooltipPanel'
   | 'notificationToast'
-  | 'loadingSpinner';
+  | 'loadingSpinner'
+  | 'toggleOn';
 
+/**
+ * Muss exakt den Keys in WORKER_CONFIGS entsprechen — die Union hieß früher
+ * `vipConcierge`, während die Konfiguration `vip_concierge` benutzt.
+ */
 export type WorkerRoleId =
   | 'cashier'
   | 'host'
   | 'security'
   | 'analyst'
-  | 'vipConcierge'
+  | 'vip_concierge'
   | 'marketing'
   | 'technician'
   | 'manager';
@@ -169,8 +174,20 @@ export interface GameState {
   dailyChallengeDate: string;
   dailyChallengeProgress: number;
   dailyChallengeCompleted: boolean;
+  dailyChallengeClaimed: boolean;
+  /**
+   * Zählerstände beim Start der aktuellen Tagesaufgabe. Der Fortschritt ist die
+   * Differenz zum aktuellen Stand — so funktionieren die Aufgaben auch über
+   * einen Prestige-Reset hinweg.
+   */
+  dailyChallengeBaseline: {
+    spins: number;
+    wins: number;
+    earnings: number;
+  };
   avatarId: AvatarId;
   preferences: PlayerPreferences;
+  hasCompletedOnboarding: boolean;
   
   // Workers - Record of workerId to level (0 = not hired)
   workers: Record<string, number>;
@@ -191,6 +208,36 @@ export interface GameConfig {
   PRESTIGE_EARNINGS_REQUIREMENT: number;
   JACKPOT_CHANCE: number;
   ULTRA_JACKPOT_CHANCE: number;
+}
+
+export type UpgradeId =
+  | 'idleIncome'
+  | 'workerEfficiency'
+  | 'spinPower'
+  | 'luckyCharm'
+  | 'offlineEarnings'
+  | 'reelSpeed';
+
+/** GameState-Felder, in denen die Upgrade-Level liegen. */
+export type UpgradeStateKey =
+  | 'idleIncomeLevel'
+  | 'workerEfficiencyLevel'
+  | 'spinPowerLevel'
+  | 'jackpotChanceLevel'
+  | 'offlineEarningsLevel'
+  | 'reelSpeedLevel';
+
+export interface UpgradeDefinition {
+  id: UpgradeId;
+  stateKey: UpgradeStateKey;
+  name: string;
+  description: string;
+  baseCost: number;
+  costScaling: number;
+  benefitPerLevel: number;
+  maxLevel: number;
+  /** Menschlesbarer Effekt auf dem gegebenen Level, für die UI. */
+  format: (level: number) => string;
 }
 
 export interface UpgradeConfig {

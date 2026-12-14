@@ -9,18 +9,24 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 // Format large numbers with suffixes (K, M, B, T) for HUD display
+const decimal = (value: number, digits: number) => value.toFixed(digits).replace(".", ",")
+
 export function formatNumber(value: number): string {
   if (!Number.isFinite(value)) return "0"
 
   const abs = Math.abs(value)
-  if (abs >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(2)}T`
-  if (abs >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)}B`
-  if (abs >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`
-  if (abs >= 1_000) return `${(value / 1_000).toFixed(1)}K`
-  return value.toLocaleString("en-US")
+  if (abs >= 1_000_000_000_000) return `${decimal(value / 1_000_000_000_000, 2)} Bio.`
+  if (abs >= 1_000_000_000) return `${decimal(value / 1_000_000_000, 2)} Mrd.`
+  if (abs >= 1_000_000) return `${decimal(value / 1_000_000, 2)} Mio.`
+  if (abs >= 1_000) return `${decimal(value / 1_000, 1)}K`
+  return value.toLocaleString("de-DE", { maximumFractionDigits: 1 })
 }
 
-export function pickWeightedValue(weights: Record<string, number>, fallback?: string) {
+export function pickWeightedValue(
+  weights: Record<string, number>,
+  fallback?: string,
+  random: () => number = Math.random,
+) {
   const entries = Object.entries(weights).filter(([, weight]) => weight > 0)
   if (entries.length === 0) {
     return fallback ?? ''
@@ -29,7 +35,7 @@ export function pickWeightedValue(weights: Record<string, number>, fallback?: st
   if (total <= 0) {
     return fallback ?? entries[0][0]
   }
-  let roll = Math.random() * total
+  let roll = random() * total
   for (const [value, weight] of entries) {
     roll -= weight
     if (roll <= 0) {
@@ -67,13 +73,15 @@ export function ratioToTier(multiplier?: number): WinTier | null {
  * @returns The correctly prefixed asset path
  */
 export function getAssetPath(path: string): string {
+  // Bereits absolute URLs unverändert durchreichen
+  if (/^[a-z]+:\/\//i.test(path) || path.startsWith('data:')) return path;
+
   // Remove leading slash if present for consistent handling
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  
+  const cleanPath = path.replace(/^\/+/, '');
+
   // In production, Vite sets import.meta.env.BASE_URL to '/casino-idle-slots/'
   // In development, it's '/'
   const base = import.meta.env.BASE_URL || '/';
-  
-  // Ensure no double slashes
-  return `${base}${cleanPath}`.replace(/\/\//g, '/');
+
+  return `${base.endsWith('/') ? base : `${base}/`}${cleanPath}`;
 }

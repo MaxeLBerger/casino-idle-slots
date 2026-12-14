@@ -1,17 +1,5 @@
 ## Implementation Plan
-
-### Phase 1 – Slot Machine Experience Rehab
-1. **Visual shell** (`src/features/slot-machine/SlotCasinoScreen.tsx`, `SlotReels.tsx`)
-	- Inject tier-specific background + cabinet assets from `public/assets/slots/**`.
-	- Add bet selector + auto-spin toggle wired to `gameState.preferences`.
-	- Expose map/back CTA in the header to call `navigateTo('CITY_MAP')`.
-2. **Spin logic** (`src/hooks/useSlotMachine.ts`, `src/constants/slot.constants.ts`)
-	- Move spin cost, reel count, symbol weights, jackpot odds into configs per machine.
-	- Animate reels sequentially (staggered timeouts) and trigger result overlays per tier.
-	- Append `SpinResult` entries to `gameState.spinHistory` and update derived statistics (RTP, streaks) after each spin.
-3. **Session telemetry** (`src/components/SpinHistory.tsx`, `src/components/Statistics.tsx`)
-	- Render the redesigned analytics view when the player opens the Stats tab.
-	- Provide lightweight meters (win streak, RTP, session profit) directly on the slot screen using live data.
+This document outlines the phased implementation plan for the Midnight Luxury Lounge app redesign and feature enhancements. Each phase focuses on specific areas of the codebase, ensuring a structured approach to development.
 
 ### Phase 2 – Navigation + Layout
 1. **Navigation stack** (`src/contexts/NavigationContext.tsx`)

@@ -13,7 +13,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { formatNumber, getAssetPath } from '@/lib/utils';
+import { formatNumber } from '@/lib/utils';
 
 interface MapViewProps {
 	gameState: GameState | null;
@@ -51,7 +51,7 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 			{/* Background */}
 			<AssetImage 
 				src={MAP_CONFIG.backgroundAsset}
-				alt="Map Background" 
+				alt="Kartenhintergrund" 
 				className="absolute inset-0 w-full h-full object-cover opacity-40" 
 				loading="lazy"
 			/>
@@ -59,9 +59,9 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 
 			{/* Header */}
 			<div className="absolute top-0 left-0 right-0 p-2 sm:p-4 flex items-center justify-between z-20">
-				<h2 className="text-base sm:text-xl md:text-2xl font-bold tracking-wide">Casino City Map</h2>
+				<h2 className="text-base sm:text-xl md:text-2xl font-bold tracking-wide">Stadtkarte</h2>
 				{onClose && (
-					<Button size="sm" variant="secondary" onClick={onClose} className="text-xs sm:text-sm">Close</Button>
+					<Button size="sm" variant="secondary" onClick={onClose} className="text-xs sm:text-sm">Schließen</Button>
 				)}
 			</div>
 
@@ -75,7 +75,6 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 							
 							// Adjust scale for mobile - smaller buildings
 							const mobileScale = (b.scale || 1) * 0.7;
-							const desktopScale = b.scale || 1;
 							
 							return (
 								<Tooltip key={b.id}>
@@ -116,7 +115,7 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 												)}
 												{isActive && !locked && (
 													<div className="absolute -top-2 sm:-top-3 left-1/2 -translate-x-1/2 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-xs bg-primary text-primary-foreground rounded shadow font-semibold whitespace-nowrap">
-														Active
+														Aktiv
 													</div>
 												)}
 											</div>
@@ -131,11 +130,11 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 											<p className="text-xs text-muted-foreground">{b.description}</p>
 											{locked ? (
 												<div className="text-xs text-red-400 mt-1">
-													{b.requiredPrestige ? `Requires ${formatNumber(b.requiredPrestige)} Prestige` : ''}
-													{b.requiredLevel ? `Requires Level ${b.requiredLevel}` : ''}
+													{b.requiredPrestige ? `Benötigt ${formatNumber(b.requiredPrestige)} Prestige` : ''}
+													{b.requiredLevel ? `Benötigt Level ${b.requiredLevel}` : ''}
 												</div>
 											) : (
-												<div className="text-xs text-green-400 mt-1">✓ Unlocked - Tap to enter</div>
+												<div className="text-xs text-green-400 mt-1">✓ Freigeschaltet: tippe zum Betreten</div>
 											)}
 										</div>
 									</TooltipContent>
@@ -151,22 +150,22 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 				<div className="flex flex-wrap gap-1.5 sm:gap-2 text-[9px] sm:text-[11px] md:text-xs text-muted-foreground">
 					<span className="inline-flex items-center gap-1">
 						<span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 bg-primary rounded-full" /> 
-						Active
+						Aktiv
 					</span>
 					<span className="inline-flex items-center gap-1">
 						<span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full" /> 
-						Locked
+						Gesperrt
 					</span>
-					<span className="hidden sm:inline">Tap building to enter</span>
+					<span className="hidden sm:inline">Tippe auf ein Gebäude, um es zu betreten</span>
 					{eventTokenIcon && (
 						<span className="inline-flex items-center gap-1">
 							<AssetImage
 								src={eventTokenIcon}
-								alt="Event Token"
+								alt="Event-Token"
 								className="w-3 h-3 sm:w-4 sm:h-4 object-contain icon-blend"
 								loading="lazy"
 							/>
-							<span className="hidden md:inline">Event Plaza rewards Event Tokens</span>
+							<span className="hidden md:inline">Auf der Event Plaza gibt es Event-Tokens</span>
 						</span>
 					)}
 				</div>

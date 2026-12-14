@@ -1,8 +1,36 @@
 let audioContext: AudioContext | null = null
 
+// Von den Spieler-Einstellungen gesteuert (siehe GameProvider). Vorher hat
+// sounds.ts `preferences.soundEnabled` nie gelesen — der Schalter in den
+// Settings war komplett wirkungslos.
+let soundEnabled = true
+let hapticsEnabled = true
+
+export const setSoundEnabled = (enabled: boolean) => {
+  soundEnabled = enabled
+}
+
+export const setHapticsEnabled = (enabled: boolean) => {
+  hapticsEnabled = enabled
+}
+
+export const isSoundEnabled = () => soundEnabled
+
+/** Kurzes haptisches Feedback, sofern vom Gerät und den Einstellungen erlaubt. */
+export const vibrate = (pattern: number | number[] = 15) => {
+  if (!hapticsEnabled) return
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
+  try {
+    navigator.vibrate(pattern)
+  } catch {
+    // Manche Browser werfen ohne vorherige Nutzerinteraktion — bewusst ignorieren.
+  }
+}
+
 const getAudioContext = () => {
   if (typeof window === 'undefined') return null
-  
+  if (!soundEnabled) return null
+
   if (!audioContext) {
     try {
       const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext

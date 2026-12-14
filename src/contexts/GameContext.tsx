@@ -1,10 +1,26 @@
-﻿import React, { createContext, useContext, ReactNode, useCallback } from 'react';
-import { GameState } from '../types/game.types';
+import React, { createContext, useContext, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
+
+import { GameState, UpgradeId } from '../types/game.types';
 import { useSupabaseGameState } from '../lib/persistence';
-import { DEFAULT_GAME_STATE } from '../constants/game.constants';
-import { calculatePrestigeReward, calculatePrestigeStartingCoins } from '../lib/prestige';
+import { DEFAULT_GAME_STATE, XP_REWARDS } from '../constants/game.constants';
+import { calculatePrestigeReward, applyPrestige, canPrestige as checkCanPrestige } from '../lib/prestige';
 import { getWorkerUpgradeCost } from '../constants/workers.constants';
-import { useGameLoop, canUnlockWorker, calculateOfflineEarnings, calculateTotalCPS, applyPrestigeMultiplier } from '../hooks/game/useGameLoop';
+import { purchaseUpgrade } from '../lib/upgrades';
+import {
+  evaluateAchievements,
+  grantXp,
+  rolloverDailyChallenge,
+  updateLoginStreak,
+  claimDailyChallenge,
+} from '../lib/progression';
+import { playAchievementSound } from '../lib/achievements';
+import { playPrestigeSound, playUpgradeSound, setSoundEnabled, setHapticsEnabled } from '../lib/sounds';
+import {
+  useGameLoop,
+  canUnlockWorker,
+  calculateOfflineEarnings,
+} from '../hooks/game/useGameLoop';
 
 interface GameContextType {
   gameState: GameState;
@@ -13,22 +29,34 @@ interface GameContextType {
   saveGame: () => Promise<boolean>;
   userId: string | null;
   resetGame: () => void;
-  handlePrestige: () => void;
+  // Prestige
+  handlePrestige: () => boolean;
+  canPrestige: boolean;
+  prestigeReward: number;
   // Worker actions
   hireWorker: (workerId: string) => boolean;
   upgradeWorker: (workerId: string) => boolean;
+  // Upgrades
+  buyUpgrade: (id: UpgradeId) => boolean;
   // CPS values from game loop
   baseCPS: number;
   currentCPS: number;
   prestigeMultiplier: number;
-  // Offline earnings
-  claimOfflineEarnings: () => number;
+  // Offline earnings (null = nichts zu zeigen)
+  offlineEarnings: number | null;
+  dismissOfflineEarnings: () => void;
+  // Tagesaufgabe
+  claimDailyReward: () => boolean;
 }
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately] = useSupabaseGameState<GameState>(DEFAULT_GAME_STATE);
+  const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately, , lastSeenAt] =
+    useSupabaseGameState<GameState>(DEFAULT_GAME_STATE);
+
+  const [offlineEarnings, setOfflineEarnings] = useState<number | null>(null);
+  const sessionStartedRef = useRef(false);
 
   // Ensure we always have a valid gameState (never null)
   const safeGameState = gameState ?? DEFAULT_GAME_STATE;
@@ -41,65 +69,117 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         ...prev,
         coins: prev.coins + amount,
         totalEarnings: prev.totalEarnings + amount,
+        lifetimeEarnings: (prev.lifetimeEarnings ?? 0) + amount,
       };
     });
   }, [setGameState]);
 
   // Game loop for passive income
-  const { baseCPS, currentCPS, prestigeMultiplier } = useGameLoop(safeGameState, addCoins, true);
+  const { baseCPS, currentCPS, prestigeMultiplier } = useGameLoop(safeGameState, addCoins, !isLoading);
 
-  const resetGame = useCallback(() => {
-    setGameState(DEFAULT_GAME_STATE);
-  }, [setGameState]);
+  // Einstellungen an die Audio-/Haptik-Schicht durchreichen.
+  useEffect(() => {
+    setSoundEnabled(safeGameState.preferences?.soundEnabled ?? true);
+    setHapticsEnabled(safeGameState.preferences?.hapticsEnabled ?? true);
+  }, [safeGameState.preferences?.soundEnabled, safeGameState.preferences?.hapticsEnabled]);
 
-  const handlePrestige = useCallback(() => {
+  // -------------------------------------------------------------------------
+  // Sitzungsstart: Offline-Ertrag, Login-Streak, Tageswechsel
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    if (isLoading || sessionStartedRef.current) return;
+    sessionStartedRef.current = true;
+
     setGameState(prev => {
       if (!prev) return DEFAULT_GAME_STATE;
-      
-      const reward = calculatePrestigeReward(prev.lifetimeEarnings ?? prev.totalEarnings);
-      const newPrestigePoints = prev.prestigePoints + reward;
-      const startingCoins = calculatePrestigeStartingCoins(newPrestigePoints, 200);
-      
-      return {
-        ...DEFAULT_GAME_STATE,
-        // Preserve lifetime stats
-        prestigePoints: newPrestigePoints,
-        totalPrestigeEarned: (prev.totalPrestigeEarned ?? 0) + reward,
-        lifetimeEarnings: (prev.lifetimeEarnings ?? 0) + prev.totalEarnings,
-        lifetimeSpins: (prev.lifetimeSpins ?? 0) + prev.totalSpins,
-        lifetimeWins: (prev.lifetimeWins ?? 0) + prev.totalWins,
-        lifetimeBiggestWin: Math.max(prev.lifetimeBiggestWin ?? 0, prev.biggestWin),
-        // Start with bonus coins
-        coins: startingCoins,
-        // Preserve premium currency and preferences
-        diamonds: prev.diamonds,
-        preferences: prev.preferences,
-        unlockedAchievements: prev.unlockedAchievements,
-        // Increment prestige level
-        prestigeLevel: (prev.prestigeLevel ?? 0) + 1,
-        // Reset workers
-        workers: {},
-      };
+
+      const earned = lastSeenAt > 0 ? calculateOfflineEarnings(prev, lastSeenAt) : 0;
+      if (earned > 0) setOfflineEarnings(earned);
+
+      let next: GameState = earned > 0
+        ? {
+            ...prev,
+            coins: prev.coins + earned,
+            totalEarnings: prev.totalEarnings + earned,
+            lifetimeEarnings: (prev.lifetimeEarnings ?? 0) + earned,
+          }
+        : prev;
+
+      next = updateLoginStreak(next);
+      next = rolloverDailyChallenge(next);
+      next = { ...next, lastTimestamp: Date.now() };
+      return next;
     });
+  }, [isLoading, lastSeenAt, setGameState]);
+
+  // -------------------------------------------------------------------------
+  // Achievements zentral auswerten, sobald sich der State ändert
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    if (isLoading) return;
+
+    const { state: evaluated, unlocked } = evaluateAchievements(safeGameState);
+    if (unlocked.length === 0) return;
+
+    setGameState(() => evaluated);
+    playAchievementSound();
+    for (const achievement of unlocked) {
+      toast.success(`Erfolg: ${achievement.title}`, {
+        description: `${achievement.description} · +${achievement.rewardCoins.toLocaleString('de-DE')} Coins`,
+      });
+    }
+  }, [safeGameState, isLoading, setGameState]);
+
+  const resetGame = useCallback(() => {
+    setGameState({ ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() });
   }, [setGameState]);
 
-  // Hire a worker (first purchase, level 0 -> 1)
+  // -------------------------------------------------------------------------
+  // Prestige — eine einzige Implementierung, mit Mindestanforderung
+  // -------------------------------------------------------------------------
+  const canPrestige = checkCanPrestige(safeGameState);
+  const prestigeReward = canPrestige ? calculatePrestigeReward(safeGameState.totalEarnings ?? 0) : 0;
+
+  const handlePrestige = useCallback((): boolean => {
+    let success = false;
+
+    setGameState(prev => {
+      if (!prev) return DEFAULT_GAME_STATE;
+
+      // Reset-Semantik liegt als reine Funktion in lib/prestige und ist dort
+      // testbar; unveränderte Referenz = Voraussetzung nicht erfüllt.
+      const reset = applyPrestige(prev);
+      if (reset === prev) return prev;
+
+      success = true;
+      return grantXp(reset, XP_REWARDS.PRESTIGE, false).state;
+    });
+
+    if (success) {
+      playPrestigeSound();
+      toast.success('Prestige!', { description: 'Dein Imperium startet mit dauerhaftem Bonus neu.' });
+    }
+    return success;
+  }, [setGameState]);
+
+  // -------------------------------------------------------------------------
+  // Worker
+  // -------------------------------------------------------------------------
   const hireWorker = useCallback((workerId: string): boolean => {
     let success = false;
     setGameState(prev => {
       if (!prev) return DEFAULT_GAME_STATE;
-      
+
       const currentLevel = prev.workers[workerId] || 0;
       if (currentLevel > 0) return prev; // Already hired
-      
-      // Check unlock requirements
+
       if (!canUnlockWorker(workerId, prev.workers, prev.prestigePoints)) {
         return prev;
       }
-      
+
       const cost = getWorkerUpgradeCost(workerId, 0);
       if (prev.coins < cost) return prev;
-      
+
       success = true;
       return {
         ...prev,
@@ -110,22 +190,22 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         },
       };
     });
+    if (success) playUpgradeSound();
     return success;
   }, [setGameState]);
 
-  // Upgrade a worker (level 1+ -> level+1)
   const upgradeWorker = useCallback((workerId: string): boolean => {
     let success = false;
     setGameState(prev => {
       if (!prev) return DEFAULT_GAME_STATE;
-      
+
       const currentLevel = prev.workers[workerId] || 0;
       if (currentLevel === 0) return prev; // Not hired yet
-      
+
       const cost = getWorkerUpgradeCost(workerId, currentLevel);
-      if (cost === Infinity) return prev; // Max level
+      if (!Number.isFinite(cost)) return prev; // Max level
       if (prev.coins < cost) return prev;
-      
+
       success = true;
       return {
         ...prev,
@@ -136,31 +216,47 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         },
       };
     });
+    if (success) playUpgradeSound();
     return success;
   }, [setGameState]);
 
-  // Claim offline earnings when returning to the game
-  const claimOfflineEarnings = useCallback((): number => {
-    const cps = applyPrestigeMultiplier(
-      calculateTotalCPS(safeGameState.workers),
-      safeGameState.prestigeLevel ?? 0
-    );
-    const earnings = calculateOfflineEarnings(safeGameState.lastTimestamp, cps);
-    
-    if (earnings > 0) {
-      setGameState(prev => {
-        if (!prev) return DEFAULT_GAME_STATE;
-        return {
-          ...prev,
-          coins: prev.coins + earnings,
-          totalEarnings: prev.totalEarnings + earnings,
-          lastTimestamp: Date.now(),
-        };
+  // -------------------------------------------------------------------------
+  // Upgrades
+  // -------------------------------------------------------------------------
+  const buyUpgrade = useCallback((id: UpgradeId): boolean => {
+    let success = false;
+    setGameState(prev => {
+      if (!prev) return DEFAULT_GAME_STATE;
+
+      const purchased = purchaseUpgrade(prev, id);
+      if (purchased === prev) return prev; // nicht bezahlbar oder maximal
+
+      success = true;
+      return grantXp(purchased, XP_REWARDS.UPGRADE, false).state;
+    });
+    if (success) playUpgradeSound();
+    return success;
+  }, [setGameState]);
+
+  // -------------------------------------------------------------------------
+  // Tagesaufgabe
+  // -------------------------------------------------------------------------
+  const claimDailyReward = useCallback((): boolean => {
+    let success = false;
+    setGameState(prev => {
+      if (!prev) return DEFAULT_GAME_STATE;
+      const { state, claimed } = claimDailyChallenge(prev);
+      if (!claimed) return prev;
+      success = true;
+      toast.success('Tagesaufgabe abgeschlossen!', {
+        description: `+${claimed.reward.toLocaleString('de-DE')} Coins · +10 Diamanten`,
       });
-    }
-    
-    return earnings;
-  }, [safeGameState.workers, safeGameState.prestigeLevel, safeGameState.lastTimestamp, setGameState]);
+      return state;
+    });
+    return success;
+  }, [setGameState]);
+
+  const dismissOfflineEarnings = useCallback(() => setOfflineEarnings(null), []);
 
   return (
     <GameContext.Provider value={{
@@ -171,12 +267,17 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       userId,
       resetGame,
       handlePrestige,
+      canPrestige,
+      prestigeReward,
       hireWorker,
       upgradeWorker,
+      buyUpgrade,
       baseCPS,
       currentCPS,
       prestigeMultiplier,
-      claimOfflineEarnings,
+      offlineEarnings,
+      dismissOfflineEarnings,
+      claimDailyReward,
     }}>
       {children}
     </GameContext.Provider>

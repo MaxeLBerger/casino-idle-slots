@@ -1,22 +1,71 @@
-import { useEffect } from 'react'
+import { useEffect, useCallback, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import { AuthProvider } from './contexts/AuthContext'
 import { GameProvider, useGame } from './contexts/GameContext'
 import { NavigationProvider, useNavigation } from './contexts/NavigationContext'
 import { MainLayout } from './components/layout/MainLayout'
 import { ScreenRouter } from './components/layout/ScreenRouter'
+import StoryIntro from './features/onboarding/StoryIntro'
+import { StartScreen } from './features/start/StartScreen'
 import { Card } from './components/ui/card'
+import { Button } from './components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog'
 import { Sparkle } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
+import { formatNumber } from './lib/utils'
+
+function OfflineEarningsDialog() {
+  const { offlineEarnings, dismissOfflineEarnings } = useGame()
+
+  return (
+    <Dialog open={offlineEarnings !== null} onOpenChange={dismissOfflineEarnings}>
+      <DialogContent className="max-w-sm text-center">
+        <DialogHeader>
+          <DialogTitle className="flex items-center justify-center gap-2 text-xl">
+            <Sparkle size={22} weight="fill" className="text-primary" />
+            Willkommen zurück!
+          </DialogTitle>
+          <DialogDescription>Dein Casino hat weitergearbeitet, während du weg warst.</DialogDescription>
+        </DialogHeader>
+
+        <div className="py-4">
+          <p className="text-4xl font-bold text-primary">+{formatNumber(offlineEarnings ?? 0)}</p>
+          <p className="text-sm text-muted-foreground mt-1">Coins gutgeschrieben</p>
+        </div>
+
+        <Button onClick={dismissOfflineEarnings} className="w-full h-11">
+          Einsammeln
+        </Button>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 function AppShell() {
-  const { gameState, isLoading } = useGame()
+  const { gameState, setGameState, isLoading, saveGame, resetGame, currentCPS } = useGame()
+  const [started, setStarted] = useState(false)
   const { currentScreen, navigateTo } = useNavigation()
 
+  const handleOnboardingComplete = useCallback(() => {
+    setGameState(prev => {
+      if (!prev) return prev
+      return { ...prev, hasCompletedOnboarding: true }
+    })
+    navigateTo('CITY_MAP')
+    // Defer save to next tick so React's batched state update has applied
+    // before we persist, ensuring hasCompletedOnboarding: true is saved
+    setTimeout(() => saveGame(), 0)
+  }, [setGameState, saveGame, navigateTo])
+
   useEffect(() => {
-    if (!isLoading && gameState && currentScreen === 'LOADING') {
-      navigateTo('CITY_MAP')
+    if (started && !isLoading && gameState && currentScreen === 'LOADING') {
+      // If onboarding not completed, stay on LOADING (will show StoryIntro)
+      // Otherwise go straight to city map
+      if (gameState.hasCompletedOnboarding) {
+        navigateTo('CITY_MAP')
+      }
     }
-  }, [isLoading, gameState, currentScreen, navigateTo])
+  }, [started, isLoading, gameState, currentScreen, navigateTo])
 
   if (isLoading) {
     return (
@@ -29,9 +78,8 @@ function AppShell() {
           >
             <Sparkle size={48} weight="fill" className="text-primary" />
           </motion.div>
-          <h2 className="text-2xl font-bold orbitron mb-2">Loading Casino...</h2>
-          <p className="text-muted-foreground">Initializing game...</p>
-        </Card>
+          <h2 className="text-2xl font-bold orbitron mb-2">Casino wird geladen …</h2>
+                  </Card>
       </div>
     )
   }
@@ -40,10 +88,51 @@ function AppShell() {
     return null
   }
 
+  if (!started) {
+    return (
+      <StartScreen
+        gameState={gameState}
+        coinsPerSecond={currentCPS}
+        onContinue={() => setStarted(true)}
+        onNewGame={() => {
+          resetGame()
+          setStarted(true)
+        }}
+      />
+    )
+  }
+
+  // Show story intro for new players who haven't completed onboarding
+  const showStoryIntro = !gameState.hasCompletedOnboarding && currentScreen === 'LOADING'
+
   return (
-    <MainLayout>
-      <ScreenRouter />
-    </MainLayout>
+    <AnimatePresence mode="wait">
+      {showStoryIntro ? (
+        <motion.div
+          key="story-intro"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          className="w-full h-screen"
+        >
+          <StoryIntro onComplete={handleOnboardingComplete} />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="main-game"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="w-full h-screen"
+        >
+          <MainLayout>
+            <ScreenRouter />
+          </MainLayout>
+          <OfflineEarningsDialog />
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 

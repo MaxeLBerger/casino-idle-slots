@@ -88,7 +88,7 @@
 | **UI – Help / Info** | `Stylized 3D UI icon with flat lighting, thick outline and very high contrast, readable at 32x32 px on a mobile HUD. Isolated on pure black. Gold circular disk with a raised simple lowercase 'i' glyph in the center and a beveled outer rim, no extra decorations. --v 6.0` |
 | **UI – Lock Overlay** | `Stylized 3D overlay icon with flat lighting, thick outline and very high contrast, readable at 32x32 px on a mobile HUD. Isolated on pure black. Heavy gold padlock with a smooth rounded body and a simple shackle, subtle purple glow just behind the lock to indicate locked state, no chain. --v 6.0` |
 
-## Action Elements
+| **UI – Lock Overlay** | `Stylized 3D overlay icon with flat lighting, thick outline and very high contrast, readable at 32x32 px on a mobile HUD. Isolated on pure black. Heavy gold padlock with a smooth rounded body and a simple shackle, subtle purple glow just behind the lock to indicate locked state, no chain. --v 6.0` |
 
 | Asset | Final Prompt |
 | :--- | :--- |

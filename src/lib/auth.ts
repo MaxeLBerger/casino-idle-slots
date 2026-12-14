@@ -36,7 +36,7 @@ export async function getCurrentUser(): Promise<UserInfo | null> {
 
     userCache = {
       id: user.id,
-      login: user.user_metadata?.user_name || user.email?.split('@')[0] || 'Anonymous',
+      login: user.user_metadata?.user_name || user.email?.split('@')[0] || 'Anonym',
       avatarUrl: user.user_metadata?.avatar_url || '',
       email: user.email || ''
     }

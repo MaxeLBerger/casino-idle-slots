@@ -27,9 +27,9 @@ export const SettingsScreen: React.FC = () => {
   };
 
   const handleReset = () => {
-    if (confirm('Are you sure you want to reset your progress? This cannot be undone.')) {
+    if (confirm('Willst du deinen Fortschritt wirklich zurücksetzen? Das lässt sich nicht rückgängig machen.')) {
       resetGame();
-      toast.success('Game progress reset.');
+      toast.success('Spielstand zurückgesetzt.');
     }
   };
 
@@ -38,7 +38,7 @@ export const SettingsScreen: React.FC = () => {
       {/* Header */}
       <div className='flex items-center justify-between p-4 bg-black/40 border-b border-white/10'>
         <BackButton />
-        <h1 className='text-xl font-bold text-white tracking-widest uppercase'>Settings</h1>
+        <h1 className='text-xl font-bold text-white tracking-widest uppercase'>Einstellungen</h1>
         <div className='w-16' />
       </div>
 
@@ -51,7 +51,7 @@ export const SettingsScreen: React.FC = () => {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="sound-effects" className="text-white">Sound Effects</Label>
+              <Label htmlFor="sound-effects" className="text-white">Soundeffekte</Label>
               <Switch 
                 id="sound-effects" 
                 checked={preferences.soundEnabled}
@@ -60,7 +60,7 @@ export const SettingsScreen: React.FC = () => {
             </div>
             <Separator className="bg-white/10" />
             <div className="flex items-center justify-between">
-              <Label htmlFor="music" className="text-white">Music</Label>
+              <Label htmlFor="music" className="text-white">Musik</Label>
               <Switch 
                 id="music" 
                 checked={preferences.musicEnabled}
@@ -73,11 +73,11 @@ export const SettingsScreen: React.FC = () => {
         {/* Gameplay Settings */}
         <Card className="bg-white/5 border-white/10">
           <CardHeader>
-            <CardTitle className="text-white">Gameplay</CardTitle>
+            <CardTitle className="text-white">Spielablauf</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
-              <Label htmlFor="haptics" className="text-white">Haptic Feedback</Label>
+              <Label htmlFor="haptics" className="text-white">Vibration</Label>
               <Switch 
                 id="haptics" 
                 checked={preferences.hapticsEnabled}
@@ -89,7 +89,7 @@ export const SettingsScreen: React.FC = () => {
             
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-white">Auto-Spin Batch Size</Label>
+                <Label className="text-white">Auto-Spins am Stück</Label>
                 <span className="text-sm text-white/70">{preferences.autoSpinBatchSize} Spins</span>
               </div>
               <Slider 
@@ -107,19 +107,19 @@ export const SettingsScreen: React.FC = () => {
         {/* Account / Data */}
         <Card className="bg-white/5 border-white/10">
           <CardHeader>
-            <CardTitle className="text-white">Data Management</CardTitle>
+            <CardTitle className="text-white">Spieldaten</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex flex-col gap-2">
               <p className="text-sm text-white/60">
-                Your game data is currently saved locally on this device.
+                Dein Spielstand wird derzeit lokal auf diesem Gerät gespeichert.
               </p>
               <Button 
                 variant="destructive" 
                 onClick={handleReset}
                 className="w-full sm:w-auto self-start mt-2"
               >
-                Reset Progress
+                Fortschritt zurücksetzen
               </Button>
             </div>
           </CardContent>

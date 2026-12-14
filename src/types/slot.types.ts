@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Slot Machine Types
  * Typen für Slot-Maschinen und Spins
  */
@@ -53,6 +53,8 @@ export interface SlotReelView {
   phase: ReelPhase;
   isWinning: boolean;
   delayMs: number;
+  /** Letzte Walze eines möglichen Volltreffers: dreht länger und leuchtet. */
+  isTense?: boolean;
 }
 
 export interface SlotMachineConfig {

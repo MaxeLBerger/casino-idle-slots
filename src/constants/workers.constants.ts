@@ -1,23 +1,25 @@
 ﻿// Worker asset paths (for avatar/visual display)
 export const WORKER_ROLE_ASSETS: Record<string, string> = {
-  cashier: '/assets/ui_items/ui_worker_dealer.png',
-  host: '/assets/ui_items/ui_worker_host.png',
-  security: '/assets/ui_items/ui_worker_security.png',
-  analyst: '/assets/ui_items/ui_worker_analyst.png',
-  vip_concierge: '/assets/ui_items/ui_worker_vip_concierge.png',
-  marketing: '/assets/ui_items/ui_worker_marketing.png',
-  technician: '/assets/ui_items/ui_worker_technician.png',
-  manager: '/assets/ui_items/ui_worker_elegant.png',
+  cashier: '/assets/ui_items/ui_worker_dealer.webp',
+  host: '/assets/ui_items/ui_worker_host.webp',
+  security: '/assets/ui_items/ui_worker_security.webp',
+  analyst: '/assets/ui_items/ui_worker_analyst.webp',
+  vip_concierge: '/assets/ui_items/ui_worker_vip_concierge.webp',
+  marketing: '/assets/ui_items/ui_worker_marketing.webp',
+  technician: '/assets/ui_items/ui_worker_technician.webp',
+  manager: '/assets/ui_items/ui_worker_elegant.webp',
 };
 
-import type { WorkerConfig } from '@/types/game.types';
+import type { WorkerConfig, WorkerRoleId } from '@/types/game.types';
 
-// Full worker configuration with economics
-export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
+// Full worker configuration with economics.
+// Der Record-Key ist an WorkerRoleId gebunden, damit Union und Konfiguration
+// nicht wieder auseinanderlaufen können.
+export const WORKER_CONFIGS: Record<WorkerRoleId, WorkerConfig> = {
   cashier: {
     roleId: 'cashier',
-    name: 'Cashier',
-    description: 'Handles basic transactions. A reliable earner.',
+    name: 'Kassierer',
+    description: 'Wickelt die Kasse ab. Verdient zuverlässig.',
     baseCost: 50,
     costMultiplier: 1.15,
     baseIncome: 1,
@@ -28,7 +30,7 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   host: {
     roleId: 'host',
     name: 'Floor Host',
-    description: 'Welcomes guests and keeps them happy.',
+    description: 'Begrüßt Gäste und hält sie bei Laune.',
     baseCost: 200,
     costMultiplier: 1.18,
     baseIncome: 4,
@@ -38,8 +40,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   security: {
     roleId: 'security',
-    name: 'Security Guard',
-    description: 'Keeps the casino safe and orderly.',
+    name: 'Sicherheitsdienst',
+    description: 'Sorgt für Sicherheit und Ordnung im Casino.',
     baseCost: 1000,
     costMultiplier: 1.20,
     baseIncome: 15,
@@ -49,8 +51,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   analyst: {
     roleId: 'analyst',
-    name: 'Data Analyst',
-    description: 'Optimizes operations with insights.',
+    name: 'Datenanalyst',
+    description: 'Optimiert den Betrieb mit klugen Analysen.',
     baseCost: 5000,
     costMultiplier: 1.22,
     baseIncome: 50,
@@ -60,8 +62,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   vip_concierge: {
     roleId: 'vip_concierge',
-    name: 'VIP Concierge',
-    description: 'Caters to high-rollers exclusively.',
+    name: 'VIP-Concierge',
+    description: 'Kümmert sich nur um die High Roller.',
     baseCost: 25000,
     costMultiplier: 1.25,
     baseIncome: 200,
@@ -71,8 +73,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   marketing: {
     roleId: 'marketing',
-    name: 'Marketing Specialist',
-    description: 'Attracts new customers to the casino.',
+    name: 'Marketing-Profi',
+    description: 'Lockt neue Gäste ins Casino.',
     baseCost: 100000,
     costMultiplier: 1.25,
     baseIncome: 750,
@@ -82,8 +84,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   technician: {
     roleId: 'technician',
-    name: 'Slot Technician',
-    description: 'Maintains and upgrades slot machines.',
+    name: 'Automatentechniker',
+    description: 'Wartet und verbessert die Automaten.',
     baseCost: 500000,
     costMultiplier: 1.28,
     baseIncome: 3000,
@@ -93,8 +95,8 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
   },
   manager: {
     roleId: 'manager',
-    name: 'Casino Manager',
-    description: 'Oversees all operations. The ultimate hire.',
+    name: 'Casino-Manager',
+    description: 'Hat alles im Griff. Die beste Einstellung überhaupt.',
     baseCost: 2500000,
     costMultiplier: 1.30,
     baseIncome: 12000,
@@ -105,7 +107,7 @@ export const WORKER_CONFIGS: Record<string, WorkerConfig> = {
 };
 
 // Order in which workers appear in the UI
-export const WORKER_ORDER = [
+export const WORKER_ORDER: WorkerRoleId[] = [
   'cashier',
   'host',
   'security',
@@ -114,7 +116,7 @@ export const WORKER_ORDER = [
   'marketing',
   'technician',
   'manager',
-] as const;
+];
 
 // Calculate the cost to upgrade a worker to the next level
 export function getWorkerUpgradeCost(workerId: string, currentLevel: number): number {

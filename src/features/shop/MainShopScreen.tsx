@@ -32,24 +32,23 @@ interface ShopItem {
 }
 
 const COIN_PACKS: ShopItem[] = [
-  { id: 'coins_1', name: 'Starter Stack', description: '10,000 Coins', amount: 10000, price: 10, currency: 'diamonds' },
-  { id: 'coins_2', name: 'Silver Stash', description: '50,000 Coins', amount: 50000, price: 45, currency: 'diamonds', bonus: 10 },
-  { id: 'coins_3', name: 'Gold Vault', description: '150,000 Coins', amount: 150000, price: 120, currency: 'diamonds', bonus: 25, popular: true },
-  { id: 'coins_4', name: 'Diamond Treasury', description: '500,000 Coins', amount: 500000, price: 350, currency: 'diamonds', bonus: 40, bestValue: true },
-  { id: 'coins_5', name: 'Royal Fortune', description: '1,500,000 Coins', amount: 1500000, price: 900, currency: 'diamonds', bonus: 50 },
+  { id: 'coins_1', name: 'Starterstapel', description: '10.000 Coins', amount: 10000, price: 10, currency: 'diamonds' },
+  { id: 'coins_2', name: 'Silbervorrat', description: '50.000 Coins', amount: 50000, price: 45, currency: 'diamonds', bonus: 10 },
+  { id: 'coins_3', name: 'Goldtresor', description: '150.000 Coins', amount: 150000, price: 120, currency: 'diamonds', bonus: 25, popular: true },
+  { id: 'coins_4', name: 'Diamanten-Schatzkammer', description: '500.000 Coins', amount: 500000, price: 350, currency: 'diamonds', bonus: 40, bestValue: true },
+  { id: 'coins_5', name: 'Königliches Vermögen', description: '1.500.000 Coins', amount: 1500000, price: 900, currency: 'diamonds', bonus: 50 },
 ];
 
 const DIAMOND_PACKS: ShopItem[] = [
-  { id: 'diamonds_1', name: 'Small Pouch', description: '50 Diamonds', amount: 50, price: 0.99, currency: 'real' },
-  { id: 'diamonds_2', name: 'Medium Sack', description: '150 Diamonds', amount: 150, price: 2.99, currency: 'real', bonus: 10 },
-  { id: 'diamonds_3', name: 'Large Chest', description: '400 Diamonds', amount: 400, price: 6.99, currency: 'real', bonus: 20, popular: true },
-  { id: 'diamonds_4', name: 'Treasure Trove', description: '1,000 Diamonds', amount: 1000, price: 14.99, currency: 'real', bonus: 35, bestValue: true },
-  { id: 'diamonds_5', name: 'Royal Hoard', description: '2,500 Diamonds', amount: 2500, price: 34.99, currency: 'real', bonus: 50 },
+  { id: 'diamonds_1', name: 'Kleiner Beutel', description: '50 Diamanten', amount: 50, price: 0.99, currency: 'real' },
+  { id: 'diamonds_2', name: 'Mittlerer Sack', description: '150 Diamanten', amount: 150, price: 2.99, currency: 'real', bonus: 10 },
+  { id: 'diamonds_3', name: 'Große Truhe', description: '400 Diamanten', amount: 400, price: 6.99, currency: 'real', bonus: 20, popular: true },
+  { id: 'diamonds_4', name: 'Schatzfund', description: '1.000 Diamanten', amount: 1000, price: 14.99, currency: 'real', bonus: 35, bestValue: true },
+  { id: 'diamonds_5', name: 'Königlicher Hort', description: '2.500 Diamanten', amount: 2500, price: 34.99, currency: 'real', bonus: 50 },
 ];
 
 const SPECIAL_OFFERS: ShopItem[] = [
-  { id: 'special_1', name: 'Starter Bundle', description: '5,000 Coins + 20 Diamonds', amount: 5000, price: 0.99, currency: 'real', popular: true },
-  { id: 'special_2', name: 'Weekly Boost', description: '2x Earnings for 24h', amount: 1, price: 50, currency: 'diamonds' },
+  { id: 'special_1', name: 'Starterpaket', description: '5.000 Coins + 20 Diamanten', amount: 5000, price: 0.99, currency: 'real', popular: true },
 ];
 
 interface ShopItemCardProps {
@@ -62,7 +61,7 @@ interface ShopItemCardProps {
 const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford, type }) => {
   const getIcon = () => {
     if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-12 h-12 icon-blend" />;
-    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamonds" className="w-12 h-12 icon-blend" />;
+    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-12 h-12 icon-blend" />;
     return <Gift size={48} weight="fill" className="text-accent" />;
   };
 
@@ -74,12 +73,12 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
       <Card className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm overflow-hidden ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
         {item.popular && (
           <Badge className="absolute -top-1 -right-1 bg-accent text-white text-[10px]">
-            <Star size={10} weight="fill" className="mr-0.5" /> Popular
+            <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
           </Badge>
         )}
         {item.bestValue && (
           <Badge className="absolute -top-1 -right-1 bg-primary text-white text-[10px]">
-            <Lightning size={10} weight="fill" className="mr-0.5" /> Best Value
+            <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
           </Badge>
         )}
         
@@ -103,7 +102,7 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
           variant={canAfford ? 'default' : 'secondary'}
         >
           {item.currency === 'real' ? (
-            <span>${item.price.toFixed(2)}</span>
+            <span>{item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })}</span>
           ) : (
             <span className="flex items-center gap-1">
               <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-4 h-4 icon-blend" />
@@ -148,7 +147,7 @@ export const MainShopScreen: React.FC = () => {
     } else {
       // Real money purchases would go through a payment provider
       console.log('[Shop] Real money purchase:', item);
-      alert('In-app purchases coming soon! This is a demo.');
+      alert('In-App-Käufe gibt es bald! Das hier ist eine Demo.');
     }
   };
 
@@ -163,7 +162,7 @@ export const MainShopScreen: React.FC = () => {
             <ShoppingBag size={28} weight="fill" className="text-primary" />
             Shop
           </h1>
-          <p className="text-sm text-muted-foreground">Get coins, diamonds & special offers</p>
+          <p className="text-sm text-muted-foreground">Hol dir Coins, Diamanten und Sonderangebote</p>
         </div>
       </div>
 
@@ -174,7 +173,7 @@ export const MainShopScreen: React.FC = () => {
           <span className="font-bold text-primary">{formatNumber(gameState.coins)}</span>
         </Card>
         <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamonds" className="w-6 h-6 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-6 h-6 icon-blend" />
           <span className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</span>
         </Card>
       </div>
@@ -186,10 +185,10 @@ export const MainShopScreen: React.FC = () => {
             <Coins size={16} weight="fill" /> Coins
           </TabsTrigger>
           <TabsTrigger value="diamonds" className="flex-1 gap-1">
-            <Diamond size={16} weight="fill" /> Diamonds
+            <Diamond size={16} weight="fill" /> Diamanten
           </TabsTrigger>
           <TabsTrigger value="special" className="flex-1 gap-1">
-            <Gift size={16} weight="fill" /> Offers
+            <Gift size={16} weight="fill" /> Angebote
           </TabsTrigger>
         </TabsList>
 
@@ -236,7 +235,7 @@ export const MainShopScreen: React.FC = () => {
           <Card className="mt-4 p-4 bg-accent/10 border-accent/30 text-center">
             <Gift size={32} weight="fill" className="text-accent mx-auto mb-2" />
             <p className="text-sm text-muted-foreground">
-              More special offers coming soon!
+              Bald gibt es mehr Sonderangebote!
             </p>
           </Card>
         </TabsContent>

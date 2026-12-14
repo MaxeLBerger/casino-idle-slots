@@ -3,11 +3,18 @@ import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { UI_ICON_ASSETS } from '@/constants/ui.constants';
-import { XP_PER_LEVEL, XP_REWARDS } from '@/constants/game.constants';
+import { XP_REWARDS } from '@/constants/game.constants';
+import { getLevelProgress } from '@/lib/progression';
 import { formatNumber } from '@/lib/utils';
 import { cn } from '@/lib/utils';
-import { Star, Lightning, Trophy } from '@phosphor-icons/react';
+import { Star, Lightning, Trophy, DotsThreeVertical } from '@phosphor-icons/react';
 import { AssetImage } from '@/components/ui/asset-image';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Tooltip,
   TooltipContent,
@@ -34,9 +41,11 @@ interface LevelDialogProps {
 }
 
 const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, experience }) => {
-  const xpInCurrentLevel = experience % XP_PER_LEVEL;
-  const xpProgress = (xpInCurrentLevel / XP_PER_LEVEL) * 100;
-  const xpNeeded = XP_PER_LEVEL - xpInCurrentLevel;
+  // Die XP-Kurve wächst pro Level — die alte Rechnung `experience % 100` hätte
+  // ab Level 2 einen falschen Fortschritt angezeigt.
+  const { xpIntoLevel, xpForNext, progress } = getLevelProgress(experience, level);
+  const xpProgress = progress * 100;
+  const xpNeeded = xpForNext - xpIntoLevel;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -44,10 +53,10 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
             <Star size={24} weight="fill" className="text-primary" />
-            Level Progress
+            Level-Fortschritt
           </DialogTitle>
           <DialogDescription>
-            Your current level and XP progress
+            Dein aktuelles Level und dein XP-Fortschritt
           </DialogDescription>
         </DialogHeader>
 
@@ -64,14 +73,14 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
           {/* XP Progress */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Experience</span>
+              <span className="text-sm font-medium">Erfahrung</span>
               <span className="text-sm text-muted-foreground">
-                {xpInCurrentLevel} / {XP_PER_LEVEL} XP
+                {xpIntoLevel} / {xpForNext} XP
               </span>
             </div>
             <Progress value={xpProgress} className="h-3" />
             <p className="text-xs text-muted-foreground mt-1 text-center">
-              {xpNeeded} XP until Level {level + 1}
+              Noch {xpNeeded} XP bis Level {level + 1}
             </p>
           </div>
 
@@ -79,23 +88,23 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
           <Card className="p-3 bg-card/50 border-border/50">
             <h4 className="text-sm font-bold mb-2 flex items-center gap-1">
               <Lightning size={14} weight="fill" className="text-accent" />
-              How to Earn XP
+              So bekommst du XP
             </h4>
             <div className="space-y-1 text-xs">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Each Spin</span>
+                <span className="text-muted-foreground">Jeder Spin</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.SPIN} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Each Win</span>
+                <span className="text-muted-foreground">Jeder Gewinn</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.WIN} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Upgrade Purchase</span>
+                <span className="text-muted-foreground">Upgrade-Kauf</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.UPGRADE} XP</Badge>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Achievement</span>
+                <span className="text-muted-foreground">Erfolg</span>
                 <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
               </div>
               <div className="flex justify-between">
@@ -110,8 +119,8 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
             <div className="flex items-center gap-2">
               <Trophy size={20} weight="fill" className="text-accent" />
               <div>
-                <p className="text-sm font-bold">Level {level + 1} Reward</p>
-                <p className="text-xs text-muted-foreground">Unlock new features & bonuses!</p>
+                <p className="text-sm font-bold">Belohnung für Level {level + 1}</p>
+                <p className="text-xs text-muted-foreground">Schalte neue Funktionen und Boni frei!</p>
               </div>
             </div>
           </Card>
@@ -126,76 +135,97 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
   const { navigateTo, currentScreen } = useNavigation();
   const [levelDialogOpen, setLevelDialogOpen] = useState(false);
 
-  const navItems = [
-    { id: 'map', icon: UI_ICON_ASSETS.map, label: 'City Map', screen: 'CITY_MAP' as const },
-    { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistics', screen: 'STATISTICS' as const },
+  // Bei 320 px passen Level, drei Währungen und fünf Nav-Icons nicht in eine
+  // Zeile — Shop und Settings fielen dort komplett aus der Leiste. Sichtbar
+  // bleiben die beiden häufigsten Ziele, der Rest liegt im Overflow-Menü.
+  const primaryNav = [
+    { id: 'map', icon: UI_ICON_ASSETS.map, label: 'Stadtkarte', screen: 'CITY_MAP' as const },
     { id: 'shop', icon: UI_ICON_ASSETS.shop, label: 'Shop', screen: 'MAIN_SHOP' as const },
   ];
 
+  const overflowNav = [
+    { id: 'achievements', icon: UI_ICON_ASSETS.prestige, label: 'Erfolge', screen: 'ACHIEVEMENTS' as const },
+    { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistik', screen: 'STATISTICS' as const },
+    { id: 'settings', icon: UI_ICON_ASSETS.settings, label: 'Einstellungen', screen: 'SETTINGS' as const },
+  ];
+
+  const overflowActive = overflowNav.some((item) => item.screen === currentScreen);
+
   return (
     <>
-      <div className={cn('fixed top-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-md border-b border-border/50 z-50 flex items-center justify-between px-4', className)}>
+      <div className={cn('fixed top-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-md border-b border-border/50 z-50 flex items-center justify-between gap-1 px-2 sm:px-4', className)}>
         {/* Left: Profile/Level (Clickable) */}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button 
+              <button
                 onClick={() => setLevelDialogOpen(true)}
-                className='w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 border-2 border-primary flex items-center justify-center text-white font-bold hover:scale-105 transition-transform'
+                aria-label={`Level ${gameState.level}`}
+                className='w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 border-2 border-primary flex items-center justify-center text-white font-bold hover:scale-105 transition-transform'
               >
                 {gameState.level}
               </button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Level {gameState.level} - Click for details</p>
+              <p>Level {gameState.level}: Tippe für Details</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
 
-        {/* Center: Currencies */}
-        <div className='flex items-center gap-2 sm:gap-4'>
+        {/*
+          Center: Currencies
+          Unter ~340 px passen drei Währungen und die Navigation nicht
+          nebeneinander. Die Nav-Buttons bleiben bei 44 px (Touch-Target), also
+          darf stattdessen diese Reihe scrollen — so kollidiert nichts und es
+          geht auch keine Information verloren.
+        */}
+        <div className='flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
           {/* Coins -> Upgrades */}
-          <button 
+          <button
             onClick={() => navigateTo('UPGRADES_LAB')}
-            className='flex items-center gap-1 bg-card/80 rounded-full px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label='Coins'
+            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='Coins' className='w-5 h-5 sm:w-6 sm:h-6 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-primary font-bold text-xs sm:text-sm'>{formatNumber(gameState.coins)}</span>
           </button>
 
           {/* Prestige Points -> Prestige Lounge */}
-          <button 
+          <button
             onClick={() => navigateTo('PRESTIGE_LOUNGE')}
-            className='flex items-center gap-1 bg-card/80 rounded-full px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label='Prestige'
+            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='Prestige' className='w-5 h-5 sm:w-6 sm:h-6 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-purple-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
           </button>
 
           {/* Diamonds -> Shop */}
-          <button 
+          <button
             onClick={() => navigateTo('MAIN_SHOP', { shopTab: 'diamonds' })}
-            className='flex items-center gap-1 bg-card/80 rounded-full px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label='Diamanten'
+            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='Diamonds' className='w-5 h-5 sm:w-6 sm:h-6 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-cyan-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>
           </button>
         </div>
 
-        {/* Right: Navigation & Settings */}
-        <div className="flex items-center gap-2">
+        {/* Right: Navigation */}
+        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
           <TooltipProvider>
-            {navItems.map((item) => (
+            {primaryNav.map((item) => (
               <Tooltip key={item.id}>
                 <TooltipTrigger asChild>
                   <button
                     onClick={() => navigateTo(item.screen)}
+                    aria-label={item.label}
                     className={cn(
-                      'w-10 h-10 flex items-center justify-center rounded-full transition-colors',
+                      'w-11 h-11 flex items-center justify-center rounded-full transition-colors',
                       currentScreen === item.screen ? 'bg-primary/20' : 'hover:bg-card'
                     )}
                   >
-                    <AssetImage src={item.icon} alt={item.label} className='w-6 h-6 icon-blend' />
+                    <AssetImage src={item.icon} alt='' className='w-6 h-6 icon-blend' />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -203,24 +233,33 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
                 </TooltipContent>
               </Tooltip>
             ))}
-
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button 
-                  onClick={() => navigateTo('SETTINGS')}
-                  className={cn(
-                    'w-10 h-10 flex items-center justify-center rounded-full transition-colors',
-                    currentScreen === 'SETTINGS' ? 'bg-primary/20' : 'hover:bg-card'
-                  )}
-                >
-                  <AssetImage src={UI_ICON_ASSETS.settings} alt='Settings' className='w-6 h-6 icon-blend' />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Settings</p>
-              </TooltipContent>
-            </Tooltip>
           </TooltipProvider>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                aria-label='Mehr'
+                className={cn(
+                  'w-11 h-11 flex items-center justify-center rounded-full transition-colors',
+                  overflowActive ? 'bg-primary/20' : 'hover:bg-card'
+                )}
+              >
+                <DotsThreeVertical size={22} weight='bold' className='text-foreground' />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end' className='min-w-44'>
+              {overflowNav.map((item) => (
+                <DropdownMenuItem
+                  key={item.id}
+                  onSelect={() => navigateTo(item.screen)}
+                  className={cn('gap-2 h-11', currentScreen === item.screen && 'bg-primary/20')}
+                >
+                  <AssetImage src={item.icon} alt='' className='w-5 h-5 icon-blend' />
+                  <span>{item.label}</span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 

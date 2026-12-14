@@ -8,7 +8,10 @@ import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { AssetImage } from '@/components/ui/asset-image'
 import { ACHIEVEMENTS, Achievement } from '@/lib/achievements'
+import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants'
+import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants'
 
 interface AchievementsProps {
   open: boolean
@@ -51,12 +54,12 @@ export function Achievements({
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
       >
-        <Card className={`p-3 relative overflow-hidden h-full flex flex-col ${unlocked ? 'border-primary' : canClaim ? 'border-accent' : ''}`}>
+        <Card className={`p-3 relative overflow-hidden h-full flex flex-col min-h-11 ${unlocked ? 'border-primary' : canClaim ? 'border-accent' : ''}`}>
           {unlocked && (
             <div className="absolute top-2 right-2">
               <Badge className="bg-primary text-primary-foreground scale-75 sm:scale-100 origin-top-right">
                 <Check size={12} weight="bold" className="mr-1" />
-                Unlocked
+                Freigeschaltet
               </Badge>
             </div>
           )}
@@ -78,7 +81,7 @@ export function Achievements({
               {!unlocked && (
                 <div className="space-y-1.5 mt-auto">
                   <div className="flex justify-between text-[10px] sm:text-xs text-muted-foreground">
-                    <span>Progress</span>
+                    <span>Fortschritt</span>
                     <span>{progress} / {achievement.requirement}</span>
                   </div>
                   <Progress value={progressPercent} className="h-1.5 sm:h-2" />
@@ -86,12 +89,14 @@ export function Achievements({
               )}
               
               <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5">
-                  +{achievement.rewardCoins} 💰
+                <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
+                  +{achievement.rewardCoins}
+                  <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-3.5 h-3.5 object-contain" />
                 </Badge>
                 {achievement.rewardPrestige && (
-                  <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5">
-                    +{achievement.rewardPrestige} 🏆
+                  <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
+                    +{achievement.rewardPrestige}
+                    <AssetImage src={CATEGORY_ICON_ASSETS.prestige} alt="Prestige" className="w-3.5 h-3.5 object-contain" />
                   </Badge>
                 )}
               </div>
@@ -103,7 +108,7 @@ export function Achievements({
                   className="w-full mt-2 bg-accent hover:bg-accent/90 text-accent-foreground h-7 sm:h-9 text-xs sm:text-sm"
                 >
                   <Trophy size={14} weight="fill" className="mr-1.5" />
-                  Claim
+                  Abholen
                 </Button>
               )}
             </div>
@@ -113,13 +118,13 @@ export function Achievements({
     )
   }
 
-  const categories: { value: Achievement['category']; label: string; icon: string }[] = [
-    { value: 'spins', label: 'Spins', icon: '🎰' },
-    { value: 'wins', label: 'Wins', icon: '🎉' },
-    { value: 'earnings', label: 'Earnings', icon: '💰' },
-    { value: 'upgrades', label: 'Upgrades', icon: '⬆️' },
-    { value: 'prestige', label: 'Prestige', icon: '👑' },
-    { value: 'special', label: 'Special', icon: '✨' }
+  const categories: { value: Achievement['category']; label: string; iconSrc: string }[] = [
+    { value: 'spins', label: 'Spins', iconSrc: CATEGORY_ICON_ASSETS.spins },
+    { value: 'wins', label: 'Gewinne', iconSrc: CATEGORY_ICON_ASSETS.wins },
+    { value: 'earnings', label: 'Einnahmen', iconSrc: CATEGORY_ICON_ASSETS.earnings },
+    { value: 'upgrades', label: 'Upgrades', iconSrc: CATEGORY_ICON_ASSETS.upgrades },
+    { value: 'prestige', label: 'Prestige', iconSrc: CATEGORY_ICON_ASSETS.prestige },
+    { value: 'special', label: 'Spezial', iconSrc: CATEGORY_ICON_ASSETS.special }
   ]
 
   const totalAchievements = ACHIEVEMENTS.length
@@ -131,11 +136,11 @@ export function Achievements({
         <DialogHeader className="p-4 sm:p-6 pb-2 sm:pb-4 text-left">
           <DialogTitle className="text-lg sm:text-2xl flex items-center gap-2">
             <Trophy size={20} weight="fill" className="text-primary sm:w-7 sm:h-7" />
-            Achievements
+            Erfolge
           </DialogTitle>
           <DialogDescription asChild className="flex items-center gap-2 text-xs sm:text-sm">
             <div>
-              <span>Unlocked {unlockedCount} of {totalAchievements}</span>
+              <span>{unlockedCount} von {totalAchievements} freigeschaltet</span>
               <Progress value={(unlockedCount / totalAchievements) * 100} className="h-1.5 sm:h-2 w-24 sm:w-32" />
             </div>
           </DialogDescription>
@@ -145,15 +150,15 @@ export function Achievements({
           <div className="mb-4">
             <Select value={activeCategory} onValueChange={setActiveCategory}>
               <SelectTrigger className="w-full h-12">
-                <SelectValue placeholder="Select Category" />
+                <SelectValue placeholder="Kategorie wählen" />
               </SelectTrigger>
               <SelectContent>
                 {categories.map(cat => {
                   const count = getUnlockedCountByCategory(cat.value)
                   return (
-                    <SelectItem key={cat.value} value={cat.value}>
-                      <div className="flex items-center gap-2 w-full">
-                        <span className="text-lg">{cat.icon}</span>
+                    <SelectItem key={cat.value} value={cat.value} className="min-h-11">
+                      <div className="flex items-center gap-2 w-full py-1">
+                        <AssetImage src={cat.iconSrc} alt={cat.label} className="w-5 h-5 object-contain" />
                         <span className="font-medium">{cat.label}</span>
                         {count > 0 && (
                           <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-[10px]">
@@ -208,7 +213,7 @@ export function AchievementNotification({ achievement, onClose }: AchievementNot
           <div className="flex-1">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="font-bold text-lg text-primary-foreground">Achievement Unlocked!</h3>
+                <h3 className="font-bold text-lg text-primary-foreground">Erfolg freigeschaltet!</h3>
                 <p className="text-sm text-primary-foreground/90 font-semibold">{achievement.title}</p>
               </div>
               <Button
@@ -222,12 +227,14 @@ export function AchievementNotification({ achievement, onClose }: AchievementNot
             </div>
             <p className="text-xs text-primary-foreground/80 mt-1">{achievement.description}</p>
             <div className="flex gap-2 mt-2">
-              <Badge className="bg-white/20 text-primary-foreground text-xs">
-                +{achievement.rewardCoins} 💰
+              <Badge className="bg-white/20 text-primary-foreground text-xs flex items-center gap-1">
+                +{achievement.rewardCoins}
+                <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-3.5 h-3.5 object-contain" />
               </Badge>
               {achievement.rewardPrestige && (
-                <Badge className="bg-white/20 text-primary-foreground text-xs">
-                  +{achievement.rewardPrestige} 🏆
+                <Badge className="bg-white/20 text-primary-foreground text-xs flex items-center gap-1">
+                  +{achievement.rewardPrestige}
+                  <AssetImage src={CATEGORY_ICON_ASSETS.prestige} alt="Prestige" className="w-3.5 h-3.5 object-contain" />
                 </Badge>
               )}
             </div>

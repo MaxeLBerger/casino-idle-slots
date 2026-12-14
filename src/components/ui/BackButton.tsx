@@ -10,7 +10,7 @@ interface BackButtonProps {
   onClick?: () => void;
 }
 
-export const BackButton: React.FC<BackButtonProps> = ({ className, label = 'Back', onClick }) => {
+export const BackButton: React.FC<BackButtonProps> = ({ className, label = 'Zurück', onClick }) => {
   const { goBack } = useNavigation();
 
   const handleClick = () => {

@@ -260,3 +260,141 @@ img[src*="/assets/ranks/"] {
 .icon-blend-lighten {
   mix-blend-mode: lighten;
 }
+
+/* ---------------------------------------------------------------------------
+   Automat
+   --------------------------------------------------------------------------- */
+.cabinet {
+  --cell: clamp(56px, 12vh, 96px);
+  border-radius: 28px;
+  border: 3px solid #b7862f;
+  background: linear-gradient(180deg, #3a1352 0%, #1a0930 45%, #0d0420 100%);
+  box-shadow: 0 0 0 4px #2a0f3d, 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(251, 191, 36, 0.12);
+  padding: 12px;
+}
+
+.marquee {
+  text-align: center;
+  padding: 6px 0 12px;
+  background: radial-gradient(circle, #fde68a 0 2.5px, transparent 3.5px) 0 100% / 18px 9px repeat-x;
+  animation: marquee-chase 0.9s steps(2) infinite;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+}
+
+.reel-window {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 18px;
+  background: #05020f;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+}
+
+.reel {
+  position: relative;
+  flex: 1;
+  max-width: calc(var(--cell) * 1.15);
+  min-width: 0;
+  height: calc(var(--cell) * 2.2);
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0b0620, #2b1a4f 50%, #0b0620);
+}
+
+.reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 2, 15, 0.85), transparent 30% 70%, rgba(5, 2, 15, 0.85));
+}
+
+.reel-win { box-shadow: 0 0 0 2px #fbbf24, 0 0 26px rgba(251, 191, 36, 0.65); }
+.reel-tense { box-shadow: 0 0 0 2px #e879f9, 0 0 26px rgba(232, 121, 249, 0.75); }
+
+.reel-column { margin-top: calc(var(--cell) * -0.4); }
+.reel-cell { display: flex; align-items: center; justify-content: center; height: var(--cell); }
+.reel-symbol { width: 82%; height: 82%; object-fit: contain; }
+.reel-symbol-win { animation: symbol-win 0.7s ease-in-out infinite alternate; }
+
+.reel-roll { animation: reel-roll linear infinite; filter: blur(1.5px); }
+.reel-land { animation: reel-land 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+
+.payline {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fbbf24, transparent 8% 92%, #fbbf24);
+}
+
+.win-meter {
+  margin-top: 10px;
+  min-height: 2rem;
+  border-radius: 12px;
+  background: #05020f;
+  padding: 4px 8px;
+  text-align: center;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+.win-meter-hit { color: #fcd34d; font-size: 1.25rem; animation: meter-pop 0.35s ease-out; }
+
+.chip {
+  min-width: 4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.45);
+  padding: 8px 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+.chip-active { border-color: #fde68a; background: #fde68a; color: #1a0930; }
+.chip:disabled { opacity: 0.6; }
+
+.spin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 999px;
+  border: 2px solid #fde68a;
+  background: linear-gradient(180deg, #fbbf24, #f97316 60%, #db2777);
+  padding: 14px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #1a0930;
+  box-shadow: 0 6px 0 #7c2d12, 0 0 30px rgba(251, 191, 36, 0.45);
+  transition: transform 80ms, box-shadow 80ms;
+}
+.spin-button:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #7c2d12; }
+.spin-button:disabled { opacity: 0.5; }
+
+@keyframes reel-roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes reel-land { from { transform: translateY(calc(var(--cell) * -0.9)); } to { transform: translateY(0); } }
+@keyframes symbol-win { from { transform: scale(1); } to { transform: scale(1.16); filter: drop-shadow(0 0 12px #fbbf24); } }
+@keyframes marquee-chase { to { background-position: 18px 100%; } }
+@keyframes meter-pop { 50% { transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .reel-symbol-win, .win-meter-hit { animation: none; }
+}
+
+/* Stadtkarte: aufsteigende Münze am Personalhaus */
+.map-coin {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+  animation: map-coin 1.6s ease-out infinite;
+}
+@keyframes map-coin { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
+@media (prefers-reduced-motion: reduce) { .map-coin { display: none; } }

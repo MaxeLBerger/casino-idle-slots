@@ -22,12 +22,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
 
     // Subscribe to changes
-    onAuthStateChange((u) => {
+    const unsubscribe = onAuthStateChange((u) => {
       if (u) {
         // Map Supabase User to UserInfo
         const userInfo: UserInfo = {
           id: u.id,
-          login: u.user_metadata?.user_name || u.email?.split('@')[0] || 'Anonymous',
+          login: u.user_metadata?.user_name || u.email?.split('@')[0] || 'Anonym',
           avatarUrl: u.user_metadata?.avatar_url || '',
           email: u.email || ''
         };
@@ -37,9 +37,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
     });
 
-    return () => {
-      // Unsubscribe if possible (onAuthStateChange returns void in current impl, might need fix)
-    };
+    return unsubscribe;
   }, []);
 
   const handleSignIn = useCallback(async (): Promise<void> => {

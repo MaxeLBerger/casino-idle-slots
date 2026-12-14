@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
+import { AssetImage } from '@/components/ui/asset-image'
+import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants'
 import { 
   getLeaderboard, 
   LeaderboardEntry, 
   LeaderboardCategory,
   getCategoryLabel,
-  getCategoryIcon,
   formatScore,
   getPlayerRank
 } from '@/lib/leaderboard'
@@ -79,10 +80,10 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
         <DialogHeader className="p-4 sm:p-6 pb-2 sm:pb-4 space-y-1 text-left">
           <DialogTitle className="text-lg sm:text-3xl font-bold orbitron flex items-center gap-2 sm:gap-3">
             <Trophy size={20} weight="fill" className="text-primary sm:w-8 sm:h-8 flex-shrink-0" />
-            <span>Global Leaderboards</span>
+            <span>Weltweite Bestenlisten</span>
           </DialogTitle>
           <DialogDescription className="text-xs sm:text-sm">
-            Compete with players from around the world
+            Miss dich mit Spielern aus aller Welt
           </DialogDescription>
         </DialogHeader>
 
@@ -90,13 +91,17 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
           <div className="mb-4">
             <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as LeaderboardCategory)}>
               <SelectTrigger className="w-full h-12">
-                <SelectValue placeholder="Select Category" />
+                <SelectValue placeholder="Kategorie wählen" />
               </SelectTrigger>
               <SelectContent>
                 {CATEGORIES.map(category => (
-                  <SelectItem key={category} value={category}>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{getCategoryIcon(category)}</span>
+                  <SelectItem key={category} value={category} className="min-h-11">
+                    <div className="flex items-center gap-2 py-1">
+                      <AssetImage 
+                        src={CATEGORY_ICON_ASSETS[category]} 
+                        alt={getCategoryLabel(category)} 
+                        className="w-5 h-5 object-contain" 
+                      />
                       <span className="font-medium">{getCategoryLabel(category)}</span>
                     </div>
                   </SelectItem>
@@ -115,7 +120,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                         <Trophy size={16} weight="fill" className="text-accent sm:w-5 sm:h-5" />
                       </div>
                       <div>
-                        <div className="font-bold text-xs sm:text-base">Your Rank</div>
+                        <div className="font-bold text-xs sm:text-base">Dein Rang</div>
                         <div className="text-[10px] sm:text-sm text-muted-foreground">
                           {getCategoryLabel(category)}
                         </div>
@@ -154,7 +159,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ delay: index * 0.03 }}
                           >
-                            <Card className={`p-2 sm:p-4 ${isCurrentUser ? 'border-2 border-accent bg-accent/5' : ''} ${rank <= 3 ? 'shadow-lg' : ''}`}>
+                            <Card className={`p-2 sm:p-4 min-h-11 ${isCurrentUser ? 'border-2 border-accent bg-accent/5' : ''} ${rank <= 3 ? 'shadow-lg' : ''}`}>
                               <div className="flex items-center gap-2 sm:gap-4">
                                 {/* Rank */}
                                 <div className={`flex items-center justify-center w-6 h-6 sm:w-12 sm:h-12 rounded-full ${getRankColor(rank)} flex-shrink-0 shadow-sm`}>
@@ -178,7 +183,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                                       {entry.username}
                                     </div>
                                     {isCurrentUser && (
-                                      <Badge variant="secondary" className="text-[10px] sm:text-xs px-1 py-0 h-4 sm:h-5 flex items-center">You</Badge>
+                                      <Badge variant="secondary" className="text-[10px] sm:text-xs px-1 py-0 h-4 sm:h-5 flex items-center">Du</Badge>
                                     )}
                                   </div>
                                   {category !== 'level' && (
@@ -209,9 +214,9 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                 ) : (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
                     <Trophy size={48} weight="light" className="text-muted-foreground mb-4 sm:w-16 sm:h-16" />
-                    <p className="text-base sm:text-lg font-semibold mb-2">No rankings yet</p>
+                    <p className="text-base sm:text-lg font-semibold mb-2">Noch keine Platzierungen</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">
-                      Be the first to claim the top spot!
+                      Hol dir als Erster den Spitzenplatz!
                     </p>
                   </div>
                 )}
@@ -226,11 +231,11 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
         <div className="p-3 sm:p-6 pt-2 sm:pt-4 flex items-center justify-between bg-background z-10">
           <div className="flex items-center gap-2 text-[10px] sm:text-sm text-muted-foreground">
             <CloudArrowUp size={14} weight="fill" className="sm:w-4 sm:h-4" />
-            <span>Rankings update in real-time</span>
+            <span>Ranglisten werden laufend aktualisiert</span>
           </div>
           <Button onClick={loadLeaderboards} variant="outline" size="sm" className="h-7 sm:h-9 text-xs sm:text-sm">
             <ArrowUp size={14} className="mr-1 sm:mr-2 sm:w-4 sm:h-4" />
-            Refresh
+            Aktualisieren
           </Button>
         </div>
       </DialogContent>
@@ -252,7 +257,7 @@ export function LeaderboardButton({ onClick, playerRank }: LeaderboardButtonProp
       className="relative"
     >
       <Trophy size={20} weight="fill" className="mr-2" />
-      <span className="hidden md:inline">Leaderboard</span>
+      <span className="hidden md:inline">Bestenliste</span>
       {playerRank && playerRank <= 10 && (
         <Badge className="ml-2 bg-primary text-primary-foreground text-xs px-1.5 py-0">
           #{playerRank}

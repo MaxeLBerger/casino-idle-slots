@@ -8,6 +8,7 @@ import {
   Gauge,
 } from '@phosphor-icons/react'
 import { format, formatDistanceToNow } from 'date-fns'
+import { de } from 'date-fns/locale'
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
 
 import { Card } from '@/components/ui/card'
@@ -44,10 +45,10 @@ type ResultFilterValue = 'all' | 'wins' | 'losses' | 'jackpots'
 const HOUR_MS = 1000 * 60 * 60
 const DAY_MS = HOUR_MS * 24
 const TIMEFRAMES: { value: TimeframeValue; label: string }[] = [
-  { value: '24h', label: '24H' },
-  { value: '7d', label: '7D' },
-  { value: '30d', label: '30D' },
-  { value: 'all', label: 'All' },
+  { value: '24h', label: '24 h' },
+  { value: '7d', label: '7 T' },
+  { value: '30d', label: '30 T' },
+  { value: 'all', label: 'Alle' },
 ]
 const TIMEFRAME_TO_DURATION: Record<TimeframeValue, number | null> = {
   '24h': HOUR_MS * 24,
@@ -56,33 +57,33 @@ const TIMEFRAME_TO_DURATION: Record<TimeframeValue, number | null> = {
   all: null,
 }
 const TIMEFRAME_COPY: Record<TimeframeValue, string> = {
-  '24h': 'the last 24 hours',
-  '7d': 'the last 7 days',
-  '30d': 'the last 30 days',
-  all: 'your recorded history',
+  '24h': 'den letzten 24 Stunden',
+  '7d': 'den letzten 7 Tagen',
+  '30d': 'den letzten 30 Tagen',
+  all: 'deinem gesamten Verlauf',
 }
 const RESULT_FILTERS: { value: ResultFilterValue; label: string }[] = [
-  { value: 'all', label: 'All outcomes' },
-  { value: 'wins', label: 'Wins only' },
-  { value: 'losses', label: 'Losses only' },
+  { value: 'all', label: 'Alle Ergebnisse' },
+  { value: 'wins', label: 'Nur Gewinne' },
+  { value: 'losses', label: 'Nur Verluste' },
   { value: 'jackpots', label: 'Jackpots' },
 ]
 const WIN_TIERS = [
   {
     id: 'ultra',
-    label: 'Ultra Win',
+    label: 'Ultra-Gewinn',
     minMultiplier: 50,
     badge: 'bg-fuchsia-500/20 text-fuchsia-200',
   },
   {
     id: 'mega',
-    label: 'Mega Win',
+    label: 'Mega-Gewinn',
     minMultiplier: 20,
     badge: 'bg-cyan-500/20 text-cyan-200',
   },
   {
     id: 'big',
-    label: 'Big Win',
+    label: 'Großer Gewinn',
     minMultiplier: 5,
     badge: 'bg-amber-500/20 text-amber-200',
   },
@@ -90,10 +91,10 @@ const WIN_TIERS = [
 
 type WinTier = (typeof WIN_TIERS)[number]
 
-const formatFullCurrency = new Intl.NumberFormat('en-US', {
+const formatFullCurrency = new Intl.NumberFormat('de-DE', {
   maximumFractionDigits: 0,
 })
-const formatCompactCurrency = new Intl.NumberFormat('en-US', {
+const formatCompactCurrency = new Intl.NumberFormat('de-DE', {
   notation: 'compact',
   maximumFractionDigits: 1,
 })
@@ -120,7 +121,7 @@ const getWinTier = (spin: SpinResult): WinTier | null => {
 
 const chartConfig = {
   net: {
-    label: 'Net Win',
+    label: 'Nettogewinn',
     color: 'var(--chart-1)',
   },
 }
@@ -211,7 +212,7 @@ export function SpinHistory({
         bestSpin = spin
       }
 
-      const key = spin.machineName || 'Classic Slot'
+      const key = spin.machineName || 'Klassischer Automat'
       const entry = machineMap.get(key) || { spins: 0, wins: 0, net: 0 }
       entry.spins += 1
       if (spin.isWin) entry.wins += 1
@@ -255,7 +256,7 @@ export function SpinHistory({
       const bucketTimestamp =
         Math.floor(spin.timestamp / bucketSize) * bucketSize
       const date = new Date(bucketTimestamp)
-      const label = timeframe === '24h' ? format(date, 'HH:mm') : format(date, 'MMM d')
+      const label = timeframe === '24h' ? format(date, 'HH:mm') : format(date, 'd. MMM', { locale: de })
       const bucket = buckets.get(bucketTimestamp) || {
         timestamp: bucketTimestamp,
         label,
@@ -282,43 +283,43 @@ export function SpinHistory({
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
           icon={<Gauge size={18} />}
-          label="Win Rate"
-          value={aggregates.total ? `${actualWinRate.toFixed(1)}%` : '—'}
-          hint={`${aggregates.wins}/${aggregates.total || 0} spins in view`}
+          label="Gewinnquote"
+          value={aggregates.total ? `${actualWinRate.toFixed(1)}%` : '-'}
+          hint={`${aggregates.wins}/${aggregates.total || 0} Spins in der Ansicht`}
         />
         <SummaryCard
           icon={<ChartLineUp size={18} />}
-          label="Realized RTP"
-          value={aggregates.betVolume ? `${actualRtp.toFixed(1)}%` : '—'}
+          label="Erzielte RTP"
+          value={aggregates.betVolume ? `${actualRtp.toFixed(1)}%` : '-'}
           pill={
             aggregates.betVolume
-              ? `${rtpDelta >= 0 ? '+' : ''}${rtpDelta.toFixed(1)}% vs ${rtp.toFixed(1)}%`
+              ? `${rtpDelta >= 0 ? '+' : ''}${rtpDelta.toFixed(1)}% ggü. ${rtp.toFixed(1)}%`
               : undefined
           }
           pillVariant={rtpDelta >= 0 ? 'positive' : 'negative'}
         />
         <SummaryCard
           icon={<Coins size={18} />}
-          label="Net Earnings"
+          label="Nettoergebnis"
           value={formatCurrency(aggregates.net, {
             compact: true,
             withSign: true,
           })}
-          hint={`Lifetime earnings`}
+          hint={`Einnahmen insgesamt`}
           pillVariant={aggregates.net >= 0 ? 'positive' : 'negative'}
         />
         <SummaryCard
           icon={<Flame size={18} />}
-          label="Hottest Machine"
-          value={aggregates.hotMachine?.name || 'No data yet'}
+          label="Heißester Automat"
+          value={aggregates.hotMachine?.name || 'Noch keine Daten'}
           hint={
             aggregates.hotMachine
               ? `${(
                   (aggregates.hotMachine.wins /
                     aggregates.hotMachine.spins) *
                   100
-                ).toFixed(0)}% win rate`
-              : 'Spin to unlock insights'
+                ).toFixed(0)}% Gewinnquote`
+              : 'Dreh eine Runde, um Auswertungen zu sehen'
           }
         />
       </div>
@@ -326,9 +327,9 @@ export function SpinHistory({
       <Card className="border-white/5 bg-card/40 backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
           <div>
-            <p className="text-sm font-semibold text-white">Profit Curve</p>
+            <p className="text-sm font-semibold text-white">Gewinnkurve</p>
             <p className="text-xs text-muted-foreground">
-              Net outcome across {TIMEFRAME_COPY[timeframe]}
+              Nettoergebnis aus {TIMEFRAME_COPY[timeframe]}
             </p>
           </div>
           <Tabs value={timeframe} onValueChange={(value) => setTimeframe(value as TimeframeValue)}>
@@ -367,7 +368,7 @@ export function SpinHistory({
                         formatter={(value) => (
                           <div className="flex w-full items-center justify-between gap-4">
                             <span className="text-xs uppercase text-muted-foreground">
-                              Net
+                              Netto
                             </span>
                             <span className="font-mono text-sm">
                               {formatCurrency(Number(value), { withSign: true })}
@@ -391,7 +392,7 @@ export function SpinHistory({
               </ChartContainer>
             ) : (
               <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                Not enough spins to render a trend yet.
+                Noch zu wenige Spins für einen Trend.
               </div>
             )}
           </div>
@@ -403,10 +404,10 @@ export function SpinHistory({
           <div className="flex flex-wrap items-center gap-3">
             <Select value={machineFilter} onValueChange={setMachineFilter}>
               <SelectTrigger size="sm" className="min-w-[160px] text-xs">
-                <SelectValue placeholder="All machines" />
+                <SelectValue placeholder="Alle Automaten" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All machines</SelectItem>
+                <SelectItem value="all">Alle Automaten</SelectItem>
                 {machineOptions.map((machine) => (
                   <SelectItem key={machine} value={machine}>
                     {machine}
@@ -430,11 +431,11 @@ export function SpinHistory({
               </SelectContent>
             </Select>
             <Button variant="ghost" size="sm" type="button" onClick={resetFilters}>
-              Reset
+              Zurücksetzen
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Showing {recentSpins.length} spins from {TIMEFRAME_COPY[timeframe]}.
+            {recentSpins.length} Spins aus {TIMEFRAME_COPY[timeframe]}.
           </p>
         </div>
         <ScrollArea className="h-[360px]">
@@ -448,7 +449,7 @@ export function SpinHistory({
                   exit={{ opacity: 0 }}
                   className="p-8 text-center text-sm text-muted-foreground"
                 >
-                  No spins recorded yet. Hit the reels to generate telemetry.
+                  Noch keine Spins aufgezeichnet. Dreh die Walzen!
                 </motion.div>
               ) : (
                 recentSpins.map((spin) => {
@@ -470,7 +471,7 @@ export function SpinHistory({
                         />
                         <div>
                           <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                            {spin.machineName || 'Classic Slot'}
+                            {spin.machineName || 'Klassischer Automat'}
                             {tier && (
                               <Badge className={`text-[10px] ${tier.badge}`}>
                                 {tier.label}
@@ -478,7 +479,7 @@ export function SpinHistory({
                             )}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            {formatDistanceToNow(spin.timestamp, { addSuffix: true })}
+                            {formatDistanceToNow(spin.timestamp, { addSuffix: true, locale: de })}
                           </div>
                         </div>
                       </div>
@@ -509,20 +510,20 @@ export function SpinHistory({
         <DrawerContent className="w-full max-w-lg border-l border-white/5 bg-background/95">
           <DrawerHeader>
             <DrawerTitle className="text-white">
-              Spin breakdown
+              Spin im Detail
             </DrawerTitle>
             <DrawerDescription className="text-xs text-muted-foreground">
-              {selectedSpin?.machineName || 'Classic Slot'} ·{' '}
-              {selectedSpin ? format(selectedSpin.timestamp, 'PPpp') : ''}
+              {selectedSpin?.machineName || 'Klassischer Automat'} ·{' '}
+              {selectedSpin ? format(selectedSpin.timestamp, 'PPpp', { locale: de }) : ''}
             </DrawerDescription>
           </DrawerHeader>
           {selectedSpin && (
             <div className="space-y-4 px-4 pb-4">
               <div className="grid grid-cols-2 gap-3 text-sm">
-                <StatPill label="Bet" value={`${formatCurrency(selectedSpin.betAmount)}`} />
-                <StatPill label="Win" value={formatCurrency(selectedSpin.winAmount)} highlight={selectedSpin.isWin} />
+                <StatPill label="Einsatz" value={`${formatCurrency(selectedSpin.betAmount)}`} />
+                <StatPill label="Gewinn" value={formatCurrency(selectedSpin.winAmount)} highlight={selectedSpin.isWin} />
                 <StatPill
-                  label="Multiplier"
+                  label="Multiplikator"
                   value={`x${(
                     selectedSpin.multiplier ||
                     (selectedSpin.betAmount > 0
@@ -531,7 +532,7 @@ export function SpinHistory({
                   ).toFixed(2)}`}
                 />
                 <StatPill
-                  label="Net"
+                  label="Netto"
                   value={formatCurrency(selectedSpin.winAmount - selectedSpin.betAmount, {
                     withSign: true,
                   })}
@@ -541,7 +542,7 @@ export function SpinHistory({
 
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Symbols
+                  Symbole
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   {selectedSpin.symbols?.length ? (
@@ -555,7 +556,7 @@ export function SpinHistory({
                     ))
                   ) : (
                     <p className="col-span-3 text-xs text-muted-foreground">
-                      Symbols unavailable for this spin.
+                      Für diesen Spin sind keine Symbole gespeichert.
                     </p>
                   )}
                 </div>
@@ -563,12 +564,12 @@ export function SpinHistory({
 
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Notes
+                  Hinweise
                 </p>
                 <p className="text-sm text-muted-foreground">
                   {selectedSpin.isWin
-                    ? 'Win recorded in history and eligible for streak bonuses.'
-                    : 'Loss counted toward RTP balancing.'}
+                    ? 'Gewinn im Verlauf erfasst, er zählt für Serienboni.'
+                    : 'Verlust fließt in den RTP-Ausgleich ein.'}
                 </p>
               </div>
             </div>
@@ -576,7 +577,7 @@ export function SpinHistory({
           <DrawerFooter>
             <DrawerClose asChild>
               <Button variant="secondary" type="button" className="w-full">
-                Close
+                Schließen
               </Button>
             </DrawerClose>
           </DrawerFooter>

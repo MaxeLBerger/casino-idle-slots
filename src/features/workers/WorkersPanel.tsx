@@ -19,12 +19,12 @@ function getUnlockReason(workerId: string): string {
   const req = config.unlockRequirement;
   if (req.type === 'worker') {
     const requiredConfig = WORKER_CONFIGS[req.workerId];
-    return `Requires ${requiredConfig?.name || req.workerId} Lv.${req.level}`;
+    return `Benötigt ${requiredConfig?.name || req.workerId} Stufe ${req.level}`;
   }
   if (req.type === 'prestige') {
-    return `Requires ${req.prestigePoints} Prestige Points`;
+    return `Benötigt ${req.prestigePoints} Prestigepunkte`;
   }
-  return 'Locked';
+  return 'Gesperrt';
 }
 
 interface WorkerCardProps {
@@ -58,10 +58,10 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
   let buttonAction: (() => void) | null = null;
 
   if (isLocked) {
-    buttonText = unlockReason || 'Locked';
+    buttonText = unlockReason || 'Gesperrt';
     buttonDisabled = true;
   } else if (!isHired) {
-    buttonText = `Hire: ${formatNumber(upgradeCost)}`;
+    buttonText = `Einstellen: ${formatNumber(upgradeCost)}`;
     buttonDisabled = !canAfford;
     buttonAction = () => onHire(roleId);
   } else if (isMaxLevel) {
@@ -98,7 +98,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
             <span className="text-sm font-semibold text-white truncate">{config.name}</span>
             {isHired && (
               <Badge variant="outline" className="text-[10px] px-1.5 py-0.5 border-[#8b5cf6]/40 text-[#c4b5fd] bg-[#1a0a30]">
-                Lv. {level}
+                Stufe {level}
               </Badge>
             )}
           </div>
@@ -126,7 +126,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
             <span className="text-yellow-200">{currentIncome.toFixed(1)}/s</span>
           </div>
           <Badge className="text-[10px] px-1.5 py-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
-            MAXED
+            MAXIMAL
           </Badge>
         </div>
       )}
@@ -136,7 +136,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
         size="sm" 
         disabled={buttonDisabled} 
         onClick={buttonAction ?? undefined} 
-        className={`w-full h-9 text-xs font-semibold tracking-wide ${btnClasses}`}
+        className={`w-full h-11 min-h-11 text-xs font-semibold tracking-wide ${btnClasses}`}
       >   
         {isLocked && <Lock className="w-3.5 h-3.5 mr-1.5" />}
         {buttonText}
@@ -154,7 +154,7 @@ export interface WorkersPanelProps {
 export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps) {
   return (
     <Card className="p-4 bg-[#02010d]/90 border-[#312556]">
-      <h2 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100 mb-4">Casino Staff</h2>
+      <h2 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100 mb-4">Casino-Personal</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {WORKER_ORDER.map((roleId) => {
           const level = gameState.workers[roleId] || 0;

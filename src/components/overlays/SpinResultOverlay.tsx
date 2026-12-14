@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { AssetImage } from '@/components/ui/asset-image';
 import { Confetti } from '@/components/Confetti';
+import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { formatNumber } from '@/lib/utils';
 import type { WinTier } from '@/types';
 
@@ -13,10 +15,10 @@ interface SpinResultOverlayProps {
 }
 
 const TIER_COPY: Record<Exclude<WinTier, 'small'>, { label: string; color: string; confetti: 'high' | 'mega' | 'jackpot' | 'ultra' }> = {
-  big: { label: 'BIG WIN', color: 'text-amber-300', confetti: 'high' },
-  mega: { label: 'MEGA WIN', color: 'text-cyan-300', confetti: 'jackpot' },
+  big: { label: 'GROSSER GEWINN', color: 'text-amber-300', confetti: 'high' },
+  mega: { label: 'RIESENGEWINN', color: 'text-cyan-300', confetti: 'jackpot' },
   jackpot: { label: 'JACKPOT', color: 'text-emerald-200', confetti: 'mega' },
-  ultra: { label: 'ULTRA WIN', color: 'text-fuchsia-300', confetti: 'ultra' },
+  ultra: { label: 'ULTRA-JACKPOT', color: 'text-fuchsia-300', confetti: 'ultra' },
 };
 
 function CountUp({ value, duration = 2.5 }: { value: number, duration?: number }) {
@@ -87,7 +89,8 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
           initial={{ opacity: 0, scale: 0.75 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.1 }}
-          className="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={() => setShow(false)}
+          className="absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-black/80 backdrop-blur-sm"
         >
           <Confetti active={true} intensity={tierMeta.confetti} />
           
@@ -99,7 +102,7 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className={`text-4xl sm:text-6xl font-black tracking-wider ${tierMeta.color} drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] orbitron`}
+              className={`text-center text-2xl sm:text-4xl font-black tracking-wider ${tierMeta.color} drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] orbitron`}
             >
               {tierMeta.label}
             </motion.h2>
@@ -108,9 +111,9 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
-              className="text-3xl sm:text-5xl font-bold text-white drop-shadow-md"
+              className="text-3xl sm:text-5xl font-bold text-white drop-shadow-md flex items-center"
             >
-              <span className="text-amber-400 mr-2">🪙</span>
+              <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-10 h-10 sm:w-14 sm:h-14 mr-2" />
               <CountUp value={winAmount} />
             </motion.div>
 
@@ -121,7 +124,7 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
                 transition={{ delay: 0.8 }}
                 className="text-xl text-cyan-300 font-mono"
               >
-                {multiplier}x Multiplier!
+                {multiplier}× Einsatz
               </motion.div>
             )}
           </div>

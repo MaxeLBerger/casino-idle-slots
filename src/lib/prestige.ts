@@ -3,7 +3,8 @@
  * Helper functions for prestige calculations and rewards
  */
 
-import { PRESTIGE_CONFIG } from '@/constants/game.constants';
+import { PRESTIGE_CONFIG, GAME_CONFIG, DEFAULT_GAME_STATE } from '@/constants/game.constants';
+import type { GameState } from '@/types/game.types';
 
 /**
  * Calculate how many prestige points to award based on total earnings
@@ -19,6 +20,62 @@ export function calculatePrestigeReward(totalEarnings: number): number {
   }
   
   return 1; // Minimum 1 point
+}
+
+/**
+ * Ob der Spieler die Mindest-Einnahmen dieses Laufs erreicht hat.
+ * Ohne diese Prüfung war Prestige beliebig oft ohne Gegenleistung auslösbar.
+ */
+export function canPrestige(state: GameState): boolean {
+  return (state.totalEarnings ?? 0) >= GAME_CONFIG.PRESTIGE_EARNINGS_REQUIREMENT;
+}
+
+/**
+ * Führt einen Prestige-Reset durch.
+ *
+ * Gibt bei nicht erfüllter Voraussetzung den unveränderten State zurück — der
+ * Aufrufer kann die Referenzgleichheit als Fehlschlag lesen.
+ *
+ * Zurückgesetzt wird nur der aktuelle Lauf. Die `lifetime*`-Zähler bleiben
+ * unangetastet: sie werden bereits bei jedem Spin fortgeschrieben, und sie hier
+ * zusätzlich um die `total*`-Werte zu erhöhen, hätte jeden Lauf doppelt gezählt.
+ */
+export function applyPrestige(state: GameState): GameState {
+  if (!canPrestige(state)) return state;
+
+  const reward = calculatePrestigeReward(state.totalEarnings ?? 0);
+  const newPrestigePoints = (state.prestigePoints ?? 0) + reward;
+
+  return {
+    ...state,
+    // Fortschritt des aktuellen Laufs
+    coins: calculatePrestigeStartingCoins(newPrestigePoints, GAME_CONFIG.STARTING_COINS),
+    totalEarnings: 0,
+    totalSpins: 0,
+    totalWins: 0,
+    biggestWin: 0,
+    winStreak: 0,
+    workers: {},
+    spinHistory: [],
+    currentSlotMachine: 0,
+    unlockedSlotMachines: [0],
+    currentBet: DEFAULT_GAME_STATE.currentBet,
+    // Upgrades
+    spinPowerLevel: 0,
+    spinMultiplier: 1,
+    idleIncomeLevel: 0,
+    idleIncomePerSecond: 0,
+    reelSpeedLevel: 0,
+    jackpotChanceLevel: 0,
+    workerEfficiencyLevel: 0,
+    offlineEarningsLevel: 0,
+    totalUpgrades: 0,
+    // Prestige-Fortschritt
+    prestigePoints: newPrestigePoints,
+    prestigeLevel: (state.prestigeLevel ?? 0) + 1,
+    totalPrestigeEarned: (state.totalPrestigeEarned ?? 0) + reward,
+    lastTimestamp: Date.now(),
+  };
 }
 
 /**
@@ -100,20 +157,22 @@ export function formatPrestigeBonus(prestigePoints: number): string {
 
 export type PrestigeRank = {
   name: string;
+  /** Anzeigetext; `name` dient als Schlüssel für die Rang-Assets. */
+  label: string;
   color: string;
   threshold: number;
 };
 
 export const PRESTIGE_RANKS: PrestigeRank[] = [
-  { name: 'Novice', color: 'text-gray-400', threshold: 0 },
-  { name: 'Bronze', color: 'text-orange-700', threshold: 10 },
-  { name: 'Silver', color: 'text-slate-400', threshold: 25 },
-  { name: 'Gold', color: 'text-yellow-400', threshold: 50 },
-  { name: 'Platinum', color: 'text-cyan-400', threshold: 100 },
-  { name: 'Diamond', color: 'text-blue-500', threshold: 250 },
-  { name: 'Master', color: 'text-purple-500', threshold: 500 },
-  { name: 'Grandmaster', color: 'text-rose-500', threshold: 1000 },
-  { name: 'Legend', color: 'text-amber-500', threshold: 2500 },
+  { name: 'Novice', label: 'Neuling', color: 'text-gray-400', threshold: 0 },
+  { name: 'Bronze', label: 'Bronze', color: 'text-orange-700', threshold: 10 },
+  { name: 'Silver', label: 'Silber', color: 'text-slate-400', threshold: 25 },
+  { name: 'Gold', label: 'Gold', color: 'text-yellow-400', threshold: 50 },
+  { name: 'Platinum', label: 'Platin', color: 'text-cyan-400', threshold: 100 },
+  { name: 'Diamond', label: 'Diamant', color: 'text-blue-500', threshold: 250 },
+  { name: 'Master', label: 'Meister', color: 'text-purple-500', threshold: 500 },
+  { name: 'Grandmaster', label: 'Großmeister', color: 'text-rose-500', threshold: 1000 },
+  { name: 'Legend', label: 'Legende', color: 'text-amber-500', threshold: 2500 },
 ];
 
 export function getPrestigeRank(points: number): PrestigeRank {

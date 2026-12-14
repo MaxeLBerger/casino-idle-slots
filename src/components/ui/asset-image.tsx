@@ -13,7 +13,7 @@ interface AssetImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  * the correct asset path for both development and production.
  * 
  * Usage:
- * <AssetImage src="/assets/ui_items/ui_coin.png" alt="Coin" />
+ * <AssetImage src="/assets/ui_items/ui_coin.webp" alt="Coin" />
  * 
  * This component will automatically prepend the correct base path
  * in production (/casino-idle-slots/) while working normally in development.
