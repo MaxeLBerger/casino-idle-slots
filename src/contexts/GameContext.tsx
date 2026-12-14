@@ -61,6 +61,8 @@ const PERSISTENCE_LOAD_TOAST_ID = 'persistence-load-error';
 const PERSISTENCE_SAVE_TOAST_ID = 'persistence-save-error';
 /** Kürzere Abwesenheiten werden ohne "Willkommen zurück" gutgeschrieben. */
 const OFFLINE_DIALOG_MIN_AWAY_MS = 5 * 60_000;
+/** So oft prüft ein offener Tab, ob ein neuer Tag begonnen hat. */
+const DAY_CHECK_INTERVAL_MS = 1000;
 
 /**
  * Die Aktionen als reine Funktionen: unveränderte Referenz heißt "nicht möglich".
@@ -69,6 +71,11 @@ function prestige(state: GameState): GameState {
   // Reset-Semantik liegt in lib/prestige und ist dort testbar.
   const reset = applyPrestige(state);
   return reset === state ? state : grantXp(reset, XP_REWARDS.PRESTIGE, false).state;
+}
+
+/** Tagesbezogene Werte zu Beginn einer Sitzung oder eines neuen Spiels. */
+function startDay(state: GameState): GameState {
+  return rolloverDailyChallenge(updateLoginStreak(state));
 }
 
 function hire(state: GameState, workerId: string): GameState {
@@ -241,12 +248,24 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
         : prev;
 
-      next = updateLoginStreak(next);
-      next = rolloverDailyChallenge(next);
+      next = startDay(next);
       next = { ...next, lastTimestamp: Date.now() };
       return next;
     });
   }, [isLoading, lastSeenAt, setGameState]);
+
+  // -------------------------------------------------------------------------
+  // Tageswechsel im laufenden Tab
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    if (isLoading) return;
+    const timer = setInterval(() => {
+      // Nur bei einem neuen Tag schreiben, sonst rendert alles jede Sekunde.
+      if (rolloverDailyChallenge(stateRef.current) === stateRef.current) return;
+      setGameState(prev => rolloverDailyChallenge(prev ?? DEFAULT_GAME_STATE));
+    }, DAY_CHECK_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [isLoading, setGameState]);
 
   // -------------------------------------------------------------------------
   // Achievements zentral auswerten, sobald sich der State ändert
@@ -287,7 +306,8 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [safeGameState.level, isLoading]);
 
   const resetGame = useCallback(() => {
-    const fresh = { ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() };
+    // Der Sitzungsstart läuft nicht erneut, also beginnt der Tag hier.
+    const fresh = startDay({ ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() });
     stateRef.current = fresh;
     setOfflineEarnings(null);
     setGameState(fresh);

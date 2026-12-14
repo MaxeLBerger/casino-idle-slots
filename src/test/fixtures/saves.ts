@@ -50,6 +50,7 @@ export const FULL_STATE: Required<GameState> = {
   unlockedAchievements: ['first-spin', 'first-win'],
   achievementProgress: { jackpotsHit: 2 },
   dailyChallengeDate: '2026-12-13',
+  dailyChallengeRule: 2,
   dailyChallengeProgress: 9,
   dailyChallengeCompleted: true,
   dailyChallengeClaimed: true,
@@ -66,6 +67,7 @@ export const FULL_STATE: Required<GameState> = {
   prestigeLevel: 4,
   lastTimestamp: 1_000,
   lastLoginDate: '2026-12-13',
+  loginDateIsLocal: true,
   spinHistory: [
     {
       id: 'spin-1',

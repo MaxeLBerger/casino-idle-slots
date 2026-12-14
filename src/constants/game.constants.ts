@@ -99,6 +99,7 @@ export const DEFAULT_GAME_STATE: GameState = {
   unlockedAchievements: [],
   achievementProgress: {},
   dailyChallengeDate: '',
+  dailyChallengeRule: 1,
   dailyChallengeProgress: 0,
   dailyChallengeCompleted: false,
   dailyChallengeClaimed: false,
@@ -116,6 +117,7 @@ export const DEFAULT_GAME_STATE: GameState = {
   // Timestamps
   lastTimestamp: Date.now(),
   lastLoginDate: '',
+  loginDateIsLocal: false,
   spinHistory: [],
 };
 
