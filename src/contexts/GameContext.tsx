@@ -9,13 +9,19 @@ import { getWorkerUpgradeCost } from '../constants/workers.constants';
 import { purchaseUpgrade } from '../lib/upgrades';
 import {
   evaluateAchievements,
+  getLevelUpDiamonds,
   grantXp,
   rolloverDailyChallenge,
   updateLoginStreak,
   claimDailyChallenge,
 } from '../lib/progression';
-import { playAchievementSound } from '../lib/achievements';
-import { playPrestigeSound, playUpgradeSound, setSoundEnabled, setHapticsEnabled } from '../lib/sounds';
+import {
+  playAchievementSound,
+  playPrestigeSound,
+  playUpgradeSound,
+  setSoundEnabled,
+  setHapticsEnabled,
+} from '../lib/sounds';
 import {
   useGameLoop,
   canUnlockWorker,
@@ -261,6 +267,24 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       });
     }
   }, [safeGameState, isLoading, setGameState]);
+
+  // -------------------------------------------------------------------------
+  // Level-Ups melden, egal woher die XP kommen (Spin, Kauf, Erfolg, Prestige)
+  // -------------------------------------------------------------------------
+  /** null, solange der Spielstand lädt: das geladene Level ist kein Aufstieg. */
+  const seenLevelRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (isLoading) return;
+    const level = safeGameState.level ?? 1;
+    const seen = seenLevelRef.current;
+    seenLevelRef.current = level;
+    if (seen === null || level <= seen) return;
+
+    let diamonds = 0;
+    for (let reached = seen + 1; reached <= level; reached++) diamonds += getLevelUpDiamonds(reached);
+    toast.success(`Level ${level} erreicht!`, { description: `+${diamonds} Diamanten` });
+    playUpgradeSound();
+  }, [safeGameState.level, isLoading]);
 
   const resetGame = useCallback(() => {
     const fresh = { ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() };

@@ -371,3 +371,33 @@ describe('Hinweise zum Spielstand', () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 });
+
+describe('Level-Up', () => {
+  const levelToasts = () => vi.mocked(toast.success).mock.calls.filter(([title]) => String(title).startsWith('Level '));
+
+  it('meldet beim Laden eines hohen Levels nichts', async () => {
+    await start({ level: 12, experience: 5000 });
+    expect(levelToasts()).toEqual([]);
+  });
+
+  it('meldet jeden Level-Up mit den Diamanten, egal woher die XP kommen', async () => {
+    // 99 von 100 XP: der Upgrade-Kauf hebt auf Level 2.
+    const { game } = await start({ coins: 1_000_000, experience: 99 });
+    run(() => game().buyUpgrade('spinPower'));
+    expect(levelToasts()).toEqual([['Level 2 erreicht!', { description: '+2 Diamanten' }]]);
+  });
+
+  it('fasst mehrere Level in einem Schritt zusammen', async () => {
+    const { game } = await start();
+    act(() => game().setGameState(prev => ({ ...prev, level: 5 })));
+    expect(levelToasts()).toEqual([['Level 5 erreicht!', { description: '+16 Diamanten' }]]);
+  });
+
+  it('meldet nach "Neues Spiel" nichts und zählt danach wieder ab Level 1', async () => {
+    const { game } = await start({ level: 12 });
+    act(() => game().resetGame());
+    expect(levelToasts()).toEqual([]);
+    act(() => game().setGameState(prev => ({ ...prev, level: 2 })));
+    expect(levelToasts()).toEqual([['Level 2 erreicht!', { description: '+2 Diamanten' }]]);
+  });
+});

@@ -14,8 +14,6 @@ export const setHapticsEnabled = (enabled: boolean) => {
   hapticsEnabled = enabled
 }
 
-export const isSoundEnabled = () => soundEnabled
-
 /** Kurzes haptisches Feedback, sofern vom Gerät und den Einstellungen erlaubt. */
 export const vibrate = (pattern: number | number[] = 15) => {
   if (!hapticsEnabled) return
@@ -42,8 +40,19 @@ const getAudioContext = () => {
       return null
     }
   }
-  
+
+  resumeAudioContext()
   return audioContext
+}
+
+/** Browser halten Audio ohne Nutzeraktion an (Autoplay-Sperre, Unterbrechung am Handy). */
+const resumeAudioContext = () => {
+  if (audioContext?.state === 'suspended') void audioContext.resume().catch(() => {})
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerup', resumeAudioContext, true)
+  window.addEventListener('keydown', resumeAudioContext, true)
 }
 
 const createReverb = (ctx: AudioContext, duration: number = 1.5, decay: number = 2) => {
@@ -494,4 +503,28 @@ export const playJackpotSound = () => {
     sweep.start(now + i * 0.5)
     sweep.stop(now + i * 0.5 + 1.5)
   }
+}
+
+export const playAchievementSound = () => {
+  const ctx = getAudioContext()
+  if (!ctx) return
+  
+  const notes = [659.25, 783.99, 1046.50, 1318.51]
+  
+  notes.forEach((freq, index) => {
+    const oscillator = ctx.createOscillator()
+    const gainNode = ctx.createGain()
+    
+    oscillator.connect(gainNode)
+    gainNode.connect(ctx.destination)
+    
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.1)
+    
+    gainNode.gain.setValueAtTime(0.15, ctx.currentTime + index * 0.1)
+    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + index * 0.1 + 0.3)
+    
+    oscillator.start(ctx.currentTime + index * 0.1)
+    oscillator.stop(ctx.currentTime + index * 0.1 + 0.3)
+  })
 }

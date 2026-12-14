@@ -59,7 +59,6 @@ export const FULL_STATE: Required<GameState> = {
     soundEnabled: false,
     musicEnabled: false,
     hapticsEnabled: false,
-    autoSpinEnabled: true,
     autoSpinBatchSize: 25,
   },
   hasCompletedOnboarding: true,
