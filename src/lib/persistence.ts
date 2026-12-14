@@ -279,6 +279,7 @@ function toGameStateRow<T extends Record<string, any>>(data: T, uid: string) {
       lifetimeSpins: data.lifetimeSpins || 0,
       lifetimeWins: data.lifetimeWins || 0,
       lifetimeBiggestWin: data.lifetimeBiggestWin || 0,
+      loginDateIsLocal: data.loginDateIsLocal || false,
       totalWins: data.totalWins || 0,
       winStreak: data.winStreak || 0,
       maxWinStreak: data.maxWinStreak || 0,
@@ -294,7 +295,8 @@ function toGameStateRow<T extends Record<string, any>>(data: T, uid: string) {
       progress: data.dailyChallengeProgress || 0,
       completed: data.dailyChallengeCompleted || false,
       claimed: data.dailyChallengeClaimed || false,
-      baseline: data.dailyChallengeBaseline || { spins: 0, wins: 0, earnings: 0 }
+      baseline: data.dailyChallengeBaseline || { spins: 0, wins: 0, earnings: 0 },
+      rule: data.dailyChallengeRule || 1
     }],
     event_token_balances: data.eventTokenBalances || {},
     preferences: {
@@ -495,6 +497,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         currentSlotMachine: data.statistics?.currentSlotMachine || 0,
         currentBet: data.statistics?.currentBet || defaultValue.currentBet,
         dailyChallengeDate: daily?.date || '',
+        dailyChallengeRule: daily?.rule || 1,
         dailyChallengeProgress: daily?.progress || 0,
         dailyChallengeCompleted: daily?.completed || false,
         dailyChallengeClaimed: daily?.claimed || false,
@@ -506,6 +509,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         spinHistory: data.spin_history || [],
         avatarId: data.avatar?.id || defaultValue.avatarId,
         lastLoginDate: data.last_login_date || '',
+        loginDateIsLocal: data.statistics?.loginDateIsLocal || false,
         loginStreak: data.login_streak || 0,
         lastTimestamp: savedAt
       } as unknown as Partial<T>)

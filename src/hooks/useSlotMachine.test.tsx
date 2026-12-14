@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constants';
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
+import { getDailyChallenge } from '@/lib/progression';
 import * as sounds from '@/lib/sounds';
 import { advance, makeState, TODAY, useFixedClock } from '@/test/helpers';
 import type { GameState } from '@/types/game.types';
@@ -239,13 +240,15 @@ describe('einzelner Spin', () => {
     for (const name of wins) expect(sounds[name]).toHaveBeenCalledTimes(name === sound ? 1 : 0);
   });
 
-  // IST: wird in Schritt 10 geändert
-  it('zählt den ersten Spin eines neuen Tages nicht für die Tagesaufgabe', async () => {
-    const view = setup({ dailyChallengeDate: '' });
-    await spinToEnd(view, PAIR); // 14.12.2026: "10 Gewinne"
-    expect(state()).toMatchObject({ dailyChallengeDate: TODAY, dailyChallengeProgress: 0 });
-    await spinToEnd(view, PAIR);
-    expect(state().dailyChallengeProgress).toBe(1);
+  it('zählt schon den ersten Spin eines neuen Tages für die Tagesaufgabe', async () => {
+    const view = setup({ dailyChallengeDate: '', lifetimeSpins: 100, lifetimeWins: 40, lifetimeEarnings: 900 });
+    await spinToEnd(view, PAIR); // Einsatz 10, Gewinn 2
+    expect(state()).toMatchObject({
+      dailyChallengeDate: TODAY,
+      dailyChallengeBaseline: { spins: 100, wins: 40, earnings: 900 },
+    });
+    const counted = { spins: 1, wins: 1, earnings: 2, bigWin: 2 };
+    expect(state().dailyChallengeProgress).toBe(counted[getDailyChallenge(state()).type]);
   });
 
   it('ignoriert einen zweiten Aufruf während eines Spins', async () => {

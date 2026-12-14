@@ -12,7 +12,13 @@
  *                (die Spin-Logik schreibt beide Zähler direkt fort)
  */
 
-import { ACHIEVEMENTS, generateDailyChallenge, type Achievement, type DailyChallenge } from '@/lib/achievements';
+import {
+  ACHIEVEMENTS,
+  DAILY_CHALLENGE_RULE,
+  generateDailyChallenge,
+  type Achievement,
+  type DailyChallenge,
+} from '@/lib/achievements';
 import { UPGRADE_CONFIGS } from '@/constants/upgrades.constants';
 import { getXpMultiplier } from '@/lib/upgrades';
 import { XP_REWARDS } from '@/constants/game.constants';
@@ -177,21 +183,37 @@ export function evaluateAchievements(state: GameState): AchievementResult {
 // Tagesaufgaben
 // ---------------------------------------------------------------------------
 
+/** Kalendertag des Spielers (Ortszeit) als `JJJJ-MM-TT`. */
 export function getTodayKey(now: Date = new Date()): string {
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+/** Tagesschlüssel in UTC, wie ihn ältere Stände gespeichert haben. */
+function getUtcDayKey(now: Date): string {
   return now.toISOString().split('T')[0];
 }
 
 export function getDailyChallenge(state: GameState): DailyChallenge {
-  return generateDailyChallenge(state.dailyChallengeDate || getTodayKey());
+  return state.dailyChallengeDate
+    ? generateDailyChallenge(state.dailyChallengeDate, state.dailyChallengeRule)
+    : generateDailyChallenge(getTodayKey());
 }
 
 /** Setzt die Tagesaufgabe zurück, wenn ein neuer Tag begonnen hat. */
-export function rolloverDailyChallenge(state: GameState, today = getTodayKey()): GameState {
+export function rolloverDailyChallenge(state: GameState, now = new Date()): GameState {
+  const today = getTodayKey(now);
   if (state.dailyChallengeDate === today) return state;
+  // Umstieg: eine nach UTC begonnene Aufgabe läuft zu Ende, solange ihr UTC-Tag dauert.
+  if (state.dailyChallengeRule < DAILY_CHALLENGE_RULE && state.dailyChallengeDate === getUtcDayKey(now)) {
+    return state;
+  }
 
   return {
     ...state,
     dailyChallengeDate: today,
+    dailyChallengeRule: DAILY_CHALLENGE_RULE,
     dailyChallengeProgress: 0,
     dailyChallengeCompleted: false,
     dailyChallengeClaimed: false,
@@ -206,9 +228,12 @@ export function rolloverDailyChallenge(state: GameState, today = getTodayKey()):
 /**
  * Schreibt den Fortschritt der Tagesaufgabe fort.
  * `lastWinAmount` wird nur für den "bigWin"-Typ gebraucht.
+ *
+ * Vor dem Hochzählen der Zähler muss `rolloverDailyChallenge` gelaufen sein,
+ * sonst landet die Aktion in der Baseline des neuen Tages und zählt nicht.
  */
-export function updateDailyChallengeProgress(state: GameState, lastWinAmount = 0): GameState {
-  const rolled = rolloverDailyChallenge(state);
+export function updateDailyChallengeProgress(state: GameState, lastWinAmount = 0, now = new Date()): GameState {
+  const rolled = rolloverDailyChallenge(state, now);
   if (rolled.dailyChallengeCompleted) return rolled;
 
   const challenge = getDailyChallenge(rolled);
@@ -269,18 +294,27 @@ export function claimDailyChallenge(state: GameState): DailyClaimResult {
 // ---------------------------------------------------------------------------
 
 /** Aktualisiert die Login-Serie beim Start einer Sitzung. */
-export function updateLoginStreak(state: GameState, today = getTodayKey()): GameState {
-  if (state.lastLoginDate === today) {
-    return state.loginStreak > 0 ? state : { ...state, loginStreak: 1 };
+export function updateLoginStreak(state: GameState, now = new Date()): GameState {
+  const today = getTodayKey(now);
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  const last = state.lastLoginDate;
+  let sameDay = last === today;
+  let wasYesterday = last === getTodayKey(yesterday);
+
+  // Umstieg: ein alter Stand trägt ein UTC-Datum. Einmalig gilt die Serie auch
+  // dann als ununterbrochen, wenn sie nur in UTC passt.
+  if (!state.loginDateIsLocal && !sameDay && !wasYesterday) {
+    sameDay = last === getUtcDayKey(now);
+    wasYesterday = last === getUtcDayKey(yesterday);
   }
 
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const wasYesterday = state.lastLoginDate === getTodayKey(yesterday);
+  let loginStreak = 1;
+  if (sameDay) loginStreak = state.loginStreak || 1;
+  else if (wasYesterday) loginStreak = (state.loginStreak ?? 0) + 1;
 
-  return {
-    ...state,
-    lastLoginDate: today,
-    loginStreak: wasYesterday ? (state.loginStreak ?? 0) + 1 : 1,
-  };
+  if (state.loginDateIsLocal && last === today && state.loginStreak === loginStreak) return state;
+
+  return { ...state, lastLoginDate: today, loginDateIsLocal: true, loginStreak };
 }

@@ -15,7 +15,7 @@ import {
   vibrate,
 } from '@/lib/sounds';
 import { getDiamondChance, getReelSpeedFactor } from '@/lib/upgrades';
-import { grantXp, updateDailyChallengeProgress } from '@/lib/progression';
+import { grantXp, rolloverDailyChallenge, updateDailyChallengeProgress } from '@/lib/progression';
 import { evaluateSpin } from '@/lib/slot-engine';
 import type { GameState, SpinResult } from '@/types/game.types';
 import type { SlotMachineConfig, SlotReelView, WinTier } from '@/types';
@@ -175,6 +175,7 @@ export const useSlotMachine = () => {
     // Lucky Charm: Chance auf einen Diamanten pro Spin, die einzige
     // Diamantenquelle neben Level-Ups und Achievements.
     const foundDiamond = Math.random() < getDiamondChance(stateRef.current ?? state);
+    const landedAt = new Date();
 
     setGameState(prev => {
       if (!prev) return prev;
@@ -182,8 +183,9 @@ export const useSlotMachine = () => {
       const isWin = outcome.winAmount > 0;
       const winStreak = isWin ? prev.winStreak + 1 : 0;
 
+      // Tageswechsel vor dem Zählen, damit der erste Spin des Tages mitzählt.
       let next: GameState = {
-        ...prev,
+        ...rolloverDailyChallenge(prev, landedAt),
         coins: prev.coins + outcome.winAmount,
         diamonds: (prev.diamonds ?? 0) + (foundDiamond ? 1 : 0),
         totalWins: isWin ? (prev.totalWins ?? 0) + 1 : prev.totalWins ?? 0,
@@ -207,7 +209,7 @@ export const useSlotMachine = () => {
       }
 
       next = grantXp(next, XP_REWARDS.SPIN + (isWin ? XP_REWARDS.WIN : 0)).state;
-      next = updateDailyChallengeProgress(next, outcome.winAmount);
+      next = updateDailyChallengeProgress(next, outcome.winAmount, landedAt);
 
       return next;
     });

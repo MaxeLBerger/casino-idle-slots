@@ -27,5 +27,5 @@ bet 10 pleite (<10 Coins) 68.3% innerhalb 3000 Spins, median Spin 288
 bet 25 pleite (<10 Coins) 93.7% innerhalb 3000 Spins, median Spin 36
 bet 50 pleite (<10 Coins) 98.3% innerhalb 3000 Spins, median Spin 17
 bet 100 pleite (<10 Coins) 98.9% innerhalb 3000 Spins, median Spin 9
-daily 2027 wie Vortag 229 laengste Serie 5 {"Spin-Meister":32,"Glückstag":77,"Glücksritter":136,"Dreh-Rausch":74,"Gewinnserie":42,"Coin-Sammler":4}
-daily 2028 wie Vortag 228 laengste Serie 6 {"Spin-Meister":14,"Glückstag":66,"Glücksritter":128,"Dreh-Rausch":92,"Gewinnserie":55,"Coin-Sammler":10}
+daily 2027 wie Vortag 0 laengste Serie 1 {"Dreh-Rausch":52,"Großgewinn-Jagd":52,"Gewinnserie":53,"Glückstag":52,"Coin-Sammler":52,"Glücksritter":53,"Spin-Meister":51}
+daily 2028 wie Vortag 0 laengste Serie 1 {"Großgewinn-Jagd":53,"Glückstag":53,"Dreh-Rausch":52,"Coin-Sammler":52,"Spin-Meister":52,"Glücksritter":52,"Gewinnserie":51}
