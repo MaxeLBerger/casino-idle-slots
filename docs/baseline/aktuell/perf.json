@@ -1,0 +1,336 @@
+{
+ "ungedrosselt": {
+  "startbuttonNachMs": 490,
+  "erstlade": {
+   "requests": 11,
+   "kB": 1148,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Other": {
+     "n": 1,
+     "kB": 624
+    },
+    "Image": {
+     "n": 1,
+     "kB": 148
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "624 kB favicon.png",
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "88 kB index-A5zgC0J4.css",
+    "52 kB ui-vendor-zIz1T0ND.js",
+    "47 kB UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ],
+   "fcp": 500,
+   "lcp": 612,
+   "cls": 0.001,
+   "longTasks": 0,
+   "longSumme": 0,
+   "longMax": 0,
+   "dom": 27,
+   "heapMB": 5
+  },
+  "nachKarte": {
+   "requests": 27,
+   "kB": 1964,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Other": {
+     "n": 1,
+     "kB": 624
+    },
+    "Image": {
+     "n": 17,
+     "kB": 964
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "624 kB favicon.png",
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "110 kB building_emerald.webp",
+    "88 kB index-A5zgC0J4.css",
+    "81 kB building_dragon.webp"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ],
+   "fcp": 500,
+   "lcp": 612,
+   "cls": 0.001,
+   "longTasks": 0,
+   "longSumme": 0,
+   "longMax": 0,
+   "dom": 200,
+   "heapMB": 7
+  },
+  "leerlaufKarte10s": {
+   "fcp": 500,
+   "lcp": 612,
+   "cls": 0.001,
+   "longTasks": 0,
+   "longSumme": 0,
+   "longMax": 0,
+   "dom": 200,
+   "heapMB": 7
+  },
+  "einSpin": {
+   "frames": 179,
+   "p95FrameMs": 3,
+   "maxFrameMs": 44,
+   "longTasks": 0
+  },
+  "gesamt": {
+   "requests": 35,
+   "kB": 2072,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Other": {
+     "n": 2,
+     "kB": 624
+    },
+    "Image": {
+     "n": 24,
+     "kB": 1072
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "624 kB favicon.png",
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "110 kB building_emerald.webp",
+    "88 kB index-A5zgC0J4.css",
+    "81 kB building_dragon.webp"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ]
+  },
+  "konsole": [
+   "warning: ⚠️ Casino Idle Slots running in DEMO MODE (localStorage only)"
+  ]
+ },
+ "mobil": {
+  "startbuttonNachMs": 2361,
+  "erstlade": {
+   "requests": 11,
+   "kB": 524,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Other": {
+     "n": 1,
+     "kB": 0
+    },
+    "Image": {
+     "n": 1,
+     "kB": 148
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "88 kB index-A5zgC0J4.css",
+    "52 kB ui-vendor-zIz1T0ND.js",
+    "47 kB UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "20 kB phosphor-icons-CVeEC7V6.js"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ],
+   "fcp": 2264,
+   "lcp": 2464,
+   "cls": 0.001,
+   "longTasks": 2,
+   "longSumme": 181,
+   "longMax": 106,
+   "dom": 27,
+   "heapMB": 5
+  },
+  "nachKarte": {
+   "requests": 27,
+   "kB": 1964,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Other": {
+     "n": 1,
+     "kB": 624
+    },
+    "Image": {
+     "n": 17,
+     "kB": 964
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "624 kB favicon.png",
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "110 kB building_emerald.webp",
+    "88 kB index-A5zgC0J4.css",
+    "81 kB building_dragon.webp"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ],
+   "fcp": 2264,
+   "lcp": 2464,
+   "cls": 0.001,
+   "longTasks": 3,
+   "longSumme": 335,
+   "longMax": 154,
+   "dom": 200,
+   "heapMB": 7
+  },
+  "leerlaufKarte10s": {
+   "fcp": 2264,
+   "lcp": 2464,
+   "cls": 0.001,
+   "longTasks": 0,
+   "longSumme": 0,
+   "longMax": 0,
+   "dom": 200,
+   "heapMB": 7
+  },
+  "einSpin": {
+   "frames": 179,
+   "p95FrameMs": 3,
+   "maxFrameMs": 86,
+   "longTasks": 1
+  },
+  "gesamt": {
+   "requests": 35,
+   "kB": 2072,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "kB": 1
+    },
+    "Stylesheet": {
+     "n": 2,
+     "kB": 89
+    },
+    "Script": {
+     "n": 4,
+     "kB": 228
+    },
+    "Other": {
+     "n": 2,
+     "kB": 624
+    },
+    "Image": {
+     "n": 24,
+     "kB": 1072
+    },
+    "Font": {
+     "n": 2,
+     "kB": 59
+    }
+   },
+   "groesste": [
+    "624 kB favicon.png",
+    "152 kB index-B11UwvAH.js",
+    "148 kB map_background.webp",
+    "110 kB building_emerald.webp",
+    "88 kB index-A5zgC0J4.css",
+    "81 kB building_dragon.webp"
+   ],
+   "fremdHosts": [
+    "127.0.0.1:5312",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com"
+   ]
+  },
+  "konsole": [
+   "warning: ⚠️ Casino Idle Slots running in DEMO MODE (localStorage only)"
+  ]
+ }
+}

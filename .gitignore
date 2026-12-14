@@ -76,3 +76,6 @@ packages/casino-mcp-server/node_modules/
 # Temporary notes/planning files (root level only)
 /Map
 /Ziel
+
+# Messergebnisse (tools/audit)
+.audit-out/

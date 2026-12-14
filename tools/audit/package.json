@@ -1,0 +1,20 @@
+{
+  "name": "cis-audit-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Messwerkzeuge für die Baseline (getrennt von den Root-Abhängigkeiten)",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "sim": "tsx --tsconfig ../../tsconfig.json sim-economy.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.16"
+  }
+}
