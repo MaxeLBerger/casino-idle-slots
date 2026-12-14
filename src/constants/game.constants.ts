@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Game Constants
  * Zentrale Spielkonstanten und Konfiguration
  */
@@ -171,10 +171,10 @@ export const PRESTIGE_CONFIG = {
   ],
   // Milestone bonuses
   MILESTONES: [
-    { points: 5, bonus: 'Zusätzlicher Automat freigeschaltet', multiplier: 0.50 },
-    { points: 10, bonus: 'Höhere Jackpot-Chance', multiplier: 1.00 },
-    { points: 25, bonus: 'Ultraseltene Symbole freigeschaltet', multiplier: 2.50 },
-    { points: 50, bonus: 'Meister-Vorteile beim Prestige', multiplier: 5.00 },
+    { points: 5, bonus: 'Sapphire Room öffnet, +50 % Personal-Einkommen', multiplier: 0.50 },
+    { points: 10, bonus: 'Emerald Suite öffnet, +100 % Personal-Einkommen', multiplier: 1.00 },
+    { points: 25, bonus: '+250 % Personal-Einkommen', multiplier: 2.50 },
+    { points: 50, bonus: 'Golden Dragon öffnet, +500 % Personal-Einkommen', multiplier: 5.00 },
   ],
 } as const;
 

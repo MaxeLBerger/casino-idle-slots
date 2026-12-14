@@ -50,7 +50,7 @@ export function PrestigeDialog({
   const newPrestigeTotal = currentPrestigePoints + prestigeReward
   const currentMultiplier = calculatePrestigeMultiplier(currentPrestigePoints)
   const newMultiplier = calculatePrestigeMultiplier(newPrestigeTotal)
-  const newStartingCoins = calculatePrestigeStartingCoins(newPrestigeTotal, 200)
+  const newStartingCoins = calculatePrestigeStartingCoins(newPrestigeTotal, GAME_CONFIG.STARTING_COINS)
   
   const nextMilestone = getNextMilestone(newPrestigeTotal)
   const unlockedMilestones = getUnlockedMilestones(newPrestigeTotal)

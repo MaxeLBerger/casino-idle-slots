@@ -18,12 +18,13 @@ There is no test framework in this repo (no Vitest/Playwright/Jest). Verificatio
 
 ```bash
 npm run verify:logic   # 109 assertions over the real game logic (idle loop, upgrades, prestige, XP, achievements, challenges, slot config)
-npm run verify:rtp     # exact RTP per machine by full enumeration — run after ANY paytable/weight/jackpot change
+npm run verify:assets  # every referenced asset path exists, no image above 400 KB
+npm run verify:rtp     # solver that prints paste-ready paytables; the RTP assertions live in verify:logic
 ```
 
 `verify:logic` pulls `tsx` via npx (not a dependency) and exits non-zero on failure. Both are the closest thing to a test suite here — extend `scripts/verify-logic.ts` when you add game logic.
 
-`npm run check` currently passes with ~5 ESLint **warnings** (unused vars / react-refresh in `src/components/Map/` and `*.new.tsx`). Errors are a regression; warnings at that count are the baseline.
+`npm run check` passes without errors or warnings. `.github/workflows/ci.yml` runs check, build, verify:logic and verify:assets on every pull request.
 
 ### MCP dev server
 
@@ -145,3 +146,13 @@ Pushing to `main` does **not** deploy directly. `.github/workflows/update-portfo
 ## Reference docs in-repo
 
 [ARCHITECTURE.md](ARCHITECTURE.md) (structure overview), [PRD.md](PRD.md) and [PRESTIGE_SYSTEM.md](PRESTIGE_SYSTEM.md) (game mechanics — consult before changing balance), [.github/copilot-instructions.md](.github/copilot-instructions.md) (design/behavior rules mirrored above), and [.github/instructions/memory.instructions.md](.github/instructions/memory.instructions.md) — a running session log including a **"User Reverts (DO NOT re-apply)"** section listing changes the user deliberately rolled back (AnimatedCounter/motion buttons in `TopBar.tsx`, AnimatePresence/PageTransition in `ScreenRouter.tsx`). Check it before re-proposing UI polish.
+
+### Slot machine, map chronicle, start screen
+
+- [lib/slot-engine.ts](src/lib/slot-engine.ts) is the only payout evaluation (pure, injectable random). Jackpots are rolled independently of the reels and then show `wild`/`ultra` symbols.
+- The hook credits a win only after the last reel has landed (`REEL_LAND_MS` matches `.reel-land` in `index.css`).
+- [lib/goals.ts](src/lib/goals.ts) is the ordered list of goals shown on the city map; new buildings with `requiredPrestige` join it automatically.
+- `features/start/StartScreen.tsx` is shown on every load, before the intro or the map.
+- Images are WebP (icons 256 px, buildings 512 px, backgrounds 1280 px). Full-size building sources live in `assets-source/`.
+- UI text is German.
+

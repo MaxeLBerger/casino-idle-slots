@@ -49,7 +49,6 @@ const DIAMOND_PACKS: ShopItem[] = [
 
 const SPECIAL_OFFERS: ShopItem[] = [
   { id: 'special_1', name: 'Starterpaket', description: '5.000 Coins + 20 Diamanten', amount: 5000, price: 0.99, currency: 'real', popular: true },
-  { id: 'special_2', name: 'Wochen-Boost', description: '24 h doppelte Einnahmen', amount: 1, price: 50, currency: 'diamonds' },
 ];
 
 interface ShopItemCardProps {

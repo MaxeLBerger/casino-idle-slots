@@ -9,15 +9,17 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 // Format large numbers with suffixes (K, M, B, T) for HUD display
+const decimal = (value: number, digits: number) => value.toFixed(digits).replace(".", ",")
+
 export function formatNumber(value: number): string {
   if (!Number.isFinite(value)) return "0"
 
   const abs = Math.abs(value)
-  if (abs >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(2)}T`
-  if (abs >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)}B`
-  if (abs >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`
-  if (abs >= 1_000) return `${(value / 1_000).toFixed(1)}K`
-  return value.toLocaleString("en-US")
+  if (abs >= 1_000_000_000_000) return `${decimal(value / 1_000_000_000_000, 2)} Bio.`
+  if (abs >= 1_000_000_000) return `${decimal(value / 1_000_000_000, 2)} Mrd.`
+  if (abs >= 1_000_000) return `${decimal(value / 1_000_000, 2)} Mio.`
+  if (abs >= 1_000) return `${decimal(value / 1_000, 1)}K`
+  return value.toLocaleString("de-DE", { maximumFractionDigits: 1 })
 }
 
 export function pickWeightedValue(
