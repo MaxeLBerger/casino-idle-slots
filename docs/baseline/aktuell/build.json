@@ -1,10 +1,10 @@
 {
  "files": 126,
- "totalBytes": 4132871,
+ "totalBytes": 4133084,
  "js": {
   "n": 4,
-  "raw": 762774,
-  "gzip": 232604
+  "raw": 762987,
+  "gzip": 232686
  },
  "css": {
   "n": 1,
@@ -23,8 +23,8 @@
    "gzip": 88303
   },
   "assets/index.js": {
-   "raw": 511985,
-   "gzip": 155973
+   "raw": 512198,
+   "gzip": 156055
   },
   "assets/phosphor-icons.js": {
    "raw": 78327,
@@ -40,7 +40,7 @@
   },
   "index.html": {
    "raw": 1209,
-   "gzip": 533
+   "gzip": 532
   }
  },
  "largest": [
@@ -54,7 +54,7 @@
   },
   {
    "file": "assets/index.js",
-   "raw": 511985
+   "raw": 512198
   },
   {
    "file": "assets/ui-vendor.js",
