@@ -1,7 +1,7 @@
 /** Ist-Verhalten der Persistenz im Demo-Modus (localStorage). */
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useSupabaseGameState } from '@/lib/persistence';
+import { BACKUP_STORAGE_KEY, CORRUPT_STORAGE_KEY, CORRUPT_STORAGE_KEYS, useSupabaseGameState } from '@/lib/persistence';
 import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
 import { BROKEN_JSON, FULL_STATE, LEGACY_WORKER_ARRAY_STATE } from '@/test/fixtures/saves';
 import { advance, flush, readSave, STORAGE_KEY, useFixedClock, writeSave } from '@/test/helpers';
@@ -13,9 +13,9 @@ async function mount() {
   const view = renderHook(() => useSupabaseGameState<GameState>(DEFAULT_GAME_STATE));
   await flush();
   const hook = () => {
-    const [value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt] =
+    const [value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt, status] =
       view.result.current;
-    return { value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt };
+    return { value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt, status };
   };
   return { hook, unmount: view.unmount };
 }
@@ -79,21 +79,159 @@ describe('Laden', () => {
     expect(hook().lastSeenAt).toBe(Date.now());
   });
 
-  it('fällt bei Einträgen ohne state auf die Standardwerte zurück', async () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, savedAt: 1 }));
+  it('behandelt Einträge ohne lesbaren state als unlesbar und überschreibt sie nicht', async () => {
+    const raw = JSON.stringify({ version: 1, savedAt: 1 });
+    localStorage.setItem(STORAGE_KEY, raw);
     const { hook } = await mount();
     expect(hook().value).toBe(DEFAULT_GAME_STATE);
+    expect(hook().status.loadError).toBe('corrupt');
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEY)).toBe(raw);
+
+    await setCoins(hook, 201);
+    await advance(35_000, 1000);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw);
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('behandelt defektes JSON wie "kein Stand" und überschreibt es beim nächsten Speichern', async () => {
+  it('sichert defektes JSON als Rohtext und überschreibt es nie von selbst', async () => {
     localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
     const { hook } = await mount();
     expect(hook().value).toBe(DEFAULT_GAME_STATE);
-    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+    expect(hook().status).toMatchObject({ loadError: 'corrupt', canStartOver: true, saveError: null });
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEY)).toBe(BROKEN_JSON);
 
+    // Weder Änderungen, Autosave, saveImmediately noch pagehide schreiben.
     await setCoins(hook, 201);
+    await advance(65_000, 1000);
+    let ok = true;
+    await act(async () => { ok = await hook().saveImmediately(); });
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(ok).toBe(false);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+    expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBeNull();
+
+    // Auch ein zweiter Start lässt beides unverändert.
+    const again = await mount();
+    expect(again.hook().status.loadError).toBe('corrupt');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEY)).toBe(BROKEN_JSON);
+  });
+
+  it('speichert nach ausdrücklichem Neuanfang wieder, die Rohfassung bleibt gesichert', async () => {
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const { hook } = await mount();
+    await setCoins(hook, 201);
+
+    let started = false;
+    act(() => { started = hook().status.startOver(); });
+    expect(started).toBe(true);
+    expect(hook().status.loadError).toBeNull();
     expect(readSave()?.state.coins).toBe(201);
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEY)).toBe(BROKEN_JSON);
+
+    await setCoins(hook, 300);
+    await advance(1000);
+    expect(readSave()?.state.coins).toBe(300);
+  });
+
+  it('sichert eine zweite, andere Beschädigung nach einem Neuanfang in einem neuen Platz', async () => {
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const first = await mount();
+    act(() => { first.hook().status.startOver(); });
+    first.unmount();
+
+    const second = '{"wieder kaputt"';
+    localStorage.setItem(STORAGE_KEY, second);
+    const { hook } = await mount();
+    expect(hook().status).toMatchObject({ loadError: 'corrupt', canStartOver: true });
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEYS[0])).toBe(BROKEN_JSON);
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEYS[1])).toBe(second);
+
+    let started = false;
+    act(() => { started = hook().status.startOver(); });
+    expect(started).toBe(true);
+    expect(readSave()).not.toBeNull();
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEYS[0])).toBe(BROKEN_JSON);
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEYS[1])).toBe(second);
+  });
+
+  it('bietet keinen Neuanfang an, wenn alle Plätze mit anderen Kopien belegt sind', async () => {
+    CORRUPT_STORAGE_KEYS.forEach((key, i) => localStorage.setItem(key, `ältere Kopie ${i}`));
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const { hook } = await mount();
+    expect(hook().status).toMatchObject({ loadError: 'corrupt', canStartOver: false });
+
+    let started = true;
+    act(() => { started = hook().status.startOver(); });
+    expect(started).toBe(false);
+    await setCoins(hook, 5);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+    CORRUPT_STORAGE_KEYS.forEach((key, i) => expect(localStorage.getItem(key)).toBe(`ältere Kopie ${i}`));
+  });
+
+  it('legt sehr große unlesbare Stände nicht doppelt ab und bietet dann keinen Neuanfang an', async () => {
+    const huge = '{' + 'x'.repeat(600 * 1024);
+    localStorage.setItem(STORAGE_KEY, huge);
+    const { hook } = await mount();
+    expect(hook().status).toMatchObject({ loadError: 'corrupt', canStartOver: false });
+    CORRUPT_STORAGE_KEYS.forEach(key => expect(localStorage.getItem(key)).toBeNull());
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(huge);
+  });
+
+  it('verweigert den Neuanfang, wenn der Hauptschlüssel inzwischen anders aussieht', async () => {
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const { hook } = await mount();
+    localStorage.setItem(STORAGE_KEY, '{"anderer Tab"');
+
+    let started = true;
+    act(() => { started = hook().status.startOver(); });
+    expect(started).toBe(false);
+    await setCoins(hook, 5);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('{"anderer Tab"');
+  });
+
+  it('meldet nicht lesbaren Speicher als nicht erreichbar und schreibt nicht', async () => {
+    writeSave({ coins: 5000 });
+    const before = localStorage.getItem(STORAGE_KEY);
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('gesperrt', 'SecurityError');
+    });
+    const { hook } = await mount();
+    read.mockRestore();
+
+    expect(hook().status).toMatchObject({ loadError: 'unavailable', canStartOver: false });
+    await setCoins(hook, 1);
+    await advance(35_000, 1000);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
+  });
+
+  it('deleteValue löscht nach einem Ladefehler nichts', async () => {
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const { hook } = await mount();
+    await act(() => hook().deleteValue());
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+  });
+
+  it('legt bei jedem erfolgreichen Laden eine Sicherung des gelesenen Stands an', async () => {
+    writeSave({ coins: 42 }, 1);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const { hook } = await mount();
+    expect(hook().status.loadError).toBeNull();
+    expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBe(raw);
+
+    // Neue Spielstände ersetzen die Sicherung erst beim nächsten Laden.
+    await setCoins(hook, 43);
+    expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBe(raw);
+    const next = localStorage.getItem(STORAGE_KEY);
+    await mount();
+    expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBe(next);
+  });
+
+  it('friert die Sicherung ein, solange eine defekte Kopie liegt', async () => {
+    localStorage.setItem(CORRUPT_STORAGE_KEY, BROKEN_JSON);
+    localStorage.setItem(BACKUP_STORAGE_KEY, 'letzter guter Stand');
+    writeSave({ coins: 1 });
+    await mount();
+    expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBe('letzter guter Stand');
   });
 
   // IST: wird in Schritt 17 geändert
@@ -103,12 +241,28 @@ describe('Laden', () => {
     expect(hook().value.coins).toBe(42);
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('übernimmt negative Zahlen und null ungeprüft', async () => {
-    writeSave({ coins: -5, diamonds: null });
+  it('prüft Zahlen beim Laden auf endlich und nicht negativ', async () => {
+    writeSave({
+      coins: -5,
+      diamonds: null,
+      level: 'kaputt',
+      experience: '250',
+      workers: { cashier: -1, host: null, dealer: 3 },
+      eventTokenBalances: { eventTokenRoyal: null },
+      dailyChallengeBaseline: { spins: -2, wins: 4 },
+      preferences: { autoSpinBatchSize: null, soundEnabled: false },
+    });
     const { hook } = await mount();
-    expect(hook().value.coins).toBe(-5);
-    expect(hook().value.diamonds).toBeNull();
+    const { value } = hook();
+    expect(value.coins).toBe(0);
+    expect(value.diamonds).toBe(DEFAULT_GAME_STATE.diamonds);
+    expect(value.level).toBe(DEFAULT_GAME_STATE.level);
+    expect(value.experience).toBe(250);
+    expect(value.workers).toEqual({ cashier: 0, host: 0, dealer: 3 });
+    expect(value.eventTokenBalances.eventTokenRoyal).toBe(0);
+    expect(value.dailyChallengeBaseline).toEqual({ spins: 0, wins: 4, earnings: 0 });
+    expect(value.preferences.autoSpinBatchSize).toBe(DEFAULT_GAME_STATE.preferences.autoSpinBatchSize);
+    expect(value.preferences.soundEnabled).toBe(false);
   });
 
   it('liest die alten Schlüssel nicht', async () => {
@@ -175,12 +329,31 @@ describe('Speichern', () => {
     expect(readSave()?.state.coins).toBe(1);
   });
 
-  it('speichert alle 30 s auch ohne Änderung', async () => {
+  it('schreibt im Autosave und beim Verlassen nichts, solange sich nichts geändert hat', async () => {
+    writeSave({ coins: 42 }, 1);
+    const before = localStorage.getItem(STORAGE_KEY);
+    await mount();
+    // Ein anderer Tab speichert inzwischen neueren Fortschritt.
+    writeSave({ coins: 9000 }, 2);
+    const newer = localStorage.getItem(STORAGE_KEY);
+    expect(newer).not.toBe(before);
+
+    await advance(65_000, 1000);
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(newer);
+  });
+
+  it('holt eine fehlgeschlagene Speicherung im 30-s-Autosave nach', async () => {
     const { hook } = await mount();
-    await advance(29_999, 1000);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('voll', 'QuotaExceededError');
+    });
+    await setCoins(hook, 7);
+    write.mockRestore();
     expect(readSave()).toBeNull();
-    await advance(1);
-    expect(readSave()?.state.coins).toBe(hook().value.coins);
+
+    await advance(30_000, 1000);
+    expect(readSave()?.state.coins).toBe(7);
   });
 
   it('saveImmediately schreibt sofort und verwirft den wartenden Debounce', async () => {
@@ -198,17 +371,33 @@ describe('Speichern', () => {
     expect(write).not.toHaveBeenCalled();
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('meldet Schreibfehler nur über die Konsole und den Rückgabewert', async () => {
+  it('meldet einen vollen Speicher im Status, einmal je Fehlerphase', async () => {
     const { hook } = await mount();
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('voll', 'QuotaExceededError');
     });
 
     let ok = true;
     await act(async () => { ok = await hook().saveImmediately(); });
     expect(ok).toBe(false);
-    expect(console.error).toHaveBeenCalled();
+    expect(hook().status.saveError).toBe('quota');
+    const statusAfterFirst = hook().status;
+    await act(async () => { await hook().saveImmediately(); });
+    expect(hook().status).toBe(statusAfterFirst);
+
+    write.mockRestore();
+    await act(async () => { ok = await hook().saveImmediately(); });
+    expect(ok).toBe(true);
+    expect(hook().status.saveError).toBeNull();
+  });
+
+  it('meldet andere Schreibfehler als failed', async () => {
+    const { hook } = await mount();
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('kaputt');
+    });
+    await act(async () => { await hook().saveImmediately(); });
+    expect(hook().status.saveError).toBe('failed');
   });
 
   it('deleteValue löscht alle Schlüssel und setzt die Standardwerte', async () => {
