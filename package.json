@@ -14,7 +14,7 @@
         "build:fast": "tsc -b --noCheck && vite build",
         "lint": "eslint .",
         "check": "npm run typecheck && npm run lint",
-        "verify:logic": "npx --yes tsx@4 scripts/verify-logic.ts",
+        "verify:logic": "tsx scripts/verify-logic.ts",
         "verify:rtp": "node scripts/solve-rtp.mjs",
         "verify:assets": "node scripts/verify-assets.mjs",
         "optimize": "vite optimize",
@@ -88,6 +88,7 @@
         "globals": "^16.0.0",
         "tailwindcss": "^4.1.11",
         "terser": "^5.44.1",
+        "tsx": "4.23.16",
         "typescript": "~5.9.3",
         "typescript-eslint": "^8.38.0",
         "vite": "^6.3.5"
