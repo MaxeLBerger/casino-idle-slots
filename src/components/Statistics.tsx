@@ -17,7 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { BackButton } from '@/components/ui/BackButton';
 import { AssetImage } from '@/components/ui/asset-image';
-import { formatNumber } from '@/lib/utils';
+import { formatNumber, formatDecimal } from '@/lib/utils';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { getLevelProgress } from '@/lib/progression';
 
@@ -48,12 +48,12 @@ export const Statistics: React.FC = () => {
   const { gameState } = useGame();
 
   const winRate = gameState.totalSpins > 0 
-    ? ((gameState.totalWins / gameState.totalSpins) * 100).toFixed(1) 
-    : '0.0';
+    ? formatDecimal((gameState.totalWins / gameState.totalSpins) * 100, 1) 
+    : '0,0';
 
   const lifetimeWinRate = (gameState.lifetimeSpins ?? 0) > 0
-    ? (((gameState.lifetimeWins ?? 0) / (gameState.lifetimeSpins ?? 1)) * 100).toFixed(1)
-    : '0.0';
+    ? formatDecimal(((gameState.lifetimeWins ?? 0) / (gameState.lifetimeSpins ?? 1)) * 100, 1)
+    : '0,0';
 
   const { xpIntoLevel: xpProgress, xpForNext: xpNeeded } = getLevelProgress(
     gameState.experience,

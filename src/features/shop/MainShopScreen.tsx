@@ -9,6 +9,7 @@ import {
   Lightning
 } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
+import { useNavigation } from '@/contexts/NavigationContext';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -120,7 +121,9 @@ export const MainShopScreen: React.FC = () => {
   // Track purchased items for visual feedback (future: show success animation)
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [purchasedItems, setPurchasedItems] = useState<Set<string>>(new Set());
-  const [activeTab, setActiveTab] = useState('coins');
+  const { params } = useNavigation();
+  // Der Diamanten-Knopf der TopBar übergibt shopTab: 'diamonds'.
+  const [activeTab, setActiveTab] = useState<string>(params?.shopTab ?? 'coins');
 
   const handlePurchase = (item: ShopItem) => {
     if (item.currency === 'diamonds') {

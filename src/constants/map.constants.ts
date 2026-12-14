@@ -53,7 +53,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_sapphire',
     name: 'Sapphire Room',
-    description: 'Modern luxury with a cool touch.',
+    description: 'Moderner Luxus mit kühlem Glanz.',
     type: 'casino',
     position: { x: 20, y: 15 },
     scale: 1.0,
@@ -66,7 +66,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_royal',
     name: 'Royal Palace',
-    description: 'Fit for a king. Majestic rewards await.',
+    description: 'Königlich. Prächtige Gewinne warten.',
     type: 'casino',
     position: { x: 74, y: 20 },
     scale: 1.1,
@@ -79,7 +79,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_dragon',
     name: 'Golden Dragon',
-    description: 'Legendary luck and fortune.',
+    description: 'Legendäres Glück und Reichtum.',
     type: 'casino',
     position: { x: 50, y: 37 },
     scale: 1.3,
@@ -92,7 +92,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_emerald',
     name: 'Emerald Suite',
-    description: 'High stakes for the serious player.',
+    description: 'Hohe Einsätze für ernsthafte Spieler.',
     type: 'casino',
     position: { x: 36, y: 50 },
     scale: 1.05,
@@ -105,7 +105,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_celestial',
     name: 'Celestial Deck',
-    description: 'Wins that are out of this world.',
+    description: 'Gewinne, die alles übertreffen.',
     type: 'casino',
     position: { x: 84, y: 44 },
     scale: 1.15,
@@ -118,7 +118,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'casino_classic',
     name: 'Classic Lounge',
-    description: 'Where it all began. Retro vibes and classic wins.',
+    description: 'Hier hat alles begonnen. Retro-Flair und klassische Gewinne.',
     type: 'casino',
     position: { x: 24, y: 70 },
     scale: 1.0,
@@ -131,7 +131,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'facility_worker_hq',
     name: 'Worker HQ',
-    description: 'Manage your idle workforce here.',
+    description: 'Hier verwaltest du dein Personal.',
     type: 'facility',
     position: { x: 14, y: 49 },
     scale: 0.85,
@@ -142,7 +142,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'facility_event',
     name: 'Event Plaza',
-    description: 'Check out current events and challenges.',
+    description: 'Aktuelle Events und Herausforderungen.',
     type: 'facility',
     position: { x: 52, y: 68 },
     scale: 1.1,
@@ -153,7 +153,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'facility_vip',
     name: 'VIP Lounge',
-    description: 'Exclusive club for top-tier players.',
+    description: 'Exklusiver Club für Spitzenspieler.',
     type: 'facility',
     position: { x: 84, y: 76 },
     scale: 0.95,
@@ -164,7 +164,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   {
     id: 'facility_boutique',
     name: 'Luxury Boutique',
-    description: 'Spend your diamonds on exclusive items.',
+    description: 'Gib deine Diamanten für exklusive Artikel aus.',
     type: 'facility',
     position: { x: 38, y: 80 },
     scale: 0.9,

@@ -9,7 +9,7 @@ import { Separator } from '@/components/ui/separator'
 import { Progress } from '@/components/ui/progress'
 import { AssetImage } from '@/components/ui/asset-image'
 import { PRESTIGE_RANK_ASSETS, GAME_CONFIG } from '@/constants/game.constants'
-import { formatNumber } from '@/lib/utils'
+import { formatNumber, formatDecimal } from '@/lib/utils'
 import {
   calculatePrestigeReward,
   calculatePrestigeMultiplier,
@@ -184,17 +184,17 @@ export function PrestigeDialog({
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Aktuell:</span>
-                  <span className="font-bold">{currentMultiplier.toFixed(2)}x</span>
+                  <span className="font-bold">{formatDecimal(currentMultiplier, 2)}x</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Neu:</span>
-                  <span className="font-bold text-accent">{newMultiplier.toFixed(2)}x</span>
+                  <span className="font-bold text-accent">{formatDecimal(newMultiplier, 2)}x</span>
                 </div>
                 <Separator className="my-2" />
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Bonus:</span>
                   <span className="font-bold text-green-500">
-                    +{((newMultiplier - currentMultiplier) * 100).toFixed(1)}%
+                    +{formatDecimal((newMultiplier - currentMultiplier) * 100, 1)}%
                   </span>
                 </div>
               </div>
@@ -281,6 +281,10 @@ export function PrestigeDialog({
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Automaten:</span>
                 <span>Zurück zur Classic Lounge</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Personal:</span>
+                <span>Alle entlassen</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-green-500">

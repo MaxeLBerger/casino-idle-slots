@@ -25,7 +25,7 @@ export function Paytable({ machine, bet }: { machine: SlotMachineConfig; bet: nu
       <summary className="cursor-pointer text-sm font-semibold text-white/80">
         Gewinnplan
         <span className="ml-2 text-xs font-normal text-white/50">
-          Quote {(profile.rtpTarget * 100).toFixed(1)} %
+          Quote {(profile.verifiedRtp * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %
         </span>
       </summary>
       <ul className="mt-3 space-y-1.5">
