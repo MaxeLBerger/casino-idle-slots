@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Supabase Alignment Plan
 
 ## Current Gaps

@@ -1,4 +1,6 @@
-﻿#  Backend-Empfehlung für Casino Idle Slots
+﻿> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
+#  Backend-Empfehlung für Casino Idle Slots
 
 ##  TLDR - Beste Lösung
 

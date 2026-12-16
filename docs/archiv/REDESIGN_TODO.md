@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Midnight Luxury Lounge - UI Redesign Plan
 
 ## Phase 1: Architecture & Navigation Shell

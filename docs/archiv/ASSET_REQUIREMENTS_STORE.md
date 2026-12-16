@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # App Store & Marketing Asset Requirements (High-Roller Edition)
 
 Your store presence must scream **"High Production Value"**. If it looks cheap, whales won't download it.

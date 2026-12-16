@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # AI Generation Prompts for "Casino Idle Slots" (High-Roller Edition)
 
 Use these prompts to generate unique assets for each Casino Tier. Every Casino has a distinct visual identity.

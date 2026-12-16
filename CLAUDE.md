@@ -6,32 +6,33 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev          # Vite dev server (http://localhost:5173)
-npm run check        # typecheck + lint — run before considering a feature done
+npm run check        # typecheck + lint, run before considering a feature done
 npm test             # Vitest unit/component tests (src/**/*.test.ts(x), jsdom)
 npm run test:watch   # same, in watch mode
 npm run test:e2e     # Playwright smoke test against a fresh production build
 npm run typecheck    # tsc -b --noEmit
 npm run lint         # eslint .
-npm run build        # tsc -b && vite build (strict — use this)
+npm run knip         # unused files and dependencies (entries in knip.json)
+npm run build        # tsc -b && vite build (strict, use this)
 npm run build:fast   # skips type checking, quick iteration only
 npm run preview      # serve the production build
 ```
 
-Verification is `npm run check`, `npm test`, `npm run build`, the scripts below, the smoke test, and manual browser testing at 320px width minimum.
+Verification is `npm run check`, `npm run knip`, `npm test`, `npm run build`, the scripts below, the smoke test, and manual browser testing at 320px width minimum. Node 22.12 or newer (`.nvmrc`).
 
 - Vitest ([vitest.config.ts](vitest.config.ts)) reuses the Vite config, so the `@/` alias works. No globals: import `describe`/`it`/`expect` from `vitest`; [src/test/setup.ts](src/test/setup.ts) cleans up Testing Library and `localStorage`.
-- [e2e/smoke.spec.ts](e2e/smoke.spec.ts) builds, serves `vite preview` under `/casino-idle-slots/` (port 4317, override with `E2E_PORT`) in demo mode and overwrites `dist/`. It fails on assets outside the base path or missing, page errors, a spin that is not credited, lost state after reload and horizontal overflow at 320px. On Windows it drives the installed Edge; CI uses Playwright's Chromium. Always import `test` from [e2e/fixtures.ts](e2e/fixtures.ts) (throwaway profile, cleanup by profile name).
+- [e2e/smoke.spec.ts](e2e/smoke.spec.ts) builds, serves `vite preview` under `/casino-idle-slots/` (port 4317, override with `E2E_PORT`) in demo mode and overwrites `dist/`. It fails on assets outside the base path or missing, requests to foreign servers, page or console errors, a spin that is not credited, lost state after reload and horizontal overflow at 320px. On Windows it drives the installed Edge; CI uses Playwright's Chromium. Always import `test` from [e2e/fixtures.ts](e2e/fixtures.ts) (throwaway profile, cleanup by profile name).
 - `npm run typecheck` also covers `scripts/*.ts`, `e2e/` and the config files via [tsconfig.tools.json](tsconfig.tools.json).
 
 ```bash
-npm run verify:logic   # 109 assertions over the real game logic (idle loop, upgrades, prestige, XP, achievements, challenges, slot config)
-npm run verify:assets  # every referenced asset path exists, no image above 400 KB
+npm run verify:logic   # assertions over the real game logic (idle loop, upgrades, prestige, XP, achievements, challenges, slot config, RTP)
+npm run verify:assets  # every referenced asset path exists, no image above 400 KB (favicons 60 KB)
 npm run verify:rtp     # solver that prints paste-ready paytables; the RTP assertions live in verify:logic
 ```
 
 `verify:logic` runs on the pinned `tsx` devDependency and exits non-zero on failure. Extend `scripts/verify-logic.ts` when you add game logic.
 
-`npm run check` passes without errors or warnings. `.github/workflows/ci.yml` runs check, test, build, verify:logic, verify:assets and test:e2e on every pull request; `deploy.yml` reuses it as its gate.
+`npm run check` passes without errors or warnings. `.github/workflows/ci.yml` runs check, knip, test, build, a build-size comparison, verify:logic, verify:assets and test:e2e on every pull request; `deploy.yml` reuses it as its gate. The size comparison checks `dist/` against `docs/baseline/aktuell/` (ratchet, small tolerance); if the build grows on purpose, commit the new `build.json` with the reason. Measurement tools: [tools/audit/README.md](tools/audit/README.md).
 
 ### MCP dev server
 
@@ -51,27 +52,31 @@ node scripts/query-mcp.mjs tools/call get_game_stats '{}'
 
 ### Provider chain and screen routing
 
-`main.tsx` → `ErrorBoundary` → `App` → `AuthProvider` → `GameProvider` → `NavigationProvider` → `AppShell`.
+`main.tsx` → `ErrorBoundary` → `App` → `AuthProvider` → `GameProvider` → `NavigationProvider` → `AppShell`. `main.tsx` also mounts the sonner `Toaster`.
 
 There is **no react-router**. Navigation is a custom stack in [NavigationContext.tsx](src/contexts/NavigationContext.tsx): `currentScreen` is a `GameScreen` string union ([navigation.types.ts](src/types/navigation.types.ts)), `navigateTo(screen, params)` pushes onto a history array, `goBack()` pops (falling back to `CITY_MAP`). [ScreenRouter.tsx](src/components/layout/ScreenRouter.tsx) is a `switch` over `currentScreen`.
 
 Adding a screen means touching three places: the `GameScreen` union, a `case` in `ScreenRouter`, and the component itself.
 
-**Gotcha:** `ScreenRouter` defines *inline wrapper components* (`WorkersScreenWrapper`, `UpgradesScreenWrapper`, `PrestigeScreenWrapper`) that wrap panels/dialogs and map `GameContext` state into props. The standalone screens `features/prestige/PrestigeScreen.tsx`, `features/upgrades/UpgradesScreen.tsx`, and `features/workers/WorkersHQScreen.tsx` are **not routed** — check which one is actually rendered before editing. Both variants now delegate to the same context actions (`buyUpgrade`, `handlePrestige`), so there is no second implementation to keep in sync; keep it that way.
+**Gotcha:** `ScreenRouter` defines *inline wrapper components* (`WorkersScreenWrapper`, `UpgradesScreenWrapper`, `PrestigeScreenWrapper`) that wrap `WorkersPanel`, `UpgradesPanel` and [PrestigeDialog](src/components/PrestigeDialog.tsx) and map `GameContext` state into props. There are no separate screen components for these three; the wrappers delegate to the context actions (`buyUpgrade`, `handlePrestige`), so keep a single implementation. The statistics screen is `src/components/Statistics.tsx`. Some files under `src/components/` are reachable from no screen and are listed as extra entries in `knip.json` so knip accepts them: check that a component is actually imported before editing it.
 
-`MainLayout` gives `<main>` a `pt-16` because `TopBar` is `position: fixed` and out of the flow. Each screen brings its **own** scroll container (`h-full overflow-y-auto`) — don't put `overflow-hidden` back on `<main>`.
+`MainLayout` gives `<main>` a `pt-16` because `TopBar` is `position: fixed` and out of the flow. Each screen brings its **own** scroll container (`h-full overflow-y-auto`): don't put `overflow-hidden` back on `<main>`.
 
-Files ending in `.new.tsx` / `.new.ts` (e.g. `CasinoCityMapScreen.new.tsx`, `map.constants.new.ts`) are uncommitted WIP alternatives imported by nothing. Don't assume they are live.
+`CasinoCityMapScreen.new.tsx` and `map.constants.new.ts` are committed WIP alternatives that no live code imports. Don't assume they are live.
 
 ### State and persistence
 
-All game state is a single flat `GameState` object ([game.types.ts](src/types/game.types.ts)), defaulted by `DEFAULT_GAME_STATE` in [game.constants.ts](src/constants/game.constants.ts). `GameProvider` exposes it plus derived economy values (`baseCPS`, `currentCPS`, `prestigeMultiplier`) and mutators (`hireWorker`, `upgradeWorker`, `handlePrestige`, `claimOfflineEarnings`, `saveGame`).
+All game state is a single flat `GameState` object ([game.types.ts](src/types/game.types.ts)), defaulted by `DEFAULT_GAME_STATE` in [game.constants.ts](src/constants/game.constants.ts). `GameProvider` ([GameContext.tsx](src/contexts/GameContext.tsx)) exposes it plus derived economy values (`baseCPS`, `currentCPS`, `prestigeMultiplier`), the offline-earnings notice and the actions (`hireWorker`, `upgradeWorker`, `buyUpgrade`, `handlePrestige`, `claimDailyReward`, `resetGame`, `saveGame`).
 
-Persistence is the `useSupabaseGameState` hook in [persistence.ts](src/lib/persistence.ts): debounced save (1s) + auto-save interval (30s) + `saveImmediately()`. It **flattens/reshapes** `GameState` into the `game_states` table columns on save and rehydrates on load — adding a `GameState` field that must survive reloads requires editing *both* `saveToSupabase` and `loadFromSupabase` mapping blocks, not just the type. Several fields (notably lifetime vs. current-run earnings) have deliberate legacy-fallback logic there; preserve it.
+Actions are pure functions `(state) => state` that return the *same reference* when not possible. `commit` checks them against the current state (ref) and applies them as a functional updater, so the boolean result, sounds and toasts are reliable. Don't set a `success` flag inside a state updater.
 
-**Demo mode:** when `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` are absent or `VITE_ENABLE_DEMO_MODE=true`, [supabase.ts](src/lib/supabase.ts) sets `isDemoMode` and exports `supabase` as `null`. Persistence then saves to **localStorage** under `casino-idle-slots:v1` (`{version, savedAt, state}`); `savedAt` is what offline earnings are measured against. Loading merges the save over `DEFAULT_GAME_STATE` via `mergeWithDefaults`, so adding a field only needs a default — no migration. Any new Supabase call must guard on `isDemoMode` / `hasBackendFeatures` — the client is null, not a stub. Never modify `supabase-schema.sql` without explicit permission.
+Persistence is the `useSupabaseGameState` hook in [persistence.ts](src/lib/persistence.ts): debounced save (1s) with a 5 s max-wait, auto-save (30s, only when something changed) and `saveImmediately()`. The max-wait is load-bearing: idle income mutates state every second and would otherwise reset the debounce forever. A `pagehide`/`visibilitychange` handler flushes on tab close.
 
-Saving uses a 1 s debounce **with a 5 s max-wait**. The max-wait is load-bearing: idle income mutates state every second and would otherwise reset the debounce forever, leaving only the 30 s autosave. A `pagehide`/`visibilitychange` handler flushes on tab close.
+**Demo mode:** when `VITE_SUPABASE_URL` (a valid `https:` URL) or `VITE_SUPABASE_ANON_KEY` is missing, or `VITE_ENABLE_DEMO_MODE=true`, [supabase.ts](src/lib/supabase.ts) sets `isDemoMode` and exports `supabase` as `null`. The game then saves to **localStorage** under `casino-idle-slots:v1` (`{version, savedAt, state}`); `savedAt` is what offline earnings are measured against. Any new Supabase call must guard on `isDemoMode` / `hasBackendFeatures`: the client is null, not a stub. Never modify `supabase-schema.sql` without explicit permission.
+
+**Adding a field:** loading merges over `DEFAULT_GAME_STATE` via `mergeWithDefaults` (which also sanitizes numbers), so demo mode only needs a default. With a backend the hook flattens `GameState` into the `game_states` columns: a field that must survive reloads there needs *both* `toGameStateRow` and the mapping in `loadFromSupabase`. Several fields (notably lifetime vs. current-run earnings) have deliberate legacy-fallback logic; preserve it.
+
+**Storage safety, do not weaken:** a save that could not be read is never overwritten or deleted automatically. A failed load blocks every write path for the session. An unreadable demo-mode save is copied into one of the `casino-idle-slots:v1:corrupt` slots, the last good one stays in `casino-idle-slots:v1:backup`, and saving resumes only when the player explicitly starts over (`startOver`, offered only if the copy is verified). Save failures (e.g. quota) are reported to the player. Covered by `src/lib/persistence*.test.ts(x)` with fixtures in [src/test/fixtures/saves.ts](src/test/fixtures/saves.ts).
 
 ### Idle economy
 
@@ -79,61 +84,71 @@ Saving uses a 1 s debounce **with a 5 s max-wait**. The max-wait is load-bearing
 
 Two invariants worth knowing:
 
-- **The tick carries fractional coins** (`carryRef`). Without it, `Math.floor` per tick silently drops the remainder — a 1.5 CPS setup would earn 1/s, and anything under 1 CPS would earn nothing at all.
+- **The tick carries fractional coins** (`carryRef`). Without it, `Math.floor` per tick silently drops the remainder: a 1.5 CPS setup would earn 1/s, and anything under 1 CPS would earn nothing at all.
 - **There is exactly one prestige multiplier**: `calculatePrestigeMultiplier(prestigePoints)` from [prestige.ts](src/lib/prestige.ts), used by both the UI and the income calculation. A second formula based on `prestigeLevel` used to exist here and made the displayed bonus fiction.
 
-Offline earnings (`calculateOfflineEarnings`) take their cap and rate from the Night-Shift upgrade (base 4 h / 50 %); they are claimed once per session in `GameProvider` from the save's `savedAt` timestamp. Worker unlock gating (`canUnlockWorker`) chains workers off each other or off prestige points.
+Offline earnings (`calculateOfflineEarnings`) take their cap and rate from the Night-Shift upgrade (base 4 h / 50 %); they are credited once per session in `GameProvider` from the save's `savedAt` timestamp, and the dialog only appears after at least 5 minutes away. Worker unlock gating (`canUnlockWorker`) chains workers off each other or off prestige points.
 
 ### Progression, upgrades, prestige
 
 Pure logic lives outside React so it stays testable:
 
-- [lib/upgrades.ts](src/lib/upgrades.ts) — costs, purchase, derived effects. **Ökonomie-Invariante: no upgrade may multiply slot coin payouts.** RTP sits just under 100 % (Golden Dragon: 98.72 %), so any win multiplier immediately turns the economy into a money printer. Upgrades affect idle income, XP, diamonds, offline yield and comfort only — see the header comment in [upgrades.constants.ts](src/constants/upgrades.constants.ts).
-- [lib/progression.ts](src/lib/progression.ts) — XP curve, level-ups (which pay diamonds), achievement evaluation, daily challenges, login streak.
-- [lib/prestige.ts](src/lib/prestige.ts) — `canPrestige` (requires `PRESTIGE_EARNINGS_REQUIREMENT` in the *current run*) and `applyPrestige`, the single reset implementation.
+- [lib/upgrades.ts](src/lib/upgrades.ts): costs, purchase, derived effects. **Ökonomie-Invariante: no upgrade may multiply slot coin payouts.** RTP sits just under 100 % (Golden Dragon: 98.72 %), so any win multiplier immediately turns the economy into a money printer. Upgrades affect idle income, XP, diamonds, offline yield and comfort only, see the header comment in [upgrades.constants.ts](src/constants/upgrades.constants.ts).
+- [lib/progression.ts](src/lib/progression.ts): XP curve, level-ups (which pay diamonds), achievement evaluation, daily challenges, login streak.
+- [lib/prestige.ts](src/lib/prestige.ts): `canPrestige` (requires `PRESTIGE_EARNINGS_REQUIREMENT` in the *current run*) and `applyPrestige`, the single reset implementation.
 
-**Counter convention:** `totalX` is the current run and resets on prestige; `lifetimeX` runs forever and is written directly by the spin logic. `applyPrestige` must never add `totalX` into `lifetimeX` — that double-counted every run.
+**Counter convention:** `totalX` is the current run and resets on prestige; `lifetimeX` runs forever and is written directly by the spin logic. `applyPrestige` must never add `totalX` into `lifetimeX`: that double-counted every run.
 
-Achievements are evaluated centrally in a `GameProvider` effect. `evaluateAchievements` returns the *same object reference* when nothing unlocked, which is what stops that effect from looping.
+Daily challenges roll over on the *local* date, also while the tab stays open.
+
+Achievements are evaluated centrally in a `GameProvider` effect (only after the session start has booked offline earnings). `evaluateAchievements` returns the *same object reference* when nothing unlocked, which is what stops that effect from looping.
 
 ### Slot machine engine
 
-[useSlotMachine.ts](src/hooks/useSlotMachine.ts) owns spin flow and payout evaluation; per-machine balance lives entirely in `SLOT_MACHINE_CONFIGS` ([slot.constants.ts](src/constants/slot.constants.ts)) — symbols, weighted `symbolWeights`, `paytable`, jackpot/ultra chances, bet options, and an `animationProfile` that also times the async spin sequence. Jackpot/ultra rolls are evaluated *independently of the reel symbols* and override the paytable result. Balance changes belong in the config, never in the hook.
+[useSlotMachine.ts](src/hooks/useSlotMachine.ts) owns the spin flow; [lib/slot-engine.ts](src/lib/slot-engine.ts) is the only payout evaluation (pure, injectable random). The hook credits a win only after the last reel has landed (`REEL_LAND_MS` matches `.reel-land` in `index.css`). Per-machine balance lives entirely in `SLOT_MACHINE_CONFIGS` ([slot.constants.ts](src/constants/slot.constants.ts)), symbols, weighted `symbolWeights`, `paytable`, jackpot/ultra chances, bet options, and an `animationProfile` that also times the async spin sequence. Jackpot/ultra rolls are evaluated *independently of the reel symbols*, override the paytable result and then show `ultra`/`wild` symbols on all reels. Balance changes belong in the config, never in the hook.
 
 **Editing a paytable means recomputing the RTP.** The current values were solved by exact enumeration and each machine carries its verified RTP in a comment above `payoutProfile`. Rules the numbers depend on:
 
-- Only a **full-reel match** pays (3-of-3, 4-of-4, 5-of-5). With just 4 symbols per machine, paying partial matches on 4/5 reels makes them near-certain — that is exactly how the old config reached 455 % and 1027 % RTP.
+- Only a **full-reel match** pays (3-of-3, 4-of-4, 5-of-5). With just 4 symbols per machine, paying partial matches on 4/5 reels makes them near-certain: that is exactly how the old config reached 455 % and 1027 % RTP.
 - `symbolWeights` must sum to 100, and jackpot chances are derived from a fixed share of the RTP budget (15 % jackpot, 5 % ultra) rather than hand-picked. Hand-tuned chances previously consumed 137 % of Golden Dragon's entire budget on their own.
 - The "any pair" consolation gets ~12 % of the budget and absorbs rounding drift.
 
-Auto-spin runs a fixed batch (`preferences.autoSpinBatchSize`) and switches itself off. Its effect depends **only** on the toggle — never add `coins` to those deps, or the 1 Hz idle tick restarts the loop forever and it never fires.
+Auto-spin runs a fixed batch (`preferences.autoSpinBatchSize`) and switches itself off. The toggle is local hook state and deliberately not saved. Its effect depends **only** on the toggle (and the stable `spin`): never add `coins` to those deps, or the 1 Hz idle tick restarts the loop forever and it never fires.
 
-### Assets — the single most common source of production bugs
+### Assets: the single most common source of production bugs
 
-The app deploys to a **subdirectory** (`/CasinoIdleSlots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`. Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
+The app deploys to a **subdirectory** (`/casino-idle-slots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`. Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
 
-Asset paths are centralized as constants, not inlined: `asset.constants.ts` (slot symbols), `ui.constants.ts` (UI/category/challenge/upgrade icons), `economy.constants.ts` (currency + prestige ranks), `workers.constants.ts` (worker portraits), `map.constants.ts` (buildings), `avatar.constants.ts`. Add the path there first.
+Asset paths are centralized as constants, not inlined: `asset.constants.ts` (slot symbols), `ui.constants.ts` (UI/category/challenge/upgrade icons), `economy.constants.ts` (currency), `game.constants.ts` (prestige ranks), `workers.constants.ts` (worker portraits), `map.constants.ts` (buildings), `avatar.constants.ts`. Add the path there first.
 
-Many source PNGs have black backgrounds; the `.icon-blend` class (`mix-blend-mode: screen`, defined in [index.css](src/index.css)) makes them read as transparent. Apply it to game-art icons rendered on dark surfaces.
+Images are WebP (icons 256 px, buildings 512 px, backgrounds 1280 px); full-size building sources live in [assets-source/](assets-source/README.md). Some game art has black backgrounds; the `.icon-blend` class (`mix-blend-mode: screen`, defined in [index.css](src/index.css)) makes them read as transparent. Apply it to game-art icons rendered on dark surfaces.
 
 **`.icon-blend` has two failure modes worth knowing**, both hit on the city map:
 
 - It blends against the nearest *stacking context*, not the page. A Framer Motion transform on any ancestor creates one, so the blend finds only transparency and the background stays visible. Move the blend to an ancestor that has neither `z-index` nor a transform.
-- It only hides backgrounds *darker* than what they sit on. The building PNGs are dark violet (luminance 0.15–0.31), not black, so on the map they stayed visible as rectangles.
+- It only hides backgrounds *darker* than what they sit on. The building sources are dark violet (luminance 0.15-0.31), not black, so on the map they stayed visible as rectangles.
 
-The map buildings therefore use genuinely cut-out assets in `public/assets/buildings/cutout/`, produced by [scripts/cutout-buildings.mjs](scripts/cutout-buildings.mjs) — an edge-limited flood fill from the image border (colour distance alone punches holes through dark walls; the Sobel edge stops it at the silhouette), downscaled to 512 px. The uncut originals stay in `buildings/` as the source. Re-run the script if the source art changes; per-asset threshold overrides live at the top of its algorithm block.
+The map buildings therefore use genuinely cut-out assets in `public/assets/buildings/cutout/` (WebP, at most 512 px), produced by [scripts/cutout-buildings.mjs](scripts/cutout-buildings.mjs): an edge-limited flood fill from the image border (colour distance alone punches holes through dark walls; the Sobel edge stops it at the silhouette). The uncut originals are in `assets-source/buildings/`. To re-run: copy them temporarily to `public/assets/buildings/`, start the dev server, run the script, then convert its **PNG** output to WebP and delete the PNGs and the temporary copies (the script does not convert). It has hard-coded local paths (Chrome, profile, output folder) that must be adjusted first; per-asset threshold overrides live at the top of its algorithm block.
 
 ### City map
 
-[CasinoCityMapScreen.tsx](src/features/map/CasinoCityMapScreen.tsx) composites individual building PNGs over a built stage: night sky, a distant skyline silhouette, a horizon glow, and an **isometric** ground grid at 26.57° that matches the 2:1 isometry of the building art. A perspective/vanishing-point grid works against those base plates — don't swap it back. `HORIZON_Y` sits high (13 %) because the ground plane carries almost the whole frame; move it down and the upper buildings float in the sky.
+[CasinoCityMapScreen.tsx](src/features/map/CasinoCityMapScreen.tsx) composites individual building PNGs over a built stage: night sky, a distant skyline silhouette, a horizon glow, and an **isometric** ground grid at 26.57° that matches the 2:1 isometry of the building art. A perspective/vanishing-point grid works against those base plates, don't swap it back. `HORIZON_Y` sits high (13 %) because the ground plane carries almost the whole frame; move it down and the upper buildings float in the sky.
 
-`BUILDING_LAYOUT` holds center-based `x/y/w/h/z` percentages against a 9:16 container, painter's-algorithm z-ordering, and aspect-ratio rules documented in-file (`h = w × 0.5625` for 1:1 art, `× 0.84375` for 2:3). Buildings are arranged in **four depth bands** that must not overlap within a band — the previous free-scattered values ran Worker HQ, Emerald and Dragon into each other. Building metadata (names, unlock requirements, target screen) lives in `MAP_BUILDINGS` in [map.constants.ts](src/constants/map.constants.ts).
+`BUILDING_LAYOUT` holds center-based `x/y/w/h/z` percentages against a 9:16 container, painter's-algorithm z-ordering, and aspect-ratio rules documented in-file (`h = w × 0.5625` for 1:1 art, `× 0.84375` for 2:3). Buildings are arranged in **four depth bands** that must not overlap within a band, the previous free-scattered values ran Worker HQ, Emerald and Dragon into each other. Building metadata (names, unlock requirements, target screen) lives in `MAP_BUILDINGS` in [map.constants.ts](src/constants/map.constants.ts).
 
 Labels, lock pills and badges live in a **separate overlay layer above every building**, with names drawn in a second pass. Inside a building's own button they were painted over by higher-z neighbours; the second pass keeps a neighbour's lock pill off a name.
 
-`public/assets/buildings/map_background.png` is a fully illustrated 1600×2848 isometric casino city — the painted original this map used to sit on, with all buildings already in the artwork. It is currently unused (the icon set is the interactive layer instead). If it is ever reinstated, the `position` values in `MAP_BUILDINGS` were measured against it and are roughly, but not exactly, aligned.
+`public/assets/buildings/map_background.webp` is a fully illustrated isometric casino city, the painted original this map used to sit on, with all buildings already in the artwork. The map no longer uses it (the icon set is the interactive layer), but `StartScreen` and `StoryIntro` use it as their backdrop. The `position` values in `MAP_BUILDINGS` were measured against it and are only roughly aligned; the live map positions come from `BUILDING_LAYOUT`.
 
-**Framer Motion gotcha, already fixed once:** never put CSS `transform: translate(-50%, -50%)` on a `motion.*` element that also animates `x/y/scale` — Motion overwrites the whole transform and the centering is lost. Keep positioning on an outer plain `<div>` and animation on the inner `motion` element.
+The goal banner over the map is [MapHud.tsx](src/features/map/MapHud.tsx), fed by [lib/goals.ts](src/lib/goals.ts): an ordered list of goals; casino buildings with `requiredPrestige` join it automatically. `features/start/StartScreen.tsx` is shown on every load, before the intro or the map.
+
+**Framer Motion gotcha, already fixed once:** never put CSS `transform: translate(-50%, -50%)` on a `motion.*` element that also animates `x/y/scale`: Motion overwrites the whole transform and the centering is lost. Keep positioning on an outer plain `<div>` and animation on the inner `motion` element.
+
+## CSS and fonts
+
+[src/main.css](src/main.css) is the **only** CSS entry: Tailwind and `tw-animate-css` are imported there once, followed by `styles/fonts.css`, `styles/theme.css` and `index.css`. Don't add a second `@import 'tailwindcss'`. `@source not` keeps class names in `docs/` and `tools/` out of the build.
+
+Fonts (Inter, Orbitron) are self-hosted from the `@fontsource-variable/*` packages via [src/styles/fonts.css](src/styles/fonts.css), Latin subsets only. Don't load fonts or other assets from foreign servers; the smoke test fails on such requests.
 
 ## Conventions
 
@@ -141,25 +156,23 @@ Labels, lock pills and badges live in a **separate overlay layer above every bui
 - Balance values and asset paths go in `src/constants/**`; shared types in `src/types/**`. Update types + constants *before* writing logic.
 - Features are self-contained under `src/features/<feature>/`; shared primitives in `src/components/ui/` (shadcn-style, Radix-based).
 - Components PascalCase `.tsx`; hooks `useCamelCase`; constants SCREAMING_SNAKE_CASE; utility files kebab-case.
-- **No emojis for game elements** — use assets via `AssetImage`. This was a deliberate cleanup pass; reintroducing emoji icons is a regression.
+- **No emojis for game elements**: use assets via `AssetImage`. This was a deliberate cleanup pass; reintroducing emoji icons is a regression.
 - Mobile-first: 44px minimum touch targets, layouts must hold at 320px width, avoid layout shift.
-- Visual theme is "Midnight Luxury Lounge" — dark violet/blue, gold accents, cyan/pink highlights, glossy Vegas nightlife. No cartoon styling.
+- Visual theme is "Midnight Luxury Lounge": dark violet/blue, gold accents, cyan/pink highlights, glossy Vegas nightlife. No cartoon styling.
+- UI text is German.
 - `strictNullChecks` is on but full `strict` is not; `@typescript-eslint/no-explicit-any` is disabled.
 
 ## Deployment
 
-Pushing to `main` does **not** deploy directly. `.github/workflows/update-portfolio.yml` fires a `repository_dispatch` at `MaxeLBerger/MaxeLBerger.github.io`, where this repo is a git submodule; the portfolio's workflow builds and publishes to `https://maximilianhaak.de/CasinoIdleSlots/`. Requires the `PORTFOLIO_UPDATE_TOKEN` secret. See [DEPLOYMENT.md](DEPLOYMENT.md) and [PORTFOLIO_INTEGRATION.md](PORTFOLIO_INTEGRATION.md).
+**Every push to `main` publishes the game**, documentation-only merges included. [deploy.yml](.github/workflows/deploy.yml) runs the CI checks, builds with `NODE_ENV=production` and publishes `dist/` to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## Reference docs in-repo
+## User Reverts (DO NOT re-apply)
 
-[ARCHITECTURE.md](ARCHITECTURE.md) (structure overview), [PRD.md](PRD.md) and [PRESTIGE_SYSTEM.md](PRESTIGE_SYSTEM.md) (game mechanics — consult before changing balance), [.github/copilot-instructions.md](.github/copilot-instructions.md) (design/behavior rules mirrored above), and [.github/instructions/memory.instructions.md](.github/instructions/memory.instructions.md) — a running session log including a **"User Reverts (DO NOT re-apply)"** section listing changes the user deliberately rolled back (AnimatedCounter/motion buttons in `TopBar.tsx`, AnimatePresence/PageTransition in `ScreenRouter.tsx`). Check it before re-proposing UI polish.
+The user deliberately rolled these back. Do not propose or re-add them:
 
-### Slot machine, map chronicle, start screen
+- **`TopBar.tsx`:** AnimatedCounter and motion-button enhancements.
+- **`ScreenRouter.tsx`:** AnimatePresence and PageTransition wrapper (screen transitions).
 
-- [lib/slot-engine.ts](src/lib/slot-engine.ts) is the only payout evaluation (pure, injectable random). Jackpots are rolled independently of the reels and then show `wild`/`ultra` symbols.
-- The hook credits a win only after the last reel has landed (`REEL_LAND_MS` matches `.reel-land` in `index.css`).
-- [lib/goals.ts](src/lib/goals.ts) is the ordered list of goals shown on the city map; new buildings with `requiredPrestige` join it automatically.
-- `features/start/StartScreen.tsx` is shown on every load, before the intro or the map.
-- Images are WebP (icons 256 px, buildings 512 px, backgrounds 1280 px). Full-size building sources live in `assets-source/`.
-- UI text is German.
+## Reference docs
 
+[DEPLOYMENT.md](DEPLOYMENT.md), [tools/audit/README.md](tools/audit/README.md), [.github/copilot-instructions.md](.github/copilot-instructions.md) (short form of the hard rules above) and [docs/playbook-upgrade.md](docs/playbook-upgrade.md) (upgrade plan). `docs/archiv/` holds outdated documents for history only: they are **not authoritative** and partly contradict the code. For game mechanics and balance the code and `scripts/verify-logic.ts` are the reference.

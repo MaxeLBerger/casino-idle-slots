@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Technical Implementation Guide
 
 Once you have the images, here is how we will implement them.

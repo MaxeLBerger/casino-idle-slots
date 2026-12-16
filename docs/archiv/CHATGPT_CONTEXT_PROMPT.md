@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # ChatGPT Context Prompt – Casino Idle Slots Asset Generator
 
 ## 0. Rolle & Ziel
