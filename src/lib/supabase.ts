@@ -1,4 +1,4 @@
-﻿import { createClient } from '@supabase/supabase-js'
+﻿import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -22,9 +22,9 @@ if (isDemoMode) {
 }
 
 // Create Supabase client only if credentials are available
-// In demo mode, we create a dummy client that won't be used
-export const supabase = isDemoMode 
-  ? null as any
+// In demo mode there is no client: guard on isDemoMode / supabase before using it
+export const supabase: SupabaseClient | null = isDemoMode
+  ? null
   : createClient(supabaseUrl, supabaseAnonKey)
 
 // Helper to check if backend features are available

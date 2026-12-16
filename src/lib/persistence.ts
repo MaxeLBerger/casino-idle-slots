@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
 import { supabase, isDemoMode } from './supabase'
 import { getCurrentUser, type UserInfo } from './auth'
+import type { GameState } from '../types/game.types'
 
 export type { UserInfo }
 
@@ -33,7 +34,7 @@ export const CORRUPT_STORAGE_KEY = `${STORAGE_KEY}:corrupt`
  * eigentlichen Spielstand frei. Sind alle Plätze belegt, gibt es keinen
  * Neuanfang; der Stand bleibt dann unberührt im Hauptschlüssel liegen.
  */
-export const CORRUPT_STORAGE_KEYS = [CORRUPT_STORAGE_KEY, `${CORRUPT_STORAGE_KEY}:2`, `${CORRUPT_STORAGE_KEY}:3`]
+export const CORRUPT_STORAGE_KEYS: [string, string, string] = [CORRUPT_STORAGE_KEY, `${CORRUPT_STORAGE_KEY}:2`, `${CORRUPT_STORAGE_KEY}:3`]
 const MAX_CORRUPT_BACKUP_CHARS = 512 * 1024
 /**
  * Sicherung des zuletzt erfolgreich gelesenen Stands, bei jedem erfolgreichen
@@ -76,7 +77,16 @@ export interface PersistenceStatus {
   startOver: () => boolean
 }
 
-function isPlainObject(value: unknown): value is Record<string, any> {
+type UnknownRecord = Record<string, unknown>
+
+/** `prestigeRank` kennt GameState nicht, reist aber seit v1 mit der Zeile mit. */
+type PersistedState = GameState & { prestigeRank?: string }
+
+function todayUtc(): string {
+  return new Date().toISOString().split('T')[0] ?? ''
+}
+
+function isPlainObject(value: unknown): value is UnknownRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
@@ -93,10 +103,11 @@ function toSafeNumber(value: unknown, fallback: number): number {
 }
 
 /** Nur Werte, die keine gültige Zahl sind, werden ersetzt; gültige bleiben unverändert. */
-function sanitizeNumberRecord(record: Record<string, any>, defaults: Record<string, any>): Record<string, any> {
-  const out: Record<string, any> = { ...record }
+function sanitizeNumberRecord(record: UnknownRecord, defaults: UnknownRecord): UnknownRecord {
+  const out: UnknownRecord = { ...record }
   for (const [key, value] of Object.entries(record)) {
-    const fallback = typeof defaults[key] === 'number' ? defaults[key] : 0
+    const preset = defaults[key]
+    const fallback = typeof preset === 'number' ? preset : 0
     if (typeof value === 'number' || typeof value === 'string' || value === null || value === undefined) {
       out[key] = toSafeNumber(value, fallback)
     }
@@ -109,15 +120,18 @@ function sanitizeNumberRecord(record: Record<string, any>, defaults: Record<stri
  * Versionen bekommen so ihren Default statt `undefined` zu sein. Zahlenfelder
  * werden auf endlich und nicht negativ geprüft.
  */
-function mergeWithDefaults<T extends Record<string, any>>(defaults: T, loaded: Partial<T> | null): T {
-  if (!loaded) return defaults
+function mergeWithDefaults(base: GameState, loaded: Partial<GameState> | null): GameState {
+  if (!loaded) return base
 
-  const merged: Record<string, any> = { ...defaults, ...loaded }
+  // Der geladene Stand ist ungeprüft, deshalb hier Feld für Feld als unbekannt behandelt.
+  const defaults = base as unknown as UnknownRecord
+  const saved = loaded as UnknownRecord
+  const merged: UnknownRecord = { ...defaults, ...saved }
 
   // Verschachtelte Objekte einzeln mergen, damit fehlende Unterfelder ergänzt werden.
   for (const key of ['preferences', 'eventTokenBalances', 'dailyChallengeBaseline', 'achievementProgress'] as const) {
     if (defaults[key] && typeof defaults[key] === 'object') {
-      merged[key] = { ...(defaults[key] as object), ...((loaded[key] as object) ?? {}) }
+      merged[key] = { ...defaults[key], ...((saved[key] as object) ?? {}) }
     }
   }
 
@@ -134,22 +148,24 @@ function mergeWithDefaults<T extends Record<string, any>>(defaults: T, loaded: P
   // Zahlen prüfen: NaN, Infinity und null kommen aus JSON als null an, negative
   // Werte würden die Ökonomie verfälschen.
   for (const key of Object.keys(defaults)) {
-    if (typeof defaults[key] === 'number') merged[key] = toSafeNumber(merged[key], defaults[key])
+    const fallback = defaults[key]
+    if (typeof fallback === 'number') merged[key] = toSafeNumber(merged[key], fallback)
   }
   for (const key of ['eventTokenBalances', 'dailyChallengeBaseline', 'achievementProgress', 'workers'] as const) {
     if (isPlainObject(merged[key])) {
-      merged[key] = sanitizeNumberRecord(merged[key], isPlainObject(defaults[key]) ? defaults[key] : {})
+      const fallbacks = defaults[key]
+      merged[key] = sanitizeNumberRecord(merged[key], isPlainObject(fallbacks) ? fallbacks : {})
     }
   }
   if (isPlainObject(merged.preferences) && isPlainObject(defaults.preferences)) {
-    const prefs: Record<string, any> = { ...merged.preferences }
+    const prefs: UnknownRecord = { ...merged.preferences }
     for (const [key, fallback] of Object.entries(defaults.preferences)) {
       if (typeof fallback === 'number') prefs[key] = toSafeNumber(prefs[key], fallback)
     }
     merged.preferences = prefs
   }
 
-  return merged as T
+  return merged as unknown as GameState
 }
 
 function isQuotaError(error: unknown): boolean {
@@ -206,7 +222,7 @@ function rotateBackup(raw: string): void {
   }
 }
 
-function loadFromLocalStorage<T>(): LoadResult<Partial<T>> {
+function loadFromLocalStorage(): LoadResult<Partial<GameState>> {
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
@@ -231,7 +247,7 @@ function loadFromLocalStorage<T>(): LoadResult<Partial<T>> {
 
   rotateBackup(raw)
   const savedAt = typeof parsed.savedAt === 'number' && Number.isFinite(parsed.savedAt) ? parsed.savedAt : Date.now()
-  return { status: 'ok', state: parsed.state as Partial<T>, savedAt }
+  return { status: 'ok', state: parsed.state as Partial<GameState>, savedAt }
 }
 
 function clearLocalStorage(): void {
@@ -243,8 +259,20 @@ function clearLocalStorage(): void {
   }
 }
 
+type GameStateRow = ReturnType<typeof toGameStateRow>
+
+/** So kann eine Zeile zurückkommen: ältere Zeilen haben Spalten und JSON-Felder nicht. */
+type LoadedRow = Partial<Omit<GameStateRow, 'upgrades' | 'statistics' | 'daily_challenges' | 'preferences'>> & {
+  upgrades?: Partial<GameStateRow['upgrades']> | null
+  statistics?: Partial<GameStateRow['statistics']> | null
+  daily_challenges?: Partial<GameStateRow['daily_challenges'][number]>[] | null
+  preferences?: Partial<GameStateRow['preferences']> | null
+  slots_unlocked?: number[] | null
+  updated_at?: string | null
+}
+
 /** Zeile der Tabelle `game_states`. Die Zuordnung ist unverändert gegenüber v1. */
-function toGameStateRow<T extends Record<string, any>>(data: T, uid: string) {
+function toGameStateRow(data: PersistedState, uid: string) {
   return {
     user_id: uid,
     coins: data.coins || 0,
@@ -291,7 +319,7 @@ function toGameStateRow<T extends Record<string, any>>(data: T, uid: string) {
       lastSeenAt: Date.now()
     },
     daily_challenges: [{
-      date: data.dailyChallengeDate || new Date().toISOString().split('T')[0],
+      date: data.dailyChallengeDate || todayUtc(),
       progress: data.dailyChallengeProgress || 0,
       completed: data.dailyChallengeCompleted || false,
       claimed: data.dailyChallengeClaimed || false,
@@ -307,17 +335,17 @@ function toGameStateRow<T extends Record<string, any>>(data: T, uid: string) {
     spin_history: (data.spinHistory || []).slice(0, 50), // Optimistic save batching: only sync tail window
     avatar: { id: data.avatarId || 'male' },
     last_daily_reset: data.dailyChallengeDate || null,
-    last_login_date: data.lastLoginDate || new Date().toISOString().split('T')[0],
+    last_login_date: data.lastLoginDate || todayUtc(),
     login_streak: data.loginStreak || 1,
     last_spin_at: data.spinHistory?.[0]?.timestamp ? new Date(data.spinHistory[0].timestamp).toISOString() : null
   }
 }
 
-export function useSupabaseGameState<T extends Record<string, any>>(
-  defaultValue: T
+export function useSupabaseGameState(
+  defaultValue: GameState
 ): [
-  value: T,
-  setValue: (newValue: T | ((prev: T) => T)) => void,
+  value: GameState,
+  setValue: (newValue: GameState | ((prev: GameState) => GameState)) => void,
   deleteValue: () => Promise<void>,
   isLoading: boolean,
   userId: string | null,
@@ -328,7 +356,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
   /** Lade- und Speicherfehler für Hinweise an den Spieler. */
   status: PersistenceStatus
 ] {
-  const [value, setValue] = useState<T>(defaultValue)
+  const [value, setValue] = useState<GameState>(defaultValue)
   const [isLoading, setIsLoading] = useState(true)
   const [userId, setUserId] = useState<string | null>(null)
   const [lastSaveTime, setLastSaveTime] = useState<number>(Date.now())
@@ -339,7 +367,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const autoSaveIntervalRef = useRef<NodeJS.Timeout | null>(null)
-  const currentValueRef = useRef<T>(defaultValue)
+  const currentValueRef = useRef<GameState>(defaultValue)
   const isInitializedRef = useRef(false)
   /** Laden fehlgeschlagen: jeder Schreib- und Löschpfad ist gesperrt. */
   const loadFailedRef = useRef(false)
@@ -372,11 +400,11 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     }
   }, [])
 
-  const saveToSupabase = useCallback(async (data: T, uid: string): Promise<boolean> => {
+  const saveToSupabase = useCallback(async (data: GameState, uid: string): Promise<boolean> => {
     if (loadFailedRef.current) return false
 
     // Demo-Modus: lokal speichern statt in die Cloud.
-    if (isDemoMode) {
+    if (isDemoMode || !supabase) {
       const version = changeVersionRef.current
       const result = saveToLocalStorage(data)
       if (result === 'ok') savedVersionRef.current = version
@@ -384,11 +412,12 @@ export function useSupabaseGameState<T extends Record<string, any>>(
       return result === 'ok'
     }
 
-    const start = (payload: T, owner: string): Promise<boolean> => {
+    const client = supabase
+    const start = (payload: GameState, owner: string): Promise<boolean> => {
       const version = changeVersionRef.current
       const run = (async () => {
         try {
-          const { error } = await supabase!
+          const { error } = await client
             .from('game_states')
             .upsert(toGameStateRow(payload, owner), {
               onConflict: 'user_id'
@@ -432,20 +461,20 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     return start(data, uid)
   }, [reportSave])
 
-  const loadFromSupabase = useCallback(async (uid: string): Promise<LoadResult<T>> => {
+  const loadFromSupabase = useCallback(async (uid: string): Promise<LoadResult<GameState>> => {
     // Demo-Modus: aus localStorage laden.
-    if (isDemoMode) {
-      const local = loadFromLocalStorage<T>()
+    if (isDemoMode || !supabase) {
+      const local = loadFromLocalStorage()
       if (local.status !== 'ok') return local
       return { status: 'ok', state: mergeWithDefaults(defaultValue, local.state), savedAt: local.savedAt }
     }
 
     try {
-      const { data, error} = await supabase!
+      const { data, error} = await supabase
         .from('game_states')
         .select('*')
         .eq('user_id', uid)
-        .single()
+        .single<LoadedRow>()
 
       if (error) {
         if (error.code === 'PGRST116') {
@@ -512,7 +541,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
         loginDateIsLocal: data.statistics?.loginDateIsLocal || false,
         loginStreak: data.login_streak || 0,
         lastTimestamp: savedAt
-      } as unknown as Partial<T>)
+      } as unknown as Partial<GameState>)
 
       return { status: 'ok', state: gameState, savedAt }
     } catch (error) {
@@ -581,7 +610,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
       }
     }
 
-    initialize()
+    void initialize()
 
     return () => {
       mounted = false
@@ -599,7 +628,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     autoSaveIntervalRef.current = setInterval(() => {
       if (changeVersionRef.current === savedVersionRef.current) return
       if (currentValueRef.current) {
-        saveToSupabase(currentValueRef.current, userId)
+        void saveToSupabase(currentValueRef.current, userId)
       }
     }, AUTO_SAVE_INTERVAL_MS)
 
@@ -617,7 +646,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
       const uid = userIdRef.current
       if (!uid || !isInitializedRef.current) return
       if (changeVersionRef.current === savedVersionRef.current) return
-      saveToSupabase(currentValueRef.current, uid)
+      void saveToSupabase(currentValueRef.current, uid)
     }
 
     const onVisibility = () => {
@@ -632,11 +661,9 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     }
   }, [saveToSupabase])
 
-  const setValueAndPersist = useCallback((newValue: T | ((prev: T) => T)) => {
+  const setValueAndPersist = useCallback((newValue: GameState | ((prev: GameState) => GameState)) => {
     setValue((prev) => {
-      const valueToSet = typeof newValue === 'function'
-        ? (newValue as (prev: T) => T)(prev)
-        : newValue
+      const valueToSet = typeof newValue === 'function' ? newValue(prev) : newValue
 
       currentValueRef.current = valueToSet
       if (valueToSet !== prev) changeVersionRef.current += 1
@@ -653,7 +680,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
             saveTimeoutRef.current = null
           }
           lastPersistAttemptRef.current = now
-          saveToSupabase(currentValueRef.current, uid)
+          void saveToSupabase(currentValueRef.current, uid)
         } else {
           if (saveTimeoutRef.current) {
             clearTimeout(saveTimeoutRef.current)
@@ -661,7 +688,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
           saveTimeoutRef.current = setTimeout(() => {
             lastPersistAttemptRef.current = Date.now()
-            saveToSupabase(currentValueRef.current, uid)
+            void saveToSupabase(currentValueRef.current, uid)
           }, SAVE_DEBOUNCE_MS)
         }
       }
@@ -679,7 +706,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
 
     clearLocalStorage()
 
-    if (isDemoMode) {
+    if (isDemoMode || !supabase) {
       setValue(defaultValue)
       currentValueRef.current = defaultValue
       return
@@ -688,7 +715,7 @@ export function useSupabaseGameState<T extends Record<string, any>>(
     if (!userId) return
 
     try {
-      await supabase!
+      await supabase
         .from('game_states')
         .delete()
         .eq('user_id', userId)

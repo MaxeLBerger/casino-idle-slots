@@ -4,7 +4,7 @@
  */
 import { DEFAULT_GAME_STATE, GAME_CONFIG } from '@/constants/game.constants';
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
-import { WORKER_CONFIGS, getWorkerUpgradeCost } from '@/constants/workers.constants';
+import { WORKER_CONFIGS, getWorkerConfig, getWorkerUpgradeCost } from '@/constants/workers.constants';
 import { UPGRADE_CONFIGS } from '@/constants/upgrades.constants';
 import {
   calculateBaseCPS,
@@ -388,9 +388,9 @@ section('Worker-Freischaltung');
 
   // Kette ist vollständig erreichbar
   const chainOk = Object.keys(WORKER_CONFIGS).every(id => {
-    const req = WORKER_CONFIGS[id].unlockRequirement;
+    const req = getWorkerConfig(id)?.unlockRequirement;
     if (!req) return true;
-    if (req.type === 'worker') return !!WORKER_CONFIGS[req.workerId];
+    if (req.type === 'worker') return !!getWorkerConfig(req.workerId);
     return true;
   });
   check('alle Worker-Voraussetzungen zeigen auf existierende Worker', chainOk);
@@ -412,7 +412,7 @@ section('Slot-Konfiguration');
       unknown.length ? `unbekannt: ${unknown.join(',')}` : '');
 
     const unreachable = paytableSymbols.filter(s =>
-      Object.keys(m.payoutProfile.paytable[s]).map(Number).every(k => k > m.reels));
+      Object.keys(m.payoutProfile.paytable[s] ?? {}).map(Number).every(k => k > m.reels));
     check(`${m.name}: jede Paytable-Stufe ist mit ${m.reels} Walzen erreichbar`, unreachable.length === 0,
       unreachable.length ? `unerreichbar: ${unreachable.join(',')}` : '');
 
@@ -458,8 +458,8 @@ section('Auszahlungsquote: exakt über alle Walzenstellungen');
       for (let r = 0; r < m.reels; r++) {
         const i = rest % m.symbols.length;
         rest = Math.floor(rest / m.symbols.length);
-        prob *= weights[i] / total;
-        queue.push(rolls[i]);
+        prob *= (weights[i] ?? 0) / total;
+        queue.push(rolls[i] ?? 0);
       }
       queue.push(0.999999, 0.999999); // weder Ultra noch Jackpot
       expected += prob * (evaluateSpin(m, BET, () => queue.shift() ?? 0.999999).winAmount / BET);

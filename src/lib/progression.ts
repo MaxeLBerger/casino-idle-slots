@@ -192,7 +192,7 @@ export function getTodayKey(now: Date = new Date()): string {
 
 /** Tagesschlüssel in UTC, wie ihn ältere Stände gespeichert haben. */
 function getUtcDayKey(now: Date): string {
-  return now.toISOString().split('T')[0];
+  return now.toISOString().split('T')[0] ?? '';
 }
 
 export function getDailyChallenge(state: GameState): DailyChallenge {

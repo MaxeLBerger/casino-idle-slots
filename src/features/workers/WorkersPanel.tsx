@@ -1,4 +1,4 @@
-﻿import { WORKER_ROLE_ASSETS, WORKER_CONFIGS, WORKER_ORDER, getWorkerUpgradeCost, getWorkerIncome } from '@/constants/workers.constants';
+﻿import { WORKER_ROLE_ASSETS, WORKER_ORDER, getWorkerUpgradeCost, getWorkerIncome, getWorkerConfig } from '@/constants/workers.constants';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -9,11 +9,11 @@ import { Lock, TrendingUp, Coins } from 'lucide-react';
 import { formatNumber } from '@/lib/utils';
 
 function getUnlockReason(workerId: string): string {
-  const config = WORKER_CONFIGS[workerId];
+  const config = getWorkerConfig(workerId);
   if (!config?.unlockRequirement) return '';
   const req = config.unlockRequirement;
   if (req.type === 'worker') {
-    const requiredConfig = WORKER_CONFIGS[req.workerId];
+    const requiredConfig = getWorkerConfig(req.workerId);
     return `Benötigt ${requiredConfig?.name || req.workerId} Stufe ${req.level}`;
   }
   if (req.type === 'prestige') {
@@ -33,7 +33,7 @@ interface WorkerCardProps {
 }
 
 function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onUpgrade }: WorkerCardProps) {
-  const config = WORKER_CONFIGS[roleId];
+  const config = getWorkerConfig(roleId);
   if (!config) return null;
   
   const icon = WORKER_ROLE_ASSETS[roleId];
