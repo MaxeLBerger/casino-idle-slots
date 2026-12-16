@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { ACHIEVEMENTS } from '../src/lib/achievements';
+import type { GameState } from '../src/types/game.types';
 import { expect, test } from './fixtures';
 
 const STORAGE_KEY = 'casino-idle-slots:v1';
@@ -21,12 +22,15 @@ async function seedSave(page: Page) {
       sessionStorage.setItem('seeded', '1');
       localStorage.setItem(key, value);
     },
-    [STORAGE_KEY, JSON.stringify({ version: 1, savedAt: Date.now(), state })],
+    [STORAGE_KEY, JSON.stringify({ version: 1, savedAt: Date.now(), state })] as const,
   );
 }
 
 const savedState = (page: Page) =>
-  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null')?.state, STORAGE_KEY);
+  page.evaluate(
+    (key) => (JSON.parse(localStorage.getItem(key) ?? 'null') as { state: GameState } | null)?.state,
+    STORAGE_KEY,
+  );
 
 /** Alle Bilder im Dokument müssen geladen und darstellbar sein (auch die mit loading="lazy"). */
 async function expectImagesLoaded(page: Page) {
@@ -80,7 +84,7 @@ test('Spin wird gutgeschrieben, Personal bleibt nach dem Neuladen', async ({ pag
   });
   await button(page, /^Drehen/).click();
   await expect(page.getByText('Gewinn: +43')).toBeVisible();
-  await expect.poll(async () => (await savedState(page)).coins).toBe(1000 - 10 + 43);
+  await expect.poll(async () => (await savedState(page))?.coins).toBe(1000 - 10 + 43);
 
   await button(page, 'Zurück').click();
   await button(page, 'Worker HQ').click();
@@ -91,10 +95,10 @@ test('Spin wird gutgeschrieben, Personal bleibt nach dem Neuladen', async ({ pag
   await page.reload();
   await expect(page.getByText(/· 1\/s ·/)).toBeVisible();
   const state = await savedState(page);
-  expect(state.workers).toEqual({ cashier: 1 });
+  expect(state?.workers).toEqual({ cashier: 1 });
   // 983 nach dem Einstellen, danach kommt nur noch Idle-Einkommen dazu.
-  expect(state.coins).toBeGreaterThanOrEqual(983);
-  expect(state.lifetimeSpins).toBe(1);
+  expect(state?.coins).toBeGreaterThanOrEqual(983);
+  expect(state?.lifetimeSpins).toBe(1);
   await button(page, 'Weiterspielen').click();
   await button(page, 'Worker HQ').click();
   await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();

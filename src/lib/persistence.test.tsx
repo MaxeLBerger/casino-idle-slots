@@ -10,7 +10,7 @@ import type { GameState } from '@/types/game.types';
 vi.mock('@/lib/supabase', () => ({ isDemoMode: true, supabase: null, hasBackendFeatures: false }));
 
 async function mount() {
-  const view = renderHook(() => useSupabaseGameState<GameState>(DEFAULT_GAME_STATE));
+  const view = renderHook(() => useSupabaseGameState(DEFAULT_GAME_STATE));
   await flush();
   const hook = () => {
     const [value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt, status] =
@@ -21,7 +21,7 @@ async function mount() {
 }
 
 const setCoins = (hook: Awaited<ReturnType<typeof mount>>['hook'], coins: number) =>
-  act(() => hook().setValue(prev => ({ ...prev, coins })));
+  act(async () => hook().setValue(prev => ({ ...prev, coins })));
 
 beforeEach(() => {
   useFixedClock();
@@ -46,7 +46,7 @@ describe('Laden', () => {
     }
 
     const first = await mount();
-    await act(() => first.hook().setValue(FULL_STATE));
+    await act(async () => first.hook().setValue(FULL_STATE));
     first.unmount();
 
     const second = await mount();

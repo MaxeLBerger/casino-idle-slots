@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { WORKER_CONFIGS } from '@/constants/workers.constants';
+import { getWorkerConfig } from '@/constants/workers.constants';
 import { calculatePrestigeMultiplier } from '@/lib/prestige';
 import {
   getIdleFlatBonus,
@@ -16,7 +16,7 @@ export function calculateTotalCPS(workers: GameState['workers']): number {
   let totalCPS = 0;
   for (const [workerId, level] of Object.entries(workers ?? {})) {
     if (level > 0) {
-      const config = WORKER_CONFIGS[workerId];
+      const config = getWorkerConfig(workerId);
       if (config) {
         totalCPS += config.baseIncome + config.incomePerLevel * (level - 1);
       }
@@ -68,7 +68,7 @@ export function canUnlockWorker(
   workers: GameState['workers'],
   prestigePoints: number
 ): boolean {
-  const config = WORKER_CONFIGS[workerId];
+  const config = getWorkerConfig(workerId);
   if (!config) return false;
 
   const requirement = config.unlockRequirement;

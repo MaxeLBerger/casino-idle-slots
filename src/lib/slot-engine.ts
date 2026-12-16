@@ -41,9 +41,9 @@ export const evaluateSpin = (
       .map(Number)
       .filter(match => count >= match)
       .sort((a, b) => b - a);
-    if (!matches.length) return;
     const bestMatch = matches[0];
-    const multiplier = paytable[bestMatch];
+    if (bestMatch === undefined) return;
+    const multiplier = paytable[bestMatch] ?? 0;
     if (multiplier > bestMultiplier) {
       bestMultiplier = multiplier;
       bestSymbol = symbol;

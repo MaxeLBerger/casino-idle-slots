@@ -15,7 +15,7 @@ import { advance, makeState, TODAY, useFixedClock } from '@/test/helpers';
 import type { GameState } from '@/types/game.types';
 
 const store = vi.hoisted(() => ({
-  state: null as any,
+  state: null as unknown as GameState,
   listeners: new Set<() => void>(),
   saves: 0,
 }));
@@ -37,7 +37,7 @@ vi.mock('@/contexts/GameContext', () => {
     store.listeners.add(listener);
     return () => store.listeners.delete(listener);
   };
-  const setGameState = (update: (prev: unknown) => unknown) => {
+  const setGameState = (update: (prev: GameState) => GameState) => {
     store.state = update(store.state);
     store.listeners.forEach(listener => listener());
   };
@@ -195,8 +195,8 @@ describe('einzelner Spin', () => {
     ['Ultra-Jackpot', [CHERRY, BELL, SEVEN, 0, MISS, MISS], 4200, 'ultra', 'ultra'],
   ])('zahlt den %s unabhängig von den Walzen und zählt ihn', async (_name, values, win, symbol, tier) => {
     const view = setup();
-    await spinToEnd(view, values as number[], LANDED + TENSION);
-    expect(state().coins).toBe(990 + (win as number));
+    await spinToEnd(view, values, LANDED + TENSION);
+    expect(state().coins).toBe(990 + win);
     expect(state().achievementProgress.jackpotsHit).toBe(1);
     expect(view.result.current.lastWinTier).toBe(tier);
     expect(view.result.current.reels.map(r => r.symbol)).toEqual([symbol, symbol, symbol]);
@@ -227,7 +227,7 @@ describe('einzelner Spin', () => {
   ] as const)('spielt zur Stufe %s den passenden Klang', async (tier, multiplier, sound) => {
     const view = setup();
     const profile = SLOT_MACHINE_CONFIGS[0].payoutProfile;
-    const original = profile.paytable.cherry;
+    const original = profile.paytable.cherry ?? {};
     // Nur für diesen Test: ein Dreier mit dem Vielfachen der gesuchten Stufe.
     profile.paytable.cherry = { 3: multiplier };
     try {
@@ -278,7 +278,7 @@ describe('einzelner Spin', () => {
   it.each(SLOT_MACHINE_CONFIGS.map((config, index) => [config.name, index] as const))(
     'zeigt auf %s vor dem ersten Spin nur Symbole mit Bild',
     async (_name, index) => {
-      const config = SLOT_MACHINE_CONFIGS[index];
+      const config = SLOT_MACHINE_CONFIGS[index] ?? SLOT_MACHINE_CONFIGS[0];
       const expectImages = (view: View) => {
         expect(view.result.current.reels).toHaveLength(config.reels);
         for (const { symbol } of view.result.current.reels) {
@@ -386,5 +386,5 @@ describe('Auto-Spin', () => {
 /** Wiederholt die Würfe eines Spins endlos. */
 function sequence(values: number[]) {
   let index = 0;
-  return () => values[index++ % values.length];
+  return () => values[index++ % values.length] ?? MISS;
 }

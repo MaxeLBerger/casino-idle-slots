@@ -33,6 +33,7 @@ describe('AudioContext', () => {
 
     for (const event of ['pointerup', 'keydown']) {
       const [context] = created;
+      if (!context) throw new Error('kein AudioContext angelegt');
       context.state = 'suspended';
       context.resume.mockClear();
       window.dispatchEvent(new Event(event));

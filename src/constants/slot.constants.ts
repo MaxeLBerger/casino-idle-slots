@@ -29,7 +29,7 @@ const SYMBOL_SETS = [
 // SLOT MACHINE CONFIGURATIONS
 // ============================================================================
 
-export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
+export const SLOT_MACHINE_CONFIGS: [SlotMachineConfig, ...SlotMachineConfig[]] = [
   { 
     name: 'Classic', 
     tier: 'classic',

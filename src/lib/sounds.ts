@@ -31,7 +31,7 @@ const getAudioContext = () => {
 
   if (!audioContext) {
     try {
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
+      const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
       if (AudioContextClass) {
         audioContext = new AudioContextClass()
       }

@@ -33,7 +33,7 @@ export function pickWeightedValue(
   }
   const total = entries.reduce((sum, [, weight]) => sum + weight, 0)
   if (total <= 0) {
-    return fallback ?? entries[0][0]
+    return fallback ?? entries[0]?.[0] ?? ''
   }
   let roll = random() * total
   for (const [value, weight] of entries) {
@@ -42,7 +42,7 @@ export function pickWeightedValue(
       return value
     }
   }
-  return entries[entries.length - 1][0]
+  return entries[entries.length - 1]?.[0] ?? ''
 }
 
 export function ratioToTier(multiplier?: number): WinTier | null {
