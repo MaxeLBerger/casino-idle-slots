@@ -94,7 +94,8 @@ export function PrestigeDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
+        {/* min-w-0: sonst drückt der breiteste Inhalt die Grid-Spalte über den Dialog hinaus */}
+        <div className="min-w-0 space-y-4 py-4">
           {/* Voraussetzung — vorher konnte man ohne jede Bedingung prestigen,
               was pro Klick Startguthaben und Prestigepunkte geschenkt hat. */}
           {!canPrestige && (
@@ -125,7 +126,7 @@ export function PrestigeDialog({
                 />
               </div>
             )}
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2">
                   <Sparkle size={20} weight="fill" className="text-primary" />
@@ -136,7 +137,7 @@ export function PrestigeDialog({
               <m.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="text-right"
+                className="ml-auto text-right"
               >
                 <div className="text-4xl font-bold text-primary">+{prestigeReward}</div>
                 <div className="text-sm text-muted-foreground">Prestigepunkte</div>
@@ -151,7 +152,7 @@ export function PrestigeDialog({
                   loading="lazy"
                 />
               )}
-              <div className="flex items-center gap-2 flex-1">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
                 <span className="text-muted-foreground">Prestigepunkte gesamt:</span>
                 <span className={`font-bold ${currentRank.color}`}>{currentPrestigePoints}</span>
                 <ArrowRight size={16} weight="bold" />
@@ -299,10 +300,10 @@ export function PrestigeDialog({
           </Card>
 
           {/* Confirmation Buttons */}
-          <div className="flex gap-3 pt-4">
+          <div className="flex flex-col gap-3 pt-4 sm:flex-row">
             <Button
               variant="outline"
-              className="flex-1"
+              className="h-11 sm:h-9 sm:flex-1"
               onClick={handleCancel}
             >
               Abbrechen
@@ -314,10 +315,10 @@ export function PrestigeDialog({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex-1"
+                  className="sm:flex-1"
                 >
                   <Button
-                    className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
+                    className="h-11 sm:h-9 w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
                     onClick={handleConfirm}
                     disabled={!canPrestige}
                   >
@@ -331,11 +332,11 @@ export function PrestigeDialog({
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.9, opacity: 0 }}
-                  className="flex-1"
+                  className="sm:flex-1"
                 >
                   <Button
                     variant="destructive"
-                    className="w-full"
+                    className="h-11 sm:h-9 w-full"
                     onClick={handleConfirm}
                   >
                     <Warning size={20} weight="fill" className="mr-2" />

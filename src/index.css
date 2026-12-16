@@ -405,3 +405,28 @@ img[src*="/assets/ranks/"] {
 }
 @keyframes map-coin { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
 @media (prefers-reduced-motion: reduce) { .map-coin { display: none; } }
+
+/* Meldungen (sonner) im Spiel-Theme. Die Selektoren sind so lang, weil sonner sein CSS selbst nachlädt. */
+[data-sonner-toaster][data-sonner-theme='dark'] [data-sonner-toast][data-styled='true'] {
+  flex-wrap: wrap;
+  background: var(--card);
+  color: var(--card-foreground);
+  border-color: var(--primary);
+}
+[data-sonner-toaster][data-sonner-theme='dark'] [data-sonner-toast][data-styled='true'][data-type='error'] {
+  border-color: var(--destructive);
+}
+[data-sonner-toaster][data-sonner-theme='dark'] [data-sonner-toast][data-styled='true'][data-type='warning'] {
+  border-color: var(--accent);
+}
+[data-sonner-toaster][data-sonner-theme='dark'] [data-sonner-toast] [data-description] {
+  color: var(--muted-foreground);
+  white-space: pre-line;
+}
+/* "Neu anfangen" und "Neu laden" bleiben auf schmalen Schirmen gut antippbar. */
+[data-sonner-toaster] [data-sonner-toast] [data-button] {
+  min-height: 44px;
+  padding-inline: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}

@@ -167,6 +167,7 @@ Fonts (Inter, Orbitron) are self-hosted from the `@fontsource-variable/*` packag
 - **No emojis for game elements**: use assets via `AssetImage`. This was a deliberate cleanup pass; reintroducing emoji icons is a regression.
 - Mobile-first: 44px minimum touch targets, layouts must hold at 320px width, avoid layout shift.
 - Visual theme is "Midnight Luxury Lounge": dark violet/blue, gold accents, cyan/pink highlights, glossy Vegas nightlife. No cartoon styling.
+- Success messages go through `notifyGame` ([lib/notify.ts](src/lib/notify.ts)), not `toast.success`: the Toaster shows one toast at a time, so game events are bundled and held back on the title screen and while a save problem is on screen.
 - UI text is German.
 - `strict` and `noUncheckedIndexedAccess` are on, lint is type-aware; `@typescript-eslint/no-explicit-any` is disabled.
 

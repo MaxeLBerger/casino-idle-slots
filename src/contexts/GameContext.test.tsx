@@ -139,9 +139,32 @@ describe('Erfolge', () => {
       experience: 50,
     });
     expect(toast.success).toHaveBeenCalledTimes(1);
-    expect(toast.success).toHaveBeenCalledWith('Erfolg: Upgrade-Neuling', {
+    expect(toast.success).toHaveBeenCalledWith('Erfolg: Upgrade-Neuling', expect.objectContaining({
       description: 'Kauf dein erstes Upgrade · +100 Coins',
-    });
+    }));
+  });
+
+  it('bündelt mehrere Erfolge zu einer Meldung', async () => {
+    await start({ totalUpgrades: 1, lifetimeSpins: 1, unlockedAchievements: [] });
+    expect(toast.success).toHaveBeenNthCalledWith(1, '2 Erfolge freigeschaltet', expect.objectContaining({
+      id: 'game-notice-1',
+      description: 'Erfolg: Erster Spin · +50 Coins\nErfolg: Upgrade-Neuling · +100 Coins',
+    }));
+    // Der Level-Up aus den Erfolgs-XP ergänzt dieselbe Meldung.
+    expect(toast.success).toHaveBeenNthCalledWith(2, '3 Neuigkeiten', expect.objectContaining({ id: 'game-notice-1' }));
+    expect(toast.success).toHaveBeenCalledTimes(2);
+  });
+
+  it('hält Meldungen zurück, solange der Hinweis zum unlesbaren Stand steht', async () => {
+    localStorage.setItem(STORAGE_KEY, '{kaputt');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { game } = await start();
+    act(() => game().setGameState(prev => ({ ...prev, level: 3 })));
+    expect(toast.success).not.toHaveBeenCalled();
+
+    const [, options] = vi.mocked(toast.error).mock.calls[0] as unknown as [string, ErrorToast];
+    act(() => options.action.onClick({ preventDefault: () => {} }));
+    expect(toast.success).toHaveBeenCalledWith('Level 3 erreicht!', expect.objectContaining({ description: expect.any(String) as string }));
   });
 });
 
@@ -274,9 +297,9 @@ describe('Tagesaufgabe und Neustart', () => {
     expect(run(() => game().claimDailyReward())).toBe(true);
     // Der 14.12.2026 ist eine "10 Gewinne"-Aufgabe mit 1500 Coins.
     expect(state()).toMatchObject({ coins: 1500, diamonds: 10, experience: 50, dailyChallengeClaimed: true });
-    expect(toast.success).toHaveBeenCalledWith('Tagesaufgabe abgeschlossen!', {
+    expect(toast.success).toHaveBeenCalledWith('Tagesaufgabe abgeschlossen!', expect.objectContaining({
       description: '+1.500 Coins · +10 Diamanten',
-    });
+    }));
 
     expect(run(() => game().claimDailyReward())).toBe(false);
     expect(state().coins).toBe(1500);
@@ -418,7 +441,10 @@ describe('Hinweise zum Spielstand', () => {
 });
 
 describe('Level-Up', () => {
-  const levelToasts = () => vi.mocked(toast.success).mock.calls.filter(([title]) => typeof title === 'string' && title.startsWith('Level '));
+  const levelToasts = () =>
+    vi.mocked(toast.success).mock.calls
+      .filter(([title]) => typeof title === 'string' && title.startsWith('Level '))
+      .map(([title, options]) => [title, { description: options?.description }]);
 
   it('meldet beim Laden eines hohen Levels nichts', async () => {
     await start({ level: 12, experience: 5000 });

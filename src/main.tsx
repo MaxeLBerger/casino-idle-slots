@@ -16,7 +16,14 @@ initSupabase().then(
     root.render(
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <App />
-        <Toaster position="top-center" richColors />
+        {/* Ein Toast zur Zeit, unter der 64 px hohen Kopfleiste. Farben: index.css */}
+        <Toaster
+          theme="dark"
+          position="top-center"
+          visibleToasts={1}
+          offset={{ top: 72 }}
+          mobileOffset={{ top: 72, left: 8, right: 8 }}
+        />
       </ErrorBoundary>,
     ),
   (error: unknown) => {

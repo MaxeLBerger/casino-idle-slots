@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { toast } from 'sonner';
+import { notifyGame } from '@/lib/notify';
 import { v4 as uuidv4 } from 'uuid';
 
 import { useGame } from '@/contexts/GameContext';
@@ -237,7 +237,7 @@ export const useSlotMachine = () => {
     }
 
     if (foundDiamond) {
-      toast.success('Diamant gefunden!', { description: '+1 Diamant' });
+      notifyGame({ title: 'Diamant gefunden!', description: '+1 Diamant' });
       playAchievementSound();
     }
 
