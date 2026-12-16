@@ -23,7 +23,7 @@ const AUTO_SAVE_INTERVAL_MS = 30000
  */
 const SAVE_MAX_WAIT_MS = 5000
 
-export const STORAGE_KEY = 'casino-idle-slots:v1'
+const STORAGE_KEY = 'casino-idle-slots:v1'
 /** Rohtext eines Stands, der nicht gelesen werden konnte. Wird nie überschrieben. */
 export const CORRUPT_STORAGE_KEY = `${STORAGE_KEY}:corrupt`
 /**
@@ -744,11 +744,6 @@ export function useSupabaseGameState<T extends Record<string, any>>(
   }), [loadError, corruptBackedUp, saveError, startOver])
 
   return [value, setValueAndPersist, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt, status]
-}
-
-export async function migrateLocalDataToUser(): Promise<boolean> {
-  console.log('[Persistence] Migration not needed for Supabase')
-  return false
 }
 
 export { getCurrentUser }

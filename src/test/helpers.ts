@@ -4,7 +4,7 @@ import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
 import type { GameState } from '@/types/game.types';
 
 /** Feste Systemzeit aller zeitabhängigen Tests (Mittag UTC, damit der Tag in jeder Zeitzone stimmt). */
-export const FIXED_NOW = new Date('2026-12-14T12:00:00.000Z');
+const FIXED_NOW = new Date('2026-12-14T12:00:00.000Z');
 export const TODAY = '2026-12-14';
 export const STORAGE_KEY = 'casino-idle-slots:v1';
 

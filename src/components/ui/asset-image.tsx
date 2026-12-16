@@ -44,4 +44,3 @@ export const AssetImage = forwardRef<HTMLImageElement, AssetImageProps>(
 
 AssetImage.displayName = 'AssetImage';
 
-export default AssetImage;
