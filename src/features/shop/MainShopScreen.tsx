@@ -71,14 +71,14 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
-      <Card className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm overflow-hidden ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
+      <Card className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
         {item.popular && (
-          <Badge className="absolute -top-1 -right-1 bg-accent text-white text-[10px]">
+          <Badge className="absolute -top-2 right-3 bg-accent text-white text-[10px]">
             <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
           </Badge>
         )}
         {item.bestValue && (
-          <Badge className="absolute -top-1 -right-1 bg-primary text-white text-[10px]">
+          <Badge className="absolute -top-2 right-3 bg-primary text-white text-[10px]">
             <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
           </Badge>
         )}

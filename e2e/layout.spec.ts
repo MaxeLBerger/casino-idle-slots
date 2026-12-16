@@ -1,0 +1,87 @@
+// Layoutfehler bei 320 px: Dialogbreite, Einstellungskopf, Badges und Meldungen.
+import type { Page } from '@playwright/test';
+
+import { expect, test } from './fixtures';
+
+test.use({ viewport: { width: 320, height: 640 } });
+
+/** Spielstand mit mehreren sofort fälligen Erfolgen und erreichtem Prestige-Ziel. */
+async function start(page: Page) {
+  const state = {
+    hasCompletedOnboarding: true,
+    coins: 1000,
+    totalEarnings: 120_000,
+    lifetimeEarnings: 120_000,
+    totalUpgrades: 1,
+    lifetimeSpins: 200,
+    totalSpins: 200,
+    prestigeLevel: 1,
+    prestigePoints: 3,
+    unlockedAchievements: [],
+  };
+  await page.addInitScript((value) => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('casino-idle-slots:v1', value);
+  }, JSON.stringify({ version: 1, savedAt: Date.now(), state }));
+  await page.goto('./');
+}
+
+const enter = (page: Page) => page.getByRole('button', { name: /Weiterspielen|Spiel starten/ }).click();
+const toasts = (page: Page) => page.locator('[data-sonner-toast][data-visible="true"]:not([data-removed="true"])');
+
+test('Erfolge erscheinen erst nach dem Titelbild, gebündelt und unter der Kopfleiste', async ({ page }) => {
+  await start(page);
+  await expect(page.getByRole('button', { name: /Weiterspielen|Spiel starten/ })).toBeVisible();
+  await page.waitForTimeout(1500);
+  // Kein toHaveCount(0): das würde warten, bis vorhandene Toasts abgelaufen sind.
+  expect(await toasts(page).count()).toBe(0);
+
+  await enter(page);
+  await expect(toasts(page)).toHaveCount(1);
+  await expect(toasts(page)).toContainText('Neuigkeiten');
+  // Gepollt, weil die Einblend-Animation in headless-Browsern verzögert anläuft.
+  await expect.poll(async () => (await toasts(page).boundingBox())?.y).toBeGreaterThanOrEqual(64);
+});
+
+test('Prestige-Dialog, Einstellungskopf und Shop-Badges passen in 320 px', async ({ page }) => {
+  await start(page);
+  await enter(page);
+
+  await page.locator('button[aria-label="VIP Lounge"]').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+  // Auch innerhalb der Karten darf nichts abgeschnitten sein (die Belohnungskarte hat overflow-hidden).
+  const label = (await dialog.getByText('Prestigepunkte', { exact: true }).boundingBox())!;
+  const frame = (await dialog.boundingBox())!;
+  expect(label.x + label.width).toBeLessThanOrEqual(frame.x + frame.width - 24);
+  await dialog.getByRole('button', { name: 'Abbrechen' }).click();
+
+  await page.getByRole('button', { name: 'Mehr', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Einstellungen' }).click();
+  const title = page.getByRole('heading', { level: 1, name: 'Einstellungen' });
+  const box = (await title.boundingBox())!;
+  const back = (await page.getByRole('button', { name: 'Zurück', exact: true }).boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(back.x + back.width);
+  expect(box.x + box.width).toBeLessThanOrEqual(320 - 16);
+  expect(await title.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+
+  await page.getByRole('button', { name: 'Shop', exact: true }).click();
+  const clipped = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[data-slot="badge"]')]
+        .filter((badge) => /Beliebt|Bestes Angebot/.test(badge.textContent ?? ''))
+        .filter((badge) => {
+          const card = badge.closest('[data-slot="card"]')!;
+          const inner = badge.getBoundingClientRect();
+          const outer = card.getBoundingClientRect();
+          return (
+            getComputedStyle(card).overflow === 'hidden' && (inner.top < outer.top || inner.right > outer.right)
+          );
+        })
+        .map((badge) => badge.textContent),
+    );
+  await expect(page.getByText('Bestes Angebot')).toBeVisible();
+  expect(await clipped()).toEqual([]);
+});

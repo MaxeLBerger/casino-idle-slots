@@ -1,5 +1,6 @@
 import React, { createContext, useContext, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { clearNotices, holdNotices, notifyGame } from '@/lib/notify';
 
 import { GameState, UpgradeId } from '../types/game.types';
 import { useSupabaseGameState, type ImportOutcome, type TabRole } from '../lib/persistence';
@@ -120,6 +121,8 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // -------------------------------------------------------------------------
   const { loadError, canStartOver, saveError, startOver, tabRole, takeOverTab, importState, foreignWrite } = persistence;
   useEffect(() => {
+    // Solange der Hinweis steht, darf ihn keine Erfolgsmeldung verdecken.
+    holdNotices('load-error', loadError !== null);
     if (!loadError) return;
     // Der Hinweis bleibt stehen, bis die Lage geklärt ist: nicht wegwischbar, kein
     // Ablauf, und ein Klick auf die Aktion schließt ihn nicht von selbst.
@@ -176,18 +179,27 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   useEffect(() => {
     if (!foreignWrite) return;
+    holdNotices('foreign-write', true);
     toast.warning('Spielstand wird auch in einem anderen Tab gespeichert', {
       id: PERSISTENCE_FOREIGN_TOAST_ID,
       duration: Infinity,
+      onDismiss: () => holdNotices('foreign-write', false),
       description:
         'Vermutlich ist dort noch eine ältere Version des Spiels offen. Schließe die anderen Tabs und lade diese Seite neu, sonst überschreiben sich die Stände.',
     });
   }, [foreignWrite]);
 
   useEffect(() => {
-    if (!saveError) return;
+    if (!saveError) {
+      holdNotices('save-error', false);
+      return;
+    }
+    holdNotices('save-error', true);
+    const release = () => holdNotices('save-error', false);
     toast.error('Speichern fehlgeschlagen', {
       id: PERSISTENCE_SAVE_TOAST_ID,
+      onAutoClose: release,
+      onDismiss: release,
       description: saveError === 'quota'
         ? 'Der Browser-Speicher ist voll. Dein Fortschritt wird gerade nicht gesichert.'
         : 'Dein Fortschritt konnte gerade nicht gesichert werden. Es wird weiter versucht.',
@@ -301,11 +313,17 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     setGameState(prev => evaluateAchievements(prev ?? DEFAULT_GAME_STATE).state);
     playAchievementSound();
-    for (const achievement of unlocked) {
-      toast.success(`Erfolg: ${achievement.title}`, {
-        description: `${achievement.description} · +${achievement.rewardCoins.toLocaleString('de-DE')} Coins`,
-      });
-    }
+    notifyGame(
+      ...unlocked.map((achievement) => {
+        const reward = `+${achievement.rewardCoins.toLocaleString('de-DE')} Coins`;
+        return {
+          kind: 'achievement' as const,
+          title: `Erfolg: ${achievement.title}`,
+          description: `${achievement.description} · ${reward}`,
+          short: reward,
+        };
+      }),
+    );
   }, [safeGameState, isLoading, setGameState]);
 
   // -------------------------------------------------------------------------
@@ -322,7 +340,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     let diamonds = 0;
     for (let reached = seen + 1; reached <= level; reached++) diamonds += getLevelUpDiamonds(reached);
-    toast.success(`Level ${level} erreicht!`, { description: `+${diamonds} Diamanten` });
+    notifyGame({ title: `Level ${level} erreicht!`, description: `+${diamonds} Diamanten` });
     playUpgradeSound();
   }, [safeGameState.level, isLoading]);
 
@@ -330,6 +348,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // Der Sitzungsstart läuft nicht erneut, also beginnt der Tag hier.
     const fresh = startDay({ ...DEFAULT_GAME_STATE, lastTimestamp: Date.now() });
     stateRef.current = fresh;
+    clearNotices();
     setOfflineEarnings(null);
     setGameState(fresh);
   }, [setGameState]);
@@ -344,7 +363,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const success = commit(prestige);
     if (success) {
       playPrestigeSound();
-      toast.success('Prestige!', { description: 'Dein Imperium startet mit dauerhaftem Bonus neu.' });
+      notifyGame({ title: 'Prestige!', description: 'Dein Imperium startet mit dauerhaftem Bonus neu.' });
     }
     return success;
   }, [commit]);
@@ -381,7 +400,8 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (!claimed) return false;
 
     commit(state => claimDailyChallenge(state).state);
-    toast.success('Tagesaufgabe abgeschlossen!', {
+    notifyGame({
+      title: 'Tagesaufgabe abgeschlossen!',
       description: `+${claimed.reward.toLocaleString('de-DE')} Coins · +10 Diamanten`,
     });
     return true;

@@ -220,7 +220,10 @@ describe('einzelner Spin', () => {
     const view = setup();
     await spinToEnd(view, [CHERRY, BELL, SEVEN, MISS, MISS, 0.0049]);
     expect(state().diamonds).toBe(1);
-    expect(toast.success).toHaveBeenCalledExactlyOnceWith('Diamant gefunden!', { description: '+1 Diamant' });
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith(
+      'Diamant gefunden!',
+      expect.objectContaining({ description: '+1 Diamant' }),
+    );
     expect(sounds.playAchievementSound).toHaveBeenCalledOnce();
   });
 

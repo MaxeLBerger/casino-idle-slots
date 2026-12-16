@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Sparkle } from '@phosphor-icons/react'
 import { m } from 'framer-motion'
 import { formatNumber } from './lib/utils'
+import { holdNotices } from './lib/notify'
 
 const StoryIntro = lazyScreen(
   () => import('./features/onboarding/StoryIntro').then((m) => m.default),
@@ -52,6 +53,13 @@ function AppShell() {
   const { gameState, setGameState, isLoading, saveGame, resetGame, currentCPS } = useGame()
   const [started, setStarted] = useState(false)
   const { currentScreen, navigateTo } = useNavigation()
+
+  // Erfolgsmeldungen erst nach dem Titelbild.
+  useEffect(() => {
+    if (started) return
+    holdNotices('title-screen', true)
+    return () => holdNotices('title-screen', false)
+  }, [started])
 
   const handleOnboardingComplete = useCallback(() => {
     setGameState(prev => {

@@ -1,4 +1,6 @@
 import React from 'react';
+// Einzelimport: das gleiche Zahnrad aus @phosphor-icons brächte rund 9 kB in diesen Chunk.
+import GearIcon from 'lucide-react/dist/esm/icons/settings';
 import { BackButton } from '@/components/ui/BackButton';
 import { useGame } from '@/contexts/GameContext';
 import { Switch } from '@/components/ui/switch';
@@ -36,16 +38,21 @@ export const SettingsScreen: React.FC = () => {
   };
 
   return (
-    <div className='w-full h-full flex flex-col bg-[#050317]'>
-      {/* Header */}
-      <div className='flex items-center justify-between p-4 bg-black/40 border-b border-white/10'>
-        <BackButton />
-        <h1 className='text-xl font-bold text-white tracking-widest uppercase'>Einstellungen</h1>
-        <div className='w-16' />
-      </div>
+    <div className="h-full overflow-y-auto overscroll-contain p-4 pb-24">
+      <div className="max-w-2xl mx-auto space-y-6">
+        {/* Kopf wie Erfolge und Statistik */}
+        <div className="flex items-center gap-3">
+          <BackButton />
+          <div className="min-w-0">
+            {/* "Einstellungen" passt bei 320 px nur kleiner und ohne Symbol neben "Zurück". */}
+            <h1 className="text-xl min-[390px]:text-2xl font-bold text-foreground flex items-center gap-2">
+              <GearIcon size={26} strokeWidth={2.5} aria-hidden="true" className="text-primary shrink-0 hidden min-[360px]:block" />
+              Einstellungen
+            </h1>
+            <p className="text-sm text-muted-foreground">Ton, Spielablauf und Spielstand</p>
+          </div>
+        </div>
 
-      <div className='flex-1 overflow-y-auto p-4 space-y-6 max-w-2xl mx-auto w-full'>
-        
         {/* Audio Settings */}
         <Card className="bg-white/5 border-white/10">
           <CardHeader>
