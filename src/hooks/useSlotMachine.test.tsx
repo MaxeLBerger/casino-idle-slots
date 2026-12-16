@@ -10,6 +10,7 @@ import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constan
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
 import { getDailyChallenge } from '@/lib/progression';
+import { whenNoPendingAction } from '@/lib/storage/pending-actions';
 import * as sounds from '@/lib/sounds';
 import { advance, makeState, TODAY, useFixedClock } from '@/test/helpers';
 import type { GameState } from '@/types/game.types';
@@ -111,6 +112,19 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('einzelner Spin', () => {
+  it('meldet den Spin als laufend, bis der Gewinn im Stand ist (für die Tab-Übergabe)', async () => {
+    const view = setup({ dailyChallengeDate: TODAY });
+    rolls(...PAIR);
+    spin(view, 25);
+    let idleCoins: number | null = null;
+    void whenNoPendingAction(60_000).then(() => { idleCoins = state().coins; });
+
+    await advance(LANDED - 1);
+    expect(idleCoins).toBeNull();
+    await advance(1);
+    expect(idleCoins).toBe(980);
+  });
+
   it('zeigt im Ruhezustand pro Walze ein anderes Symbol', () => {
     const view = setup();
     expect(view.result.current.reels.map(r => r.symbol)).toEqual(['cherry', 'bell', 'seven']);

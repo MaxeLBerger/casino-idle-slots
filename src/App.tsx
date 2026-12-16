@@ -6,6 +6,7 @@ import { NavigationProvider, useNavigation } from './contexts/NavigationContext'
 import { MainLayout } from './components/layout/MainLayout'
 import { ScreenRouter } from './components/layout/ScreenRouter'
 import { lazyScreen } from './components/layout/lazyScreen'
+import { TabConflictDialog } from './components/layout/TabConflictDialog'
 import { StartScreen } from './features/start/StartScreen'
 import { Card } from './components/ui/card'
 import { Button } from './components/ui/button'
@@ -20,10 +21,11 @@ const StoryIntro = lazyScreen(
 )
 
 function OfflineEarningsDialog() {
-  const { offlineEarnings, dismissOfflineEarnings } = useGame()
+  const { offlineEarnings, dismissOfflineEarnings, tabRole } = useGame()
 
+  // Im Zuschauer-Tab liegt der Tab-Hinweis obenauf; der Ertrag wird dort ohnehin nicht gespeichert.
   return (
-    <Dialog open={offlineEarnings !== null} onOpenChange={dismissOfflineEarnings}>
+    <Dialog open={offlineEarnings !== null && tabRole !== 'follower'} onOpenChange={dismissOfflineEarnings}>
       <DialogContent className="max-w-sm text-center">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-center gap-2 text-xl">
@@ -149,6 +151,7 @@ function App() {
         <GameProvider>
           <NavigationProvider>
             <AppShell />
+            <TabConflictDialog />
           </NavigationProvider>
         </GameProvider>
       </AuthProvider>
