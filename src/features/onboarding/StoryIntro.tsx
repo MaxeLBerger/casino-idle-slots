@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
 
 import { getAssetPath } from '@/lib/utils';
@@ -179,7 +179,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
       {/* Scene content */}
       <div className="relative z-10 flex items-center justify-center h-full px-6">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={scene.id}
             variants={sceneVariants}
             initial="enter"
@@ -188,7 +188,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
             className="max-w-xl text-center"
           >
             {/* Decorative divider top */}
-            <motion.div
+            <m.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -212,7 +212,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
             </p>
 
             {/* Decorative divider bottom */}
-            <motion.div
+            <m.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -221,7 +221,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
 
             {/* CTA on final scene */}
             {isLastScene && body.done && (
-              <motion.div
+              <m.div
                 variants={ctaVariants}
                 initial="hidden"
                 animate="visible"
@@ -245,7 +245,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                   {/* Pulse ring */}
                   <span className="absolute inset-0 rounded-lg animate-ping bg-amber-400/20 pointer-events-none" />
                 </button>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Scene progress dots */}
@@ -263,7 +263,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                 />
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

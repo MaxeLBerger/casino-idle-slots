@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { 
   Users, 
   Trophy, 
@@ -51,7 +51,7 @@ interface LeaderboardItemProps {
 }
 
 const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category, isCurrentUser }) => (
-  <motion.div
+  <m.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: rank * 0.05 }}
@@ -83,7 +83,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
         </div>
       </div>
     </Card>
-  </motion.div>
+  </m.div>
 );
 
 export const SocialHubScreen: React.FC = () => {
@@ -157,12 +157,12 @@ export const SocialHubScreen: React.FC = () => {
           {/* Leaderboard List */}
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <motion.div
+              <m.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
               >
                 <Sparkle size={32} weight="fill" className="text-primary" />
-              </motion.div>
+              </m.div>
             </div>
           ) : leaderboardData.length > 0 ? (
             <div className="space-y-2">

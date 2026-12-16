@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 import { AssetImage } from '@/components/ui/asset-image';
 import { Confetti } from '@/components/Confetti';
@@ -85,7 +85,7 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.75 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.1 }}
@@ -98,16 +98,16 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
             {/* Shine effect */}
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none" />
             
-            <motion.h2 
+            <m.h2 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
               className={`text-center text-2xl sm:text-4xl font-black tracking-wider ${tierMeta.color} drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] orbitron`}
             >
               {tierMeta.label}
-            </motion.h2>
+            </m.h2>
             
-            <motion.div 
+            <m.div 
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
@@ -115,20 +115,20 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
             >
               <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-10 h-10 sm:w-14 sm:h-14 mr-2" />
               <CountUp value={winAmount} />
-            </motion.div>
+            </m.div>
 
             {multiplier && multiplier > 1 && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
                 className="text-xl text-cyan-300 font-mono"
               >
                 {multiplier}× Einsatz
-              </motion.div>
+              </m.div>
             )}
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
