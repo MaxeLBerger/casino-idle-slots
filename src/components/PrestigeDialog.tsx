@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Trophy, Sparkle, ArrowRight, Warning, Crown, Lightning, Coins } from '@phosphor-icons/react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -133,14 +133,14 @@ export function PrestigeDialog({
                 </h3>
                 <p className="text-sm text-muted-foreground">Richtet sich nach deinen Einnahmen</p>
               </div>
-              <motion.div
+              <m.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 className="text-right"
               >
                 <div className="text-4xl font-bold text-primary">+{prestigeReward}</div>
                 <div className="text-sm text-muted-foreground">Prestigepunkte</div>
-              </motion.div>
+              </m.div>
             </div>
             <div className="flex items-center gap-3 text-sm mt-2">
               {currentRankBadge && (
@@ -227,7 +227,7 @@ export function PrestigeDialog({
               </h3>
               <div className="space-y-2">
                 {newlyUnlockedMilestones.map((milestone) => (
-                  <motion.div
+                  <m.div
                     key={milestone.points}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -240,7 +240,7 @@ export function PrestigeDialog({
                         +{(milestone.multiplier * 100).toFixed(0)}% dauerhafter Bonus
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </Card>
@@ -309,7 +309,7 @@ export function PrestigeDialog({
             </Button>
             <AnimatePresence mode="wait">
               {!confirming ? (
-                <motion.div
+                <m.div
                   key="first-click"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -324,9 +324,9 @@ export function PrestigeDialog({
                     <Trophy size={20} weight="fill" className="mr-2" />
                     {canPrestige ? 'Jetzt Prestige machen' : 'Voraussetzung offen'}
                   </Button>
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="confirm-click"
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -341,7 +341,7 @@ export function PrestigeDialog({
                     <Warning size={20} weight="fill" className="mr-2" />
                     Zurücksetzen bestätigen
                   </Button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

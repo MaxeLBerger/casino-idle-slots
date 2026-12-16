@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Trophy, Check, Lock } from '@phosphor-icons/react';
 
 import { useGame } from '@/contexts/GameContext';
@@ -68,7 +68,7 @@ export const AchievementsScreen: React.FC = () => {
                   const percent = Math.min((progress / achievement.requirement) * 100, 100);
 
                   return (
-                    <motion.div
+                    <m.div
                       key={achievement.id}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -157,7 +157,7 @@ export const AchievementsScreen: React.FC = () => {
                           </span>
                         </div>
                       </Card>
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>

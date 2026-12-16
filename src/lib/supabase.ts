@@ -1,4 +1,4 @@
-﻿import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+﻿import type { SupabaseClient } from '@supabase/supabase-js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -21,11 +21,19 @@ if (isDemoMode) {
   console.warn('⚠️ Casino Idle Slots running in DEMO MODE (localStorage only)')
 }
 
-// Create Supabase client only if credentials are available
-// In demo mode there is no client: guard on isDemoMode / supabase before using it
-export const supabase: SupabaseClient | null = isDemoMode
-  ? null
-  : createClient(supabaseUrl, supabaseAnonKey)
+// Der Client wird nur im Backend-Modus nachgeladen (eigener Chunk) und steht nach
+// initSupabase() bereit. Im Demo-Modus gibt es keinen: vor Gebrauch auf isDemoMode / supabase prüfen.
+export let supabase: SupabaseClient | null = null
+
+/**
+ * Vor dem ersten Render aufrufen. Schlägt das Nachladen fehl, darf die App nicht starten:
+ * ohne Client gälte jeder Spieler als neu.
+ */
+export async function initSupabase(): Promise<void> {
+  if (isDemoMode || supabase) return
+  const { createClient } = await import('@/lib/supabase-client')
+  supabase = createClient(supabaseUrl, supabaseAnonKey)
+}
 
 // Helper to check if backend features are available
-export const hasBackendFeatures = !isDemoMode && supabase !== null
+export const hasBackendFeatures = !isDemoMode

@@ -39,8 +39,7 @@ export default defineConfig({
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return undefined;
           if (/node_modules[\\/]react[\\/]/.test(id)) return 'react-vendor';
-          if (/node_modules[\\/](framer-motion|motion-dom|motion-utils|@radix-ui[\\/]react-(dialog|tabs))[\\/]/.test(id)) return 'ui-vendor';
-          if (/node_modules[\\/]@phosphor-icons[\\/]/.test(id)) return 'phosphor-icons';
+          if (/node_modules[\\/](framer-motion|motion-dom|motion-utils|@radix-ui[\\/](react-dialog|number))[\\/]/.test(id)) return 'ui-vendor';
           return undefined;
         }
       }

@@ -1,18 +1,23 @@
 import { useEffect, useCallback, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, domAnimation, LazyMotion } from 'framer-motion'
 import { AuthProvider } from './contexts/AuthContext'
 import { GameProvider, useGame } from './contexts/GameContext'
 import { NavigationProvider, useNavigation } from './contexts/NavigationContext'
 import { MainLayout } from './components/layout/MainLayout'
 import { ScreenRouter } from './components/layout/ScreenRouter'
-import StoryIntro from './features/onboarding/StoryIntro'
+import { lazyScreen } from './components/layout/lazyScreen'
 import { StartScreen } from './features/start/StartScreen'
 import { Card } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog'
 import { Sparkle } from '@phosphor-icons/react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { formatNumber } from './lib/utils'
+
+const StoryIntro = lazyScreen(
+  () => import('./features/onboarding/StoryIntro').then((m) => m.default),
+  'Ohne Intro starten',
+)
 
 function OfflineEarningsDialog() {
   const { offlineEarnings, dismissOfflineEarnings } = useGame()
@@ -71,13 +76,13 @@ function AppShell() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Card className="p-8 text-center">
-          <motion.div
+          <m.div
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             className="inline-block mb-4"
           >
             <Sparkle size={48} weight="fill" className="text-primary" />
-          </motion.div>
+          </m.div>
           <h2 className="text-2xl font-bold orbitron mb-2">Casino wird geladen …</h2>
                   </Card>
       </div>
@@ -108,7 +113,7 @@ function AppShell() {
   return (
     <AnimatePresence mode="wait">
       {showStoryIntro ? (
-        <motion.div
+        <m.div
           key="story-intro"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -116,10 +121,10 @@ function AppShell() {
           transition={{ duration: 0.5 }}
           className="w-full h-screen"
         >
-          <StoryIntro onComplete={handleOnboardingComplete} />
-        </motion.div>
+          <StoryIntro onComplete={handleOnboardingComplete} onLeave={handleOnboardingComplete} />
+        </m.div>
       ) : (
-        <motion.div
+        <m.div
           key="main-game"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -130,7 +135,7 @@ function AppShell() {
             <ScreenRouter />
           </MainLayout>
           <OfflineEarningsDialog />
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )
@@ -138,13 +143,16 @@ function AppShell() {
 
 function App() {
   return (
-    <AuthProvider>
-      <GameProvider>
-        <NavigationProvider>
-          <AppShell />
-        </NavigationProvider>
-      </GameProvider>
-    </AuthProvider>
+    // strict: ein versehentliches `motion.*` wirft, statt alle Features wieder ins Start-JS zu ziehen.
+    <LazyMotion features={domAnimation} strict>
+      <AuthProvider>
+        <GameProvider>
+          <NavigationProvider>
+            <AppShell />
+          </NavigationProvider>
+        </GameProvider>
+      </AuthProvider>
+    </LazyMotion>
   )
 }
 

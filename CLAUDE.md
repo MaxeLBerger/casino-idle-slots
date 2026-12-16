@@ -58,6 +58,8 @@ There is **no react-router**. Navigation is a custom stack in [NavigationContext
 
 Adding a screen means touching three places: the `GameScreen` union, a `case` in `ScreenRouter`, and the component itself.
 
+Side screens are loaded through `lazyScreen()` ([lazyScreen.tsx](src/components/layout/lazyScreen.tsx)), which shows a German reload message if a chunk is missing (stale deploy, offline). Never use bare `React.lazy`: the error would reach the root boundary and unmount the game. Animations use `m.*` under `LazyMotion strict` (`domAnimation`, no drag or layout animations); a `motion.*` element throws. The Supabase client is its own chunk, loaded by `initSupabase()` in `main.tsx` before the first render (backend mode only).
+
 **Gotcha:** `ScreenRouter` defines *inline wrapper components* (`WorkersScreenWrapper`, `UpgradesScreenWrapper`, `PrestigeScreenWrapper`) that wrap `WorkersPanel`, `UpgradesPanel` and [PrestigeDialog](src/components/PrestigeDialog.tsx) and map `GameContext` state into props. There are no separate screen components for these three; the wrappers delegate to the context actions (`buyUpgrade`, `handlePrestige`), so keep a single implementation. The statistics screen is `src/components/Statistics.tsx`. Some files under `src/components/` are reachable from no screen and are listed as extra entries in `knip.json` so knip accepts them: check that a component is actually imported before editing it.
 
 `MainLayout` gives `<main>` a `pt-16` because `TopBar` is `position: fixed` and out of the flow. Each screen brings its **own** scroll container (`h-full overflow-y-auto`): don't put `overflow-hidden` back on `<main>`.

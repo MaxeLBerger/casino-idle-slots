@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Lock } from '@phosphor-icons/react';
 
 import { MAP_BUILDINGS } from '@/constants/map.constants';
@@ -177,7 +177,7 @@ export function CasinoCityMapScreen() {
   );
 
   return (
-    <motion.div
+    <m.div
       // Füllt die verfügbare Höhe aus und behält dabei 9:16. Vorher blieb unter
       // der Karte ein toter schwarzer Streifen stehen.
       className="relative mx-auto my-auto overflow-hidden max-w-full max-h-full"
@@ -327,7 +327,7 @@ export function CasinoCityMapScreen() {
               }}
             >
               {/* Animation target — framer-motion handles only animations */}
-              <motion.button
+              <m.button
                 type="button"
                 onClick={() => handleBuildingClick(building)}
                 className={`w-full h-full group ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer'}`}
@@ -385,7 +385,7 @@ export function CasinoCityMapScreen() {
                   Karte statt wie ein Haus an einer Straße. Der aktive Zustand
                   läuft jetzt allein über den Bodenschein und das goldene Label.
                 */}
-              </motion.button>
+              </m.button>
             </div>
           );
         })}
@@ -497,7 +497,7 @@ export function CasinoCityMapScreen() {
 
       {/* === Avatar at bottom center === */}
       {avatarSrc && (
-        <motion.div
+        <m.div
           className="absolute bottom-[2%] left-1/2 -translate-x-1/2 z-50"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -513,9 +513,9 @@ export function CasinoCityMapScreen() {
               />
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
