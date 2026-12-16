@@ -17,6 +17,7 @@ import {
 import { getDiamondChance, getReelSpeedFactor } from '@/lib/upgrades';
 import { grantXp, rolloverDailyChallenge, updateDailyChallengeProgress } from '@/lib/progression';
 import { evaluateSpin } from '@/lib/slot-engine';
+import { beginPendingAction } from '@/lib/storage/pending-actions';
 import type { GameState, SpinResult } from '@/types/game.types';
 import type { SlotMachineConfig, SlotReelView, WinTier } from '@/types';
 
@@ -126,6 +127,10 @@ export const useSlotMachine = () => {
     playSpinSound();
     vibrate(10);
 
+    // Einsatz und Gewinn landen getrennt im Stand. Gibt der Tab das Spiel währenddessen
+    // an einen anderen ab, wartet die Übergabe auf die Gutschrift (persistence.ts).
+    const endPending = beginPendingAction();
+
     setGameState(prev => {
       if (!prev) return prev;
       return {
@@ -212,6 +217,8 @@ export const useSlotMachine = () => {
       next = grantXp(next, XP_REWARDS.SPIN + (isWin ? XP_REWARDS.WIN : 0)).state;
       next = updateDailyChallengeProgress(next, outcome.winAmount, landedAt);
 
+      // Im Updater beendet: die Übergabe sichert erst danach, also mit der Gutschrift.
+      endPending();
       return next;
     });
 
@@ -242,6 +249,7 @@ export const useSlotMachine = () => {
     });
 
     await wait(animation.celebrationDurationMs);
+    endPending();
     setReels(prev => prev.map(reel => ({ ...reel, phase: 'idle', isWinning: false, isTense: false })));
     isSpinningRef.current = false;
     setIsSpinning(false);

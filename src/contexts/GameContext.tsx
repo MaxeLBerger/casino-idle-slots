@@ -2,7 +2,7 @@ import React, { createContext, useContext, ReactNode, useCallback, useEffect, us
 import { toast } from 'sonner';
 
 import { GameState, UpgradeId } from '../types/game.types';
-import { useSupabaseGameState } from '../lib/persistence';
+import { useSupabaseGameState, type ImportOutcome, type TabRole } from '../lib/persistence';
 import { DEFAULT_GAME_STATE, XP_REWARDS } from '../constants/game.constants';
 import { calculatePrestigeReward, applyPrestige, canPrestige as checkCanPrestige } from '../lib/prestige';
 import { getWorkerUpgradeCost } from '../constants/workers.constants';
@@ -53,12 +53,17 @@ interface GameContextType {
   dismissOfflineEarnings: () => void;
   // Tagesaufgabe
   claimDailyReward: () => boolean;
+  // Spielstand: Tab-Schutz und Import
+  tabRole: TabRole;
+  takeOverTab: () => Promise<void>;
+  importState: (state: GameState) => ImportOutcome;
 }
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 const PERSISTENCE_LOAD_TOAST_ID = 'persistence-load-error';
 const PERSISTENCE_SAVE_TOAST_ID = 'persistence-save-error';
+const PERSISTENCE_FOREIGN_TOAST_ID = 'persistence-foreign-write';
 /** Kürzere Abwesenheiten werden ohne "Willkommen zurück" gutgeschrieben. */
 const OFFLINE_DIALOG_MIN_AWAY_MS = 5 * 60_000;
 /** So oft prüft ein offener Tab, ob ein neuer Tag begonnen hat. */
@@ -113,7 +118,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Hinweise zum Spielstand: Laden fehlgeschlagen (dann wird nicht gespeichert)
   // und Speicherfehler (z. B. Browser-Speicher voll)
   // -------------------------------------------------------------------------
-  const { loadError, canStartOver, saveError, startOver } = persistence;
+  const { loadError, canStartOver, saveError, startOver, tabRole, takeOverTab, importState, foreignWrite } = persistence;
   useEffect(() => {
     if (!loadError) return;
     // Der Hinweis bleibt stehen, bis die Lage geklärt ist: nicht wegwischbar, kein
@@ -148,6 +153,12 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           },
         },
       });
+    } else if (loadError === 'newer') {
+      toast.error('Spielstand stammt aus einer neueren Version', {
+        ...sticky,
+        description: 'Er bleibt unverändert erhalten. Lade die Seite neu, um die aktuelle Version zu bekommen. Bis dahin wird nichts gespeichert.',
+        action: reloadAction,
+      });
     } else if (loadError === 'corrupt') {
       toast.error('Spielstand konnte nicht gelesen werden', {
         ...sticky,
@@ -162,6 +173,16 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       });
     }
   }, [loadError, canStartOver, startOver]);
+
+  useEffect(() => {
+    if (!foreignWrite) return;
+    toast.warning('Spielstand wird auch in einem anderen Tab gespeichert', {
+      id: PERSISTENCE_FOREIGN_TOAST_ID,
+      duration: Infinity,
+      description:
+        'Vermutlich ist dort noch eine ältere Version des Spiels offen. Schließe die anderen Tabs und lade diese Seite neu, sonst überschreiben sich die Stände.',
+    });
+  }, [foreignWrite]);
 
   useEffect(() => {
     if (!saveError) return;
@@ -388,6 +409,9 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       offlineEarnings,
       dismissOfflineEarnings,
       claimDailyReward,
+      tabRole,
+      takeOverTab,
+      importState,
     }}>
       {children}
     </GameContext.Provider>

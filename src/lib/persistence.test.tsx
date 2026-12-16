@@ -1,7 +1,11 @@
 /** Ist-Verhalten der Persistenz im Demo-Modus (localStorage). */
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BACKUP_STORAGE_KEY, CORRUPT_STORAGE_KEY, CORRUPT_STORAGE_KEYS, useSupabaseGameState } from '@/lib/persistence';
+import { BACKUP_STORAGE_KEY, BEFORE_IMPORT_STORAGE_KEY, BEFORE_LAST_IMPORT_STORAGE_KEY, CORRUPT_STORAGE_KEY, CORRUPT_STORAGE_KEYS, useSupabaseGameState } from '@/lib/persistence';
+import { createExportCode, parseImport } from '@/lib/storage/save-transfer';
+import { TAB_LOCK_NAME } from '@/lib/storage/tab-lock';
+import { FakeChannelHub, FakeLocks } from '@/test/fake-tabs';
+import { beginPendingAction } from '@/lib/storage/pending-actions';
 import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
 import { BROKEN_JSON, FULL_STATE, LEGACY_WORKER_ARRAY_STATE } from '@/test/fixtures/saves';
 import { advance, flush, readSave, STORAGE_KEY, useFixedClock, writeSave } from '@/test/helpers';
@@ -234,11 +238,28 @@ describe('Laden', () => {
     expect(localStorage.getItem(BACKUP_STORAGE_KEY)).toBe('letzter guter Stand');
   });
 
-  // IST: wird in Schritt 17 geändert
-  it('ignoriert die Versionsnummer und lädt auch eine unbekannte Version', async () => {
+  it('lässt einen Stand aus einer neueren Version unberührt und speichert nicht', async () => {
     writeSave({ coins: 42 }, 1, 99);
+    const raw = localStorage.getItem(STORAGE_KEY);
     const { hook } = await mount();
-    expect(hook().value.coins).toBe(42);
+    expect(hook().value).toBe(DEFAULT_GAME_STATE);
+    expect(hook().status).toMatchObject({ loadError: 'newer', canStartOver: false });
+
+    await setCoins(hook, 5);
+    await advance(35_000, 1000);
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw);
+    CORRUPT_STORAGE_KEYS.forEach(key => expect(localStorage.getItem(key)).toBeNull());
+    // Auch ein Import überschreibt ihn nicht.
+    expect(hook().status.importState(FULL_STATE)).toBe('load-blocked');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw);
+  });
+
+  it('liest v1-Stände ohne Versionsfeld wie bisher', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: 1, state: { coins: 77 } }));
+    const { hook } = await mount();
+    expect(hook().status.loadError).toBeNull();
+    expect(hook().value.coins).toBe(77);
   });
 
   it('prüft Zahlen beim Laden auf endlich und nicht negativ', async () => {
@@ -409,5 +430,196 @@ describe('Speichern', () => {
     await act(() => hook().deleteValue());
     expect(hook().value).toBe(DEFAULT_GAME_STATE);
     expect(localStorage.length).toBe(0);
+  });
+});
+
+describe('Export und Import', () => {
+  it('Export, Zurücksetzen, Import ergibt wieder denselben Zustand', async () => {
+    const first = await mount();
+    await act(async () => first.hook().setValue(FULL_STATE));
+    const code = createExportCode(first.hook().value, Date.now());
+
+    await act(async () => first.hook().setValue(DEFAULT_GAME_STATE));
+    await advance(1000);
+    expect(readSave()?.state).toEqual(DEFAULT_GAME_STATE);
+
+    const parsed = parseImport(code, DEFAULT_GAME_STATE);
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(first.hook().status.importState(parsed.state)).toBe('ok');
+    first.unmount();
+
+    const second = await mount();
+    expect(second.hook().value).toEqual(FULL_STATE);
+    // Kein Offline-Ertrag für die Zeit seit dem Export.
+    expect(second.hook().lastSeenAt).toBe(Date.now());
+  });
+
+  it('sichert den bisherigen Stand samt ungespeicherter Änderung und schreibt danach nichts mehr', async () => {
+    writeSave({ coins: 10 }, 1);
+    const { hook } = await mount();
+    await setCoins(hook, 11);
+    await setCoins(hook, 12); // noch im Debounce
+
+    expect(hook().status.importState({ ...DEFAULT_GAME_STATE, coins: 999 })).toBe('ok');
+    const backup = JSON.parse(localStorage.getItem(BEFORE_IMPORT_STORAGE_KEY) ?? 'null') as { state: GameState };
+    expect(backup.state.coins).toBe(12);
+    expect(readSave()?.state.coins).toBe(999);
+
+    // Weder Debounce, Autosave noch pagehide überschreiben den Import vor dem Neuladen.
+    await setCoins(hook, 13);
+    await advance(35_000, 1000);
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(readSave()?.state.coins).toBe(999);
+    expect(hook().status.importState(DEFAULT_GAME_STATE)).toBe('blocked');
+  });
+
+  it('ändert nichts, wenn die Sicherung nicht geschrieben werden kann', async () => {
+    writeSave({ coins: 10 }, 1);
+    const before = localStorage.getItem(STORAGE_KEY);
+    const { hook } = await mount();
+    const write = localStorage.setItem.bind(localStorage);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation((key: string, value: string) => {
+      if (key === BEFORE_IMPORT_STORAGE_KEY) throw new DOMException('voll', 'QuotaExceededError');
+      write(key, value);
+    });
+
+    expect(hook().status.importState({ ...DEFAULT_GAME_STATE, coins: 999 })).toBe('backup-failed');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
+
+    // Das normale Speichern läuft weiter.
+    await setCoins(hook, 11);
+    expect(readSave()?.state.coins).toBe(11);
+  });
+});
+
+describe('Import bei Ladefehler und mehrfach', () => {
+  it('überschreibt einen unlesbaren Stand nur, wenn seine Rohfassung gesichert ist', async () => {
+    CORRUPT_STORAGE_KEYS.forEach((key, i) => localStorage.setItem(key, `ältere Kopie ${i}`));
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const blocked = await mount();
+    expect(blocked.hook().status.importState(FULL_STATE)).toBe('load-blocked');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(BROKEN_JSON);
+    blocked.unmount();
+
+    localStorage.clear();
+    localStorage.setItem(STORAGE_KEY, BROKEN_JSON);
+    const saved = await mount();
+    expect(localStorage.getItem(CORRUPT_STORAGE_KEY)).toBe(BROKEN_JSON);
+    expect(saved.hook().status.importState(FULL_STATE)).toBe('ok');
+    expect(readSave()?.state.coins).toBe(FULL_STATE.coins);
+  });
+
+  it('meldet nicht lesbaren Speicher beim Import als blockiert', async () => {
+    writeSave({ coins: 5000 });
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('gesperrt', 'SecurityError');
+    });
+    const { hook } = await mount();
+    read.mockRestore();
+    expect(hook().status.importState(FULL_STATE)).toBe('load-blocked');
+  });
+
+  it('zwei Importe hintereinander: der ursprüngliche Stand bleibt erhalten und lässt sich wiederherstellen', async () => {
+    writeSave({ coins: 10 }, 1);
+    const first = await mount();
+    expect(first.hook().status.importState({ ...DEFAULT_GAME_STATE, coins: 999 })).toBe('ok');
+    first.unmount();
+
+    const second = await mount();
+    expect(second.hook().value.coins).toBe(999);
+    expect(second.hook().status.importState({ ...DEFAULT_GAME_STATE, coins: 555 })).toBe('ok');
+    second.unmount();
+    const original = localStorage.getItem(BEFORE_IMPORT_STORAGE_KEY);
+    expect((JSON.parse(original ?? 'null') as { state: GameState }).state.coins).toBe(10);
+    expect((JSON.parse(localStorage.getItem(BEFORE_LAST_IMPORT_STORAGE_KEY) ?? 'null') as { state: GameState }).state.coins).toBe(999);
+
+    // Wiederherstellen des Ursprungs geht durch denselben Import.
+    const third = await mount();
+    const restored = parseImport(original ?? '', DEFAULT_GAME_STATE);
+    expect(restored.ok).toBe(true);
+    if (!restored.ok) return;
+    expect(third.hook().status.importState(restored.state)).toBe('ok');
+    expect(readSave()?.state.coins).toBe(10);
+    expect(localStorage.getItem(BEFORE_IMPORT_STORAGE_KEY)).toBe(original);
+    expect((JSON.parse(localStorage.getItem(BEFORE_LAST_IMPORT_STORAGE_KEY) ?? 'null') as { state: GameState }).state.coins).toBe(555);
+  });
+});
+
+describe('Tab-Schutz im Speicherpfad', () => {
+  let locks: FakeLocks;
+  beforeEach(() => {
+    locks = new FakeLocks();
+    Object.defineProperty(navigator, 'locks', { value: locks.asManager(), configurable: true });
+    vi.stubGlobal('BroadcastChannel', undefined);
+  });
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'locks');
+    vi.unstubAllGlobals();
+  });
+
+  it('ein zweiter Tab speichert nichts, solange der erste führt', async () => {
+    writeSave({ coins: 42 }, 1);
+    const before = localStorage.getItem(STORAGE_KEY);
+    // Der erste Tab hält den Lock.
+    void locks.request(TAB_LOCK_NAME, {}, () => new Promise(() => {}));
+
+    const { hook } = await mount();
+    expect(hook().status.tabRole).toBe('follower');
+    expect(hook().value.coins).toBe(42);
+
+    await setCoins(hook, 1);
+    await advance(35_000, 1000);
+    let ok = true;
+    await act(async () => { ok = await hook().saveImmediately(); });
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(ok).toBe(false);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
+    expect(hook().status.importState(DEFAULT_GAME_STATE)).toBe('blocked');
+  });
+
+  it('der führende Tab speichert normal', async () => {
+    const { hook } = await mount();
+    expect(hook().status.tabRole).toBe('leader');
+    await setCoins(hook, 5);
+    await advance(1000);
+    expect(readSave()?.state.coins).toBe(5);
+  });
+
+  it('Übergabe während eines Spins: der Gewinn wird noch gesichert, bevor der Tab abgibt', async () => {
+    const hub = new FakeChannelHub();
+    vi.stubGlobal('BroadcastChannel', class {
+      constructor(name: string) {
+        return hub.create(name);
+      }
+    });
+    const { hook } = await mount();
+    expect(hook().status.tabRole).toBe('leader');
+    await setCoins(hook, 100);
+
+    // Spin: Einsatz sofort, Gewinn erst nach dem Landen.
+    const endSpin = beginPendingAction();
+    await setCoins(hook, 90);
+    const other = hub.create('casino-idle-slots:tabs');
+    other.postMessage({ type: 'handover-request' });
+    await advance(2000, 100);
+    expect(hook().status.tabRole).toBe('leader');
+
+    await setCoins(hook, 150);
+    endSpin();
+    await flush();
+    expect(hook().status.tabRole).toBe('follower');
+    expect(readSave()?.state.coins).toBe(150);
+    other.close();
+  });
+
+  it('warnt, wenn trotz Führung ein anderer Tab den Stand schreibt (z. B. ältere Version)', async () => {
+    const { hook } = await mount();
+    expect(hook().status.tabRole).toBe('leader');
+    expect(hook().status.foreignWrite).toBe(false);
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: '{"version":1}', storageArea: localStorage }));
+    });
+    expect(hook().status.foreignWrite).toBe(true);
   });
 });
