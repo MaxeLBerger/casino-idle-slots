@@ -20,7 +20,7 @@ export const MAP_CONFIG: MapConfig = {
  * kantenbegrenztem Flood-Fill freigestellt (scripts/cutout-buildings.mjs); die
  * Originale bleiben als Quelle liegen.
  */
-export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
+const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
   casino_classic: '/assets/buildings/cutout/building_classic.webp',
   casino_sapphire: '/assets/buildings/cutout/building_sapphire.webp',
   casino_emerald: '/assets/buildings/cutout/building_emerald.webp',
@@ -32,17 +32,6 @@ export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
   facility_vip: '/assets/buildings/cutout/building_vip_lounge.webp',
   facility_event: '/assets/buildings/cutout/building_event_plaza.webp',
 };
-
-/**
- * Das Gebäude-Icon zum jeweiligen Automaten — damit die Assets auch außerhalb
- * der Karte auftauchen (Slot-Header), ohne dort mit ihr zu konkurrieren.
- */
-export function getBuildingAssetForSlot(slotMachineIndex: number): string | undefined {
-  const building = MAP_BUILDINGS.find(
-    (b) => b.type === 'casino' && b.slotMachineIndex === slotMachineIndex,
-  );
-  return building?.assetName;
-}
 
 /**
  * Building Positions - Precisely aligned to integrated background image

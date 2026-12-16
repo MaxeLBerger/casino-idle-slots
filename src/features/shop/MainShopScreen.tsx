@@ -118,9 +118,6 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
 
 export const MainShopScreen: React.FC = () => {
   const { gameState, setGameState } = useGame();
-  // Track purchased items for visual feedback (future: show success animation)
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [purchasedItems, setPurchasedItems] = useState<Set<string>>(new Set());
   const { params } = useNavigation();
   // Der Diamanten-Knopf der TopBar übergibt shopTab: 'diamonds'.
   const [activeTab, setActiveTab] = useState<string>(params?.shopTab ?? 'coins');
@@ -138,15 +135,6 @@ export const MainShopScreen: React.FC = () => {
           coins: prev.coins + item.amount + bonusAmount,
         };
       });
-      
-      setPurchasedItems(prev => new Set(prev).add(item.id));
-      setTimeout(() => {
-        setPurchasedItems(prev => {
-          const next = new Set(prev);
-          next.delete(item.id);
-          return next;
-        });
-      }, 2000);
     } else {
       // Real money purchases would go through a payment provider
       console.log('[Shop] Real money purchase:', item);

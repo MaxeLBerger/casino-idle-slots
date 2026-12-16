@@ -41,7 +41,7 @@ export function calculateBaseCPS(state: GameState): number {
  * hatte also nichts mit dem tatsächlichen Einkommen zu tun. Beide benutzen
  * jetzt dieselbe Funktion aus lib/prestige.
  */
-export function applyPrestigeMultiplier(baseCPS: number, prestigePoints: number): number {
+function applyPrestigeMultiplier(baseCPS: number, prestigePoints: number): number {
   return baseCPS * calculatePrestigeMultiplier(prestigePoints);
 }
 

@@ -129,4 +129,3 @@ export const DailyChallengeScreen: React.FC = () => {
   );
 };
 
-export default DailyChallengeScreen;

@@ -34,7 +34,7 @@ export function getXpForNextLevel(level: number): number {
 }
 
 /** Gesamt-XP, die zum Erreichen von `level` nötig waren. */
-export function getXpTotalForLevel(level: number): number {
+function getXpTotalForLevel(level: number): number {
   let total = 0;
   for (let l = 1; l < level; l++) total += getXpForNextLevel(l);
   return total;

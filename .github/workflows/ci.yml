@@ -1,6 +1,6 @@
 name: Prüfen
 
-# Typen, Lint, Unit-Tests, Build, Build-Größen, Spiellogik, Asset-Pfade und Smoke-Test im Browser.
+# Typen, Lint, toter Code, Unit-Tests, Build, Build-Größen, Spiellogik, Asset-Pfade und Smoke-Test im Browser.
 # Läuft bei jedem Pull Request (ohne Branch-Filter, weil Branches gestapelt werden).
 # deploy.yml ruft diese Datei vor dem Veröffentlichen auf: so laufen die Prüfungen auch
 # bei jedem Push auf main, ohne ein zweites Mal zu starten.
@@ -29,6 +29,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Nur ungenutzte Dateien und Abhängigkeiten, Einstiege in knip.json.
+      - run: npm run knip
       - run: npm test
       - run: npm run build
       # Vergleich mit docs/baseline/aktuell (Toleranz +1 %). Wächst der Build gewollt,
