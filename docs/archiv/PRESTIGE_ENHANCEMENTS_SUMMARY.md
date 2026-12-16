@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Prestige System Enhancements - Implementation Summary
 
 ## 🎯 Mission Accomplished

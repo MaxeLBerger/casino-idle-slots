@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # UI & Icon Asset Requirements (High-Roller Edition)
 
 The UI must feel like a luxury dashboard. Avoid "flat" design. Go for **Glassmorphism** (frosted glass) with **Gold Borders**.
