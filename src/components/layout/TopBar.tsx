@@ -77,7 +77,7 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
                 {xpIntoLevel} / {xpForNext} XP
               </span>
             </div>
-            <Progress value={xpProgress} className="h-3" />
+            <Progress value={xpProgress} aria-label="Erfahrung bis zum nächsten Level" className="h-3" />
             <p className="text-xs text-muted-foreground mt-1 text-center">
               Noch {xpNeeded} XP bis Level {level + 1}
             </p>
@@ -182,8 +182,8 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           {/* Coins -> Upgrades */}
           <button
             onClick={() => navigateTo('UPGRADES_LAB')}
-            aria-label='Coins'
-            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label={`${formatNumber(gameState.coins)} Coins`}
+            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-primary font-bold text-xs sm:text-sm'>{formatNumber(gameState.coins)}</span>
@@ -192,8 +192,8 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           {/* Prestige Points -> Prestige Lounge */}
           <button
             onClick={() => navigateTo('PRESTIGE_LOUNGE')}
-            aria-label='Prestige'
-            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label={`${formatNumber(gameState.prestigePoints)} Prestige-Punkte`}
+            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-purple-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
@@ -202,8 +202,8 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           {/* Diamonds -> Shop */}
           <button
             onClick={() => navigateTo('MAIN_SHOP', { shopTab: 'diamonds' })}
-            aria-label='Diamanten'
-            className='flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
+            aria-label={`${formatNumber(gameState.diamonds)} Diamanten`}
+            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
             <span className='text-cyan-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>

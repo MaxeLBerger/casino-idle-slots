@@ -4,6 +4,7 @@ import { ComponentProps } from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 
 import { cn } from "@/lib/utils"
+import { inertAppWhileMounted } from "./inert-app"
 
 function DropdownMenu({
   ...props
@@ -30,6 +31,7 @@ function DropdownMenuContent({
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
+        ref={inertAppWhileMounted}
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(

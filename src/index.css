@@ -381,8 +381,9 @@ img[src*="/assets/ranks/"] {
   box-shadow: 0 6px 0 #7c2d12, 0 0 30px rgba(251, 191, 36, 0.45);
   transition: transform 80ms, box-shadow 80ms;
 }
-.spin-button:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #7c2d12; }
-.spin-button:disabled { opacity: 0.5; }
+.spin-button:active:not([aria-disabled='true'], :disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #7c2d12; }
+.spin-button:disabled,
+.spin-button[aria-disabled='true'] { opacity: 0.5; }
 
 @keyframes reel-roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 @keyframes reel-land { from { transform: translateY(calc(var(--cell) * -0.9)); } to { transform: translateY(0); } }
@@ -429,4 +430,27 @@ img[src*="/assets/ranks/"] {
   padding-inline: 12px;
   background: var(--primary);
   color: var(--primary-foreground);
+}
+
+/* Ein Fokusring für alles, was per Tastatur erreichbar ist. */
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+/* In Scroll-Zeilen und randfüllenden Flächen würde der Ring außen abgeschnitten. */
+.focus-inset:focus-visible {
+  outline-offset: -3px;
+}
+/* Überschriften bekommen den Fokus nur nach einem Screenwechsel, sie sind nicht bedienbar. */
+h1:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-'],
+  .story-stars > span,
+  .reel-roll,
+  .reel-land {
+    animation: none !important;
+  }
 }

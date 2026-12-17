@@ -53,7 +53,7 @@ export const AchievementsScreen: React.FC = () => {
           </div>
         </div>
 
-        <Progress value={(unlocked.size / ACHIEVEMENTS.length) * 100} className="h-2 mb-6" />
+        <Progress value={(unlocked.size / ACHIEVEMENTS.length) * 100} aria-label="Freigeschaltete Erfolge" className="h-2 mb-6" />
 
         <div className="space-y-6">
           {grouped.map(({ category, items }) => (
@@ -117,7 +117,7 @@ export const AchievementsScreen: React.FC = () => {
 
                         {!isUnlocked && (
                           <div>
-                            <Progress value={percent} className="h-1.5" />
+                            <Progress value={percent} aria-label={`Fortschritt: ${achievement.title}`} className="h-1.5" />
                             <p className="text-[10px] text-muted-foreground mt-1 text-right">
                               {formatNumber(Math.min(progress, achievement.requirement))} /{' '}
                               {formatNumber(achievement.requirement)}

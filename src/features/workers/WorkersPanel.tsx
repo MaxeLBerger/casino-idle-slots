@@ -149,7 +149,7 @@ export interface WorkersPanelProps {
 export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps) {
   return (
     <Card className="p-4 bg-[#02010d]/90 border-[#312556]">
-      <h2 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100 mb-4">Casino-Personal</h2>
+      <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100 mb-4">Casino-Personal</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {WORKER_ORDER.map((roleId) => {
           const level = gameState.workers[roleId] || 0;

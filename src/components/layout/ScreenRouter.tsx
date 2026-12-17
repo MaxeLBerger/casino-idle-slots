@@ -82,6 +82,7 @@ const PrestigeScreenWrapper = () => {
 
   return (
     <div className="p-4 flex items-center justify-center h-full overflow-y-auto">
+      <h1 className="sr-only">VIP Lounge</h1>
       <PrestigeDialog
         open
         onOpenChange={goBack}

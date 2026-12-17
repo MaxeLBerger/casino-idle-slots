@@ -1,4 +1,4 @@
-import { m, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
 
 import { getAssetPath } from '@/lib/utils';
@@ -55,6 +55,7 @@ const ctaVariants = {
 // --- TypeWriter Hook -----------------------------------------------------
 
 function useTypewriter(text: string, speed: number, active: boolean) {
+  const instant = useReducedMotion() ?? false;
   const [displayed, setDisplayed] = useState('');
   const [done, setDone] = useState(false);
 
@@ -67,6 +68,14 @@ function useTypewriter(text: string, speed: number, active: boolean) {
 
     setDisplayed('');
     setDone(false);
+
+    // Reduzierte Bewegung: Text sofort, die Lesezeit bis zur nächsten Szene bleibt gleich.
+    if (instant) {
+      setDisplayed(text);
+      const timer = setTimeout(() => setDone(true), text.length * speed);
+      return () => clearTimeout(timer);
+    }
+
     let index = 0;
 
     const interval = setInterval(() => {
@@ -79,7 +88,7 @@ function useTypewriter(text: string, speed: number, active: boolean) {
     }, speed);
 
     return () => clearInterval(interval);
-  }, [text, speed, active]);
+  }, [text, speed, active, instant]);
 
   return { displayed, done };
 }
@@ -138,7 +147,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
   }, [sceneIndex]);
 
   return (
-    <div className="fixed inset-0 z-9999 overflow-hidden bg-[#02010d]">
+    <main className="fixed inset-0 z-9999 overflow-hidden bg-[#02010d]">
       {/* Background image layer */}
       <div
         className="absolute inset-0 opacity-[0.07]"
@@ -159,7 +168,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
       />
 
       {/* Floating particle stars */}
-      <div className="absolute inset-0 overflow-hidden" aria-hidden>
+      <div className="story-stars absolute inset-0 overflow-hidden" aria-hidden>
         {stars.map((style, i) => (
           <span key={i} className="absolute rounded-full bg-amber-400/60" style={style} />
         ))}
@@ -196,17 +205,17 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
             />
 
             {/* Heading */}
-            <h2 className="font-[Orbitron] text-2xl md:text-3xl font-bold text-amber-400 tracking-wide min-h-10 mb-4">
+            <h1 className="font-[Orbitron] text-2xl md:text-3xl font-bold text-amber-400 tracking-wide min-h-10 mb-4">
               {heading.displayed}
-              {!heading.done && (
+              {heading.displayed !== scene.heading && (
                 <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-amber-400 animate-pulse" />
               )}
-            </h2>
+            </h1>
 
             {/* Body */}
             <p className="text-base md:text-lg leading-relaxed text-slate-300/90 min-h-16">
               {body.displayed}
-              {headingActive && bodyActive && !body.done && (
+              {headingActive && bodyActive && body.displayed !== scene.body && (
                 <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-slate-400 animate-pulse" />
               )}
             </p>
@@ -274,6 +283,6 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
           100% { opacity: 0.8; transform: translateY(-20px) scale(1.5); }
         }
       `}</style>
-    </div>
+    </main>
   );
 }

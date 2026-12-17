@@ -69,7 +69,7 @@ export const DailyChallengeScreen: React.FC = () => {
                   {formatNumber(Math.min(progress, challenge.target))} / {formatNumber(challenge.target)}
                 </span>
               </div>
-              <Progress value={percent} className="h-2.5" />
+              <Progress value={percent} aria-label="Fortschritt der Tagesaufgabe" className="h-2.5" />
             </div>
 
             <div className="flex items-center gap-4 text-sm mb-5">

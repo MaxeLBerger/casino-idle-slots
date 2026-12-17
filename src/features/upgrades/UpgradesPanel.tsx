@@ -87,7 +87,7 @@ export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
         {UI_ICON_ASSETS.upgradeMenu && (
           <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="Upgrades" className="w-5 h-5 object-contain icon-blend" loading="lazy" />
         )}
-        <h2 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100">Upgrades</h2>
+        <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100">Upgrades</h1>
       </div>
 
       {UPGRADE_ORDER.map((id) => {
