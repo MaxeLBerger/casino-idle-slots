@@ -10,7 +10,7 @@
     "tag": "button",
     "name": "Neues Spiel",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -21,7 +21,7 @@
     "tag": "button",
     "name": "Weiterspielen",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -46,7 +46,7 @@
     "tag": "button",
     "name": "Überspringen ›",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklab(0.7 -0.129904 -0.075 / 0.969917)",
     "obscured": false,
     "offscreen": false
    },
@@ -54,7 +54,7 @@
     "tag": "button",
     "name": "Los geht’s",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklab(0.7 -0.129904 -0.075 / 0.969996)",
     "obscured": false,
     "offscreen": false
    },
@@ -64,11 +64,8 @@
   ],
   "escapeChanges": false,
   "animationsReducedMotion": {
-   "infinite": 41,
-   "names": {
-    "story-star-float": 40,
-    "ping": 1
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "10-karte-neu": {
@@ -79,69 +76,13 @@
     "bounce": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Stadtkarte",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Level 1",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Coins",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Prestige",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Diamanten",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Stadtkarte",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Shop",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Sapphire Room (Prestige 5)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -149,7 +90,7 @@
     "tag": "button",
     "name": "Royal Palace (Prestige 15)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -157,7 +98,7 @@
     "tag": "button",
     "name": "Worker HQ",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -165,7 +106,7 @@
     "tag": "button",
     "name": "Golden Dragon (Prestige 50)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -173,7 +114,7 @@
     "tag": "button",
     "name": "Celestial Deck (Prestige 20)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -181,7 +122,7 @@
     "tag": "button",
     "name": "Emerald Suite (Prestige 10)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -189,7 +130,7 @@
     "tag": "button",
     "name": "Event Plaza",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -197,7 +138,7 @@
     "tag": "button",
     "name": "Classic Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -205,7 +146,7 @@
     "tag": "button",
     "name": "Luxury Boutique",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -213,7 +154,7 @@
     "tag": "button",
     "name": "VIP Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -221,21 +162,74 @@
     "tag": "button",
     "name": "Dreh deine erste RundeDie Classic Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "name": "(body/browser)"
+   },
+   {
+    "tag": "button",
+    "name": "Level 1",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "200 Coins",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "0 Prestige-Punkte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "0 Diamanten",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Stadtkarte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Shop",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Mehr",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
    }
   ],
   "escapeChanges": false,
   "animationsReducedMotion": {
-   "infinite": 26,
-   "names": {
-    "pulse": 25,
-    "bounce": 1
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "11-karte-mitte": {
@@ -247,69 +241,13 @@
     "map-coin": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Stadtkarte",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Level 9",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Coins",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Prestige",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Diamanten",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Stadtkarte",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Shop",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Sapphire Room",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -317,7 +255,7 @@
     "tag": "button",
     "name": "Royal Palace (Prestige 15)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -325,7 +263,7 @@
     "tag": "button",
     "name": "Worker HQ",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -333,7 +271,7 @@
     "tag": "button",
     "name": "Golden Dragon (Prestige 50)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -341,7 +279,7 @@
     "tag": "button",
     "name": "Celestial Deck (Prestige 20)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -349,7 +287,7 @@
     "tag": "button",
     "name": "Emerald Suite (Prestige 10)",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -357,7 +295,7 @@
     "tag": "button",
     "name": "Event Plaza",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -365,7 +303,7 @@
     "tag": "button",
     "name": "Classic Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -373,7 +311,7 @@
     "tag": "button",
     "name": "Luxury Boutique",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -381,7 +319,7 @@
     "tag": "button",
     "name": "VIP Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -389,21 +327,74 @@
     "tag": "button",
     "name": "Emerald Suite eröffnenSammle 10 Prestige",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "name": "(body/browser)"
+   },
+   {
+    "tag": "button",
+    "name": "Level 9",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "60,7K Coins",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "9 Prestige-Punkte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "180 Diamanten",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Stadtkarte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Shop",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Mehr",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
    }
   ],
   "escapeChanges": false,
   "animationsReducedMotion": {
-   "infinite": 27,
-   "names": {
-    "pulse": 25,
-    "bounce": 2
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "12-karte-alles-offen": {
@@ -415,69 +406,13 @@
     "map-coin": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Stadtkarte",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Level 42",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Coins",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Prestige",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Diamanten",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Stadtkarte",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Shop",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Sapphire Room",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -485,7 +420,7 @@
     "tag": "button",
     "name": "Royal Palace",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -493,7 +428,7 @@
     "tag": "button",
     "name": "Worker HQ",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -501,7 +436,7 @@
     "tag": "button",
     "name": "Golden Dragon",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -509,7 +444,7 @@
     "tag": "button",
     "name": "Celestial Deck",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -517,7 +452,7 @@
     "tag": "button",
     "name": "Emerald Suite",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -525,7 +460,7 @@
     "tag": "button",
     "name": "Event Plaza",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -533,7 +468,7 @@
     "tag": "button",
     "name": "Classic Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -541,7 +476,7 @@
     "tag": "button",
     "name": "Luxury Boutique",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -549,21 +484,74 @@
     "tag": "button",
     "name": "VIP Lounge",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "name": "(body/browser)"
+   },
+   {
+    "tag": "button",
+    "name": "Level 42",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "1,26 Mrd. Coins",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "322 Prestige-Punkte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "125,1K Diamanten",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Stadtkarte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Shop",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Mehr",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
    }
   ],
   "escapeChanges": false,
   "animationsReducedMotion": {
-   "infinite": 27,
-   "names": {
-    "pulse": 25,
-    "bounce": 2
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "13-offline-ertrag-dialog": {
@@ -581,7 +569,7 @@
     "tag": "button",
     "name": "Schließen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -589,18 +577,15 @@
     "tag": "button",
     "name": "Einsammeln",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
   ],
   "escapeChanges": true,
   "animationsReducedMotion": {
-   "infinite": 27,
-   "names": {
-    "pulse": 25,
-    "bounce": 2
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "14-level-dialog": {
@@ -618,7 +603,7 @@
     "tag": "button",
     "name": "Schließen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -626,18 +611,15 @@
     "tag": "button",
     "name": "Schließen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
   ],
   "escapeChanges": true,
   "animationsReducedMotion": {
-   "infinite": 27,
-   "names": {
-    "pulse": 25,
-    "bounce": 2
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "15-mehr-menue": {
@@ -663,7 +645,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -671,7 +653,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -679,7 +661,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -687,7 +669,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -695,7 +677,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -703,7 +685,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -711,7 +693,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -719,7 +701,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -727,7 +709,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -735,7 +717,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -743,7 +725,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -751,7 +733,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -759,7 +741,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -767,7 +749,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -775,7 +757,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -783,7 +765,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -791,7 +773,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -799,7 +781,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -807,7 +789,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -815,7 +797,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -823,7 +805,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -831,7 +813,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -839,7 +821,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -847,7 +829,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -855,7 +837,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -863,7 +845,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -871,7 +853,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -879,7 +861,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -887,7 +869,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -895,7 +877,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -903,7 +885,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -911,7 +893,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -919,7 +901,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -927,7 +909,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -935,7 +917,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -943,7 +925,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -951,7 +933,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -959,7 +941,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -967,7 +949,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -975,7 +957,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -983,7 +965,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -991,7 +973,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -999,7 +981,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1007,7 +989,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1015,7 +997,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1023,7 +1005,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1031,7 +1013,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1039,7 +1021,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1047,7 +1029,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1055,7 +1037,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1063,7 +1045,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1071,7 +1053,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1079,7 +1061,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1087,7 +1069,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1095,7 +1077,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1103,7 +1085,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1111,7 +1093,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1119,7 +1101,7 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1127,18 +1109,15 @@
     "tag": "div",
     "name": "Erfolge",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
   ],
   "escapeChanges": true,
   "animationsReducedMotion": {
-   "infinite": 27,
-   "names": {
-    "pulse": 25,
-    "bounce": 2
-   }
+   "infinite": 0,
+   "names": {}
   }
  },
  "20-slot-classic": {
@@ -1148,21 +1127,13 @@
     "marquee-chase": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Classic",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "10",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1170,7 +1141,7 @@
     "tag": "button",
     "name": "25",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1178,7 +1149,7 @@
     "tag": "button",
     "name": "50",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1186,7 +1157,7 @@
     "tag": "button",
     "name": "100",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1194,7 +1165,7 @@
     "tag": "button",
     "name": "Drehen10",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1202,15 +1173,15 @@
     "tag": "button",
     "name": "switch",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "summary",
-    "name": "GewinnplanQuote 94.0 %",
+    "name": "GewinnplanQuote 93,76 %",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1221,31 +1192,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,5K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1253,7 +1224,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1261,7 +1232,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1269,7 +1240,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1287,21 +1266,13 @@
     "marquee-chase": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Classic",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "10",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1309,7 +1280,7 @@
     "tag": "button",
     "name": "25",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1317,7 +1288,7 @@
     "tag": "button",
     "name": "50",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1325,7 +1296,7 @@
     "tag": "button",
     "name": "100",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1333,7 +1304,7 @@
     "tag": "button",
     "name": "Drehen10",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1341,15 +1312,15 @@
     "tag": "button",
     "name": "switch",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "summary",
-    "name": "GewinnplanQuote 94.0 %",
+    "name": "GewinnplanQuote 93,76 %",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1360,31 +1331,31 @@
     "tag": "button",
     "name": "Level 1",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "0 Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "0 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "5 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1392,7 +1363,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1400,7 +1371,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1408,7 +1379,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1426,61 +1405,61 @@
     "marquee-chase": 1
    }
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "ULTRA-JACKPOT: 4,2K Coins",
   "stops": [
+   {
+    "tag": "button",
+    "name": "10",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "25",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "50",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "100",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Drehen10",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
    {
     "tag": "button",
     "name": "switch",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "summary",
-    "name": "GewinnplanQuote 94.0 %",
+    "name": "GewinnplanQuote 93,76 %",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "li",
-    "name": "Erfolg: Prestige-VeteranErreiche 10 Pres",
-    "visibleChange": false,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "li",
-    "name": "Erfolg: Jackpot-JägerKnacke einen Jackpo",
-    "visibleChange": false,
-    "outline": "none",
-    "obscured": true,
-    "offscreen": false
-   },
-   {
-    "tag": "summary",
-    "name": "GewinnplanQuote 94.0 %",
-    "visibleChange": false,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "li",
-    "name": "Erfolg: Prestige-VeteranErreiche 10 Pres",
-    "visibleChange": false,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "summary",
-    "name": "GewinnplanQuote 94.0 %",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1491,31 +1470,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "76,3K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "13 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "191 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1523,7 +1502,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1531,7 +1510,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1539,7 +1518,7 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1547,47 +1526,7 @@
     "tag": "button",
     "name": "Zurück",
     "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "10",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "25",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "50",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "100",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Drehen10",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1603,21 +1542,13 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Casino-Personal",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Einstellen: 50",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1628,31 +1559,31 @@
     "tag": "button",
     "name": "Level 1",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "200 Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "0 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "0 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1660,7 +1591,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1668,7 +1599,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1676,7 +1607,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1692,21 +1631,13 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Casino-Personal",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Upgrade: 267",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1714,15 +1645,15 @@
     "tag": "button",
     "name": "Upgrade: 539",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Upgrade: 1.4K",
+    "name": "Upgrade: 1,4K",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1733,31 +1664,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,5K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1765,7 +1696,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1773,7 +1704,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1781,7 +1712,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1797,61 +1736,13 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "Coins",
+  "focusAfterNavigation": "Upgrades",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Prestige",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Diamanten",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Stadtkarte",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Shop",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "292Upgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1859,7 +1750,7 @@
     "tag": "button",
     "name": "8,4KUpgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1867,7 +1758,7 @@
     "tag": "button",
     "name": "250Upgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1875,7 +1766,7 @@
     "tag": "button",
     "name": "1,2KUpgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1883,7 +1774,7 @@
     "tag": "button",
     "name": "2,0KUpgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1891,7 +1782,7 @@
     "tag": "button",
     "name": "750Upgrade",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1902,15 +1793,63 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,5K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "9 Prestige-Punkte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "180 Diamanten",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Stadtkarte",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Shop",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Mehr",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -1932,7 +1871,7 @@
     "tag": "button",
     "name": "Schließen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1940,7 +1879,7 @@
     "tag": "button",
     "name": "Abbrechen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": true,
     "offscreen": true
    }
@@ -1962,7 +1901,7 @@
     "tag": "button",
     "name": "Jetzt Prestige machen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1970,7 +1909,7 @@
     "tag": "button",
     "name": "Schließen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -1978,7 +1917,7 @@
     "tag": "button",
     "name": "Abbrechen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": true,
     "offscreen": true
    }
@@ -1998,25 +1937,9 @@
   "stops": [
    {
     "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
     "name": "Coins",
     "visibleChange": true,
-    "outline": "solid 1px oklch(0.7 0.15 210)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2024,7 +1947,7 @@
     "tag": "div",
     "name": "Starterstapel10.000 Coins10Silbervorrat5",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2032,7 +1955,7 @@
     "tag": "div",
     "name": "Starterstapel10.000 Coins10",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2040,7 +1963,7 @@
     "tag": "button",
     "name": "10",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2048,7 +1971,7 @@
     "tag": "div",
     "name": "Silbervorrat50.000 Coins+10% Bonus45",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2056,7 +1979,7 @@
     "tag": "button",
     "name": "45",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2064,7 +1987,7 @@
     "tag": "div",
     "name": "BeliebtGoldtresor150.000 Coins+25% Bonus",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2072,7 +1995,7 @@
     "tag": "button",
     "name": "120",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2080,7 +2003,7 @@
     "tag": "div",
     "name": "Bestes AngebotDiamanten-Schatzkammer500.",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2088,7 +2011,7 @@
     "tag": "div",
     "name": "Königliches Vermögen1.500.000 Coins+50% ",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2099,31 +2022,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,7K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2131,7 +2054,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2139,12 +2062,28 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Mehr",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
   ],
-  "escapeChanges": true,
+  "escapeChanges": false,
   "animationsReducedMotion": {
    "infinite": 0,
    "names": {}
@@ -2155,13 +2094,13 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "Mehr",
+  "focusAfterNavigation": "Einstellungen",
   "stops": [
    {
     "tag": "button",
-    "name": "Zurück",
+    "name": "switch",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2169,98 +2108,7 @@
     "tag": "button",
     "name": "switch",
     "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "switch",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "switch",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "span",
-    "name": "slider",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Fortschritt zurücksetzen",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "name": "(body/browser)"
-   },
-   {
-    "tag": "button",
-    "name": "Level 9",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Coins",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Prestige",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Diamanten",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Stadtkarte",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Shop",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Mehr",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -2276,16 +2124,8 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "Mehr",
+  "focusAfterNavigation": "Erfolge",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "name": "(body/browser)"
    },
@@ -2293,31 +2133,31 @@
     "tag": "button",
     "name": "Level 1",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "200 Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "0 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "0 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2325,7 +2165,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2333,7 +2173,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2341,9 +2181,20 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "name": "(body/browser)"
    }
   ],
   "escapeChanges": false,
@@ -2363,7 +2214,7 @@
     "tag": "button",
     "name": "Zurück",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2374,31 +2225,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,3K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2406,7 +2257,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2414,7 +2265,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2422,7 +2273,7 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -2438,37 +2289,29 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Luxury Boutique",
   "stops": [
    {
     "tag": "button",
-    "name": "Zurück",
+    "name": "High RollerAusgewählt",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "High Roller",
+    "name": "Der GentlemanVerfügbar",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Der Gentleman",
+    "name": "Die Grande DameVerfügbar",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
-    "obscured": false,
-    "offscreen": false
-   },
-   {
-    "tag": "button",
-    "name": "Die Grande Dame",
-    "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2479,31 +2322,31 @@
     "tag": "button",
     "name": "Level 1",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "200 Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "0 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "0 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2511,7 +2354,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2519,7 +2362,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2527,7 +2370,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -2543,21 +2394,13 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Event Plaza",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Bestenliste ansehen",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2568,31 +2411,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,3K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2600,7 +2443,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2608,7 +2451,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2616,7 +2459,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }
@@ -2632,37 +2483,29 @@
    "infinite": 0,
    "names": {}
   },
-  "focusAfterNavigation": "body",
+  "focusAfterNavigation": "Community",
   "stops": [
-   {
-    "tag": "button",
-    "name": "Zurück",
-    "visibleChange": true,
-    "outline": "none",
-    "obscured": false,
-    "offscreen": false
-   },
    {
     "tag": "button",
     "name": "Bestenliste",
     "visibleChange": true,
-    "outline": "solid 1px oklch(0.7 0.15 210)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "div",
-    "name": "💰Aktuelle CoinsNoch keine DatenVerbinde",
+    "name": "💰Aktuelle CoinsNoch keine DatenDie welt",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "💰Aktuelle Coins",
+    "name": "Kategorie: Aktuelle Coins",
     "visibleChange": true,
-    "outline": "none",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2673,31 +2516,31 @@
     "tag": "button",
     "name": "Level 9",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Coins",
+    "name": "60,7K Coins",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Prestige",
+    "name": "9 Prestige-Punkte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
    {
     "tag": "button",
-    "name": "Diamanten",
+    "name": "180 Diamanten",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2705,7 +2548,7 @@
     "tag": "button",
     "name": "Stadtkarte",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2713,7 +2556,7 @@
     "tag": "button",
     "name": "Shop",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    },
@@ -2721,7 +2564,15 @@
     "tag": "button",
     "name": "Mehr",
     "visibleChange": true,
-    "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)",
+    "outline": "solid 3px oklch(0.7 0.15 210)",
+    "obscured": false,
+    "offscreen": false
+   },
+   {
+    "tag": "button",
+    "name": "Zurück",
+    "visibleChange": true,
+    "outline": "solid 3px oklch(0.7 0.15 210)",
     "obscured": false,
     "offscreen": false
    }

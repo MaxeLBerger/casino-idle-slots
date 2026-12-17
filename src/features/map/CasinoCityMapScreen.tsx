@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { m } from 'framer-motion';
+import { toast } from 'sonner';
 import { Lock } from '@phosphor-icons/react';
 
 import { MAP_BUILDINGS } from '@/constants/map.constants';
@@ -137,7 +138,16 @@ export function CasinoCityMapScreen() {
       if (!gameState) return;
 
       const lockReason = getBuildingLockReason(building, gameState);
-      if (lockReason) return;
+      if (lockReason) {
+        const current = building.requiredPrestige
+          ? `${gameState.prestigePoints} Prestige-Punkte`
+          : `Level ${gameState.level}`;
+        toast.info(`${building.name} ist noch gesperrt`, {
+          id: 'locked-building',
+          description: `Ab ${lockReason}. Du hast ${current}.`,
+        });
+        return;
+      }
 
       // Casino → select slot machine & navigate
       if (building.type === 'casino' && typeof building.slotMachineIndex === 'number') {
@@ -190,6 +200,8 @@ export function CasinoCityMapScreen() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
+      <h1 className="sr-only">Stadtkarte</h1>
+
       {/* === Dark city sky gradient === */}
       <div
         className="absolute inset-0"

@@ -102,6 +102,7 @@ export const SettingsScreen: React.FC = () => {
                 <span className="text-sm text-white/70">{preferences.autoSpinBatchSize} Spins</span>
               </div>
               <Slider 
+                aria-label="Auto-Spins am Stück"
                 value={[preferences.autoSpinBatchSize]} 
                 min={10} 
                 max={100} 

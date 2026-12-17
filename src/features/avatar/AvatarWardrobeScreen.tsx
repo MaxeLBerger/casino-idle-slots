@@ -67,7 +67,6 @@ export const AvatarWardrobeScreen: React.FC = () => {
                 disabled={isLocked}
                 whileTap={isLocked ? undefined : { scale: 0.96 }}
                 className="text-left disabled:cursor-not-allowed"
-                aria-label={`${AVATAR_NAMES[id]}${isLocked ? ` (ab Level ${requiredLevel})` : ''}`}
               >
                 <Card
                   className={`p-3 h-full flex flex-col items-center gap-2 transition-colors ${
@@ -77,7 +76,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
                   <div className="relative w-20 h-20 rounded-full bg-[#0b0418] overflow-hidden flex items-center justify-center">
                     <AssetImage
                       src={AVATAR_ASSETS[id]}
-                      alt={AVATAR_NAMES[id]}
+                      alt=""
                       className={`w-full h-full object-contain ${isLocked ? 'grayscale' : ''}`}
                       loading="lazy"
                     />

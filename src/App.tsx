@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useState } from 'react'
-import { AnimatePresence, domAnimation, LazyMotion } from 'framer-motion'
+import { AnimatePresence, domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { AuthProvider } from './contexts/AuthContext'
 import { GameProvider, useGame } from './contexts/GameContext'
 import { NavigationProvider, useNavigation } from './contexts/NavigationContext'
@@ -155,6 +155,7 @@ function App() {
   return (
     // strict: ein versehentliches `motion.*` wirft, statt alle Features wieder ins Start-JS zu ziehen.
     <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
       <AuthProvider>
         <GameProvider>
           <NavigationProvider>
@@ -163,6 +164,7 @@ function App() {
           </NavigationProvider>
         </GameProvider>
       </AuthProvider>
+      </MotionConfig>
     </LazyMotion>
   )
 }

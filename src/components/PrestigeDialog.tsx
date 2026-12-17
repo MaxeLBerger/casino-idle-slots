@@ -107,7 +107,7 @@ export function PrestigeDialog({
               <p className="text-sm text-muted-foreground mb-3">
                 Du brauchst {formatNumber(earningsRequirement)} Einnahmen in diesem Lauf, um zu prestigen.
               </p>
-              <Progress value={requirementProgress} className="h-2" />
+              <Progress value={requirementProgress} aria-label="Einnahmen bis zum Prestige" className="h-2" />
               <p className="text-xs text-muted-foreground mt-2 text-right">
                 {formatNumber(totalEarnings)} / {formatNumber(earningsRequirement)}
               </p>
@@ -257,7 +257,8 @@ export function PrestigeDialog({
                 </span>
               </div>
               <Progress 
-                value={(newPrestigeTotal / nextMilestone.points) * 100} 
+                value={(newPrestigeTotal / nextMilestone.points) * 100}
+                aria-label="Fortschritt zum nächsten Meilenstein"
                 className="h-2"
               />
               <p className="text-xs text-muted-foreground mt-2">{nextMilestone.bonus}</p>

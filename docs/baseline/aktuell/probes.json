@@ -1,9 +1,9 @@
 {
  "leertasteDreht": true,
- "fokusNachSpin": "962,0K9180ZurückSeri",
- "fokusNachScreenwechsel": "body",
- "titel": "Casino Idle Slots",
- "gesperrtesGebaeudeRueckmeldung": false,
+ "fokusNachSpin": "Drehen10",
+ "fokusNachScreenwechsel": "Casino-Personal",
+ "titel": "Casino-Personal | Casino Idle Slots",
+ "gesperrtesGebaeudeRueckmeldung": true,
  "rohtextSymbole": {
   "20-": [],
   "25-": [],
@@ -13,14 +13,8 @@
   "29-": []
  },
  "endlosBeiReducedMotion": {
-  "05-": {
-   "story-star-float": 40,
-   "ping": 1
-  },
-  "11-": {
-   "pulse": 25,
-   "bounce": 2
-  },
+  "05-": {},
+  "11-": {},
   "20-": {}
  },
  "tokens": {

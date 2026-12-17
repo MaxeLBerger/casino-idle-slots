@@ -10,6 +10,8 @@ export function Confetti({ active, intensity = 'medium' }: ConfettiProps) {
 
   useEffect(() => {
     if (!active || !containerRef.current) return
+    // Web Animations hören nicht auf die CSS-Regel für reduzierte Bewegung.
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
     const container = containerRef.current
     const colors = ['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DFE6E9']

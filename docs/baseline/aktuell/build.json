@@ -1,15 +1,15 @@
 {
  "files": 137,
- "totalBytes": 3233193,
+ "totalBytes": 3239563,
  "js": {
   "n": 13,
-  "raw": 742158,
-  "gzip": 236082
+  "raw": 747248,
+  "gzip": 238176
  },
  "css": {
   "n": 1,
-  "raw": 138458,
-  "gzip": 21859
+  "raw": 139738,
+  "gzip": 22156
  },
  "webp": {
   "n": 117,
@@ -19,44 +19,44 @@
  "favicon": 14905,
  "chunks": {
   "assets/AchievementsScreen.js": {
-   "raw": 3531,
-   "gzip": 1370
+   "raw": 3614,
+   "gzip": 1402
   },
   "assets/AvatarWardrobeScreen.js": {
-   "raw": 4432,
-   "gzip": 1901
+   "raw": 4386,
+   "gzip": 1868
   },
   "assets/Check.es.js": {
    "raw": 1567,
-   "gzip": 586
+   "gzip": 587
   },
   "assets/MainShopScreen.js": {
-   "raw": 15820,
-   "gzip": 4502
+   "raw": 15802,
+   "gzip": 4494
   },
   "assets/SettingsScreen.js": {
-   "raw": 18774,
-   "gzip": 6935
+   "raw": 19873,
+   "gzip": 7415
   },
   "assets/SocialHubScreen.js": {
-   "raw": 44615,
-   "gzip": 14917
+   "raw": 44665,
+   "gzip": 14959
   },
   "assets/Statistics.js": {
-   "raw": 12833,
-   "gzip": 3430
+   "raw": 12883,
+   "gzip": 3466
   },
   "assets/StoryIntro.js": {
-   "raw": 5447,
-   "gzip": 2336
+   "raw": 5582,
+   "gzip": 2400
   },
   "assets/index.css": {
-   "raw": 138458,
-   "gzip": 21859
+   "raw": 139738,
+   "gzip": 22156
   },
   "assets/index.js": {
-   "raw": 497762,
-   "gzip": 152634
+   "raw": 501157,
+   "gzip": 154016
   },
   "assets/react-vendor.js": {
    "raw": 9097,
@@ -71,18 +71,18 @@
    "gzip": 1505
   },
   "assets/ui-vendor.js": {
-   "raw": 112117,
-   "gzip": 38500
+   "raw": 112459,
+   "gzip": 38598
   },
   "index.html": {
    "raw": 831,
-   "gzip": 414
+   "gzip": 413
   }
  },
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 497762
+   "raw": 501157
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -90,7 +90,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 138458
+   "raw": 139738
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",
@@ -98,7 +98,7 @@
   },
   {
    "file": "assets/ui-vendor.js",
-   "raw": 112117
+   "raw": 112459
   },
   {
    "file": "assets/slots/event_dragon_6/dragon_background.webp",

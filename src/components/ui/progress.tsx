@@ -8,6 +8,7 @@ function Progress({
   value,
   ...props
 }: ComponentProps<typeof ProgressPrimitive.Root>) {
+  const percent = Math.min(100, Math.max(0, value || 0))
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
@@ -15,12 +16,14 @@ function Progress({
         "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full",
         className
       )}
+      // Radix meldet ohne `value` "unbestimmt" und lehnt Werte außerhalb 0 bis 100 ab.
+      value={percent}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className="bg-primary h-full w-full flex-1 transition-all"
-        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+        style={{ transform: `translateX(-${100 - percent}%)` }}
       />
     </ProgressPrimitive.Root>
   )

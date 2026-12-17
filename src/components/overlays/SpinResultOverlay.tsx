@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 
 import { AssetImage } from '@/components/ui/asset-image';
@@ -52,6 +52,21 @@ function CountUp({ value, duration = 2.5 }: { value: number, duration?: number }
 export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount, winTier, multiplier, onComplete }) => {
   const [show, setShow] = useState(false);
   const [activeTier, setActiveTier] = useState<Exclude<WinTier, 'small'> | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Fokus ins Overlay und danach zurück, damit Escape und Enter es schließen.
+  useEffect(() => {
+    if (!show) return;
+    const dialog = dialogRef.current;
+    const previous = document.activeElement as HTMLElement | null;
+    // Einem offenen Dialog (Level, Tab-Hinweis) nimmt der Gewinn den Fokus nicht weg.
+    if (!dialog || previous?.closest('[role="dialog"]')) return;
+    dialog.focus({ preventScroll: true });
+    return () => {
+      const current = document.activeElement;
+      if (current === document.body || dialog.contains(current)) previous?.focus({ preventScroll: true });
+    };
+  }, [show]);
 
   useEffect(() => {
     if (winAmount > 0 && winTier && winTier !== 'small') {
@@ -90,7 +105,16 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.1 }}
           onClick={() => setShow(false)}
-          className="absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-black/80 backdrop-blur-sm"
+          ref={dialogRef}
+          role="dialog"
+          aria-label={`${tierMeta.label}: ${formatNumber(winAmount)} Coins`}
+          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (!['Escape', 'Enter', ' '].includes(event.key)) return;
+            event.preventDefault();
+            if (!event.repeat) setShow(false);
+          }}
+          className="focus-inset absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-black/80 backdrop-blur-sm"
         >
           <Confetti active={true} intensity={tierMeta.confetti} />
           

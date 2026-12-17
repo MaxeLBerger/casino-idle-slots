@@ -117,7 +117,8 @@ export function SlotCasinoScreen() {
             ))}
           </div>
 
-          <button type="button" onClick={handleSpin} disabled={!canSpin} className="spin-button">
+          {/* aria-disabled statt disabled: sonst verliert der Knopf beim Drehen den Tastaturfokus. */}
+          <button type="button" onClick={handleSpin} aria-disabled={!canSpin} className="spin-button">
             <span>Drehen</span>
             <span className="flex items-center gap-1 text-sm font-semibold">
               <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="h-5 w-5" />

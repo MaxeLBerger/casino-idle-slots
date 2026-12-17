@@ -1,4 +1,6 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useRef } from 'react';
+import { useNavigation } from '@/contexts/NavigationContext';
+import { useScreenFocus } from './useScreenFocus';
 import { TopBar } from './TopBar';
 import { cn } from '@/lib/utils';
 
@@ -8,6 +10,10 @@ interface MainLayoutProps {
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children, className }) => {
+  const { currentScreen } = useNavigation();
+  const mainRef = useRef<HTMLElement>(null);
+  useScreenFocus(mainRef, currentScreen);
+
   return (
     <div className='relative w-full h-screen overflow-hidden bg-slate-950 text-white font-sans select-none'>
       {/* Global Background */}
@@ -26,7 +32,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, className }) =
           `overflow-hidden` hier wäre falsch: die Screens bringen ihren
           eigenen Scroll-Container mit.
         */}
-        <main className='flex-1 relative min-h-0 pt-16'>
+        <main ref={mainRef} className='flex-1 relative min-h-0 pt-16'>
           {children}
         </main>
       </div>

@@ -16,7 +16,7 @@ export function StartScreen({ gameState, coinsPerSecond, onContinue, onNewGame }
   const returning = gameState.hasCompletedOnboarding;
 
   return (
-    <div
+    <main
       className="flex h-screen w-full flex-col items-center justify-center gap-8 overflow-y-auto bg-cover bg-center px-6 text-white"
       style={{
         backgroundImage: `linear-gradient(rgba(5,2,20,0.55), rgba(5,2,20,0.95)), url(${getAssetPath('/assets/buildings/map_background.webp')})`,
@@ -60,6 +60,6 @@ export function StartScreen({ gameState, coinsPerSecond, onContinue, onNewGame }
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 }

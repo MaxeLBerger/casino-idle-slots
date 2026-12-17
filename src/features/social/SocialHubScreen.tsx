@@ -139,7 +139,7 @@ export const SocialHubScreen: React.FC = () => {
         <TabsContent value="leaderboard" className="mt-0 space-y-4">
           {/* Category Selector */}
           <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as LeaderboardCategory)}>
-            <SelectTrigger className="w-full h-12 bg-card/50">
+            <SelectTrigger aria-label={`Kategorie: ${getCategoryLabel(selectedCategory)}`} className="w-full h-12 bg-card/50">
               <SelectValue placeholder="Kategorie wählen" />
             </SelectTrigger>
             <SelectContent>

@@ -86,7 +86,7 @@ export const Statistics: React.FC = () => {
             {xpProgress} / {xpNeeded} XP
           </span>
         </div>
-        <Progress value={(xpProgress / xpNeeded) * 100} className="h-2" />
+        <Progress value={(xpProgress / xpNeeded) * 100} aria-label="Erfahrung bis zum nächsten Level" className="h-2" />
         <p className="text-xs text-muted-foreground mt-2">
           {xpNeeded - xpProgress} XP bis Level {gameState.level + 1}
         </p>
