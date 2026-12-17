@@ -4,6 +4,7 @@ import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constan
 import { AssetImage } from '@/components/ui/asset-image';
 import { playReelStopSound } from '@/lib/sounds';
 import { cn } from '@/lib/utils';
+import { symbolName } from './win-text';
 import type { ReelPhase, SlotTierId } from '@/types';
 
 interface ReelStripProps {
@@ -18,7 +19,7 @@ interface ReelStripProps {
   index: number;
 }
 
-/** Eine Walze: oben und unten angeschnittene Nachbarn, in der Mitte die Gewinnlinie. */
+/** Eine Walze: drei Felder, oben und unten die Nachbarn, in der Mitte die Gewinnlinie. */
 export function ReelStrip({ tier, pool, symbol, phase, delayMs, isWinning, isTense, index }: ReelStripProps) {
   const [landed, setLanded] = useState(true);
   if (phase === 'spin' && landed) setLanded(false);
@@ -37,12 +38,13 @@ export function ReelStrip({ tier, pool, symbol, phase, delayMs, isWinning, isTen
   const neighbour = (offset: number) => pool[(position + offset + index + pool.length * 2) % pool.length] ?? symbol;
   const strip = [...pool, ...pool.slice().reverse()];
 
+  // Nur das Feld auf der Gewinnlinie hat einen Bildtext; Nachbarn und Lauf sind Dekor.
   const cell = (name: string, key: string, highlight = false) => {
     const src = assets[name as SlotSymbolId];
     return (
       <div key={key} className="reel-cell">
         {src ? (
-          <AssetImage src={src} alt={name} className={cn('reel-symbol', highlight && 'reel-symbol-win')} />
+          <AssetImage src={src} alt={key === 'center' ? symbolName(name) : ''} className={cn('reel-symbol', highlight && 'reel-symbol-win')} />
         ) : (
           <span className="text-xs text-snow/60">{name}</span>
         )}

@@ -382,7 +382,7 @@ Jede Entscheidung, die nicht sofort fällt, wird als Issue mit dem genannten Tit
 | E13 | LICENSE ("Copyright GitHub, Inc.") und SECURITY.md (GitHub-Richtlinie) | Rechteinhaber eintragen; MIT nur für Code, Grafiken separat; SECURITY.md mit "Private vulnerability reporting" | so | Lizenz und Sicherheitsrichtlinie auf den Inhaber umstellen |
 | E14 | PWA | a) `vite-plugin-pwa` mit Manifest, Precache, Update-Hinweis (Scope `/casino-idle-slots/`); b) nicht | a, nach Schritt 12 und 16 | Spiel als PWA installierbar und offline startbar machen |
 | E15 | Formatter | Prettier mit einmaligem Formatierungs-Commit; kein Formatter | Prettier, aber erst wenn keine offenen Branches mehr existieren (Merge-Konflikte) | Prettier einführen und einmalig formatieren |
-| E16 | Mockup-Wahl je Seite | A, B oder C je Seite | Automat A (dazu die Karte bei 0 Coins aus B und das Jackpot-Blatt aus C), Karte A (dazu das Popover aus B), Prestige B. Bilder: `docs/mockups/*-vergleich.png` | (keins, direkte Antwort) |
+| E16 | Mockup-Wahl je Seite | A, B oder C je Seite | Automat A (dazu die Karte bei 0 Coins aus B und das Jackpot-Blatt aus C), Karte A (dazu das Popover aus B), Prestige B. Bilder: `docs/mockups/*-vergleich.png`. **Entschieden 2026-12-17: überall A** (Automat A, Karte A, Prestige A mit "Gedrückt halten", das auch per Tastatur geht), ohne Elemente aus B oder C; der Ausweg bei 0 Coins bleibt bei E4 (#33, offen) | (keins, direkte Antwort) |
 
 ## 5. Als Issue (nicht als Schritt)
 

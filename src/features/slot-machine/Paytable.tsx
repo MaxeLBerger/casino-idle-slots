@@ -1,49 +1,50 @@
 import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constants';
 import { AssetImage } from '@/components/ui/asset-image';
-import { formatNumber } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import type { SlotMachineConfig } from '@/types';
+import { formatFactor, formatMultiplier, lineMultiplier, symbolName } from './win-text';
 
-/** Gewinnplan für den aktuellen Einsatz, direkt aus der Maschinenkonfiguration. */
-export function Paytable({ machine, bet }: { machine: SlotMachineConfig; bet: number }) {
+const VOLATILITY = { low: 'niedrig', medium: 'mittel', high: 'hoch', extreme: 'extrem' } as const;
+
+interface PaytableProps {
+  machine: SlotMachineConfig;
+  /** Symbol der zuletzt getroffenen vollen Linie; sein Feld leuchtet. */
+  highlight?: string | null;
+}
+
+/** Gewinnplan als immer sichtbare Symbolleiste, direkt aus der Maschinenkonfiguration. */
+export function Paytable({ machine, highlight = null }: PaytableProps) {
   const profile = machine.payoutProfile;
   const assets = SLOT_SYMBOL_ASSETS[machine.tier];
-  const rows = [
-    { key: 'ultra', symbol: 'ultra', label: 'Ultra-Jackpot', multiplier: profile.ultraJackpotMultiplier },
-    { key: 'jackpot', symbol: 'wild', label: 'Jackpot', multiplier: profile.jackpotMultiplier },
-    ...machine.symbols
-      .map(symbol => ({
-        key: symbol,
-        symbol,
-        label: `${machine.reels} gleiche`,
-        multiplier: profile.paytable[symbol]?.[machine.reels] ?? 0,
-      }))
-      .sort((a, b) => b.multiplier - a.multiplier),
-  ];
+  const rows = machine.symbols
+    .map(symbol => ({ symbol, multiplier: lineMultiplier(machine, symbol) }))
+    .sort((a, b) => a.multiplier - b.multiplier);
+  const rtp = (profile.verifiedRtp * 100).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <details className="group rounded-2xl border border-snow/10 bg-void/40 px-4">
-      {/* Der Innenabstand liegt auf der Zeile selbst: so ist sie 44 px hoch antippbar. */}
-      <summary className="cursor-pointer py-3 text-sm font-semibold text-snow/80">
-        Gewinnplan
-        <span className="ml-2 text-xs font-normal text-snow/50">
-          Quote {(profile.verifiedRtp * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %
-        </span>
-      </summary>
-      <ul className="mb-3 space-y-1.5">
+    <section aria-labelledby="paytable-title" className="flex flex-col gap-2">
+      <h2 id="paytable-title" className="sr-only">Gewinnplan</h2>
+      <ul className="grid grid-cols-4 gap-2 lg:grid-cols-2">
         {rows.map(row => (
-          <li key={row.key} className="flex items-center gap-3 text-sm">
-            <AssetImage src={assets[row.symbol as SlotSymbolId]} alt="" className="h-8 w-8 object-contain" />
-            <span className="flex-1 text-snow/70">{row.label}</span>
-            <span className="text-snow/50">{row.multiplier}×</span>
-            <span className="w-24 text-right font-semibold text-gold-300">
-              {formatNumber(Math.round(bet * row.multiplier))}
-            </span>
+          <li key={row.symbol} className={cn('paytable-chip', highlight === row.symbol && 'paytable-chip-hit')}>
+            <AssetImage
+              src={assets[row.symbol as SlotSymbolId]}
+              alt=""
+              className="size-6 shrink-0 object-contain min-[390px]:size-7 lg:size-10"
+            />
+            <span className="sr-only">{`${machine.reels} ${symbolName(row.symbol, machine.reels)}: `}</span>
+            <span>{formatFactor(row.multiplier)}</span>
           </li>
         ))}
-        <li className="pt-1 text-xs text-snow/50">
-          Ein Paar gibt {profile.consolationMultiplier}× den Einsatz zurück. Jackpots können bei jedem Spin fallen.
-        </li>
       </ul>
-    </details>
+      <div className="flex justify-between gap-3 text-xs text-snow/70">
+        <p>{machine.reels} gleiche auf der Linie gewinnen</p>
+        <p className="shrink-0">Quote {rtp} %</p>
+      </div>
+      <p className="text-xs text-snow/60">
+        Paar {formatMultiplier(profile.consolationMultiplier)} · Jackpot {formatMultiplier(profile.jackpotMultiplier)} ·
+        Ultra-Jackpot {formatMultiplier(profile.ultraJackpotMultiplier)} · Volatilität {VOLATILITY[profile.volatility]}
+      </p>
+    </section>
   );
 }

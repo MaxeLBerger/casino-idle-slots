@@ -246,23 +246,57 @@ h1, h2, h3, .orbitron {
 }
 
 /* ---------------------------------------------------------------------------
-   Automat
+   Automat (Variante A: Kabinett mit Bedienpult)
    --------------------------------------------------------------------------- */
+.slot-layout {
+  padding-bottom: 12px;
+}
+@media (min-width: 1024px) {
+  /* Desktop: Automat links, Gewinnplan und Pult als Pult-Fläche rechts daneben statt breiter leerer Seiten. */
+  .slot-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) 25rem;
+    justify-content: center;
+    align-content: start;
+    column-gap: 24px;
+    max-width: none;
+    padding-bottom: 24px;
+  }
+  .slot-panel {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(11, 4, 24, 0.7);
+    padding: 16px;
+  }
+  .paytable-chip { min-height: 64px; font-size: 1rem; }
+}
+
 .cabinet {
-  --cell: clamp(56px, 12vh, 96px);
+  --cell: clamp(52px, 11vh, 112px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   border-radius: 28px;
   border: 3px solid #b7862f;
   background: linear-gradient(180deg, #3a1352 0%, #1a0930 45%, #0d0420 100%);
   box-shadow: 0 0 0 4px #2a0f3d, 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(251, 191, 36, 0.12);
-  padding: 12px;
+  padding: 10px 12px 12px;
+}
+@media (min-width: 1024px) {
+  .cabinet { --cell: clamp(56px, 14vh, 128px); }
 }
 
+/* Lichterkette: helle und dunkle Punkte im Wechsel, die Punkte tauschen im Takt. */
 .marquee {
-  text-align: center;
-  padding: 6px 0 12px;
-  background: radial-gradient(circle, #fde68a 0 2.5px, transparent 3.5px) 0 100% / 18px 9px repeat-x;
-  animation: marquee-chase 0.9s steps(2) infinite;
-  text-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+  height: 12px;
+  margin-inline: 8px;
+  background:
+    radial-gradient(circle at 6px 50%, var(--color-amber-200) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 18px 50%, rgba(255, 255, 255, 0.28) 0 2.5px, transparent 3.5px);
+  background-size: 24px 12px;
+  background-repeat: round no-repeat;
+  filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.6));
+  animation: marquee-chase 1.2s steps(2) infinite;
 }
 
 .reel-window {
@@ -270,7 +304,6 @@ h1, h2, h3, .orbitron {
   display: flex;
   justify-content: center;
   gap: 6px;
-  margin-top: 8px;
   padding: 8px;
   border-radius: 18px;
   background: #05020f;
@@ -280,54 +313,164 @@ h1, h2, h3, .orbitron {
 .reel {
   position: relative;
   flex: 1;
-  max-width: calc(var(--cell) * 1.15);
+  max-width: calc(var(--cell) * 1.3);
   min-width: 0;
-  height: calc(var(--cell) * 2.2);
+  height: calc(var(--cell) * 3);
   overflow: hidden;
   border-radius: 12px;
-  background: linear-gradient(180deg, #0b0620, #2b1a4f 50%, #0b0620);
+  background: linear-gradient(180deg, #0b0620, #1d1238 50%, #0b0620);
+  /* Eigene Ebene: die Symbole (schwarzer Grund) blenden nur gegen den Walzengrund, siehe .reel-column. */
+  isolation: isolate;
 }
 
+/* Die Symbol-Grafiken haben schwarzen Grund: per screen verschwindet er auf dem Walzengrund. */
+.reel-column { mix-blend-mode: screen; }
+
+/* Obere und untere Reihe gedimmt, die Gewinnlinie bleibt hell. */
 .reel::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 2, 15, 0.85), transparent 30% 70%, rgba(5, 2, 15, 0.85));
+  background: linear-gradient(180deg, rgba(5, 2, 15, 0.55) 0 33.3%, transparent 33.3% 66.7%, rgba(5, 2, 15, 0.55) 66.7%);
 }
 
-.reel-win { box-shadow: 0 0 0 2px #fbbf24, 0 0 26px rgba(251, 191, 36, 0.65); }
+.reel-win { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55); }
 .reel-tense { box-shadow: 0 0 0 2px #e879f9, 0 0 26px rgba(232, 121, 249, 0.75); }
 
-.reel-column { margin-top: calc(var(--cell) * -0.4); }
 .reel-cell { display: flex; align-items: center; justify-content: center; height: var(--cell); }
-.reel-symbol { width: 82%; height: 82%; object-fit: contain; }
+.reel-symbol { width: 78%; height: 78%; object-fit: contain; }
 .reel-symbol-win { animation: symbol-win 0.7s ease-in-out infinite alternate; }
 
-.reel-roll { animation: reel-roll linear infinite; filter: blur(1.5px); }
+/* Der laufende Streifen blendet nicht (kostete beim ersten Spin einen Frame von rund 60 ms am Desktop),
+   sondern läuft auf schwarzem Grund, auf dem der Grund der Grafiken nicht auffällt. */
+.reel-roll { animation: reel-roll linear infinite; filter: blur(1.5px); background: #05020f; }
+/* Dauer = REEL_LAND_MS in useSlotMachine.ts */
 .reel-land { animation: reel-land 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25); }
 
+/* Gewinnlinie: Band über der mittleren Reihe, über die ganze Fensterbreite. */
 .payline {
   position: absolute;
-  left: 2px;
-  right: 2px;
-  top: 50%;
-  height: 2px;
+  left: 0;
+  right: 0;
+  top: calc(8px + var(--cell));
+  height: var(--cell);
   pointer-events: none;
-  background: linear-gradient(90deg, #fbbf24, transparent 8% 92%, #fbbf24);
+  border-block: 2px solid var(--color-cyan-400);
+  background: rgba(34, 211, 238, 0.07);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+  transition: background-color 200ms, box-shadow 200ms;
+}
+.payline-hit {
+  background: rgba(34, 211, 238, 0.16);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.6), inset 0 0 18px rgba(34, 211, 238, 0.25);
 }
 
+/* Ergebniszeile unter den Walzen */
 .win-meter {
-  margin-top: 10px;
-  min-height: 2rem;
-  border-radius: 12px;
-  background: #05020f;
-  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background: rgba(8, 14, 40, 0.85);
+  padding: 6px 12px;
   text-align: center;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
 }
-.win-meter-hit { color: #fcd34d; font-size: 1.25rem; animation: meter-pop 0.35s ease-out; }
+.win-meter-hit { border-color: rgba(34, 211, 238, 0.6); animation: meter-pop 0.35s ease-out; }
+
+/* Gewinnplan als Symbolleiste */
+.paytable-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 4, 24, 0.8);
+  padding: 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-white);
+  isolation: isolate;
+}
+/* Schwarzer Grund der Symbol-Grafik verschwindet auf der Fläche des Feldes. */
+.paytable-chip img { mix-blend-mode: screen; }
+.paytable-chip-hit {
+  border-color: var(--color-cyan-400);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+}
+
+/* Bedienpult */
+.slot-deck {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+  padding-top: 16px;
+  padding-bottom: 4px;
+  background: linear-gradient(180deg, transparent, rgba(5, 3, 23, 0.96) 14px);
+}
+@media (max-width: 359px) {
+  /* Sehr schmal: kleinerer Drehknopf, "Auto" steht nur noch im Namen des Schalters. */
+  .slot-deck { gap: 6px; }
+  .slot-deck .spin-orb { width: 84px; height: 84px; font-size: 0.8125rem; border-width: 4px; }
+  .slot-auto-text { display: none; }
+  .slot-auto { padding-inline: 12px; }
+}
+@media (min-width: 1024px) {
+  .slot-deck { position: static; background: none; }
+}
+.slot-deck-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.slot-deck-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.slot-stepper,
+.slot-auto {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(11, 4, 24, 0.85);
+}
+.slot-stepper { padding: 1px; }
+.slot-auto { gap: 6px; padding: 0 12px 0 8px; cursor: pointer; }
+
+.spin-orb {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  border: 5px solid #6b4a12;
+  background: radial-gradient(circle at 50% 32%, var(--color-amber-200) 0%, var(--color-amber-400) 45%, var(--color-amber-600) 100%);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 32px rgba(251, 191, 36, 0.45), inset 0 -6px 14px rgba(120, 53, 15, 0.45);
+  font-family: var(--font-orbitron);
+  font-size: 0.9375rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3b1d06;
+  transition: transform 80ms, box-shadow 80ms;
+}
+@media (min-width: 400px) {
+  .spin-orb { width: 112px; height: 112px; font-size: 1rem; }
+}
+.spin-orb:active:not([aria-disabled='true']) { transform: scale(0.96); }
+.spin-orb[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
 
 .chip {
   min-width: 4rem;
@@ -366,12 +509,14 @@ h1, h2, h3, .orbitron {
 
 @keyframes reel-roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 @keyframes reel-land { from { transform: translateY(calc(var(--cell) * -0.9)); } to { transform: translateY(0); } }
-@keyframes symbol-win { from { transform: scale(1); } to { transform: scale(1.16); filter: drop-shadow(0 0 12px #fbbf24); } }
-@keyframes marquee-chase { to { background-position: 18px 100%; } }
-@keyframes meter-pop { 50% { transform: scale(1.08); } }
+/* Ohne drop-shadow: die Grafik ist ein undurchsichtiges Quadrat, ihr Schatten wäre ein Kasten. */
+@keyframes symbol-win { from { transform: scale(1); } to { transform: scale(1.16); filter: brightness(1.25); } }
+@keyframes marquee-chase { to { background-position: 24px 0, 24px 0; } }
+@keyframes meter-pop { 50% { transform: scale(1.04); } }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee, .reel-symbol-win, .win-meter-hit { animation: none; }
+  .spin-orb, .payline { transition: none; }
 }
 
 /* Stadtkarte: aufsteigende Münze am Personalhaus */

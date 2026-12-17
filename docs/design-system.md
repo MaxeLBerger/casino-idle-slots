@@ -41,12 +41,12 @@ Tests: [game-components.test.tsx](../src/components/game/game-components.test.ts
   (`max-w-2xl`), `width="full"` die volle Breite, `bare` lässt den Innenabstand weg (Automat mit
   eigenem Hintergrund).
 - `ScreenHeader` ist die **einzige** Kopf-Implementierung (`git grep "<h1" -- src` zeigt sonst nur
-  Titelbild, Intro, das Automaten-Schild und unsichtbare Überschriften). Der Titel wird zur `h1`;
+  Titelbild, Intro und unsichtbare Überschriften). Der Titel wird zur `h1`;
   `useScreenFocus` fokussiert sie nach jedem Screenwechsel und setzt daraus `document.title`.
-  Ohne `title` (Automat) bleibt nur Zurück und Aktion, die `h1` steht dann im Inhalt.
+  Ohne `title` bleibt nur Zurück und Aktion, die `h1` steht dann im Inhalt.
 - Zurück ruft `goBack()`, `onBack` ersetzt das. `compactBack` zeigt nur den Pfeil als 44-px-Quadrat
   (Name bleibt "Zurück"), `align="center"` setzt den Titel mittig zwischen Zurück und Aktion. Beides
-  ist für die Mockups A der Schritte 23 bis 25 gedacht und heute noch ungenutzt.
+  nutzt der Automat (Schritt 23, Mockup A: Name des Automaten als Titel, Guthaben als Aktion).
 - Unter 390 px wird der Titel `text-xl`, unter 360 px fällt das Symbol weg, damit lange Titel
   ("Einstellungen") neben "Zurück" passen.
 
@@ -83,6 +83,9 @@ auf volle Breite gezogen. Layout und Abstände setzt der Inhalt.
 ## Chip
 
 ![Einsatz-Chips am Automaten, gewählt und nicht gewählt](design-system/chips.png)
+
+Das Bild zeigt den Stand von Schritt 22. Seit Schritt 23 wählt der Automat den Einsatz mit einem
+Stepper (Minus, Wert, Plus aus `GameButton`), der Chip bleibt für Auswahl- und Nebenknöpfe.
 
 ```tsx
 <Chip selected={currentBet === bet} onClick={() => setBet(bet)}>{formatNumber(bet)}</Chip>
