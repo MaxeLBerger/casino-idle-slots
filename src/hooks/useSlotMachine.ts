@@ -48,6 +48,19 @@ const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotR
   });
 };
 
+interface LastWinMeta {
+  amount: number;
+  multiplier: number;
+  tier: WinTier | null;
+  revealed: boolean;
+  /** Symbol der Gewinnlinie (bei Jackpots `wild` bzw. `ultra`), nur zur Anzeige. */
+  symbol: string | null;
+  /** Anzahl der Walzen, die zum Gewinn gehören (Paar: 2, volle Linie: alle). */
+  matched: number;
+}
+
+const NO_WIN: LastWinMeta = { revealed: false, amount: 0, multiplier: 0, tier: null, symbol: null, matched: 0 };
+
 const resolveBetFor = (state: GameState, config: SlotMachineConfig, override?: number): number => {
   const options = config.betOptions?.length ? config.betOptions : [10];
   const smallest = options[0] ?? 10;
@@ -60,12 +73,7 @@ export const useSlotMachine = () => {
   const [isSpinning, setIsSpinning] = useState(false);
   // Bewusst nicht im Spielstand: Auto-Spin startet nur, wenn man ihn gerade einschaltet.
   const [autoSpin, setAutoSpin] = useState(false);
-  const [lastWinMeta, setLastWinMeta] = useState<{ amount: number; multiplier: number; tier: WinTier | null; revealed: boolean }>({
-    revealed: false,
-    amount: 0,
-    multiplier: 0,
-    tier: null,
-  });
+  const [lastWinMeta, setLastWinMeta] = useState<LastWinMeta>(NO_WIN);
 
   const machineIndex = gameState?.currentSlotMachine ?? 0;
   const machine = SLOT_MACHINE_CONFIGS[machineIndex] ?? SLOT_MACHINE_CONFIGS[0];
@@ -114,7 +122,7 @@ export const useSlotMachine = () => {
 
     isSpinningRef.current = true;
     setIsSpinning(true);
-    setLastWinMeta({ amount: 0, multiplier: 0, tier: null, revealed: false });
+    setLastWinMeta(NO_WIN);
     setReels(prev =>
       prev.map((reel, index) => ({
         ...reel,
@@ -241,11 +249,14 @@ export const useSlotMachine = () => {
       playAchievementSound();
     }
 
+    const firstWinning = outcome.winningIndices[0];
     setLastWinMeta({
       revealed: true,
       amount: outcome.winAmount,
       multiplier: outcome.multiplier,
       tier: outcome.tier,
+      symbol: outcome.winAmount > 0 && firstWinning !== undefined ? outcome.symbols[firstWinning] ?? null : null,
+      matched: outcome.winAmount > 0 ? outcome.winningIndices.length : 0,
     });
 
     await wait(animation.celebrationDurationMs);
@@ -302,5 +313,7 @@ export const useSlotMachine = () => {
     lastWin: lastWinMeta.amount,
     lastWinTier: lastWinMeta.tier,
     lastWinMultiplier: lastWinMeta.multiplier,
+    lastWinSymbol: lastWinMeta.symbol,
+    lastWinMatched: lastWinMeta.matched,
   };
 };

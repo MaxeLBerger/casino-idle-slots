@@ -268,6 +268,18 @@ describe('einzelner Spin', () => {
     expect(state().dailyChallengeProgress).toBe(counted[getDailyChallenge(state()).type]);
   });
 
+  it('meldet Symbol und Anzahl des Gewinns für die Gewinnzeile', async () => {
+    const view = setup();
+    await spinToEnd(view, TRIPLE, DONE + TENSION);
+    expect(view.result.current).toMatchObject({ lastWinSymbol: 'cherry', lastWinMatched: 3 });
+
+    await spinToEnd(view, PAIR);
+    expect(view.result.current).toMatchObject({ lastWinSymbol: 'cherry', lastWinMatched: 2 });
+
+    await spinToEnd(view, LOSS);
+    expect(view.result.current).toMatchObject({ lastWin: 0, lastWinSymbol: null, lastWinMatched: 0 });
+  });
+
   it('ignoriert einen zweiten Aufruf während eines Spins', async () => {
     const view = setup();
     rolls(...LOSS);

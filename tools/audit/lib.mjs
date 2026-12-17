@@ -162,7 +162,7 @@ export const STATES = [
   ['20-slot-classic', { save: 'mid' }, (p) => go.building(p, 'Classic Lounge')],
   ['21-slot-dreht', { save: 'mid' }, async (p) => { await go.building(p, 'Classic Lounge'); await p.getByRole('button', { name: /^Drehen/ }).click(); await wait(450); }, { still: true }],
   ['22-slot-zu-wenig-coins', { save: 'broke', patch: { coins: 0 } }, (p) => go.building(p, 'Classic Lounge')],
-  ['23-slot-gewinnplan', { save: 'mid' }, async (p) => { await go.building(p, 'Classic Lounge'); await p.locator('summary').click(); await wait(400); }],
+  ['23-slot-gewinnplan', { save: 'mid' }, async (p) => { await go.building(p, 'Classic Lounge'); await p.getByRole('region', { name: 'Gewinnplan' }).scrollIntoViewIfNeeded(); await wait(400); }],
   ['24-slot-jackpot-overlay', { save: 'mid' }, async (p) => { await go.building(p, 'Classic Lounge'); await p.evaluate(() => { Math.random = () => 0.0001; }); await p.getByRole('button', { name: /^Drehen/ }).click(); await p.getByText(/JACKPOT|GEWINN/).first().waitFor({ timeout: 15000 }); await wait(2600); }, { still: true }],
   ['25-slot-sapphire', { save: 'rich' }, (p) => go.building(p, 'Sapphire Room')],
   ['26-slot-emerald', { save: 'rich' }, (p) => go.building(p, 'Emerald Suite')],
