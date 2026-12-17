@@ -61,8 +61,8 @@ interface ShopItemCardProps {
 
 const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford, type }) => {
   const getIcon = () => {
-    if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-12 h-12 icon-blend" />;
-    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-12 h-12 icon-blend" />;
+    if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-12 h-12" />;
+    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-12 h-12" />;
     return <Gift size={48} weight="fill" className="text-accent" />;
   };
 
@@ -106,7 +106,7 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
             <span>{item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })}</span>
           ) : (
             <span className="flex items-center gap-1">
-              <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-4 h-4 icon-blend" />
+              <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-4 h-4" />
               {item.price}
             </span>
           )}
@@ -160,11 +160,11 @@ export const MainShopScreen: React.FC = () => {
       {/* Currency Display */}
       <div className="flex gap-3 mb-6">
         <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
-          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-6 h-6 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-6 h-6" />
           <span className="font-bold text-primary">{formatNumber(gameState.coins)}</span>
         </Card>
         <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-6 h-6 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-6 h-6" />
           <span className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</span>
         </Card>
       </div>

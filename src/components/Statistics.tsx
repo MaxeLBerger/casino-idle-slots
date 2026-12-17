@@ -95,17 +95,17 @@ export const Statistics: React.FC = () => {
       {/* Currency Summary */}
       <div className="grid grid-cols-3 gap-3 mb-6">
         <Card className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-8 h-8 mx-auto mb-1 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Coins</p>
           <p className="font-bold text-primary">{formatNumber(gameState.coins)}</p>
         </Card>
         <Card className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="Prestige" className="w-8 h-8 mx-auto mb-1 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="Prestige" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Prestige</p>
           <p className="font-bold text-purple-400">{formatNumber(gameState.prestigePoints)}</p>
         </Card>
         <Card className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1 icon-blend" />
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Diamanten</p>
           <p className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</p>
         </Card>

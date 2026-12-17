@@ -185,7 +185,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
             aria-label={`${formatNumber(gameState.coins)} Coins`}
             className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
             <span className='text-primary font-bold text-xs sm:text-sm'>{formatNumber(gameState.coins)}</span>
           </button>
 
@@ -195,7 +195,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
             aria-label={`${formatNumber(gameState.prestigePoints)} Prestige-Punkte`}
             className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
             <span className='text-purple-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
           </button>
 
@@ -205,7 +205,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
             aria-label={`${formatNumber(gameState.diamonds)} Diamanten`}
             className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
-            <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0 icon-blend' />
+            <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
             <span className='text-cyan-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>
           </button>
         </div>
@@ -224,7 +224,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
                       currentScreen === item.screen ? 'bg-primary/20' : 'hover:bg-card'
                     )}
                   >
-                    <AssetImage src={item.icon} alt='' className='w-6 h-6 icon-blend' />
+                    <AssetImage src={item.icon} alt='' className='w-6 h-6' />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -253,7 +253,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
                   onSelect={() => navigateTo(item.screen)}
                   className={cn('gap-2 h-11', currentScreen === item.screen && 'bg-primary/20')}
                 >
-                  <AssetImage src={item.icon} alt='' className='w-5 h-5 icon-blend' />
+                  <AssetImage src={item.icon} alt='' className='w-5 h-5' />
                   <span>{item.label}</span>
                 </DropdownMenuItem>
               ))}

@@ -85,7 +85,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
           {isLocked ? (
             <Lock className="w-6 h-6 text-slate-500" />
           ) : icon ? (
-            <AssetImage src={icon} alt={config.name} className="w-8 h-8 object-contain icon-blend" loading="lazy" />
+            <AssetImage src={icon} alt={config.name} className="w-8 h-8 object-contain" loading="lazy" />
           ) : null}
         </div>
         <div className="flex-1 min-w-0">
