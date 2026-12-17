@@ -5,7 +5,7 @@ import { SlotCasinoScreen } from '@/features/slot-machine/SlotCasinoScreen';
 import { CasinoCityMapScreen } from '@/features/map/CasinoCityMapScreen';
 import { WorkersPanel } from '@/features/workers/WorkersPanel';
 import { UpgradesPanel } from '@/features/upgrades/UpgradesPanel';
-import { PrestigeDialog } from '@/components/PrestigeDialog';
+import { PrestigeScreen } from '@/features/prestige/PrestigeScreen';
 import { DailyChallengeScreen } from '@/features/challenges/DailyChallengeScreen';
 import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { CurrencyPill } from '@/components/game/CurrencyPill';
@@ -60,31 +60,6 @@ const UpgradesScreenWrapper = () => {
   );
 };
 
-const PrestigeScreenWrapper = () => {
-  const { gameState, handlePrestige, canPrestige } = useGame();
-  const { goBack } = useNavigation();
-
-  const onConfirm = () => {
-    if (handlePrestige()) goBack();
-  };
-
-  return (
-    <div className="p-4 flex items-center justify-center h-full overflow-y-auto">
-      <h1 className="sr-only">VIP Lounge</h1>
-      <PrestigeDialog
-        open
-        onOpenChange={goBack}
-        currentPrestigePoints={gameState.prestigePoints ?? 0}
-        totalEarnings={gameState.totalEarnings ?? 0}
-        currentCoins={gameState.coins ?? 0}
-        level={gameState.level ?? 1}
-        canPrestige={canPrestige}
-        onConfirm={onConfirm}
-      />
-    </div>
-  );
-};
-
 export const ScreenRouter: React.FC = () => {
   const { currentScreen } = useNavigation();
 
@@ -101,7 +76,7 @@ export const ScreenRouter: React.FC = () => {
     case 'UPGRADES_LAB':
       return <UpgradesScreenWrapper />;
     case 'PRESTIGE_LOUNGE':
-      return <PrestigeScreenWrapper />;
+      return <PrestigeScreen />;
     case 'MAIN_SHOP':
       return <MainShopScreen />;
     case 'SETTINGS':

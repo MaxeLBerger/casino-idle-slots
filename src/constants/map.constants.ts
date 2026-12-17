@@ -20,7 +20,7 @@ export const MAP_CONFIG: MapConfig = {
  * kantenbegrenztem Flood-Fill freigestellt (scripts/cutout-buildings.mjs); die
  * Originale bleiben als Quelle liegen.
  */
-const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
+export const MAP_BUILDING_ASSETS: Record<MapBuildingId, string> = {
   casino_classic: '/assets/buildings/cutout/building_classic.webp',
   casino_sapphire: '/assets/buildings/cutout/building_sapphire.webp',
   casino_emerald: '/assets/buildings/cutout/building_emerald.webp',

@@ -67,7 +67,7 @@ Tests: [game-components.test.tsx](../src/components/game/game-components.test.ts
 Den Fokusring zeichnet die globale `:focus-visible`-Regel in `index.css` (Schritt 19).
 
 Die alte shadcn-Schnittstelle `components/ui/button.tsx` gibt es nur noch für Komponenten ohne
-Screen (und den Prestige-Dialog bis Schritt 25); sie zeichnet über `GameButton`, `sm` und `lg`
+Screen; sie zeichnet über `GameButton`, `sm` und `lg`
 werden dort ebenfalls 44 px.
 
 ## GameCard
