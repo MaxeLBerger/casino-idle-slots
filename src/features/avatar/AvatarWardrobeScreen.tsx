@@ -60,28 +60,29 @@ export const AvatarWardrobeScreen: React.FC = () => {
                 onClick={() => selectAvatar(id)}
                 disabled={isLocked}
                 whileTap={isLocked ? undefined : { scale: 0.96 }}
+                aria-pressed={isActive}
                 className="text-left disabled:cursor-not-allowed"
               >
                 <GameCard
                   className={`p-3 h-full flex flex-col items-center gap-2 transition-colors ${
-                    isActive ? 'border-primary bg-primary/10' : 'bg-card/70 border-border/50'
-                  } ${isLocked ? 'opacity-50' : 'hover:border-primary/50'}`}
+                    isActive ? 'border-primary bg-primary/10' : 'bg-card/70'
+                  } ${isLocked ? '' : 'hover:border-primary/50'}`}
                 >
                   <div className="relative w-20 h-20 rounded-full bg-surface-raised overflow-hidden flex items-center justify-center">
                     <AssetImage
                       src={AVATAR_ASSETS[id]}
                       alt=""
-                      className={`w-full h-full object-contain ${isLocked ? 'grayscale' : ''}`}
+                      className={`w-full h-full object-contain ${isLocked ? 'grayscale opacity-50' : ''}`}
                       loading="lazy"
                     />
                     {isActive && (
                       <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center">
-                        <Check size={14} weight="bold" className="text-primary-foreground" />
+                        <Check size={14} weight="bold" className="text-primary-foreground" aria-hidden="true" />
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-semibold text-center text-foreground">{AVATAR_NAMES[id]}</span>
-                  <span className="text-2xs text-muted-foreground">
+                  <span className="text-sm font-semibold text-center text-foreground">{AVATAR_NAMES[id]}</span>
+                  <span className="text-xs text-muted-foreground">
                     {isLocked ? `Ab Level ${requiredLevel}` : isActive ? 'Ausgewählt' : 'Verfügbar'}
                   </span>
                 </GameCard>

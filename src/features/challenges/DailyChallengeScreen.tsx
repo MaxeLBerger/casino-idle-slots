@@ -38,7 +38,7 @@ export const DailyChallengeScreen: React.FC = () => {
               {challenge.icon && (
                 <AssetImage
                   src={challenge.icon}
-                  alt={challenge.title}
+                  alt=""
                   className="w-14 h-14 object-contain shrink-0"
                   loading="lazy"
                 />
@@ -91,15 +91,16 @@ export const DailyChallengeScreen: React.FC = () => {
             <GameButton
               onClick={claimDailyReward}
               disabled={!completed || claimed}
-              className="w-full bg-gradient-to-r from-gold-400 to-ember-500 text-surface font-semibold disabled:opacity-50"
+              variant={!completed || claimed ? 'outline' : 'gold'}
+              className="w-full font-semibold disabled:opacity-100 disabled:text-muted-foreground"
             >
               {claimed ? 'Bereits eingelöst' : completed ? 'Belohnung abholen' : 'Noch nicht abgeschlossen'}
             </GameButton>
           </GameCard>
         </m.div>
 
-        <GameCard className="p-4 mt-4 bg-card/70 border-border/50 flex items-center gap-3">
-          <Fire size={24} weight="fill" className="text-ember-400 shrink-0" />
+        <GameCard className="mt-4 bg-card/70 flex items-center gap-3">
+          <Fire size={24} weight="fill" className="text-ember-400 shrink-0" aria-hidden="true" />
           <div>
             <p className="text-sm font-semibold text-foreground">
               Login-Serie: {gameState.loginStreak ?? 0} {gameState.loginStreak === 1 ? 'Tag' : 'Tage'}
@@ -115,7 +116,7 @@ export const DailyChallengeScreen: React.FC = () => {
           onClick={() => navigateTo('SOCIAL_HUB')}
           className="w-full mt-3 gap-2"
         >
-          <Trophy size={18} weight="fill" />
+          <Trophy size={18} weight="fill" aria-hidden="true" />
           Bestenliste ansehen
         </GameButton>
     </ScreenShell>

@@ -43,20 +43,20 @@ export const SettingsScreen: React.FC = () => {
       />
 
         {/* Audio Settings */}
-        <GameCard className="p-6 bg-snow/5 border-snow/10">
-          <div className="mb-6 font-semibold leading-none text-snow">Audio</div>
+        <GameCard className="p-6 bg-card/70">
+          <h2 className="mb-6 font-semibold leading-none text-foreground">Audio</h2>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="sound-effects" className="text-snow">Soundeffekte</Label>
+              <Label htmlFor="sound-effects" className="text-foreground">Soundeffekte</Label>
               <Switch 
                 id="sound-effects" 
                 checked={preferences.soundEnabled}
                 onCheckedChange={(checked) => updatePreference('soundEnabled', checked)}
               />
             </div>
-            <Separator className="bg-snow/10" />
+            <Separator className="bg-border" />
             <div className="flex items-center justify-between">
-              <Label htmlFor="music" className="text-snow">Musik</Label>
+              <Label htmlFor="music" className="text-foreground">Musik</Label>
               <Switch 
                 id="music" 
                 checked={preferences.musicEnabled}
@@ -67,11 +67,11 @@ export const SettingsScreen: React.FC = () => {
         </GameCard>
 
         {/* Gameplay Settings */}
-        <GameCard className="p-6 bg-snow/5 border-snow/10">
-          <div className="mb-6 font-semibold leading-none text-snow">Spielablauf</div>
+        <GameCard className="p-6 bg-card/70">
+          <h2 className="mb-6 font-semibold leading-none text-foreground">Spielablauf</h2>
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <Label htmlFor="haptics" className="text-snow">Vibration</Label>
+              <Label htmlFor="haptics" className="text-foreground">Vibration</Label>
               <Switch 
                 id="haptics" 
                 checked={preferences.hapticsEnabled}
@@ -79,12 +79,12 @@ export const SettingsScreen: React.FC = () => {
               />
             </div>
             
-            <Separator className="bg-snow/10" />
+            <Separator className="bg-border" />
             
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-snow">Auto-Spins am Stück</Label>
-                <span className="text-sm text-snow/70">{preferences.autoSpinBatchSize} Spins</span>
+                <Label className="text-foreground">Auto-Spins am Stück</Label>
+                <span className="text-sm text-muted-foreground">{preferences.autoSpinBatchSize} Spins</span>
               </div>
               <Slider 
                 aria-label="Auto-Spins am Stück"
@@ -100,13 +100,13 @@ export const SettingsScreen: React.FC = () => {
         </GameCard>
 
         {/* Account / Data */}
-        <GameCard className="p-6 bg-snow/5 border-snow/10">
-          <div className="mb-6 font-semibold leading-none text-snow">Spieldaten</div>
+        <GameCard className="p-6 bg-card/70">
+          <h2 className="mb-6 font-semibold leading-none text-foreground">Spieldaten</h2>
           <div className="space-y-4">
             <SaveTransfer />
-            <Separator className="bg-snow/10" />
+            <Separator className="bg-border" />
             <div className="flex flex-col gap-2">
-              <p className="text-sm text-snow/60">
+              <p className="text-sm text-muted-foreground">
                 Dein Spielstand wird derzeit lokal auf diesem Gerät gespeichert.
               </p>
               <GameButton
@@ -120,7 +120,7 @@ export const SettingsScreen: React.FC = () => {
           </div>
         </GameCard>
 
-        <div className="text-center text-xs text-snow/30 pt-4">
+        <div className="text-center text-xs text-muted-foreground pt-4">
           v{version} • Casino Idle Slots
         </div>
 

@@ -17,19 +17,20 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { AssetImage } from '@/components/ui/asset-image';
+import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants';
 import { 
   getLeaderboard, 
   LeaderboardEntry, 
   LeaderboardCategory,
   getCategoryLabel,
-  getCategoryIcon,
   formatScore
 } from '@/lib/leaderboard';
 
 const CATEGORIES: LeaderboardCategory[] = ['coins', 'totalSpins', 'biggestWin', 'totalEarnings', 'level', 'prestigePoints'];
 
 const getRankIcon = (rank: number) => {
-  if (rank === 1) return <Crown size={20} weight="fill" className="text-coin-400" />;
+  if (rank === 1) return <Crown size={20} weight="fill" className="text-coin-400" aria-hidden="true" />;
   if (rank === 2) return <Medal size={20} weight="fill" className="text-steel-400" />;
   if (rank === 3) return <Medal size={20} weight="fill" className="text-ember-600" />;
   return null;
@@ -61,6 +62,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
           {getRankIcon(rank) || (
             <span className="text-sm font-bold text-muted-foreground">#{rank}</span>
           )}
+          {rank <= 3 && <span className="sr-only">Platz {rank}</span>}
         </div>
         
         <Avatar className="w-10 h-10 border-2 border-border">
@@ -72,7 +74,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
         <div className="flex-1 min-w-0">
           <p className="font-bold text-foreground truncate">
             {entry.username}
-            {isCurrentUser && <Badge className="ml-2 text-2xs">Du</Badge>}
+            {isCurrentUser && <Badge className="ml-2 text-xs">Du</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">Level {entry.level}</p>
         </div>
@@ -109,7 +111,7 @@ export const SocialHubScreen: React.FC = () => {
   }, [loadLeaderboard]);
 
   return (
-    <ScreenShell width="full">
+    <ScreenShell>
       <ScreenHeader
         title="Community"
         icon={<Users size={28} weight="fill" />}
@@ -138,7 +140,7 @@ export const SocialHubScreen: React.FC = () => {
               {CATEGORIES.map(category => (
                 <SelectItem key={category} value={category}>
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{getCategoryIcon(category)}</span>
+                    <AssetImage src={CATEGORY_ICON_ASSETS[category]} alt="" className="w-6 h-6 object-contain" />
                     <span className="font-medium">{getCategoryLabel(category)}</span>
                   </div>
                 </SelectItem>
@@ -169,9 +171,9 @@ export const SocialHubScreen: React.FC = () => {
               ))}
             </div>
           ) : (
-            <GameCard className="p-8 bg-card/50 text-center">
+            <GameCard className="p-8 bg-card/70 text-center">
               <Trophy size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-              <h3 className="font-bold text-foreground mb-1">Noch keine Daten</h3>
+              <h2 className="font-bold text-foreground mb-1">Noch keine Daten</h2>
               <p className="text-sm text-muted-foreground">
                 Die weltweiten Bestenlisten erscheinen hier, sobald sie verfügbar sind
               </p>
@@ -181,14 +183,14 @@ export const SocialHubScreen: React.FC = () => {
 
         {/* Friends Tab */}
         <TabsContent value="friends" className="mt-0">
-          <GameCard className="p-8 bg-card/50 text-center">
+          <GameCard className="p-8 bg-card/70 text-center">
             <UserCirclePlus size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-bold text-foreground mb-1">Freunde kommen bald</h3>
+            <h2 className="font-bold text-foreground mb-1">Freunde kommen bald</h2>
             <p className="text-sm text-muted-foreground mb-4">
               Bald kannst du Freunde hinzufügen und gegen sie antreten!
             </p>
             <GameButton variant="outline" disabled>
-              <MagnifyingGlass size={16} className="mr-2" />
+              <MagnifyingGlass size={16} aria-hidden="true" />
               Freunde suchen
             </GameButton>
           </GameCard>

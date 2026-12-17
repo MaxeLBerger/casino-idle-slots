@@ -27,7 +27,7 @@ export function StartScreen({ gameState, coinsPerSecond, onContinue, onNewGame }
         <h1 className="orbitron text-4xl font-black uppercase tracking-[0.15em] text-gold-300 drop-shadow-glow-gold-title sm:text-6xl">
           Casino Idle Slots
         </h1>
-        <p className="mt-3 text-sm text-snow/70">Vom ersten Dreh zum eigenen Casino-Viertel.</p>
+        <p className="mt-3 text-sm text-snow/85">Vom ersten Dreh zum eigenen Casino-Viertel.</p>
       </div>
 
       <div className="flex w-full max-w-xs flex-col gap-3">
@@ -37,7 +37,7 @@ export function StartScreen({ gameState, coinsPerSecond, onContinue, onNewGame }
 
         {returning && (
           <>
-            <p className="text-center text-xs text-snow/60">
+            <p className="text-center text-xs text-snow/80">
               Level {gameState.level} · {formatNumber(gameState.coins)} Coins · {formatNumber(coinsPerSecond)}/s ·
               Prestige {gameState.prestigePoints}
             </p>

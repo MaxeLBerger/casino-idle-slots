@@ -50,7 +50,7 @@ export const AchievementsScreen: React.FC = () => {
         <div className="space-y-6">
           {grouped.map(({ category, items }) => (
             <section key={category}>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-300 mb-2">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
                 {CATEGORY_LABELS[category]}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -80,28 +80,28 @@ export const AchievementsScreen: React.FC = () => {
                             {achievement.icon ? (
                               <AssetImage
                                 src={achievement.icon}
-                                alt={achievement.title}
+                                alt=""
                                 className="w-7 h-7 object-contain"
                                 loading="lazy"
                               />
                             ) : (
-                              <Lock size={18} className="text-ink-500" />
+                              <Lock size={18} className="text-muted-foreground" aria-hidden="true" />
                             )}
                           </div>
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-semibold text-foreground truncate">
+                              <h3 className="text-sm font-semibold text-foreground truncate">
                                 {achievement.title}
-                              </span>
+                              </h3>
                               {isUnlocked && (
-                                <Badge className="bg-primary text-primary-foreground text-2xs shrink-0">
-                                  <Check size={10} weight="bold" className="mr-0.5" />
+                                <Badge className="bg-primary text-primary-foreground text-xs shrink-0">
+                                  <Check size={10} weight="bold" className="mr-0.5" aria-hidden="true" />
                                   OK
                                 </Badge>
                               )}
                             </div>
-                            <p className="text-1xs text-muted-foreground line-clamp-2">
+                            <p className="text-xs text-muted-foreground line-clamp-2">
                               {achievement.description}
                             </p>
                           </div>
@@ -110,14 +110,14 @@ export const AchievementsScreen: React.FC = () => {
                         {!isUnlocked && (
                           <div>
                             <Progress value={percent} aria-label={`Fortschritt: ${achievement.title}`} className="h-1.5" />
-                            <p className="text-2xs text-muted-foreground mt-1 text-right">
+                            <p className="text-xs text-muted-foreground mt-1 text-right">
                               {formatNumber(Math.min(progress, achievement.requirement))} /{' '}
                               {formatNumber(achievement.requirement)}
                             </p>
                           </div>
                         )}
 
-                        <div className="flex items-center gap-3 text-1xs text-muted-foreground mt-auto">
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground mt-auto">
                           <span className="flex items-center gap-1">
                             <AssetImage
                               src={CURRENCY_ICON_ASSETS.coins}

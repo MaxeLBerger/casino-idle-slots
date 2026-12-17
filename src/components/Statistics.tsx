@@ -29,7 +29,7 @@ interface StatCardProps {
 }
 
 const StatCard: React.FC<StatCardProps> = ({ icon, label, value, subValue, color = 'text-primary' }) => (
-  <GameCard className="p-4 bg-card/80 border-border/50 backdrop-blur-sm">
+  <GameCard className="bg-card/70">
     <div className="flex items-center gap-3">
       <div className={`p-2 rounded-lg bg-primary/10 ${color}`}>
         {icon}
@@ -60,7 +60,7 @@ export const Statistics: React.FC = () => {
   );
 
   return (
-    <ScreenShell width="full">
+    <ScreenShell>
       <ScreenHeader
         title="Statistik"
         icon={<ChartBar size={28} weight="fill" />}
@@ -68,7 +68,7 @@ export const Statistics: React.FC = () => {
       />
 
       {/* Level Progress Card */}
-      <GameCard className="p-4 mb-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30">
+      <GameCard className="mb-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Star size={20} weight="fill" className="text-primary" />
@@ -86,18 +86,18 @@ export const Statistics: React.FC = () => {
 
       {/* Currency Summary */}
       <div className="grid grid-cols-3 gap-3 mb-6">
-        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-8 h-8 mx-auto mb-1" />
+        <GameCard className="p-3 bg-card/70 text-center">
+          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Coins</p>
           <p className="font-bold text-primary">{formatNumber(gameState.coins)}</p>
         </GameCard>
-        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="Prestige" className="w-8 h-8 mx-auto mb-1" />
+        <GameCard className="p-3 bg-card/70 text-center">
+          <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Prestige</p>
           <p className="font-bold text-prestige-400">{formatNumber(gameState.prestigePoints)}</p>
         </GameCard>
-        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1" />
+        <GameCard className="p-3 bg-card/70 text-center">
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Diamanten</p>
           <p className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</p>
         </GameCard>
