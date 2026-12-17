@@ -45,6 +45,8 @@ interface Spot {
   h: number;
   z: number;
   a?: Anchor;
+  /** Abstand des Schilds zur Unterkante des Bildes in Prozent des Feldes (Standard LABEL_LIFT). */
+  lift?: number;
 }
 
 const BUILDING_LAYOUT: Record<MapBuildingId, { tall: Spot; wide: Spot }> = {
@@ -54,8 +56,10 @@ const BUILDING_LAYOUT: Record<MapBuildingId, { tall: Spot; wide: Spot }> = {
 
   // === Band B ===
   // Hochkant steht der Drache zwischen A und B: auf 320 px passen drei Schilder nicht
-  // nebeneinander, so liegt sein Schild über denen von Worker HQ und Celestial Deck.
-  casino_dragon:      { tall: { x: 49, y: 30, w: 30, h: 24, z: 18 },              wide: { x: 37, y: 19, w: 15, h: 26.7, z: 11 } },
+  // nebeneinander, so liegt sein Schild über denen von Worker HQ und Celestial Deck. Es sitzt
+  // höher als sonst (lift), damit der Sperrgrund mit senkrechtem Abstand über beiden endet und
+  // nicht von der Textbreite abhängt (Schriftmaße weichen zwischen Windows und Linux ab).
+  casino_dragon:      { tall: { x: 49, y: 30, w: 30, h: 24, z: 18, lift: 5.5 },              wide: { x: 37, y: 19, w: 15, h: 26.7, z: 11 } },
   facility_worker_hq: { tall: { x: 15, y: 41, w: 22, h: 17.6, z: 20, a: 'l' },    wide: { x: 25, y: 52, w: 12.5, h: 22.2, z: 20 } },
   casino_celestial:   { tall: { x: 85, y: 43, w: 18, h: 21.6, z: 24, a: 'r' },    wide: { x: 85, y: 21, w: 10, h: 26.7, z: 13 } },
 
@@ -90,7 +94,7 @@ function spotVars(layout: { tall: Spot; wide: Spot }) {
     vars[`--${prefix}h`] = `${spot.h}%`;
     vars[`--${prefix}z`] = spot.z;
     vars[`--${prefix}lx`] = `${spot.x + anchor.dx(spot.w)}%`;
-    vars[`--${prefix}ly`] = `${spot.y + spot.h / 2 - LABEL_LIFT}%`;
+    vars[`--${prefix}ly`] = `${spot.y + spot.h / 2 - (spot.lift ?? LABEL_LIFT)}%`;
     vars[`--${prefix}la`] = anchor.translate;
     vars[`--${prefix}ai`] = anchor.align;
   }
