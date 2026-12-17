@@ -15,10 +15,10 @@ interface SpinResultOverlayProps {
 }
 
 const TIER_COPY: Record<Exclude<WinTier, 'small'>, { label: string; color: string; confetti: 'high' | 'mega' | 'jackpot' | 'ultra' }> = {
-  big: { label: 'GROSSER GEWINN', color: 'text-amber-300', confetti: 'high' },
-  mega: { label: 'RIESENGEWINN', color: 'text-cyan-300', confetti: 'mega' },
-  jackpot: { label: 'JACKPOT', color: 'text-emerald-200', confetti: 'jackpot' },
-  ultra: { label: 'ULTRA-JACKPOT', color: 'text-fuchsia-300', confetti: 'ultra' },
+  big: { label: 'GROSSER GEWINN', color: 'text-gold-300', confetti: 'high' },
+  mega: { label: 'RIESENGEWINN', color: 'text-diamond-300', confetti: 'mega' },
+  jackpot: { label: 'JACKPOT', color: 'text-win-200', confetti: 'jackpot' },
+  ultra: { label: 'ULTRA-JACKPOT', color: 'text-magenta-300', confetti: 'ultra' },
 };
 
 function CountUp({ value, duration = 2.5 }: { value: number, duration?: number }) {
@@ -114,19 +114,19 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
             event.preventDefault();
             if (!event.repeat) setShow(false);
           }}
-          className="focus-inset absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-black/80 backdrop-blur-sm"
+          className="focus-inset absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-void/80 backdrop-blur-sm"
         >
           <Confetti active={true} intensity={tierMeta.confetti} />
           
-          <div className="flex flex-col items-center gap-4 p-8 rounded-3xl border-2 border-white/20 bg-gradient-to-b from-[#1a1a2e] to-[#0f0f1a] shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+          <div className="flex flex-col items-center gap-4 p-8 rounded-3xl border-2 border-snow/20 bg-gradient-to-b from-dialog-top to-dialog-bottom shadow-dialog-deep relative overflow-hidden">
             {/* Shine effect */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-snow/5 to-transparent pointer-events-none" />
             
             <m.h2 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className={`text-center text-2xl sm:text-4xl font-black tracking-wider ${tierMeta.color} drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] orbitron`}
+              className={`text-center text-2xl sm:text-4xl font-black tracking-wider ${tierMeta.color} drop-shadow-glow-snow orbitron`}
             >
               {tierMeta.label}
             </m.h2>
@@ -135,7 +135,7 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
-              className="text-3xl sm:text-5xl font-bold text-white drop-shadow-md flex items-center"
+              className="text-3xl sm:text-5xl font-bold text-snow drop-shadow-md flex items-center"
             >
               <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-10 h-10 sm:w-14 sm:h-14 mr-2" />
               <CountUp value={winAmount} />
@@ -146,7 +146,7 @@ export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount,
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="text-xl text-cyan-300 font-mono"
+                className="text-xl text-diamond-300 font-mono"
               >
                 {multiplier}× Einsatz
               </m.div>

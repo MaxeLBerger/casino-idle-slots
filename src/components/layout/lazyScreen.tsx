@@ -48,7 +48,7 @@ export function lazyScreen<P extends object>(load: () => Promise<ComponentType<P
 
     return (
       <ErrorBoundary fallbackRender={Fallback}>
-        <Suspense fallback={<div className="h-full flex items-center justify-center text-slate-300">Wird geladen …</div>}>
+        <Suspense fallback={<div className="h-full flex items-center justify-center text-ink-300">Wird geladen …</div>}>
           <Screen {...(props as P)} />
         </Suspense>
       </ErrorBoundary>

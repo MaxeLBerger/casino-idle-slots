@@ -1,183 +1,142 @@
-@import '@radix-ui/colors/violet.css' layer(base);
-@import '@radix-ui/colors/violet-dark.css' layer(base);
-@import '@radix-ui/colors/blue.css' layer(base);
-@import '@radix-ui/colors/blue-dark.css' layer(base);
-@import '@radix-ui/colors/slate.css' layer(base);
-@import '@radix-ui/colors/slate-dark.css' layer(base);
-@import '@radix-ui/colors/slate-alpha.css' layer(base);
-@import '@radix-ui/colors/slate-dark-alpha.css' layer(base);
+/*
+ * Designtokens des Spiels ("Midnight Luxury Lounge"). Alle Werte stammen aus dem
+ * Erscheinungsbild vor Schritt 21; die Tokens benennen es nur, sie ändern es nicht.
+ *
+ * Aufbau:
+ * 1. Semantische Grundfarben (Fläche, Text, Rand, Fokus) stehen als shadcn-Tokens in
+ *    index.css (`background`, `card`, `muted`, `border`, `foreground`, `muted-foreground`,
+ *    `ring`, `destructive` ...).
+ * 2. Hier: Währungs- und Statusfarben als Namen für die Tailwind-Palette
+ *    (gold = amber, coin = yellow, diamond = cyan, prestige = purple, success = green,
+ *    win = emerald, danger = red ...), die Flächenstufen des dunklen Violetts, Glühen und Schatten,
+ *    die Schriftstufen unter 12 px und die Verläufe der Stadtkarte.
+ * Neue Farben kommen als Token hierher und werden als Klasse (`text-gold-300`) benutzt,
+ * nicht als Hex- oder rgba-Wert im Bauteil.
+ */
 
-@layer base {
-  #spark-app {
-    --tomato-contrast: #fff;
-    --red-contrast: #fff;
-    --ruby-contrast: #fff;
-    --crimson-contrast: #fff;
-    --pink-contrast: #fff;
-    --plum-contrast: #fff;
-    --purple-contrast: #fff;
-    --violet-contrast: #fff;
-    --iris-contrast: #fff;
-    --indigo-contrast: #fff;
-    --blue-contrast: #fff;
-    --cyan-contrast: #fff;
-    --teal-contrast: #fff;
-    --jade-contrast: #fff;
-    --green-contrast: #fff;
-    --grass-contrast: #fff;
-    --bronze-contrast: #fff;
-    --gold-contrast: #fff;
-    --brown-contrast: #fff;
-    --orange-contrast: #fff;
-    --amber-contrast: #000;
-    --yellow-contrast: #000;
-    --lime-contrast: #000;
-    --mint-contrast: #000;
-    --sky-contrast: #000;
-    --gray-contrast: #fff;
-    --mauve-contrast: #fff;
-    --slate-contrast: #fff;
-    --sage-contrast: #fff;
-    --olive-contrast: #fff;
-    --sand-contrast: #fff;
+@theme inline {
+  /* Währungen und Status: Namen für die Tailwind-Palette (gleiche Werte) */
+  --color-gold-200: var(--color-amber-200);
+  --color-gold-300: var(--color-amber-300);
+  --color-gold-400: var(--color-amber-400);
+  --color-gold-500: var(--color-amber-500);
+  --color-coin-200: var(--color-yellow-200);
+  --color-coin-400: var(--color-yellow-400);
+  --color-coin-500: var(--color-yellow-500);
+  --color-coin-600: var(--color-yellow-600);
+  --color-ember-400: var(--color-orange-400);
+  --color-ember-500: var(--color-orange-500);
+  --color-ember-600: var(--color-orange-600);
+  --color-ember-700: var(--color-orange-700);
+  --color-diamond-200: var(--color-cyan-200);
+  --color-diamond-300: var(--color-cyan-300);
+  --color-diamond-400: var(--color-cyan-400);
+  --color-prestige-300: var(--color-purple-300);
+  --color-prestige-400: var(--color-purple-400);
+  --color-prestige-500: var(--color-purple-500);
+  --color-prestige-600: var(--color-purple-600);
+  --color-prestige-900: var(--color-purple-900);
+  --color-success-400: var(--color-green-400);
+  --color-success-500: var(--color-green-500);
+  --color-win-200: var(--color-emerald-200);
+  --color-win-300: var(--color-emerald-300);
+  --color-win-400: var(--color-emerald-400);
+  --color-win-500: var(--color-emerald-500);
+  --color-danger-300: var(--color-red-300);
+  --color-danger-400: var(--color-red-400);
+  --color-crimson-500: var(--color-rose-500);
+  --color-azure-400: var(--color-blue-400);
+  --color-azure-500: var(--color-blue-500);
+  --color-azure-600: var(--color-blue-600);
+  --color-magenta-300: var(--color-fuchsia-300);
 
-    /**
-   * Spacing scale
-   *
-   * These variables define a spacing scale based on Tailwind's default.
-   * We've introduced a --size-scale variable as a multiplier.
-   * By adjusting this single value, we can proportionally
-   * scale all spacing throughout the entire application.
-   *
-   * https://tailwindcss.com/docs/customizing-spacing#default-spacing-scale
-   */
-    --size-scale: 1;
-    --size-0: 0px;
-    --size-px: 1px;
-    --size-0-5: calc(0.125rem * var(--size-scale));
-    --size-1: calc(0.25rem * var(--size-scale));
-    --size-1-5: calc(0.375rem * var(--size-scale));
-    --size-2: calc(0.5rem * var(--size-scale));
-    --size-2-5: calc(0.625rem * var(--size-scale));
-    --size-3: calc(0.75rem * var(--size-scale));
-    --size-3-5: calc(0.875rem * var(--size-scale));
-    --size-4: calc(1rem * var(--size-scale));
-    --size-5: calc(1.25rem * var(--size-scale));
-    --size-6: calc(1.5rem * var(--size-scale));
-    --size-7: calc(1.75rem * var(--size-scale));
-    --size-8: calc(2rem * var(--size-scale));
-    --size-9: calc(2.25rem * var(--size-scale));
-    --size-10: calc(2.5rem * var(--size-scale));
-    --size-11: calc(2.75rem * var(--size-scale));
-    --size-12: calc(3rem * var(--size-scale));
-    --size-14: calc(3.5rem * var(--size-scale));
-    --size-16: calc(4rem * var(--size-scale));
-    --size-20: calc(5rem * var(--size-scale));
-    --size-24: calc(6rem * var(--size-scale));
-    --size-28: calc(7rem * var(--size-scale));
-    --size-32: calc(8rem * var(--size-scale));
-    --size-36: calc(9rem * var(--size-scale));
-    --size-40: calc(10rem * var(--size-scale));
-    --size-44: calc(11rem * var(--size-scale));
-    --size-48: calc(12rem * var(--size-scale));
-    --size-52: calc(13rem * var(--size-scale));
-    --size-56: calc(14rem * var(--size-scale));
-    --size-60: calc(15rem * var(--size-scale));
-    --size-64: calc(16rem * var(--size-scale));
-    --size-72: calc(18rem * var(--size-scale));
-    --size-80: calc(20rem * var(--size-scale));
-    --size-96: calc(24rem * var(--size-scale));
+  /* Text und neutrale Töne */
+  --color-snow: var(--color-white);
+  --color-void: var(--color-black);
+  --color-ink-100: var(--color-slate-100);
+  --color-ink-300: var(--color-slate-300);
+  --color-ink-400: var(--color-slate-400);
+  --color-ink-500: var(--color-slate-500);
+  --color-ink-600: var(--color-slate-600);
+  --color-ink-900: var(--color-slate-900);
+  --color-ink-950: var(--color-slate-950);
+  --color-steel-300: var(--color-gray-300);
+  --color-steel-400: var(--color-gray-400);
+  --color-steel-500: var(--color-gray-500);
+}
 
-    /* Border radii */
-    --radius-factor: 1;
-    --radius-sm: calc(2px * var(--radius-factor) * var(--size-scale));
-    --radius-md: calc(6px * var(--radius-factor) * var(--size-scale));
-    --radius-lg: calc(8px * var(--radius-factor) * var(--size-scale));
-    --radius-xl: calc(12px * var(--radius-factor) * var(--size-scale));
-    --radius-2xl: calc(16px * var(--radius-factor) * var(--size-scale));
-    --radius-full: 9999px;
+@theme {
+  /* Flächen des dunklen Violetts, von tief nach erhöht */
+  --color-surface-black: #0a0a0a;
+  --color-surface-deep: #02010d;
+  --color-surface: #050317;
+  --color-surface-raised: #0b0418;
+  --color-surface-hud: #14082e;
+  --color-surface-night: #0a0520;
+  --color-surface-plum: #1a0a30;
+  --color-night-map: #05011a;
+  --color-dialog-top: #1a1a2e;
+  --color-dialog-bottom: #0f0f1a;
+  --color-plum: #1a0930;
 
-    /* Neutral colors */
-    --color-neutral-1: var(--slate-1);
-    --color-neutral-2: var(--slate-2);
-    --color-neutral-3: var(--slate-3);
-    --color-neutral-4: var(--slate-4);
-    --color-neutral-5: var(--slate-5);
-    --color-neutral-6: var(--slate-6);
-    --color-neutral-7: var(--slate-7);
-    --color-neutral-8: var(--slate-8);
-    --color-neutral-9: var(--slate-9);
-    --color-neutral-10: var(--slate-10);
-    --color-neutral-11: var(--slate-11);
-    --color-neutral-12: var(--slate-12);
-    --color-neutral-a1: var(--slate-a1);
-    --color-neutral-a2: var(--slate-a2);
-    --color-neutral-a3: var(--slate-a3);
-    --color-neutral-a4: var(--slate-a4);
-    --color-neutral-a5: var(--slate-a5);
-    --color-neutral-a6: var(--slate-a6);
-    --color-neutral-a7: var(--slate-a7);
-    --color-neutral-a8: var(--slate-a8);
-    --color-neutral-a9: var(--slate-a9);
-    --color-neutral-a10: var(--slate-a10);
-    --color-neutral-a11: var(--slate-a11);
-    --color-neutral-a12: var(--slate-a12);
-    --color-neutral-contrast: var(--slate-contrast);
+  /* Ränder auf dunklen Flächen */
+  --color-line-dim: #1a1030;
+  --color-line: #312556;
+  --color-line-strong: #4a3080;
 
-    /* Accent colors */
-    --color-accent-1: var(--blue-1);
-    --color-accent-2: var(--blue-2);
-    --color-accent-3: var(--blue-3);
-    --color-accent-4: var(--blue-4);
-    --color-accent-5: var(--blue-5);
-    --color-accent-6: var(--blue-6);
-    --color-accent-7: var(--blue-7);
-    --color-accent-8: var(--blue-8);
-    --color-accent-9: var(--blue-9);
-    --color-accent-10: var(--blue-10);
-    --color-accent-11: var(--blue-11);
-    --color-accent-12: var(--blue-12);
-    --color-accent-contrast: var(--blue-contrast);
+  /* Violett-Akzent (Personal) */
+  --color-brand-violet: #8b5cf6;
+  --color-brand-violet-hover: #9d6eff;
+  --color-brand-violet-soft: #c4b5fd;
+  --color-brand-indigo: #6366f1;
+  --color-brand-indigo-hover: #7c7fff;
 
-    /* Secondary accent colors */
-    --color-accent-secondary-1: var(--violet-1);
-    --color-accent-secondary-2: var(--violet-2);
-    --color-accent-secondary-3: var(--violet-3);
-    --color-accent-secondary-4: var(--violet-4);
-    --color-accent-secondary-5: var(--violet-5);
-    --color-accent-secondary-6: var(--violet-6);
-    --color-accent-secondary-7: var(--violet-7);
-    --color-accent-secondary-8: var(--violet-8);
-    --color-accent-secondary-9: var(--violet-9);
-    --color-accent-secondary-10: var(--violet-10);
-    --color-accent-secondary-11: var(--violet-11);
-    --color-accent-secondary-12: var(--violet-12);
-    --color-accent-secondary-contrast: var(--violet-contrast);
+  /* Avatar-Ring auf der Stadtkarte */
+  --color-avatar-gold: #fbbf24;
+  --color-avatar-ember: #f97316;
+  --color-avatar-pink: #ec4899;
 
-    /* Foreground colors */
-    --color-fg: var(--color-neutral-12);
-    --color-fg-secondary: var(--color-neutral-a11);
+  /* Schriftstufen unter 12 px (die Untergrenze 12 px gilt erst ab Schritt 23 bis 26) */
+  --text-1xs: 11px;
+  --text-2xs: 10px;
+  --text-3xs: 9px;
+  --text-4xs: 8px;
+  --text-5xs: 7px;
 
-    /* Background colors */
-    --color-bg: #ffffff;
-    --color-bg-inset: var(--color-neutral-2);
-    --color-bg-overlay: #ffffff;
+  /* Glühen und Schatten */
+  --shadow-glow-gold: 0 0 14px rgba(251, 191, 36, 0.8);
+  --shadow-dialog-deep: 0 0 50px rgba(0, 0, 0, 0.8);
+  --shadow-avatar-ring: 0 0 24px rgba(248, 250, 252, 0.6);
+  --drop-shadow-glow-snow: 0 0 15px rgba(255, 255, 255, 0.5);
+  --drop-shadow-glow-gold-lg: 0 0 16px rgba(251, 191, 36, 0.9);
+  --drop-shadow-glow-gold-md: 0 0 12px rgba(251, 191, 36, 0.9);
+  --drop-shadow-glow-gold-title: 0 0 24px rgba(251, 191, 36, 0.6);
+  --drop-shadow-glow-ink: 0 0 10px rgba(148, 163, 184, 0.8);
+  --drop-shadow-glow-label: 0 0 6px rgba(251, 191, 36, 0.7);
+  --drop-shadow-label: 0 1px 3px rgba(0, 0, 0, 0.9);
+  --drop-shadow-building: 0 10px 20px rgba(0, 0, 0, 0.55);
+  --drop-shadow-building-hover: 0 6px 24px rgba(200, 180, 255, 0.2);
+}
 
-    /* Focus ring */
-    --color-focus-ring: var(--color-accent-9);
+:root {
+  /* Stadtkarte: Himmel, Boden, Glühen, Raster */
+  --color-skyline-far-top: #2a1758;
+  --color-skyline-far-bottom: #150a33;
+  --map-iso-line-a: rgba(167, 139, 250, 0.16);
+  --map-iso-line-b: rgba(103, 232, 249, 0.13);
+  --mask-map-ground: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, #000 45%, #000 100%);
+  --gradient-map-sky: linear-gradient(180deg, #05011a 0%, #0a0325 22%, #150a3a 40%, #1b0d42 48%, #12072e 58%, #0a0320 74%, #050112 100%);
+  --gradient-map-horizon-glow: radial-gradient(ellipse 70% 70% at 50% 38%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.12) 50%, transparent 100%);
+  --gradient-map-ground: linear-gradient(180deg, #1a0d3d 0%, #140a2f 25%, #0d0620 60%, #070214 100%);
+  --gradient-map-asphalt: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.05) 30%, rgba(4, 1, 12, 0.75) 100%);
+  --gradient-map-vignette: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, rgba(3, 1, 10, 0.55) 100%);
+  --gradient-map-frame: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(76, 29, 149, 0.35) 0%, rgba(20, 8, 48, 0.5) 45%, rgba(4, 1, 12, 0.9) 100%);
+  --gradient-building-glow-locked: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(148, 163, 184, 0.14) 0%, transparent 70%);
+  --gradient-building-glow-active: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251, 191, 36, 0.45) 0%, rgba(251, 191, 36, 0.12) 45%, transparent 75%);
+  --gradient-building-glow: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139, 92, 246, 0.3) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 75%);
 
-    /* Fonts */
-    --font-sans-serif: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    --font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      "Liberation Mono", "Courier New", monospace;
-    --font-family: var(--font-sans-serif);
-  }
-
-  #spark-app.dark-theme {
-    --color-bg: var(--color-neutral-1);
-    --color-bg-inset: #000000;
-    --color-bg-overlay: var(--color-neutral-3);
-  }
+  /* Hintergrund-Abdunklung über Bildern */
+  --scrim-slot: linear-gradient(rgba(3, 1, 13, 0.82), rgba(5, 3, 23, 0.94));
+  --scrim-start: linear-gradient(rgba(5, 2, 20, 0.55), rgba(5, 2, 20, 0.95));
+  --gradient-intro-vignette: radial-gradient(ellipse at center, transparent 30%, rgba(2, 1, 13, 0.85) 70%, rgba(2, 1, 13, 1) 100%);
 }

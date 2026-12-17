@@ -53,7 +53,7 @@ export const DailyChallengeScreen: React.FC = () => {
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-xl font-bold text-foreground">{challenge.title}</h2>
                   {completed && (
-                    <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+                    <Badge className="bg-win-500/20 text-win-300 border-win-500/40">
                       Geschafft
                     </Badge>
                   )}
@@ -85,19 +85,19 @@ export const DailyChallengeScreen: React.FC = () => {
                     className="w-5 h-5"
                     loading="lazy"
                   />
-                  <span className="font-semibold text-purple-300">+{challenge.rewardPrestige}</span>
+                  <span className="font-semibold text-prestige-300">+{challenge.rewardPrestige}</span>
                 </span>
               ) : null}
               <span className="flex items-center gap-1.5">
                 <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-5 h-5" loading="lazy" />
-                <span className="font-semibold text-cyan-300">+10</span>
+                <span className="font-semibold text-diamond-300">+10</span>
               </span>
             </div>
 
             <Button
               onClick={claimDailyReward}
               disabled={!completed || claimed}
-              className="w-full h-11 bg-gradient-to-r from-amber-400 to-orange-500 text-[#050317] font-semibold disabled:opacity-50"
+              className="w-full h-11 bg-gradient-to-r from-gold-400 to-ember-500 text-surface font-semibold disabled:opacity-50"
             >
               {claimed ? 'Bereits eingelöst' : completed ? 'Belohnung abholen' : 'Noch nicht abgeschlossen'}
             </Button>
@@ -105,7 +105,7 @@ export const DailyChallengeScreen: React.FC = () => {
         </m.div>
 
         <Card className="p-4 mt-4 bg-card/70 border-border/50 flex items-center gap-3">
-          <Fire size={24} weight="fill" className="text-orange-400 shrink-0" />
+          <Fire size={24} weight="fill" className="text-ember-400 shrink-0" />
           <div>
             <p className="text-sm font-semibold text-foreground">
               Login-Serie: {gameState.loginStreak ?? 0} {gameState.loginStreak === 1 ? 'Tag' : 'Tage'}

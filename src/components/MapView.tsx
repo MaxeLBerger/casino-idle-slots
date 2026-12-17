@@ -114,12 +114,12 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 													</div>
 												)}
 												{isActive && !locked && (
-													<div className="absolute -top-2 sm:-top-3 left-1/2 -translate-x-1/2 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-xs bg-primary text-primary-foreground rounded shadow font-semibold whitespace-nowrap">
+													<div className="absolute -top-2 sm:-top-3 left-1/2 -translate-x-1/2 px-1.5 sm:px-2 py-0.5 text-4xs sm:text-xs bg-primary text-primary-foreground rounded shadow font-semibold whitespace-nowrap">
 														Aktiv
 													</div>
 												)}
 											</div>
-											<div className="mt-0.5 sm:mt-1 text-[8px] sm:text-[10px] md:text-xs font-medium tracking-wide text-center w-16 sm:w-24 md:w-32 pointer-events-none text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] line-clamp-1">
+											<div className="mt-0.5 sm:mt-1 text-4xs sm:text-2xs md:text-xs font-medium tracking-wide text-center w-16 sm:w-24 md:w-32 pointer-events-none text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] line-clamp-1">
 												{b.name}
 											</div>
 										</button>
@@ -147,7 +147,7 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 
 			{/* Legend / Info - Fixed at bottom */}
 			<div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 md:p-4 space-y-1.5 sm:space-y-2 bg-background/80 backdrop-blur-sm border-t border-primary/10">
-				<div className="flex flex-wrap gap-1.5 sm:gap-2 text-[9px] sm:text-[11px] md:text-xs text-muted-foreground">
+				<div className="flex flex-wrap gap-1.5 sm:gap-2 text-3xs sm:text-1xs md:text-xs text-muted-foreground">
 					<span className="inline-flex items-center gap-1">
 						<span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 bg-primary rounded-full" /> 
 						Aktiv
@@ -181,11 +181,11 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 								} ${locked ? 'opacity-50' : ''}`}
 								onClick={() => !locked && b.slotMachineIndex !== undefined && onSelectCasino(b.slotMachineIndex)}
 							>
-								<div className="text-[8px] sm:text-[10px] md:text-xs font-semibold truncate flex items-center gap-1">
+								<div className="text-4xs sm:text-2xs md:text-xs font-semibold truncate flex items-center gap-1">
 									{locked && <Lock size={10} className="flex-shrink-0" />}
 									<span className="truncate">{b.name}</span>
 								</div>
-								<div className="text-[7px] sm:text-[9px] md:text-[10px] text-muted-foreground truncate">
+								<div className="text-5xs sm:text-3xs md:text-2xs text-muted-foreground truncate">
 									P{b.requiredPrestige || 0}
 								</div>
 							</Card>

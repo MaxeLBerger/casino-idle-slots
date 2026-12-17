@@ -20,7 +20,7 @@ export function TabConflictDialog() {
   return (
     <DialogPrimitive.Root open={tabRole === 'follower'}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-[100] bg-black/80" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[100] bg-void/80" />
         <DialogPrimitive.Content
           onEscapeKeyDown={(event) => event.preventDefault()}
           onPointerDownOutside={(event) => event.preventDefault()}

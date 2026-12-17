@@ -1,8 +1,30 @@
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
 
 import { WIN_TIER_THRESHOLDS } from '@/constants/slot.constants'
 import type { WinTier } from '@/types'
+
+// Eigene Tokens aus styles/theme.css kennt tailwind-merge nicht: ohne diese Liste hielte es
+// z. B. `text-2xs` für eine Textfarbe und würfe es neben `text-gold-300` weg.
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: ['1xs', '2xs', '3xs', '4xs', '5xs'],
+      shadow: ['glow-gold', 'dialog-deep', 'avatar-ring'],
+      'drop-shadow': [
+        'glow-snow',
+        'glow-gold-lg',
+        'glow-gold-md',
+        'glow-gold-title',
+        'glow-ink',
+        'glow-label',
+        'label',
+        'building',
+        'building-hover',
+      ],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

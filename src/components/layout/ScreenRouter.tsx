@@ -37,9 +37,9 @@ const WorkersScreenWrapper = () => {
         <div className="flex items-center justify-between gap-3 mb-4">
           <BackButton />
           <div className="text-right">
-            <span className="text-sm text-slate-400">Coins pro Sekunde </span>
-            <span className="text-lg font-bold text-yellow-400">{formatNumber(currentCPS)}/s</span>
-            <p className="text-[11px] text-slate-500">
+            <span className="text-sm text-ink-400">Coins pro Sekunde </span>
+            <span className="text-lg font-bold text-coin-400">{formatNumber(currentCPS)}/s</span>
+            <p className="text-1xs text-ink-500">
               Basis {formatNumber(baseCPS)}/s · Prestige ×{formatDecimal(prestigeMultiplier, 2)}
             </p>
           </div>
@@ -62,8 +62,8 @@ const UpgradesScreenWrapper = () => {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-4">
           <BackButton />
-          <span className="text-sm text-slate-400">
-            Guthaben <span className="font-bold text-yellow-400">{formatNumber(gameState.coins)}</span>
+          <span className="text-sm text-ink-400">
+            Guthaben <span className="font-bold text-coin-400">{formatNumber(gameState.coins)}</span>
           </span>
         </div>
         <UpgradesPanel gameState={gameState} onUpgrade={buyUpgrade} />
@@ -112,7 +112,7 @@ export const ScreenRouter: React.FC = () => {
           className="h-full flex items-center justify-center overflow-hidden"
           style={{
             background:
-              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(76, 29, 149, 0.35) 0%, rgba(20, 8, 48, 0.5) 45%, rgba(4, 1, 12, 0.9) 100%)',
+              'var(--gradient-map-frame)',
           }}
         >
           <CasinoCityMapScreen />
@@ -141,6 +141,6 @@ export const ScreenRouter: React.FC = () => {
     case 'STATISTICS':
       return <Statistics />;
     default:
-      return <div className='text-white'>Bildschirm nicht gefunden: {currentScreen}</div>;
+      return <div className='text-snow'>Bildschirm nicht gefunden: {currentScreen}</div>;
   }
 };

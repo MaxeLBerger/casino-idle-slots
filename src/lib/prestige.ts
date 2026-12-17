@@ -140,15 +140,15 @@ export type PrestigeRank = {
 };
 
 const PRESTIGE_RANKS: [PrestigeRank, ...PrestigeRank[]] = [
-  { name: 'Novice', label: 'Neuling', color: 'text-gray-400', threshold: 0 },
-  { name: 'Bronze', label: 'Bronze', color: 'text-orange-700', threshold: 10 },
-  { name: 'Silver', label: 'Silber', color: 'text-slate-400', threshold: 25 },
-  { name: 'Gold', label: 'Gold', color: 'text-yellow-400', threshold: 50 },
-  { name: 'Platinum', label: 'Platin', color: 'text-cyan-400', threshold: 100 },
-  { name: 'Diamond', label: 'Diamant', color: 'text-blue-500', threshold: 250 },
-  { name: 'Master', label: 'Meister', color: 'text-purple-500', threshold: 500 },
-  { name: 'Grandmaster', label: 'Großmeister', color: 'text-rose-500', threshold: 1000 },
-  { name: 'Legend', label: 'Legende', color: 'text-amber-500', threshold: 2500 },
+  { name: 'Novice', label: 'Neuling', color: 'text-steel-400', threshold: 0 },
+  { name: 'Bronze', label: 'Bronze', color: 'text-ember-700', threshold: 10 },
+  { name: 'Silver', label: 'Silber', color: 'text-ink-400', threshold: 25 },
+  { name: 'Gold', label: 'Gold', color: 'text-coin-400', threshold: 50 },
+  { name: 'Platinum', label: 'Platin', color: 'text-diamond-400', threshold: 100 },
+  { name: 'Diamond', label: 'Diamant', color: 'text-azure-500', threshold: 250 },
+  { name: 'Master', label: 'Meister', color: 'text-prestige-500', threshold: 500 },
+  { name: 'Grandmaster', label: 'Großmeister', color: 'text-crimson-500', threshold: 1000 },
+  { name: 'Legend', label: 'Legende', color: 'text-gold-500', threshold: 2500 },
 ];
 
 export function getPrestigeRank(points: number): PrestigeRank {

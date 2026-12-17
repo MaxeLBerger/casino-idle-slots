@@ -473,7 +473,7 @@ export function SpinHistory({
                           <div className="flex items-center gap-2 text-sm font-semibold text-white">
                             {spin.machineName || 'Klassischer Automat'}
                             {tier && (
-                              <Badge className={`text-[10px] ${tier.badge}`}>
+                              <Badge className={`text-2xs ${tier.badge}`}>
                                 {tier.label}
                               </Badge>
                             )}
@@ -606,7 +606,7 @@ function SummaryCard({ icon, label, value, hint, pill, pillVariant }: SummaryCar
       <div className="mt-2 text-2xl font-semibold">{value}</div>
       {pill && (
         <div
-          className={`mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] ${pillVariant === 'negative' ? 'bg-rose-500/10 text-rose-200' : 'bg-emerald-500/10 text-emerald-200'}`}
+          className={`mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-1xs ${pillVariant === 'negative' ? 'bg-rose-500/10 text-rose-200' : 'bg-emerald-500/10 text-emerald-200'}`}
         >
           {pill}
         </div>

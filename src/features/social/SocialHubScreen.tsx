@@ -30,16 +30,16 @@ import {
 const CATEGORIES: LeaderboardCategory[] = ['coins', 'totalSpins', 'biggestWin', 'totalEarnings', 'level', 'prestigePoints'];
 
 const getRankIcon = (rank: number) => {
-  if (rank === 1) return <Crown size={20} weight="fill" className="text-yellow-400" />;
-  if (rank === 2) return <Medal size={20} weight="fill" className="text-gray-400" />;
-  if (rank === 3) return <Medal size={20} weight="fill" className="text-orange-600" />;
+  if (rank === 1) return <Crown size={20} weight="fill" className="text-coin-400" />;
+  if (rank === 2) return <Medal size={20} weight="fill" className="text-steel-400" />;
+  if (rank === 3) return <Medal size={20} weight="fill" className="text-ember-600" />;
   return null;
 };
 
 const getRankStyle = (rank: number) => {
-  if (rank === 1) return 'bg-gradient-to-r from-yellow-500/20 to-yellow-600/10 border-yellow-500/50';
-  if (rank === 2) return 'bg-gradient-to-r from-gray-400/20 to-gray-500/10 border-gray-400/50';
-  if (rank === 3) return 'bg-gradient-to-r from-orange-500/20 to-orange-600/10 border-orange-500/50';
+  if (rank === 1) return 'bg-gradient-to-r from-coin-500/20 to-coin-600/10 border-coin-500/50';
+  if (rank === 2) return 'bg-gradient-to-r from-steel-400/20 to-steel-500/10 border-steel-400/50';
+  if (rank === 3) return 'bg-gradient-to-r from-ember-500/20 to-ember-600/10 border-ember-500/50';
   return 'bg-card/50 border-border/50';
 };
 
@@ -73,7 +73,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
         <div className="flex-1 min-w-0">
           <p className="font-bold text-foreground truncate">
             {entry.username}
-            {isCurrentUser && <Badge className="ml-2 text-[10px]">Du</Badge>}
+            {isCurrentUser && <Badge className="ml-2 text-2xs">Du</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">Level {entry.level}</p>
         </div>

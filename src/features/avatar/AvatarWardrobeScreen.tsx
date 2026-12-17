@@ -73,7 +73,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
                     isActive ? 'border-primary bg-primary/10' : 'bg-card/70 border-border/50'
                   } ${isLocked ? 'opacity-50' : 'hover:border-primary/50'}`}
                 >
-                  <div className="relative w-20 h-20 rounded-full bg-[#0b0418] overflow-hidden flex items-center justify-center">
+                  <div className="relative w-20 h-20 rounded-full bg-surface-raised overflow-hidden flex items-center justify-center">
                     <AssetImage
                       src={AVATAR_ASSETS[id]}
                       alt=""
@@ -87,7 +87,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
                     )}
                   </div>
                   <span className="text-xs font-semibold text-center text-foreground">{AVATAR_NAMES[id]}</span>
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-2xs text-muted-foreground">
                     {isLocked ? `Ab Level ${requiredLevel}` : isActive ? 'Ausgewählt' : 'Verfügbar'}
                   </span>
                 </Card>

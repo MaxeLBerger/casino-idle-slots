@@ -114,13 +114,12 @@ const ISO_CELL_PX = 46;
 
 const GROUND_GRID_STYLE = {
   backgroundImage: [
-    `repeating-linear-gradient(${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, rgba(167,139,250,0.16) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
-    `repeating-linear-gradient(-${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, rgba(103,232,249,0.13) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
+    `repeating-linear-gradient(${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, var(--map-iso-line-a) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
+    `repeating-linear-gradient(-${ISO_ANGLE_DEG}deg, transparent 0 ${ISO_CELL_PX - 1}px, var(--map-iso-line-b) ${ISO_CELL_PX - 1}px ${ISO_CELL_PX}px)`,
   ].join(','),
   // Zum Horizont hin ausblenden, damit das Raster Tiefe suggeriert
-  maskImage: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 12%, #000 45%, #000 100%)',
-  WebkitMaskImage:
-    'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 12%, #000 45%, #000 100%)',
+  maskImage: 'var(--mask-map-ground)',
+  WebkitMaskImage: 'var(--mask-map-ground)',
 } as const;
 
 // ============================================================================
@@ -207,7 +206,7 @@ export function CasinoCityMapScreen() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #05011a 0%, #0a0325 22%, #150a3a 40%, #1b0d42 48%, #12072e 58%, #0a0320 74%, #050112 100%)',
+            'var(--gradient-map-sky)',
         }}
       />
 
@@ -216,7 +215,7 @@ export function CasinoCityMapScreen() {
         {STARS.map((star) => (
           <div
             key={star.id}
-            className="absolute rounded-full bg-white/40 animate-pulse"
+            className="absolute rounded-full bg-snow/40 animate-pulse"
             style={{
               width: `${star.size}px`,
               height: `${star.size}px`,
@@ -244,8 +243,8 @@ export function CasinoCityMapScreen() {
       >
         <defs>
           <linearGradient id="skylineFar" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2a1758" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#150a33" stopOpacity="0.9" />
+            <stop offset="0%" style={{ stopColor: 'var(--color-skyline-far-top)' }} stopOpacity="0.55" />
+            <stop offset="100%" style={{ stopColor: 'var(--color-skyline-far-bottom)' }} stopOpacity="0.9" />
           </linearGradient>
         </defs>
         <path d={SKYLINE_PATH} fill="url(#skylineFar)" />
@@ -258,7 +257,7 @@ export function CasinoCityMapScreen() {
           top: `${HORIZON_Y - 10}%`,
           height: '26%',
           background:
-            'radial-gradient(ellipse 70% 70% at 50% 38%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.12) 50%, transparent 100%)',
+            'var(--gradient-map-horizon-glow)',
         }}
       />
 
@@ -277,7 +276,7 @@ export function CasinoCityMapScreen() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, #1a0d3d 0%, #140a2f 25%, #0d0620 60%, #070214 100%)',
+              'var(--gradient-map-ground)',
           }}
         />
 
@@ -288,7 +287,7 @@ export function CasinoCityMapScreen() {
           className="absolute inset-x-0 bottom-0 h-2/3"
           style={{
             background:
-              'linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.05) 30%, rgba(4, 1, 12, 0.75) 100%)',
+              'var(--gradient-map-asphalt)',
           }}
         />
       </div>
@@ -298,7 +297,7 @@ export function CasinoCityMapScreen() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, rgba(3,1,10,0.55) 100%)',
+            'var(--gradient-map-vignette)',
         }}
       />
 
@@ -368,10 +367,10 @@ export function CasinoCityMapScreen() {
                     width: '120%',
                     height: '34%',
                     background: isLocked
-                      ? 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(148,163,184,0.14) 0%, transparent 70%)'
+                      ? 'var(--gradient-building-glow-locked)'
                       : isActive
-                        ? 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251,191,36,0.45) 0%, rgba(251,191,36,0.12) 45%, transparent 75%)'
-                        : 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(56,189,248,0.10) 45%, transparent 75%)',
+                        ? 'var(--gradient-building-glow-active)'
+                        : 'var(--gradient-building-glow)',
                   }}
                 />
 
@@ -381,10 +380,10 @@ export function CasinoCityMapScreen() {
                   className={`relative w-full h-full object-contain transition-all duration-300 ${
                     isLocked
                       ? 'brightness-[0.45] saturate-[0.2]'
-                      : `drop-shadow-[0_10px_20px_rgba(0,0,0,0.55)] ${depthBrightness}`
+                      : `drop-shadow-building ${depthBrightness}`
                   } ${
                     !isLocked
-                      ? 'group-hover:brightness-110 group-hover:drop-shadow-[0_6px_24px_rgba(200,180,255,0.2)]'
+                      ? 'group-hover:brightness-110 group-hover:drop-shadow-building-hover'
                       : ''
                   }`}
                   draggable={false}
@@ -426,7 +425,7 @@ export function CasinoCityMapScreen() {
             <div key={`${building.id}-marker`}>
               {badge && (
                 <span
-                  className="absolute -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-bold text-[#1a0930] shadow-lg"
+                  className="absolute -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full bg-gold-300 px-2 py-0.5 text-2xs font-bold text-plum shadow-lg"
                   style={{ left: `${layout.x}%`, top: `${layout.y - layout.h / 2 - 1}%` }}
                 >
                   {badge}
@@ -449,11 +448,11 @@ export function CasinoCityMapScreen() {
               {/* Schloss mittig auf dem Gebäude */}
               {isLocked && (
                 <div
-                  className="absolute -translate-x-1/2 -translate-y-1/2 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 shadow-lg border border-white/10"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 bg-void/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 shadow-lg border border-snow/10"
                   style={{ left: `${layout.x}%`, top: `${layout.y}%` }}
                 >
-                  <Lock weight="fill" className="w-3.5 h-3.5 text-gray-400" />
-                  <span className="whitespace-nowrap text-[10px] font-medium text-gray-300">{getBuildingLockReason(building, gameState)}</span>
+                  <Lock weight="fill" className="w-3.5 h-3.5 text-steel-400" />
+                  <span className="whitespace-nowrap text-2xs font-medium text-steel-300">{getBuildingLockReason(building, gameState)}</span>
                 </div>
               )}
             </div>
@@ -479,19 +478,19 @@ export function CasinoCityMapScreen() {
           return (
             <span
               key={`${building.id}-label`}
-              className="absolute -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[11px] font-semibold tracking-wide uppercase"
+              className="absolute -translate-x-1/2 whitespace-nowrap text-3xs sm:text-1xs font-semibold tracking-wide uppercase"
               style={{
                 left: `${layout.x}%`,
                 top: `calc(${layout.y + layout.h / 2}% + 2px)`,
               }}
             >
               <span
-                className={`px-1.5 py-0.5 rounded-sm bg-[#05011a]/80 ${
+                className={`px-1.5 py-0.5 rounded-sm bg-night-map/80 ${
                   isLocked
-                    ? 'text-gray-400'
+                    ? 'text-steel-400'
                     : isActive
-                      ? 'text-amber-300 drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]'
-                      : 'text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]'
+                      ? 'text-gold-300 drop-shadow-glow-label'
+                      : 'text-snow/90 drop-shadow-label'
                 }`}
               >
                 {building.name}
@@ -504,8 +503,8 @@ export function CasinoCityMapScreen() {
       <MapHud />
 
       {/* === Subtle ground detail lines === */}
-      <div className="absolute bottom-[8%] left-[5%] right-[5%] h-px bg-white/4 pointer-events-none" />
-      <div className="absolute bottom-[12%] left-[10%] right-[10%] h-px bg-white/3 pointer-events-none" />
+      <div className="absolute bottom-[8%] left-[5%] right-[5%] h-px bg-snow/4 pointer-events-none" />
+      <div className="absolute bottom-[12%] left-[10%] right-[10%] h-px bg-snow/3 pointer-events-none" />
 
       {/* === Avatar at bottom center === */}
       {avatarSrc && (
@@ -515,8 +514,8 @@ export function CasinoCityMapScreen() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8, ease: 'easeOut' }}
         >
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-linear-to-b from-[#fbbf24] via-[#f97316] to-[#ec4899] p-0.5 shadow-[0_0_24px_rgba(248,250,252,0.6)]">
-            <div className="w-full h-full rounded-full bg-[#050317]/95 flex items-center justify-center overflow-hidden">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-linear-to-b from-avatar-gold via-avatar-ember to-avatar-pink p-0.5 shadow-avatar-ring">
+            <div className="w-full h-full rounded-full bg-surface/95 flex items-center justify-center overflow-hidden">
               <AssetImage
                 src={avatarSrc}
                 alt="Avatar"

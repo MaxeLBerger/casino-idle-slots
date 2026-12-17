@@ -1,62 +1,62 @@
 {
  "files": 137,
- "totalBytes": 3239563,
+ "totalBytes": 3217021,
  "js": {
   "n": 13,
-  "raw": 747248,
-  "gzip": 238176
+  "raw": 746791,
+  "gzip": 237896
  },
  "css": {
   "n": 1,
-  "raw": 139738,
-  "gzip": 22156
+  "raw": 134681,
+  "gzip": 20543
  },
  "webp": {
   "n": 117,
-  "raw": 2159108,
-  "gzip": 2161998
+  "raw": 2142080,
+  "gzip": 2144949
  },
  "favicon": 14905,
  "chunks": {
   "assets/AchievementsScreen.js": {
-   "raw": 3614,
-   "gzip": 1402
+   "raw": 3559,
+   "gzip": 1387
   },
   "assets/AvatarWardrobeScreen.js": {
-   "raw": 4386,
+   "raw": 4388,
    "gzip": 1868
   },
   "assets/Check.es.js": {
    "raw": 1567,
-   "gzip": 587
+   "gzip": 586
   },
   "assets/MainShopScreen.js": {
-   "raw": 15802,
-   "gzip": 4494
+   "raw": 15743,
+   "gzip": 4480
   },
   "assets/SettingsScreen.js": {
-   "raw": 19873,
-   "gzip": 7415
+   "raw": 19848,
+   "gzip": 7418
   },
   "assets/SocialHubScreen.js": {
-   "raw": 44665,
-   "gzip": 14959
+   "raw": 44654,
+   "gzip": 14953
   },
   "assets/Statistics.js": {
-   "raw": 12883,
-   "gzip": 3466
+   "raw": 12859,
+   "gzip": 3452
   },
   "assets/StoryIntro.js": {
-   "raw": 5582,
-   "gzip": 2400
+   "raw": 5499,
+   "gzip": 2367
   },
   "assets/index.css": {
-   "raw": 139738,
-   "gzip": 22156
+   "raw": 134681,
+   "gzip": 20543
   },
   "assets/index.js": {
-   "raw": 501157,
-   "gzip": 154016
+   "raw": 500955,
+   "gzip": 153814
   },
   "assets/react-vendor.js": {
    "raw": 9097,
@@ -64,11 +64,11 @@
   },
   "assets/scroll-area.js": {
    "raw": 12657,
-   "gzip": 3992
+   "gzip": 3993
   },
   "assets/tabs.js": {
    "raw": 3506,
-   "gzip": 1505
+   "gzip": 1506
   },
   "assets/ui-vendor.js": {
    "raw": 112459,
@@ -82,7 +82,7 @@
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 501157
+   "raw": 500955
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -90,7 +90,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 139738
+   "raw": 134681
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",

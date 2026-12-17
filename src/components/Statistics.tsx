@@ -102,12 +102,12 @@ export const Statistics: React.FC = () => {
         <Card className="p-3 bg-card/80 border-border/50 text-center">
           <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="Prestige" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Prestige</p>
-          <p className="font-bold text-purple-400">{formatNumber(gameState.prestigePoints)}</p>
+          <p className="font-bold text-prestige-400">{formatNumber(gameState.prestigePoints)}</p>
         </Card>
         <Card className="p-3 bg-card/80 border-border/50 text-center">
           <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Diamanten</p>
-          <p className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</p>
+          <p className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</p>
         </Card>
       </div>
 
@@ -121,14 +121,14 @@ export const Statistics: React.FC = () => {
           icon={<Target size={20} weight="fill" />}
           label="Spins"
           value={formatNumber(gameState.totalSpins)}
-          color="text-blue-400"
+          color="text-azure-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
           label="Gewinne"
           value={formatNumber(gameState.totalWins)}
           subValue={`${winRate}% Gewinnquote`}
-          color="text-green-400"
+          color="text-success-400"
         />
         <StatCard
           icon={<Coins size={20} weight="fill" />}
@@ -140,7 +140,7 @@ export const Statistics: React.FC = () => {
           icon={<Crown size={20} weight="fill" />}
           label="Größter Gewinn"
           value={formatNumber(gameState.biggestWin)}
-          color="text-yellow-400"
+          color="text-coin-400"
         />
       </div>
 
@@ -148,7 +148,7 @@ export const Statistics: React.FC = () => {
 
       {/* Lifetime Stats */}
       <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
-        <TrendUp size={20} weight="fill" className="text-purple-400" />
+        <TrendUp size={20} weight="fill" className="text-prestige-400" />
         Gesamtstatistik
       </h2>
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -156,14 +156,14 @@ export const Statistics: React.FC = () => {
           icon={<Target size={20} weight="fill" />}
           label="Spins gesamt"
           value={formatNumber(gameState.lifetimeSpins ?? 0)}
-          color="text-blue-400"
+          color="text-azure-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
           label="Gewinne gesamt"
           value={formatNumber(gameState.lifetimeWins ?? 0)}
           subValue={`${lifetimeWinRate}% Gewinnquote`}
-          color="text-green-400"
+          color="text-success-400"
         />
         <StatCard
           icon={<Coins size={20} weight="fill" />}
@@ -175,7 +175,7 @@ export const Statistics: React.FC = () => {
           icon={<Crown size={20} weight="fill" />}
           label="Größter Gewinn aller Zeiten"
           value={formatNumber(gameState.lifetimeBiggestWin ?? 0)}
-          color="text-yellow-400"
+          color="text-coin-400"
         />
       </div>
 
@@ -183,7 +183,7 @@ export const Statistics: React.FC = () => {
 
       {/* Streaks & Records */}
       <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
-        <Star size={20} weight="fill" className="text-yellow-400" />
+        <Star size={20} weight="fill" className="text-coin-400" />
         Rekorde und Serien
       </h2>
       <div className="grid grid-cols-2 gap-3">
@@ -191,25 +191,25 @@ export const Statistics: React.FC = () => {
           icon={<Lightning size={20} weight="fill" />}
           label="Aktuelle Gewinnserie"
           value={gameState.winStreak}
-          color="text-orange-400"
+          color="text-ember-400"
         />
         <StatCard
           icon={<Trophy size={20} weight="fill" />}
           label="Längste Gewinnserie"
           value={gameState.maxWinStreak}
-          color="text-yellow-400"
+          color="text-coin-400"
         />
         <StatCard
           icon={<Clock size={20} weight="fill" />}
           label="Login-Serie"
           value={`${gameState.loginStreak} ${gameState.loginStreak === 1 ? 'Tag' : 'Tage'}`}
-          color="text-cyan-400"
+          color="text-diamond-400"
         />
         <StatCard
           icon={<TrendUp size={20} weight="fill" />}
           label="Gekaufte Upgrades"
           value={gameState.totalUpgrades}
-          color="text-purple-400"
+          color="text-prestige-400"
         />
       </div>
       </div>

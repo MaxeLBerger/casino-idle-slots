@@ -159,12 +159,12 @@ export function UserProfile({
             <Card className="p-3 sm:p-4 bg-muted/50">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-xs sm:text-sm font-semibold">Erfahrung</span>
-                <span className="text-[10px] sm:text-xs text-muted-foreground">
+                <span className="text-2xs sm:text-xs text-muted-foreground">
                   {experience} / {experienceToNextLevel}
                 </span>
               </div>
               <Progress value={progressPercent} className="h-2 sm:h-3" />
-              <p className="text-[10px] sm:text-xs text-muted-foreground mt-2">
+              <p className="text-2xs sm:text-xs text-muted-foreground mt-2">
                 {experienceToNextLevel - experience} XP bis Level {level + 1}
               </p>
             </Card>
@@ -208,19 +208,19 @@ export function UserProfile({
               </h3>
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Spins gesamt</div>
+                  <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Spins gesamt</div>
                   <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeSpins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Gewinne gesamt</div>
+                  <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Gewinne gesamt</div>
                   <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeWins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Größter Gewinn</div>
+                  <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Größter Gewinn</div>
                   <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-yellow-500 truncate">{lifetimeBiggestWin.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
-                  <div className="text-[10px] sm:text-xs text-muted-foreground mb-1">Einnahmen gesamt</div>
+                  <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Einnahmen gesamt</div>
                   <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-primary truncate">{lifetimeEarnings.toLocaleString('de-DE')}</div>
                 </Card>
               </div>
