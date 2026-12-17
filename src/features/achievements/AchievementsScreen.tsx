@@ -5,10 +5,10 @@ import { Trophy, Check, Lock } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
 import { ACHIEVEMENTS, type Achievement } from '@/lib/achievements';
 import { getAchievementProgress } from '@/lib/progression';
-import { Card } from '@/components/ui/card';
+import { GameCard } from '@/components/game/GameCard';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { BackButton } from '@/components/ui/BackButton';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { AssetImage } from '@/components/ui/asset-image';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { formatNumber } from '@/lib/utils';
@@ -38,20 +38,12 @@ export const AchievementsScreen: React.FC = () => {
   );
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain p-4 pb-24">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center gap-3 mb-6">
-          <BackButton />
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Trophy size={26} weight="fill" className="text-primary" />
-              Erfolge
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {unlocked.size} von {ACHIEVEMENTS.length} freigeschaltet
-            </p>
-          </div>
-        </div>
+    <ScreenShell>
+      <ScreenHeader
+        title="Erfolge"
+        icon={<Trophy size={26} weight="fill" />}
+        subtitle={<>{unlocked.size} von {ACHIEVEMENTS.length} freigeschaltet</>}
+      />
 
         <Progress value={(unlocked.size / ACHIEVEMENTS.length) * 100} aria-label="Freigeschaltete Erfolge" className="h-2 mb-6" />
 
@@ -74,7 +66,7 @@ export const AchievementsScreen: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <Card
+                      <GameCard
                         className={`p-3 h-full flex flex-col gap-2 ${
                           isUnlocked ? 'border-primary/60 bg-primary/5' : 'bg-card/70'
                         }`}
@@ -156,7 +148,7 @@ export const AchievementsScreen: React.FC = () => {
                             5
                           </span>
                         </div>
-                      </Card>
+                      </GameCard>
                     </m.div>
                   );
                 })}
@@ -164,8 +156,7 @@ export const AchievementsScreen: React.FC = () => {
             </section>
           ))}
         </div>
-      </div>
-    </div>
+    </ScreenShell>
   );
 };
 

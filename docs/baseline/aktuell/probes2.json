@@ -1,15 +1,12 @@
 {
  "gebaeudeFokus": {
   "name": "Sapphire Room",
-  "outline": "auto 1px oklab(0.7 -0.129904 -0.075 / 0.5)"
+  "outline": "solid 3px oklch(0.7 0.15 210)"
  },
- "nativeDialoge": [
-  "native-dialog(alert): In-App-Käufe gibt es bald! Das hier ist eine Demo.",
-  "native-dialog(confirm): Willst du deinen Fortschritt wirklich zurücksetzen? Das lässt sich nicht rückgängig machen."
- ],
+ "nativeDialoge": [],
  "css": {
-  "gebautKB": 176,
-  "radixImporte": 8,
-  "radixKB": 8
+  "gebautKB": 132,
+  "radixImporte": 0,
+  "radixKB": 0
  }
 }

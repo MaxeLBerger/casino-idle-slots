@@ -8,9 +8,9 @@ import { ScreenRouter } from './components/layout/ScreenRouter'
 import { lazyScreen } from './components/layout/lazyScreen'
 import { TabConflictDialog } from './components/layout/TabConflictDialog'
 import { StartScreen } from './features/start/StartScreen'
-import { Card } from './components/ui/card'
-import { Button } from './components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog'
+import { GameCard } from './components/game/GameCard'
+import { GameButton } from './components/game/GameButton'
+import { GameDialog } from './components/game/GameDialog'
 import { Sparkle } from '@phosphor-icons/react'
 import { m } from 'framer-motion'
 import { formatNumber } from './lib/utils'
@@ -26,26 +26,24 @@ function OfflineEarningsDialog() {
 
   // Im Zuschauer-Tab liegt der Tab-Hinweis obenauf; der Ertrag wird dort ohnehin nicht gespeichert.
   return (
-    <Dialog open={offlineEarnings !== null && tabRole !== 'follower'} onOpenChange={dismissOfflineEarnings}>
-      <DialogContent className="max-w-sm text-center">
-        <DialogHeader>
-          <DialogTitle className="flex items-center justify-center gap-2 text-xl">
-            <Sparkle size={22} weight="fill" className="text-primary" />
-            Willkommen zurück!
-          </DialogTitle>
-          <DialogDescription>Dein Casino hat weitergearbeitet, während du weg warst.</DialogDescription>
-        </DialogHeader>
-
-        <div className="py-4">
-          <p className="text-4xl font-bold text-primary">+{formatNumber(offlineEarnings ?? 0)}</p>
-          <p className="text-sm text-muted-foreground mt-1">Coins gutgeschrieben</p>
-        </div>
-
-        <Button onClick={dismissOfflineEarnings} className="w-full h-11">
+    <GameDialog
+      open={offlineEarnings !== null && tabRole !== 'follower'}
+      onOpenChange={dismissOfflineEarnings}
+      centered
+      icon={<Sparkle size={22} weight="fill" />}
+      title="Willkommen zurück!"
+      description="Dein Casino hat weitergearbeitet, während du weg warst."
+      actions={
+        <GameButton onClick={dismissOfflineEarnings} className="w-full">
           Einsammeln
-        </Button>
-      </DialogContent>
-    </Dialog>
+        </GameButton>
+      }
+    >
+      <div className="py-4">
+        <p className="text-4xl font-bold text-primary">+{formatNumber(offlineEarnings ?? 0)}</p>
+        <p className="text-sm text-muted-foreground mt-1">Coins gutgeschrieben</p>
+      </div>
+    </GameDialog>
   )
 }
 
@@ -85,7 +83,7 @@ function AppShell() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Card className="p-8 text-center">
+        <GameCard className="p-8 text-center">
           <m.div
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
@@ -94,7 +92,7 @@ function AppShell() {
             <Sparkle size={48} weight="fill" className="text-primary" />
           </m.div>
           <h2 className="text-2xl font-bold orbitron mb-2">Casino wird geladen …</h2>
-                  </Card>
+        </GameCard>
       </div>
     )
   }

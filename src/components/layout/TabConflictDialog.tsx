@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { Button } from '@/components/ui/button'
+import { GameButton } from '@/components/game/GameButton'
 import { useGame } from '@/contexts/GameContext'
 
 /**
@@ -34,9 +34,9 @@ export function TabConflictDialog() {
             Damit sich die Spielstände nicht gegenseitig überschreiben, wird hier nichts gespeichert.
             Spiel im anderen Tab weiter oder übernimm es hier; der andere Tab sichert dann und pausiert.
           </DialogPrimitive.Description>
-          <Button onClick={takeOver} disabled={busy} className="h-11 w-full">
+          <GameButton onClick={takeOver} disabled={busy} className="w-full">
             {busy ? 'Wird übernommen …' : 'Hier weiterspielen'}
-          </Button>
+          </GameButton>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

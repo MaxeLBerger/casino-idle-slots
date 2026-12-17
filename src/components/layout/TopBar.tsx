@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
-import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { XP_REWARDS } from '@/constants/game.constants';
 import { getLevelProgress, getLevelUpDiamonds } from '@/lib/progression';
-import { formatNumber } from '@/lib/utils';
+import { CurrencyPill } from '@/components/game/CurrencyPill';
 import { cn } from '@/lib/utils';
 import { Star, Lightning, Trophy, DotsThreeVertical } from '@phosphor-icons/react';
 import { AssetImage } from '@/components/ui/asset-image';
@@ -21,14 +20,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { Card } from '@/components/ui/card';
+import { GameDialog } from '@/components/game/GameDialog';
+import { GameCard } from '@/components/game/GameCard';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 
@@ -48,26 +41,21 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
   const xpNeeded = xpForNext - xpIntoLevel;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-xl">
-            <Star size={24} weight="fill" className="text-primary" />
-            Level-Fortschritt
-          </DialogTitle>
-          <DialogDescription>
-            Dein aktuelles Level und dein XP-Fortschritt
-          </DialogDescription>
-        </DialogHeader>
-
+    <GameDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={<Star size={24} weight="fill" />}
+      title="Level-Fortschritt"
+      description="Dein aktuelles Level und dein XP-Fortschritt"
+    >
         <div className="space-y-4 py-2">
           {/* Current Level Display */}
-          <Card className="p-4 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30 text-center">
+          <GameCard className="p-4 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30 text-center">
             <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-4 border-primary flex items-center justify-center mb-2">
               <span className="text-2xl font-bold text-snow">{level}</span>
             </div>
             <h3 className="text-lg font-bold">Level {level}</h3>
-          </Card>
+          </GameCard>
 
           {/* XP Progress */}
           <div>
@@ -84,7 +72,7 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
           </div>
 
           {/* XP Rewards Info */}
-          <Card className="p-3 bg-card/50 border-border/50">
+          <GameCard className="p-3 bg-card/50 border-border/50">
             <h4 className="text-sm font-bold mb-2 flex items-center gap-1">
               <Lightning size={14} weight="fill" className="text-accent" />
               So bekommst du XP
@@ -111,10 +99,10 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
                 <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.PRESTIGE} XP</Badge>
               </div>
             </div>
-          </Card>
+          </GameCard>
 
           {/* Next Level Reward Teaser */}
-          <Card className="p-3 bg-accent/10 border-accent/30">
+          <GameCard className="p-3 bg-accent/10 border-accent/30">
             <div className="flex items-center gap-2">
               <Trophy size={20} weight="fill" className="text-accent" />
               <div>
@@ -122,10 +110,9 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
                 <p className="text-xs text-muted-foreground">+{getLevelUpDiamonds(level + 1)} Diamanten beim Aufstieg</p>
               </div>
             </div>
-          </Card>
+          </GameCard>
         </div>
-      </DialogContent>
-    </Dialog>
+    </GameDialog>
   );
 };
 
@@ -160,7 +147,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
               <button
                 onClick={() => setLevelDialogOpen(true)}
                 aria-label={`Level ${gameState.level}`}
-                className='w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-2 border-primary flex items-center justify-center text-snow font-bold hover:scale-105 transition-transform'
+                className='w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-2 border-primary flex items-center justify-center text-snow font-bold hover:scale-105 transition-transform'
               >
                 {gameState.level}
               </button>
@@ -179,35 +166,18 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
           geht auch keine Information verloren.
         */}
         <div className='flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-          {/* Coins -> Upgrades */}
-          <button
-            onClick={() => navigateTo('UPGRADES_LAB')}
-            aria-label={`${formatNumber(gameState.coins)} Coins`}
-            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
-          >
-            <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
-            <span className='text-primary font-bold text-xs sm:text-sm'>{formatNumber(gameState.coins)}</span>
-          </button>
-
-          {/* Prestige Points -> Prestige Lounge */}
-          <button
+          {/* Coins -> Upgrades, Prestige -> Lounge, Diamanten -> Shop */}
+          <CurrencyPill currency="coins" value={gameState.coins} onClick={() => navigateTo('UPGRADES_LAB')} />
+          <CurrencyPill
+            currency="prestigePoints"
+            value={gameState.prestigePoints}
             onClick={() => navigateTo('PRESTIGE_LOUNGE')}
-            aria-label={`${formatNumber(gameState.prestigePoints)} Prestige-Punkte`}
-            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
-          >
-            <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
-            <span className='text-prestige-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
-          </button>
-
-          {/* Diamonds -> Shop */}
-          <button
+          />
+          <CurrencyPill
+            currency="diamonds"
+            value={gameState.diamonds}
             onClick={() => navigateTo('MAIN_SHOP', { shopTab: 'diamonds' })}
-            aria-label={`${formatNumber(gameState.diamonds)} Diamanten`}
-            className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
-          >
-            <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
-            <span className='text-diamond-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>
-          </button>
+          />
         </div>
 
         {/* Right: Navigation */}

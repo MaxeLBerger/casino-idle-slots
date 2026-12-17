@@ -1,8 +1,8 @@
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { UPGRADE_CONFIGS, UPGRADE_ORDER } from '@/constants/upgrades.constants';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { GameCard } from '@/components/game/GameCard';
+import { GameButton } from '@/components/game/GameButton';
 import { AssetImage } from '@/components/ui/asset-image';
 import { formatNumber } from '@/lib/utils';
 import { getUpgradeCost, getUpgradeLevel } from '@/lib/upgrades';
@@ -50,9 +50,7 @@ function UpgradeItem({
         <p className="text-1xs text-ink-300/80 line-clamp-2">{description}</p>
         {level > 0 && <p className="text-1xs text-win-300/90 mt-0.5">Aktuell: {effect}</p>}
       </div>
-      <Button
-        type="button"
-        size="sm"
+      <GameButton
         onClick={onUpgrade}
         disabled={disabled}
         className="flex flex-col items-center justify-center px-3 py-2 h-auto min-h-11 rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-ember-500 text-surface text-1xs font-semibold shadow-glow-gold disabled:opacity-50 disabled:shadow-none min-w-[76px]"
@@ -70,7 +68,7 @@ function UpgradeItem({
             <span className="uppercase tracking-[0.12em] mt-0.5">Upgrade</span>
           </>
         )}
-      </Button>
+      </GameButton>
     </div>
   );
 }
@@ -82,13 +80,7 @@ export interface UpgradesPanelProps {
 
 export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
   return (
-    <Card className="p-4 bg-surface-deep/90 border-line space-y-3">
-      <div className="flex items-center gap-2 mb-1">
-        {UI_ICON_ASSETS.upgradeMenu && (
-          <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="Upgrades" className="w-5 h-5 object-contain" loading="lazy" />
-        )}
-        <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-ink-100">Upgrades</h1>
-      </div>
+    <GameCard className="bg-surface-deep/90 border-line space-y-3">
 
       {UPGRADE_ORDER.map((id) => {
         const config = UPGRADE_CONFIGS[id];
@@ -111,6 +103,6 @@ export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
           />
         );
       })}
-    </Card>
+    </GameCard>
   );
 }

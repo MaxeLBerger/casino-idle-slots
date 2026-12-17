@@ -4,8 +4,8 @@ import { Check, CoatHanger } from '@phosphor-icons/react';
 
 import { useGame } from '@/contexts/GameContext';
 import { AVATAR_ASSETS } from '@/constants/avatar.constants';
-import { Card } from '@/components/ui/card';
-import { BackButton } from '@/components/ui/BackButton';
+import { GameCard } from '@/components/game/GameCard';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { AssetImage } from '@/components/ui/asset-image';
 import type { AvatarId } from '@/types';
 
@@ -40,18 +40,12 @@ export const AvatarWardrobeScreen: React.FC = () => {
   };
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain p-4 pb-24">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center gap-3 mb-6">
-          <BackButton />
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <CoatHanger size={26} weight="fill" className="text-primary" />
-              Luxury Boutique
-            </h1>
-            <p className="text-sm text-muted-foreground">Wähle dein Auftreten im Casino</p>
-          </div>
-        </div>
+    <ScreenShell>
+      <ScreenHeader
+        title="Luxury Boutique"
+        icon={<CoatHanger size={26} weight="fill" />}
+        subtitle="Wähle dein Auftreten im Casino"
+      />
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {AVATAR_ORDER.map((id) => {
@@ -68,7 +62,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
                 whileTap={isLocked ? undefined : { scale: 0.96 }}
                 className="text-left disabled:cursor-not-allowed"
               >
-                <Card
+                <GameCard
                   className={`p-3 h-full flex flex-col items-center gap-2 transition-colors ${
                     isActive ? 'border-primary bg-primary/10' : 'bg-card/70 border-border/50'
                   } ${isLocked ? 'opacity-50' : 'hover:border-primary/50'}`}
@@ -90,13 +84,12 @@ export const AvatarWardrobeScreen: React.FC = () => {
                   <span className="text-2xs text-muted-foreground">
                     {isLocked ? `Ab Level ${requiredLevel}` : isActive ? 'Ausgewählt' : 'Verfügbar'}
                   </span>
-                </Card>
+                </GameCard>
               </m.button>
             );
           })}
         </div>
-      </div>
-    </div>
+    </ScreenShell>
   );
 };
 

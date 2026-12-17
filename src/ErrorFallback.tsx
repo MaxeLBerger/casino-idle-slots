@@ -1,5 +1,5 @@
 import { Alert, AlertTitle, AlertDescription } from "./components/ui/alert";
-import { Button } from "./components/ui/button";
+import { GameButton } from "./components/game/GameButton";
 
 import { AlertTriangleIcon, RefreshCwIcon } from "lucide-react";
 import type { FallbackProps } from "react-error-boundary";
@@ -27,14 +27,14 @@ export const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
           </pre>
         </div>
         
-        <Button 
+        <GameButton 
           onClick={resetErrorBoundary} 
           className="w-full"
           variant="outline"
         >
           <RefreshCwIcon />
           Erneut versuchen
-        </Button>
+        </GameButton>
       </div>
     </div>
   );

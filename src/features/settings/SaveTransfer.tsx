@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { GameButton } from '@/components/game/GameButton';
+import { ConfirmDialog } from '@/components/game/GameDialog';
 import { Label } from '@/components/ui/label';
 import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
 import { useGame } from '@/contexts/GameContext';
@@ -86,17 +87,25 @@ export const SaveTransfer: React.FC = () => {
     }
   };
 
-  /** Prüft, fragt nach und ersetzt erst dann den Stand. Der bisherige wird vorher gesichert. */
-  const runImport = (text: string, question: (incoming: GameState) => string) => {
+  /** Ein geprüfter Stand, der nach der Bestätigung im Dialog den aktuellen ersetzt. */
+  const [pending, setPending] = useState<{ state: GameState; title: string; text: string } | null>(null);
+  // Getrennt von `pending`, damit Titel und Text beim Ausblenden stehen bleiben.
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  /** Prüft, fragt nach (Dialog) und ersetzt erst dann den Stand. Der bisherige wird vorher gesichert. */
+  const runImport = (text: string, question: (incoming: GameState) => { title: string; text: string }) => {
     const result = parseImport(text, DEFAULT_GAME_STATE);
     if (!result.ok) {
       toast.error('Import nicht möglich', { description: IMPORT_ERRORS[result.error] });
       return;
     }
-    if (!confirm(question(result.state))) return;
+    setPending({ state: result.state, ...question(result.state) });
+    setConfirmOpen(true);
+  };
 
+  const confirmImport = (incoming: GameState) => {
     requestPersistentStorage();
-    const outcome = importState(result.state);
+    const outcome = importState(incoming);
     if (outcome !== 'ok') {
       toast.error('Import nicht möglich', { description: OUTCOME_ERRORS[outcome] });
       return;
@@ -108,9 +117,12 @@ export const SaveTransfer: React.FC = () => {
   const importText = (text: string) =>
     runImport(
       text,
-      (incoming) =>
-        `Spielstand laden?\n\nNeu: ${summarize(incoming)}\nErsetzt: ${summarize(gameState)}\n\n` +
-        'Der aktuelle Stand wird vorher in diesem Browser gesichert und lässt sich hier wiederherstellen.',
+      (incoming) => ({
+        title: 'Spielstand laden?',
+        text:
+          `Neu: ${summarize(incoming)}\nErsetzt: ${summarize(gameState)}\n\n` +
+          'Der aktuelle Stand wird vorher in diesem Browser gesichert und lässt sich hier wiederherstellen.',
+      }),
     );
 
   const onFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -127,9 +139,12 @@ export const SaveTransfer: React.FC = () => {
   const restore = (raw: string, which: string) => {
     runImport(
       raw,
-      (incoming) =>
-        `Stand vor dem ${which} Import wiederherstellen?\n\nWiederhergestellt: ${summarize(incoming)}\nErsetzt: ${summarize(gameState)}\n\n` +
-        'Der aktuelle Stand wird vorher gesichert.',
+      (incoming) => ({
+        title: `Stand vor dem ${which} Import wiederherstellen?`,
+        text:
+          `Wiederhergestellt: ${summarize(incoming)}\nErsetzt: ${summarize(gameState)}\n\n` +
+          'Der aktuelle Stand wird vorher gesichert.',
+      }),
     );
   };
   const restoreButton = 'h-auto min-h-11 self-start whitespace-normal text-left';
@@ -143,20 +158,20 @@ export const SaveTransfer: React.FC = () => {
           Sichere deinen Spielstand als Datei oder Code, um ihn aufzubewahren oder auf ein anderes Gerät mitzunehmen.
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" className="h-11" onClick={downloadFile}>
+          <GameButton variant="violet" onClick={downloadFile}>
             Als Datei sichern
-          </Button>
-          <Button variant="secondary" className="h-11" onClick={showCode}>
+          </GameButton>
+          <GameButton variant="violet" onClick={showCode}>
             Als Code anzeigen
-          </Button>
+          </GameButton>
         </div>
         {code && (
           <div className="flex flex-col gap-2">
             <Label htmlFor="export-code" className="text-snow">Dein Spielstand-Code</Label>
             <textarea id="export-code" readOnly value={code} className={textareaClass} onFocus={(e) => e.currentTarget.select()} />
-            <Button variant="outline" className="h-11 self-start" onClick={() => void copyCode()}>
+            <GameButton variant="outline" className="self-start" onClick={() => void copyCode()}>
               Code kopieren
-            </Button>
+            </GameButton>
           </div>
         )}
       </div>
@@ -173,12 +188,12 @@ export const SaveTransfer: React.FC = () => {
               className={textareaClass}
             />
             <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" className="h-11" disabled={input.trim() === ''} onClick={() => importText(input)}>
+              <GameButton variant="violet" disabled={input.trim() === ''} onClick={() => importText(input)}>
                 Code laden
-              </Button>
-              <Button variant="secondary" className="h-11" onClick={() => fileRef.current?.click()}>
+              </GameButton>
+              <GameButton variant="violet" onClick={() => fileRef.current?.click()}>
                 Datei laden
-              </Button>
+              </GameButton>
               <input
                 ref={fileRef}
                 type="file"
@@ -189,20 +204,30 @@ export const SaveTransfer: React.FC = () => {
               />
             </div>
             {original && (
-              <Button variant="outline" className={restoreButton} onClick={() => restore(original, 'ersten')}>
+              <GameButton variant="outline" className={restoreButton} onClick={() => restore(original, 'ersten')}>
                 Stand vor dem ersten Import wiederherstellen
-              </Button>
+              </GameButton>
             )}
             {previous && (
-              <Button variant="outline" className={restoreButton} onClick={() => restore(previous, 'letzten')}>
+              <GameButton variant="outline" className={restoreButton} onClick={() => restore(previous, 'letzten')}>
                 Stand vor dem letzten Import wiederherstellen
-              </Button>
+              </GameButton>
             )}
           </>
         ) : (
           <p className="text-sm text-snow/60">Laden ist nur möglich, solange der Spielstand lokal gespeichert wird.</p>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={pending?.title ?? ''}
+        description={pending?.text}
+        confirmLabel="Ersetzen"
+        tone="danger"
+        onConfirm={() => pending && confirmImport(pending.state)}
+      />
     </div>
   );
 };
