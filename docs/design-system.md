@@ -104,10 +104,23 @@ Aussehen aus `.chip` in `index.css` (dort auch die 44 px Mindesthöhe). `selecte
 <CurrencyPill currency="diamonds" value={gameState.diamonds} size="lg" className="flex-1" />
 ```
 
-Immer einzeilig. Mit `onClick` ist die Pille ein Knopf mit dem Namen "48,8K Coins"; die sichtbare
-Pille bleibt kompakt, der Knopf darum hält die 44 px. Ohne `onClick` steht der Währungsname
-unsichtbar im Text. `size="sm"` für die Kopfleiste, `lg` für Guthaben-Zeilen; `suffix` für
-Zusätze wie "+198/s".
+Der Wert ist immer einzeilig. Mit `onClick` ist die Pille ein Knopf mit dem Namen "48,8K Coins";
+die sichtbare Pille bleibt kompakt, der Knopf darum hält die 44 px. Ohne `onClick` steht der
+Währungsname unsichtbar im Text. `size="sm"` für kompakte Stellen, `lg` für Guthaben-Zeilen; `suffix`
+für Zusätze wie "+198/s".
+
+`size="hud"` ist die Kachel der Kopfleiste (Schritt 24, Mockup A): 44 px hoch, so breit wie ihr Knopf,
+Werte über `formatHudNumber` (voll bis 99.999, darüber höchstens drei Ziffern mit Einheit, abgerundet).
+Wird es eng, rutscht der Zusatz unter den Wert, statt überzustehen; so passen bei 320 px alle drei
+Währungen auch mit Maximalwerten in eine Zeile.
+
+## Kopfleiste und Leiste unten
+
+`TopBar` (Avatar mit Level und XP, Währungen, Menü "Mehr") und `BottomNav` (Karte, Personal,
+Upgrades, Shop, Lounge) rahmt `MainLayout` auf jedem Screen. Unter `md` ist die Kopfleiste
+zweizeilig, darüber einzeilig; ihre Höhe steht als `--hud-h` in `index.css`, die Meldungen beginnen
+8 px darunter. Am Automaten ist sie einzeilig ohne Coins und die Leiste unten fehlt; deren Ziele
+stehen dann im Menü "Mehr". Ziele und Menüeinträge: `src/constants/navigation.constants.ts`.
 
 ## GameDialog und ConfirmDialog
 

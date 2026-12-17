@@ -44,6 +44,36 @@ export function formatNumber(value: number): string {
   return value.toLocaleString("de-DE", { maximumFractionDigits: 1 })
 }
 
+const HUD_UNITS = [
+  [1_000_000_000_000, ' Bio.'],
+  [1_000_000_000, ' Mrd.'],
+  [1_000_000, ' Mio.'],
+  [1_000, 'K'],
+] as const
+
+/**
+ * Werte für die Kopfleiste: bis 99.999 voll ("59.740"), darüber höchstens drei Ziffern mit
+ * Einheit ("987 Mio.", "1,23 Mio."). Abgerundet, damit nie mehr angezeigt wird, als da ist,
+ * und die Breite begrenzt bleibt (höchstens neun Zeichen, siehe TopBar bei 320 px).
+ */
+export function formatHudNumber(value: number): string {
+  if (!Number.isFinite(value)) return '0'
+  const abs = Math.abs(value)
+  const sign = value < 0 ? '-' : ''
+  if (abs < 100_000) {
+    const shown = abs < 10 ? Math.floor(abs * 10 + 1e-9) / 10 : Math.floor(abs + 1e-9)
+    return sign + shown.toLocaleString('de-DE', { maximumFractionDigits: 1 })
+  }
+  for (const [size, unit] of HUD_UNITS) {
+    if (abs < size) continue
+    const n = abs / size
+    const digits = n >= 100 ? 0 : n >= 10 ? 1 : 2
+    const factor = 10 ** digits
+    return `${sign}${formatDecimal(Math.floor(n * factor + 1e-9) / factor, digits)}${unit}`
+  }
+  return sign + String(abs)
+}
+
 export function pickWeightedValue(
   weights: Record<string, number>,
   fallback?: string,
