@@ -1,0 +1,4207 @@
+{
+ "totals": {
+  "m390": {
+   "states": 47,
+   "critical": 1,
+   "serious": 176,
+   "moderate": 28,
+   "minor": 0,
+   "targets": 501,
+   "small": 286,
+   "under12": 386,
+   "text": 1492
+  },
+  "d1440": {
+   "states": 47,
+   "critical": 1,
+   "serious": 189,
+   "moderate": 28,
+   "minor": 0,
+   "targets": 501,
+   "small": 286,
+   "under12": 386,
+   "text": 1492
+  },
+  "m320": {
+   "states": 47,
+   "critical": 1,
+   "serious": 165,
+   "moderate": 28,
+   "minor": 0,
+   "targets": 501,
+   "small": 286,
+   "under12": 386,
+   "text": 1492
+  }
+ },
+ "rows": [
+  {
+   "name": "01-start-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:1",
+   "targets": 1,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "02-start-weiter",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "03-start-neues-spiel-bestaetigen",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 4,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:3",
+   "targets": 3,
+   "small": 2,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "04-intro-szene1",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "region:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "fixed inset-0 z-9999 overflow-hidden bg-[#02010d]",
+     "hidden": 105,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "05-intro-szene3-cta",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "fixed inset-0 z-9999 overflow-hidden bg-[#02010d]",
+     "hidden": 105,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "10-karte-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "11-karte-mitte",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (8x8)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "12-karte-alles-offen",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 17,
+   "small": 4,
+   "under12": 13,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (8x8)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "16-erfolg-toasts-beim-laden",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "color-contrast:2 landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "13-offline-ertrag-dialog",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (8x7)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "14-level-dialog",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 5,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (8x7)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "15-mehr-menue",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 3,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (8x9)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "20-slot-classic",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "21-slot-dreht",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "22-slot-zu-wenig-coins",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "23-slot-gewinnplan",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "24-slot-jackpot-overlay",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:2 label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 10,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "25-slot-sapphire",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "26-slot-emerald",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "27-slot-royal",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "28-slot-celestial",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "29-slot-dragon",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 9,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "30-personal-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 7,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:4 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 9,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "31-personal-mitte",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:2 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 12,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "32-personal-max",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 19,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "33-upgrades-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "34-upgrades-mitte",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 27,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "35-upgrades-max",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "40-prestige-gesperrt",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "41-prestige-bereit",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "42-prestige-bestaetigen",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 color-contrast:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "50-shop-coins",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "51-shop-ueber-diamanten-hud",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "52-shop-diamanten-tab",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "53-shop-angebote-tab",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 12,
+   "small": 9,
+   "under12": 1,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "54-shop-leer",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "60-einstellungen",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-input-field-name:1 color-contrast:1 label-content-name-mismatch:3",
+   "targets": 13,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "61-erfolge-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 24,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:21 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "62-erfolge-mitte",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 16,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:13 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "63-statistik-mitte",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Einnahmen gesamt",
+    "Größter Gewinn aller Zeiten",
+    "Aktuelle Gewinnserie",
+    "Längste Gewinnserie",
+    "Gekaufte Upgrades"
+   ],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "64-statistik-gross",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 58,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Einnahmen gesamt",
+    "Größter Gewinn aller Zeiten",
+    "Aktuelle Gewinnserie",
+    "Längste Gewinnserie",
+    "Gekaufte Upgrades"
+   ],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "70-boutique-neu",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 9,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:9",
+   "targets": 14,
+   "small": 5,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "71-tagesaufgabe-offen",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "72-tagesaufgabe-fertig",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "73-community-bestenliste",
+   "vp": "m390",
+   "critical": 1,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "button-name:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "74-community-auswahl",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 color-contrast:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 6,
+   "small": 6,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "75-community-freunde",
+   "vp": "m390",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 3,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "01-start-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:1",
+   "targets": 1,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "02-start-weiter",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "03-start-neues-spiel-bestaetigen",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 4,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:3",
+   "targets": 3,
+   "small": 2,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "04-intro-szene1",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "region:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "05-intro-szene3-cta",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "10-karte-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "11-karte-mitte",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "12-karte-alles-offen",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 17,
+   "small": 4,
+   "under12": 13,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "16-erfolg-toasts-beim-laden",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "color-contrast:2 landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "13-offline-ertrag-dialog",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "14-level-dialog",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 5,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "15-mehr-menue",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 3,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "20-slot-classic",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "21-slot-dreht",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "22-slot-zu-wenig-coins",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "23-slot-gewinnplan",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "24-slot-jackpot-overlay",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:2 label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "25-slot-sapphire",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "26-slot-emerald",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "27-slot-royal",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "28-slot-celestial",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "29-slot-dragon",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 9,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "30-personal-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 11,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:8 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 9,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "31-personal-mitte",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 9,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:6 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 12,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "32-personal-max",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 19,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "33-upgrades-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "34-upgrades-mitte",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 27,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "35-upgrades-max",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "40-prestige-gesperrt",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "41-prestige-bereit",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 color-contrast:1",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "42-prestige-bestaetigen",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 color-contrast:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "50-shop-coins",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:2 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "51-shop-ueber-diamanten-hud",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:2 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "52-shop-diamanten-tab",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:2 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "53-shop-angebote-tab",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 12,
+   "small": 9,
+   "under12": 1,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "54-shop-leer",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:2 heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "60-einstellungen",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 5,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-input-field-name:1 color-contrast:1 label-content-name-mismatch:3",
+   "targets": 13,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "61-erfolge-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 24,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:21 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "62-erfolge-mitte",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 16,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:13 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "63-statistik-mitte",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "64-statistik-gross",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "70-boutique-neu",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 9,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:9",
+   "targets": 14,
+   "small": 5,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "71-tagesaufgabe-offen",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "72-tagesaufgabe-fertig",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "73-community-bestenliste",
+   "vp": "d1440",
+   "critical": 1,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "button-name:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "74-community-auswahl",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 color-contrast:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 6,
+   "small": 6,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "75-community-freunde",
+   "vp": "d1440",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "01-start-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:1",
+   "targets": 1,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "02-start-weiter",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "03-start-neues-spiel-bestaetigen",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 4,
+   "minor": 0,
+   "rules": "landmark-one-main:1 region:3",
+   "targets": 3,
+   "small": 2,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "04-intro-szene1",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "region:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "fixed inset-0 z-9999 overflow-hidden bg-[#02010d]",
+     "hidden": 140,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "05-intro-szene3-cta",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 0,
+   "moderate": 2,
+   "minor": 0,
+   "rules": "region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "fixed inset-0 z-9999 overflow-hidden bg-[#02010d]",
+     "hidden": 140,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "10-karte-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "11-karte-mitte",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 18,
+   "small": 4,
+   "under12": 19,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (20x10)",
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "12-karte-alles-offen",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 17,
+   "small": 4,
+   "under12": 13,
+   "minFont": 9,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (20x10)",
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "16-erfolg-toasts-beim-laden",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "color-contrast:2 landmark-one-main:1 region:2",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 0,
+   "broken": 0
+  },
+  {
+   "name": "13-offline-ertrag-dialog",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1",
+   "targets": 2,
+   "small": 1,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (20x10)",
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "14-level-dialog",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1",
+   "targets": 1,
+   "small": 1,
+   "under12": 5,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (20x10)",
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "15-mehr-menue",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 3,
+   "small": 0,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [
+    "Prestige bereit <> Event Plaza (20x12)",
+    "Classic Lounge <> Luxury Boutique (1x6)"
+   ],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "20-slot-classic",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "21-slot-dreht",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "22-slot-zu-wenig-coins",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 35,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "23-slot-gewinnplan",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "24-slot-jackpot-overlay",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1 label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 80,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "25-slot-sapphire",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "26-slot-emerald",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "27-slot-royal",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "28-slot-celestial",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 15,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "29-slot-dragon",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 9,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "30-personal-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 6,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:3 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 9,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Wickelt die Kasse ab. Verdient zuverläss",
+    "Begrüßt Gäste und hält sie bei Laune.",
+    "Sorgt für Sicherheit und Ordnung im Casi",
+    "Optimiert den Betrieb mit klugen Analyse",
+    "Kümmert sich nur um die High Roller.",
+    "Wartet und verbessert die Automaten.",
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "31-personal-mitte",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 12,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Wickelt die Kasse ab. Verdient zuverläss",
+    "Begrüßt Gäste und hält sie bei Laune.",
+    "Sicherheitsdienst",
+    "Sorgt für Sicherheit und Ordnung im Casi",
+    "Optimiert den Betrieb mit klugen Analyse",
+    "Kümmert sich nur um die High Roller.",
+    "Wartet und verbessert die Automaten.",
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "32-personal-max",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "color-contrast:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 5,
+   "under12": 19,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Wickelt die Kasse ab. Verdient zuverläss",
+    "Begrüßt Gäste und hält sie bei Laune.",
+    "Sicherheitsdienst",
+    "Sorgt für Sicherheit und Ordnung im Casi",
+    "Optimiert den Betrieb mit klugen Analyse",
+    "Kümmert sich nur um die High Roller.",
+    "Automatentechniker",
+    "Wartet und verbessert die Automaten.",
+    "Hat alles im Griff. Die beste Einstellun"
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "33-upgrades-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Deine Lounge wirft dauerhaft mehr Coins ",
+    "Dein gesamtes Personal arbeitet effizien",
+    "Jeder Spin bringt deutlich mehr Erfahrun",
+    "Erhöht die Chance, beim Spin einen Diama",
+    "Längere Offline-Laufzeit und ein höherer",
+    "Die Walzen kommen schneller zum Stehen."
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "34-upgrades-mitte",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 27,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Deine Lounge wirft dauerhaft mehr Coins ",
+    "Dein gesamtes Personal arbeitet effizien",
+    "Jeder Spin bringt deutlich mehr Erfahrun",
+    "Erhöht die Chance, beim Spin einen Diama",
+    "Längere Offline-Laufzeit und ein höherer",
+    "Die Walzen kommen schneller zum Stehen."
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "35-upgrades-max",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:3",
+   "targets": 14,
+   "small": 5,
+   "under12": 24,
+   "minFont": 11,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Deine Lounge wirft dauerhaft mehr Coins ",
+    "Dein gesamtes Personal arbeitet effizien",
+    "Jeder Spin bringt deutlich mehr Erfahrun",
+    "Erhöht die Chance, beim Spin einen Diama",
+    "Längere Offline-Laufzeit und ein höherer",
+    "Die Walzen kommen schneller zum Stehen."
+   ],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "40-prestige-gesperrt",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "41-prestige-bereit",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 1,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "42-prestige-bestaetigen",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 color-contrast:2",
+   "targets": 3,
+   "small": 3,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 8,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 0,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "50-shop-coins",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "51-shop-ueber-diamanten-hud",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "52-shop-diamanten-tab",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "53-shop-angebote-tab",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "color-contrast:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 12,
+   "small": 9,
+   "under12": 1,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "54-shop-leer",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 16,
+   "small": 13,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "text-card-foreground flex flex-col gap-6 rounded-xl border s",
+     "hidden": 4,
+     "overflowX": "hidden"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "60-einstellungen",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-input-field-name:1 label-content-name-mismatch:3",
+   "targets": 13,
+   "small": 10,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "relative w-full h-screen overflow-hidden bg-slate-950 text-w",
+     "hidden": 6,
+     "overflowX": "hidden"
+    },
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "61-erfolge-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 24,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:21 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "62-erfolge-mitte",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 16,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:13 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 92,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "63-statistik-mitte",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Einnahmen",
+    "Größter Gewinn",
+    "Spins gesamt",
+    "Gewinne gesamt",
+    "Einnahmen gesamt",
+    "Größter Gewinn aller Zeiten",
+    "Aktuelle Gewinnserie",
+    "Längste Gewinnserie",
+    "Login-Serie",
+    "Gekaufte Upgrades"
+   ],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "64-statistik-gross",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 8,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 128,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [
+    "Einnahmen",
+    "Größter Gewinn",
+    "Spins gesamt",
+    "Gewinne gesamt",
+    "Einnahmen gesamt",
+    "Größter Gewinn aller Zeiten",
+    "Aktuelle Gewinnserie",
+    "Längste Gewinnserie",
+    "Login-Serie",
+    "Gekaufte Upgrades"
+   ],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "70-boutique-neu",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 7,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "label-content-name-mismatch:7",
+   "targets": 14,
+   "small": 5,
+   "under12": 6,
+   "minFont": 10,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 49,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "71-tagesaufgabe-offen",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "72-tagesaufgabe-fertig",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 4,
+   "moderate": 0,
+   "minor": 0,
+   "rules": "aria-progressbar-name:1 label-content-name-mismatch:3",
+   "targets": 10,
+   "small": 5,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 60,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "73-community-bestenliste",
+   "vp": "m320",
+   "critical": 1,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "button-name:1 heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "74-community-auswahl",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 2,
+   "moderate": 3,
+   "minor": 0,
+   "rules": "aria-hidden-focus:1 color-contrast:1 landmark-one-main:1 page-has-heading-one:1 region:1",
+   "targets": 6,
+   "small": 6,
+   "under12": 0,
+   "minFont": 14,
+   "docOverflow": 0,
+   "hscroll": [],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  },
+  {
+   "name": "75-community-freunde",
+   "vp": "m320",
+   "critical": 0,
+   "serious": 3,
+   "moderate": 1,
+   "minor": 0,
+   "rules": "heading-order:1 label-content-name-mismatch:3",
+   "targets": 11,
+   "small": 8,
+   "under12": 0,
+   "minFont": 12,
+   "docOverflow": 0,
+   "hscroll": [
+    {
+     "cls": "flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-a",
+     "hidden": 73,
+     "overflowX": "auto"
+    }
+   ],
+   "overflow": [],
+   "overlaps": [],
+   "truncated": [],
+   "h1": 1,
+   "mains": 1,
+   "broken": 0
+  }
+ ],
+ "rules": {
+  "landmark-one-main": {
+   "impact": "moderate",
+   "states": [
+    "01-start-neu",
+    "02-start-weiter",
+    "03-start-neues-spiel-bestaetigen",
+    "16-erfolg-toasts-beim-laden",
+    "15-mehr-menue",
+    "74-community-auswahl"
+   ],
+   "nodes": {
+    "m390": 6,
+    "d1440": 6,
+    "m320": 6
+   },
+   "sample": {
+    "t": "html",
+    "m": "Fix all of the following:\n  Document does not have a main landmark"
+   }
+  },
+  "region": {
+   "impact": "moderate",
+   "states": [
+    "01-start-neu",
+    "02-start-weiter",
+    "03-start-neues-spiel-bestaetigen",
+    "04-intro-szene1",
+    "05-intro-szene3-cta",
+    "16-erfolg-toasts-beim-laden",
+    "15-mehr-menue",
+    "74-community-auswahl"
+   ],
+   "nodes": {
+    "m390": 13,
+    "d1440": 13,
+    "m320": 13
+   },
+   "sample": {
+    "t": ".text-center",
+    "m": "Some page content is not contained by landmarks"
+   }
+  },
+  "label-content-name-mismatch": {
+   "impact": "serious",
+   "states": [
+    "10-karte-neu",
+    "11-karte-mitte",
+    "12-karte-alles-offen",
+    "20-slot-classic",
+    "21-slot-dreht",
+    "22-slot-zu-wenig-coins",
+    "23-slot-gewinnplan",
+    "24-slot-jackpot-overlay",
+    "25-slot-sapphire",
+    "26-slot-emerald",
+    "27-slot-royal",
+    "28-slot-celestial",
+    "29-slot-dragon",
+    "30-personal-neu",
+    "31-personal-mitte",
+    "32-personal-max",
+    "33-upgrades-neu",
+    "34-upgrades-mitte",
+    "35-upgrades-max",
+    "50-shop-coins",
+    "51-shop-ueber-diamanten-hud",
+    "52-shop-diamanten-tab",
+    "53-shop-angebote-tab",
+    "54-shop-leer",
+    "60-einstellungen",
+    "61-erfolge-neu",
+    "62-erfolge-mitte",
+    "63-statistik-mitte",
+    "64-statistik-gross",
+    "70-boutique-neu",
+    "71-tagesaufgabe-offen",
+    "72-tagesaufgabe-fertig",
+    "73-community-bestenliste",
+    "75-community-freunde"
+   ],
+   "nodes": {
+    "m390": 108,
+    "d1440": 108,
+    "m320": 106
+   },
+   "sample": {
+    "t": "button[aria-label=\"Coins\"]",
+    "m": "Text inside the element is not included in the accessible name"
+   }
+  },
+  "color-contrast": {
+   "impact": "serious",
+   "states": [
+    "16-erfolg-toasts-beim-laden",
+    "13-offline-ertrag-dialog",
+    "24-slot-jackpot-overlay",
+    "30-personal-neu",
+    "31-personal-mitte",
+    "32-personal-max",
+    "42-prestige-bestaetigen",
+    "50-shop-coins",
+    "51-shop-ueber-diamanten-hud",
+    "52-shop-diamanten-tab",
+    "53-shop-angebote-tab",
+    "54-shop-leer",
+    "60-einstellungen",
+    "74-community-auswahl",
+    "41-prestige-bereit"
+   ],
+   "nodes": {
+    "m390": 22,
+    "d1440": 35,
+    "m320": 13
+   },
+   "sample": {
+    "t": "li[data-index=\"0\"] > div[data-content=\"\"] > div[data-title=\"\"]",
+    "m": "Element has insufficient color contrast of 4.25 (foreground color: #008a2e, background color: #ecfdf3, font size: 9.8pt (13px), font weight: normal). Expected c"
+   }
+  },
+  "aria-progressbar-name": {
+   "impact": "serious",
+   "states": [
+    "14-level-dialog",
+    "40-prestige-gesperrt",
+    "41-prestige-bereit",
+    "42-prestige-bestaetigen",
+    "61-erfolge-neu",
+    "62-erfolge-mitte",
+    "63-statistik-mitte",
+    "64-statistik-gross",
+    "71-tagesaufgabe-offen",
+    "72-tagesaufgabe-fertig"
+   ],
+   "nodes": {
+    "m390": 43,
+    "d1440": 43,
+    "m320": 43
+   },
+   "sample": {
+    "t": ".h-3",
+    "m": "aria-label attribute does not exist or is empty"
+   }
+  },
+  "aria-hidden-focus": {
+   "impact": "serious",
+   "states": [
+    "15-mehr-menue",
+    "74-community-auswahl"
+   ],
+   "nodes": {
+    "m390": 2,
+    "d1440": 2,
+    "m320": 2
+   },
+   "sample": {
+    "t": ".h-screen[data-aria-hidden=\"true\"][aria-hidden=\"true\"]",
+    "m": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+   }
+  },
+  "page-has-heading-one": {
+   "impact": "moderate",
+   "states": [
+    "15-mehr-menue",
+    "74-community-auswahl"
+   ],
+   "nodes": {
+    "m390": 2,
+    "d1440": 2,
+    "m320": 2
+   },
+   "sample": {
+    "t": "html",
+    "m": "Fix all of the following:\n  Page must have a level-one heading"
+   }
+  },
+  "heading-order": {
+   "impact": "moderate",
+   "states": [
+    "50-shop-coins",
+    "51-shop-ueber-diamanten-hud",
+    "52-shop-diamanten-tab",
+    "53-shop-angebote-tab",
+    "54-shop-leer",
+    "73-community-bestenliste",
+    "75-community-freunde"
+   ],
+   "nodes": {
+    "m390": 7,
+    "d1440": 7,
+    "m320": 7
+   },
+   "sample": {
+    "t": "div:nth-child(1) > .gap-6.backdrop-blur-sm.p-4 > .mb-3.gap-3.flex > .flex-1 > h3",
+    "m": "Heading order invalid"
+   }
+  },
+  "aria-input-field-name": {
+   "impact": "serious",
+   "states": [
+    "60-einstellungen"
+   ],
+   "nodes": {
+    "m390": 1,
+    "d1440": 1,
+    "m320": 1
+   },
+   "sample": {
+    "t": ".ring-ring\\/50",
+    "m": "aria-label attribute does not exist or is empty"
+   }
+  },
+  "button-name": {
+   "impact": "critical",
+   "states": [
+    "73-community-bestenliste"
+   ],
+   "nodes": {
+    "m390": 1,
+    "d1440": 1,
+    "m320": 1
+   },
+   "sample": {
+    "t": ".border-input",
+    "m": "Element does not have inner text that is visible to screen readers"
+   }
+  }
+ },
+ "console": {
+  "warning: ⚠️ Casino Idle Slots running in DEMO MODE (localStorage only)": 47,
+  "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ": 1
+ },
+ "smallTargets": [
+  [
+   "Zurück (88x32)",
+   31
+  ],
+  [
+   "Prestige (49x30)",
+   24
+  ],
+  [
+   "Level 9 (40x40)",
+   17
+  ],
+  [
+   "Coins (74x30)",
+   17
+  ],
+  [
+   "Diamanten (63x30)",
+   17
+  ],
+  [
+   "Level 42 (40x40)",
+   9
+  ],
+  [
+   "Coins (96x30)",
+   9
+  ],
+  [
+   "Prestige (63x30)",
+   9
+  ],
+  [
+   "Diamanten (81x30)",
+   9
+  ],
+  [
+   "Level 1 (40x40)",
+   7
+  ],
+  [
+   "Diamanten (49x30)",
+   7
+  ],
+  [
+   "Coins (63x30)",
+   6
+  ],
+  [
+   "50 (64x42)",
+   6
+  ],
+  [
+   "100 (64x42)",
+   6
+  ],
+  [
+   "Schließen (16x16)",
+   5
+  ],
+  [
+   "10 (64x42)",
+   5
+  ],
+  [
+   "25 (64x42)",
+   5
+  ],
+  [
+   "GewinnplanQuote 94.0 % (332x20)",
+   5
+  ],
+  [
+   "Coins (117x29)",
+   5
+  ],
+  [
+   "Diamanten (117x29)",
+   5
+  ],
+  [
+   "Angebote (117x29)",
+   5
+  ],
+  [
+   "nK (64x42)",
+   4
+  ],
+  [
+   "500 (64x42)",
+   3
+  ],
+  [
+   "Abbrechen (108x36)",
+   3
+  ],
+  [
+   "10 (324x36)",
+   3
+  ],
+  [
+   "45 (324x36)",
+   3
+  ],
+  [
+   "120 (324x36)",
+   3
+  ],
+  [
+   "350 (324x36)",
+   3
+  ],
+  [
+   "900 (324x36)",
+   3
+  ],
+  [
+   "Neues Spiel (320x42)",
+   2
+  ],
+  [
+   "Überspringen › (141x32)",
+   2
+  ],
+  [
+   "250 (64x42)",
+   2
+  ],
+  [
+   "nK (68x42)",
+   2
+  ],
+  [
+   "0,99 $ (324x36)",
+   2
+  ],
+  [
+   "Bestenliste (176x29)",
+   2
+  ],
+  [
+   "Freunde (176x29)",
+   2
+  ],
+  [
+   "Abbrechen (113x42)",
+   1
+  ],
+  [
+   "Löschen (93x42)",
+   1
+  ],
+  [
+   "Coins (49x30)",
+   1
+  ],
+  [
+   "Prestige (56x30)",
+   1
+  ],
+  [
+   "GewinnplanQuote 95.2 % (332x20)",
+   1
+  ],
+  [
+   "750 (64x42)",
+   1
+  ],
+  [
+   "GewinnplanQuote 95.5 % (332x20)",
+   1
+  ],
+  [
+   "GewinnplanQuote 96.2 % (332x20)",
+   1
+  ],
+  [
+   "GewinnplanQuote 96.8 % (332x20)",
+   1
+  ],
+  [
+   "GewinnplanQuote 98.5 % (332x20)",
+   1
+  ],
+  [
+   "Voraussetzung offen (195x36)",
+   1
+  ],
+  [
+   "Jetzt Prestige machen (206x36)",
+   1
+  ],
+  [
+   "Zurücksetzen bestätigen (222x36)",
+   1
+  ],
+  [
+   "2,99 $ (324x36)",
+   1
+  ],
+  [
+   "6,99 $ (324x36)",
+   1
+  ],
+  [
+   "14,99 $ (324x36)",
+   1
+  ],
+  [
+   "34,99 $ (324x36)",
+   1
+  ],
+  [
+   "switch (32x18)",
+   1
+  ],
+  [
+   "slider (16x16)",
+   1
+  ],
+  [
+   "Fortschritt zurücksetzen (308x36)",
+   1
+  ],
+  [
+   "Level 2 (40x40)",
+   1
+  ],
+  [
+   "Coins (67x30)",
+   1
+  ],
+  [
+   "Diamanten (56x30)",
+   1
+  ],
+  [
+   "💰Aktuelle Coins (358x36)",
+   1
+  ],
+  [
+   "💰Aktuelle Coins (350x40)",
+   1
+  ],
+  [
+   "🎰Spins insgesamt (350x40)",
+   1
+  ],
+  [
+   "💎Größter Gewinn aller Zeiten (350x40)",
+   1
+  ],
+  [
+   "💵Einnahmen insgesamt (350x40)",
+   1
+  ],
+  [
+   "⭐Höchstes Level (350x40)",
+   1
+  ],
+  [
+   "👑Prestigepunkte (350x40)",
+   1
+  ],
+  [
+   "Freunde suchen (292x36)",
+   1
+  ]
+ ]
+}

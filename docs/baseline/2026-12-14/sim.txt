@@ -1,0 +1,31 @@
+--- spin-only: Lauf bis 10k Einnahmen
+PP 0 start 200 Erfolg 2% median spins 76 median s 263 median coins danach 4720
+PP 1 start 700 Erfolg 6% median spins 78 median s 270 median coins danach 3455
+PP 5 start 2700 Erfolg 20% median spins 14 median s 53 median coins danach 7900
+PP 10 start 5200 Erfolg 28% median spins 6 median s 25 median coins danach 13400
+PP 20 start 10200 Erfolg 27% median spins 5 median s 23 median coins danach 11600
+PP 50 start 25200 Erfolg 33% median spins 7 median s 33 median coins danach 11400
+PP 100 start 50200 Erfolg 59% median spins 6 median s 31 median coins danach 10200
+--- Stufentabelle
+10000 1 PP je 10k 1.00
+25000 2 PP je 10k 0.80
+50000 3 PP je 10k 0.60
+100000 5 PP je 10k 0.50
+250000 8 PP je 10k 0.32
+500000 12 PP je 10k 0.24
+1000000 20 PP je 10k 0.20
+--- idle ohne Prestige, 30 Tage
+{"t":"34.2 d","seen":{"cashier":"0.0 min","host":"3.5 min","security":"5.7 min","p":"7.8 min","analyst":"9.4 min","vip_concierge":"20.2 min","marketing":"32.6 min","technician":"54.3 min"},"marks":{},"cps":"334231","workers":{"cashier":99,"host":84,"security":74,"analyst":66,"vip_concierge":58,"marketing":58,"technician":52},"pp":0}
+--- idle ohne Prestige, 1 h / 8 h
+{"t":"1.0 h","seen":{"cashier":"0.0 min","host":"3.5 min","security":"5.7 min","p":"7.8 min","analyst":"9.4 min","vip_concierge":"20.2 min","marketing":"32.6 min","technician":"54.3 min"},"marks":{},"cps":"39827","workers":{"cashier":20,"host":17,"security":14,"analyst":11,"vip_concierge":10,"marketing":15,"technician":7},"pp":0}
+{"t":"8.0 h","seen":{"cashier":"0.0 min","host":"3.5 min","security":"5.7 min","p":"7.8 min","analyst":"9.4 min","vip_concierge":"20.2 min","marketing":"32.6 min","technician":"54.3 min"},"marks":{},"cps":"190264","workers":{"cashier":60,"host":50,"security":44,"analyst":39,"vip_concierge":33,"marketing":33,"technician":29},"pp":0}
+--- idle, Prestige bei 10k, 7 Tage
+{"t":"37.9 min","seen":{"cashier":"0.0 min","host":"3.5 min","security":"5.7 min","analyst":"27.5 min","vip_concierge":"37.2 min"},"marks":{"1":"7.6 min (1 Laeufe)","5":"19.4 min (5 Laeufe)","10":"24.2 min (10 Laeufe)","20":"28.5 min (20 Laeufe)","50":"32.4 min (50 Laeufe)","100":"34.2 min (100 Laeufe)"},"cps":"35768","workers":{"cashier":7,"host":6,"security":3},"pp":2486}
+--- idle, Prestige bei 1M
+{"t":"46.7 min","seen":{"cashier":"0.0 min","host":"3.5 min","security":"5.7 min","p":"7.8 min","analyst":"9.4 min","vip_concierge":"20.2 min","manager":"46.3 min"},"marks":{"1":"30.9 min (1 Laeufe)","5":"30.9 min (1 Laeufe)","10":"30.9 min (1 Laeufe)","20":"30.9 min (1 Laeufe)","50":"35.9 min (3 Laeufe)","100":"37.7 min (5 Laeufe)"},"cps":"4684408","workers":{"cashier":18,"host":15,"security":12,"analyst":9},"pp":37200}
+bet 10 pleite (<10 Coins) 68.3% innerhalb 3000 Spins, median Spin 288
+bet 25 pleite (<10 Coins) 93.7% innerhalb 3000 Spins, median Spin 36
+bet 50 pleite (<10 Coins) 98.3% innerhalb 3000 Spins, median Spin 17
+bet 100 pleite (<10 Coins) 98.9% innerhalb 3000 Spins, median Spin 9
+daily 2027 wie Vortag 229 laengste Serie 5 {"Spin-Meister":32,"Glückstag":77,"Glücksritter":136,"Dreh-Rausch":74,"Gewinnserie":42,"Coin-Sammler":4}
+daily 2028 wie Vortag 228 laengste Serie 6 {"Spin-Meister":14,"Glückstag":66,"Glücksritter":128,"Dreh-Rausch":92,"Gewinnserie":55,"Coin-Sammler":10}

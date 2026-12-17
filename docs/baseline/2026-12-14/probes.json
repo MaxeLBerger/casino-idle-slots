@@ -1,0 +1,55 @@
+{
+ "leertasteDreht": true,
+ "fokusNachSpin": "962,0K9180ZurückSeri",
+ "fokusNachScreenwechsel": "body",
+ "titel": "Casino Idle Slots",
+ "gesperrtesGebaeudeRueckmeldung": false,
+ "rohtextSymbole": {
+  "20-": [],
+  "25-": [
+   "cherry",
+   "bell",
+   "seven"
+  ],
+  "26-": [
+   "cherry",
+   "bell",
+   "seven"
+  ],
+  "27-": [
+   "cherry",
+   "bell",
+   "seven"
+  ],
+  "28-": [
+   "cherry",
+   "bell",
+   "seven"
+  ],
+  "29-": [
+   "cherry",
+   "bell",
+   "seven"
+  ]
+ },
+ "endlosBeiReducedMotion": {
+  "05-": {
+   "story-star-float": 40,
+   "ping": 1
+  },
+  "11-": {
+   "pulse": 25,
+   "bounce": 2
+  },
+  "20-": {}
+ },
+ "tokens": {
+  "--background": "oklch(0.15 0.08 300)",
+  "--primary": "oklch(0.75 0.15 85)",
+  "--accent": "oklch(0.70 0.15 210)",
+  "--card": "oklch(0.25 0.12 300)",
+  "--radius": "0.75rem",
+  "--radius-lg": "calc(0.75rem * 1.5)",
+  "--radius-2xl": "calc(0.75rem * 3)"
+ }
+}
