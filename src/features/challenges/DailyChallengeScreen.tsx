@@ -45,7 +45,7 @@ export const DailyChallengeScreen: React.FC = () => {
                 <AssetImage
                   src={challenge.icon}
                   alt={challenge.title}
-                  className="w-14 h-14 object-contain icon-blend shrink-0"
+                  className="w-14 h-14 object-contain shrink-0"
                   loading="lazy"
                 />
               )}
@@ -74,7 +74,7 @@ export const DailyChallengeScreen: React.FC = () => {
 
             <div className="flex items-center gap-4 text-sm mb-5">
               <span className="flex items-center gap-1.5">
-                <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-5 h-5 icon-blend" loading="lazy" />
+                <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-5 h-5" loading="lazy" />
                 <span className="font-semibold text-primary">+{formatNumber(challenge.reward)}</span>
               </span>
               {challenge.rewardPrestige ? (
@@ -82,14 +82,14 @@ export const DailyChallengeScreen: React.FC = () => {
                   <AssetImage
                     src={CURRENCY_ICON_ASSETS.prestigePoints}
                     alt=""
-                    className="w-5 h-5 icon-blend"
+                    className="w-5 h-5"
                     loading="lazy"
                   />
                   <span className="font-semibold text-purple-300">+{challenge.rewardPrestige}</span>
                 </span>
               ) : null}
               <span className="flex items-center gap-1.5">
-                <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-5 h-5 icon-blend" loading="lazy" />
+                <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-5 h-5" loading="lazy" />
                 <span className="font-semibold text-cyan-300">+10</span>
               </span>
             </div>

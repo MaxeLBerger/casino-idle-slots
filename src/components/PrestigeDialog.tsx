@@ -121,7 +121,7 @@ export function PrestigeDialog({
                 <AssetImage
                   src={newRankBadge}
                   alt={newRank.label}
-                  className="w-16 h-16 object-contain drop-shadow-[0_0_16px_rgba(251,191,36,0.9)] icon-blend"
+                  className="w-16 h-16 object-contain drop-shadow-[0_0_16px_rgba(251,191,36,0.9)]"
                   loading="lazy"
                 />
               </div>
@@ -148,7 +148,7 @@ export function PrestigeDialog({
                 <AssetImage
                   src={currentRankBadge}
                   alt={currentRank.label}
-                  className="w-8 h-8 object-contain drop-shadow-[0_0_10px_rgba(148,163,184,0.8)] icon-blend"
+                  className="w-8 h-8 object-contain drop-shadow-[0_0_10px_rgba(148,163,184,0.8)]"
                   loading="lazy"
                 />
               )}
@@ -165,7 +165,7 @@ export function PrestigeDialog({
                   <AssetImage
                     src={newRankBadge}
                     alt={newRank.label}
-                    className="w-7 h-7 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.9)] icon-blend"
+                    className="w-7 h-7 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]"
                     loading="lazy"
                   />
                 )}

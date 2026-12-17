@@ -89,7 +89,7 @@ export const AchievementsScreen: React.FC = () => {
                               <AssetImage
                                 src={achievement.icon}
                                 alt={achievement.title}
-                                className="w-7 h-7 object-contain icon-blend"
+                                className="w-7 h-7 object-contain"
                                 loading="lazy"
                               />
                             ) : (
@@ -130,7 +130,7 @@ export const AchievementsScreen: React.FC = () => {
                             <AssetImage
                               src={CURRENCY_ICON_ASSETS.coins}
                               alt=""
-                              className="w-3.5 h-3.5 icon-blend"
+                              className="w-3.5 h-3.5"
                               loading="lazy"
                             />
                             {formatNumber(achievement.rewardCoins)}
@@ -140,7 +140,7 @@ export const AchievementsScreen: React.FC = () => {
                               <AssetImage
                                 src={CURRENCY_ICON_ASSETS.prestigePoints}
                                 alt=""
-                                className="w-3.5 h-3.5 icon-blend"
+                                className="w-3.5 h-3.5"
                                 loading="lazy"
                               />
                               {achievement.rewardPrestige}
@@ -150,7 +150,7 @@ export const AchievementsScreen: React.FC = () => {
                             <AssetImage
                               src={CURRENCY_ICON_ASSETS.diamonds}
                               alt=""
-                              className="w-3.5 h-3.5 icon-blend"
+                              className="w-3.5 h-3.5"
                               loading="lazy"
                             />
                             5

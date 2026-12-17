@@ -162,7 +162,7 @@ export function MapView({ gameState, onSelectCasino, onClose }: MapViewProps) {
 							<AssetImage
 								src={eventTokenIcon}
 								alt="Event-Token"
-								className="w-3 h-3 sm:w-4 sm:h-4 object-contain icon-blend"
+								className="w-3 h-3 sm:w-4 sm:h-4 object-contain"
 								loading="lazy"
 							/>
 							<span className="hidden md:inline">Auf der Event Plaza gibt es Event-Tokens</span>
