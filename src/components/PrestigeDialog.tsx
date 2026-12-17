@@ -99,10 +99,10 @@ export function PrestigeDialog({
           {/* Voraussetzung — vorher konnte man ohne jede Bedingung prestigen,
               was pro Klick Startguthaben und Prestigepunkte geschenkt hat. */}
           {!canPrestige && (
-            <Card className="p-4 bg-amber-500/10 border-amber-500/40">
+            <Card className="p-4 bg-gold-500/10 border-gold-500/40">
               <div className="flex items-center gap-2 mb-2">
-                <Warning size={18} weight="fill" className="text-amber-400" />
-                <span className="text-sm font-bold text-amber-300">Noch nicht bereit</span>
+                <Warning size={18} weight="fill" className="text-gold-400" />
+                <span className="text-sm font-bold text-gold-300">Noch nicht bereit</span>
               </div>
               <p className="text-sm text-muted-foreground mb-3">
                 Du brauchst {formatNumber(earningsRequirement)} Einnahmen in diesem Lauf, um zu prestigen.
@@ -121,7 +121,7 @@ export function PrestigeDialog({
                 <AssetImage
                   src={newRankBadge}
                   alt={newRank.label}
-                  className="w-16 h-16 object-contain drop-shadow-[0_0_16px_rgba(251,191,36,0.9)]"
+                  className="w-16 h-16 object-contain drop-shadow-glow-gold-lg"
                   loading="lazy"
                 />
               </div>
@@ -148,7 +148,7 @@ export function PrestigeDialog({
                 <AssetImage
                   src={currentRankBadge}
                   alt={currentRank.label}
-                  className="w-8 h-8 object-contain drop-shadow-[0_0_10px_rgba(148,163,184,0.8)]"
+                  className="w-8 h-8 object-contain drop-shadow-glow-ink"
                   loading="lazy"
                 />
               )}
@@ -165,7 +165,7 @@ export function PrestigeDialog({
                   <AssetImage
                     src={newRankBadge}
                     alt={newRank.label}
-                    className="w-7 h-7 object-contain drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]"
+                    className="w-7 h-7 object-contain drop-shadow-glow-gold-md"
                     loading="lazy"
                   />
                 )}
@@ -194,7 +194,7 @@ export function PrestigeDialog({
                 <Separator className="my-2" />
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Bonus:</span>
-                  <span className="font-bold text-green-500">
+                  <span className="font-bold text-success-500">
                     +{formatDecimal((newMultiplier - currentMultiplier) * 100, 1)}%
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export function PrestigeDialog({
                     animate={{ x: 0, opacity: 1 }}
                     className="flex items-center gap-3 p-3 rounded-lg bg-background/50"
                   >
-                    <Badge className="bg-accent text-white">{milestone.points} PP</Badge>
+                    <Badge className="bg-accent text-snow">{milestone.points} PP</Badge>
                     <div className="flex-1">
                       <div className="font-semibold">{milestone.bonus}</div>
                       <div className="text-xs text-muted-foreground">
@@ -289,11 +289,11 @@ export function PrestigeDialog({
                 <span>Alle entlassen</span>
               </div>
               <Separator />
-              <div className="flex items-center justify-between text-green-500">
+              <div className="flex items-center justify-between text-success-500">
                 <span>Level & XP:</span>
                 <span className="font-bold">✓ Bleibt (Level {level})</span>
               </div>
-              <div className="flex items-center justify-between text-green-500">
+              <div className="flex items-center justify-between text-success-500">
                 <span>Erfolge:</span>
                 <span className="font-bold">✓ Bleiben</span>
               </div>

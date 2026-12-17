@@ -74,13 +74,13 @@ export function Achievements({
                 <h3 className="font-bold text-sm sm:text-lg leading-tight pr-14 sm:pr-0">{achievement.title}</h3>
               </div>
               
-              <p className="text-[10px] sm:text-sm text-muted-foreground mb-2 flex-1 leading-tight">
+              <p className="text-2xs sm:text-sm text-muted-foreground mb-2 flex-1 leading-tight">
                 {achievement.description}
               </p>
               
               {!unlocked && (
                 <div className="space-y-1.5 mt-auto">
-                  <div className="flex justify-between text-[10px] sm:text-xs text-muted-foreground">
+                  <div className="flex justify-between text-2xs sm:text-xs text-muted-foreground">
                     <span>Fortschritt</span>
                     <span>{progress} / {achievement.requirement}</span>
                   </div>
@@ -89,12 +89,12 @@ export function Achievements({
               )}
               
               <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
+                <Badge variant="secondary" className="text-2xs sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
                   +{achievement.rewardCoins}
                   <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-3.5 h-3.5 object-contain" />
                 </Badge>
                 {achievement.rewardPrestige && (
-                  <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
+                  <Badge variant="secondary" className="text-2xs sm:text-xs px-1.5 py-0 h-5 flex items-center gap-1">
                     +{achievement.rewardPrestige}
                     <AssetImage src={CATEGORY_ICON_ASSETS.prestige} alt="Prestige" className="w-3.5 h-3.5 object-contain" />
                   </Badge>
@@ -161,7 +161,7 @@ export function Achievements({
                         <AssetImage src={cat.iconSrc} alt={cat.label} className="w-5 h-5 object-contain" />
                         <span className="font-medium">{cat.label}</span>
                         {count > 0 && (
-                          <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-[10px]">
+                          <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-2xs">
                             {count}
                           </Badge>
                         )}

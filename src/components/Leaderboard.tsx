@@ -121,7 +121,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                       </div>
                       <div>
                         <div className="font-bold text-xs sm:text-base">Dein Rang</div>
-                        <div className="text-[10px] sm:text-sm text-muted-foreground">
+                        <div className="text-2xs sm:text-sm text-muted-foreground">
                           {getCategoryLabel(category)}
                         </div>
                       </div>
@@ -183,11 +183,11 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                                       {entry.username}
                                     </div>
                                     {isCurrentUser && (
-                                      <Badge variant="secondary" className="text-[10px] sm:text-xs px-1 py-0 h-4 sm:h-5 flex items-center">Du</Badge>
+                                      <Badge variant="secondary" className="text-2xs sm:text-xs px-1 py-0 h-4 sm:h-5 flex items-center">Du</Badge>
                                     )}
                                   </div>
                                   {category !== 'level' && (
-                                    <div className="text-[10px] sm:text-sm text-muted-foreground truncate">
+                                    <div className="text-2xs sm:text-sm text-muted-foreground truncate">
                                       Level {entry.level}
                                     </div>
                                   )}
@@ -199,7 +199,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                                     {formatScore(category, entry.score)}
                                   </div>
                                   {rank <= 3 && (
-                                    <Badge variant="outline" className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs hidden sm:inline-flex">
+                                    <Badge variant="outline" className="mt-0.5 sm:mt-1 text-2xs sm:text-xs hidden sm:inline-flex">
                                       Top {rank}
                                     </Badge>
                                   )}
@@ -229,7 +229,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
         <Separator className="my-0" />
         
         <div className="p-3 sm:p-6 pt-2 sm:pt-4 flex items-center justify-between bg-background z-10">
-          <div className="flex items-center gap-2 text-[10px] sm:text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-2xs sm:text-sm text-muted-foreground">
             <CloudArrowUp size={14} weight="fill" className="sm:w-4 sm:h-4" />
             <span>Ranglisten werden laufend aktualisiert</span>
           </div>

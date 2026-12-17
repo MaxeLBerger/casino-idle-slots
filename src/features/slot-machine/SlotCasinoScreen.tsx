@@ -65,20 +65,20 @@ export function SlotCasinoScreen() {
       <div
         className="min-h-full bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(rgba(3,1,13,0.82), rgba(5,3,23,0.94)), url(${getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`)})`,
+          backgroundImage: `var(--scrim-slot), url(${getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`)})`,
         }}
       >
         <div className="mx-auto flex w-full max-w-xl flex-col gap-3 px-3 py-3">
           <div className="flex items-center justify-between">
             <BackButton />
-            <p className="text-xs text-white/50">
+            <p className="text-xs text-snow/50">
               Serie {gameState.winStreak} · Volatilität {VOLATILITY[machine.payoutProfile.volatility]}
             </p>
           </div>
 
           <div className="cabinet relative">
             <div className="marquee">
-              <h1 className="orbitron text-lg font-black uppercase tracking-[0.2em] text-amber-200 sm:text-2xl">
+              <h1 className="orbitron text-lg font-black uppercase tracking-[0.2em] text-gold-200 sm:text-2xl">
                 {machine.name}
               </h1>
             </div>
@@ -126,8 +126,8 @@ export function SlotCasinoScreen() {
             </span>
           </button>
 
-          <label className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/40 px-4 py-3">
-            <span className="text-sm font-semibold text-white/80">
+          <label className="flex items-center justify-between rounded-2xl border border-snow/10 bg-void/40 px-4 py-3">
+            <span className="text-sm font-semibold text-snow/80">
               Auto-Spin ({gameState.preferences.autoSpinBatchSize ?? 10} Runden)
             </span>
             <Switch checked={autoSpin} onCheckedChange={setAutoSpin} />

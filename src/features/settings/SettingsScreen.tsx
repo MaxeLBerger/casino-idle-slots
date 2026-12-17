@@ -54,22 +54,22 @@ export const SettingsScreen: React.FC = () => {
         </div>
 
         {/* Audio Settings */}
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-snow/5 border-snow/10">
           <CardHeader>
-            <CardTitle className="text-white">Audio</CardTitle>
+            <CardTitle className="text-snow">Audio</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="sound-effects" className="text-white">Soundeffekte</Label>
+              <Label htmlFor="sound-effects" className="text-snow">Soundeffekte</Label>
               <Switch 
                 id="sound-effects" 
                 checked={preferences.soundEnabled}
                 onCheckedChange={(checked) => updatePreference('soundEnabled', checked)}
               />
             </div>
-            <Separator className="bg-white/10" />
+            <Separator className="bg-snow/10" />
             <div className="flex items-center justify-between">
-              <Label htmlFor="music" className="text-white">Musik</Label>
+              <Label htmlFor="music" className="text-snow">Musik</Label>
               <Switch 
                 id="music" 
                 checked={preferences.musicEnabled}
@@ -80,13 +80,13 @@ export const SettingsScreen: React.FC = () => {
         </Card>
 
         {/* Gameplay Settings */}
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-snow/5 border-snow/10">
           <CardHeader>
-            <CardTitle className="text-white">Spielablauf</CardTitle>
+            <CardTitle className="text-snow">Spielablauf</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
-              <Label htmlFor="haptics" className="text-white">Vibration</Label>
+              <Label htmlFor="haptics" className="text-snow">Vibration</Label>
               <Switch 
                 id="haptics" 
                 checked={preferences.hapticsEnabled}
@@ -94,12 +94,12 @@ export const SettingsScreen: React.FC = () => {
               />
             </div>
             
-            <Separator className="bg-white/10" />
+            <Separator className="bg-snow/10" />
             
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-white">Auto-Spins am Stück</Label>
-                <span className="text-sm text-white/70">{preferences.autoSpinBatchSize} Spins</span>
+                <Label className="text-snow">Auto-Spins am Stück</Label>
+                <span className="text-sm text-snow/70">{preferences.autoSpinBatchSize} Spins</span>
               </div>
               <Slider 
                 aria-label="Auto-Spins am Stück"
@@ -115,15 +115,15 @@ export const SettingsScreen: React.FC = () => {
         </Card>
 
         {/* Account / Data */}
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-snow/5 border-snow/10">
           <CardHeader>
-            <CardTitle className="text-white">Spieldaten</CardTitle>
+            <CardTitle className="text-snow">Spieldaten</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <SaveTransfer />
-            <Separator className="bg-white/10" />
+            <Separator className="bg-snow/10" />
             <div className="flex flex-col gap-2">
-              <p className="text-sm text-white/60">
+              <p className="text-sm text-snow/60">
                 Dein Spielstand wird derzeit lokal auf diesem Gerät gespeichert.
               </p>
               <Button 
@@ -137,7 +137,7 @@ export const SettingsScreen: React.FC = () => {
           </CardContent>
         </Card>
 
-        <div className="text-center text-xs text-white/30 pt-4">
+        <div className="text-center text-xs text-snow/30 pt-4">
           v{version} • Casino Idle Slots
         </div>
       </div>

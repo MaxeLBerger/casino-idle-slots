@@ -73,12 +73,12 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
     >
       <Card className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
         {item.popular && (
-          <Badge className="absolute -top-2 right-3 bg-accent text-white text-[10px]">
+          <Badge className="absolute -top-2 right-3 bg-accent text-snow text-2xs">
             <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
           </Badge>
         )}
         {item.bestValue && (
-          <Badge className="absolute -top-2 right-3 bg-primary text-white text-[10px]">
+          <Badge className="absolute -top-2 right-3 bg-primary text-snow text-2xs">
             <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
           </Badge>
         )}
@@ -89,7 +89,7 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
             <h3 className="font-bold text-foreground">{item.name}</h3>
             <p className="text-sm text-muted-foreground">{item.description}</p>
             {item.bonus && (
-              <Badge variant="secondary" className="mt-1 text-[10px] bg-green-500/20 text-green-400">
+              <Badge variant="secondary" className="mt-1 text-2xs bg-success-500/20 text-success-400">
                 +{item.bonus}% Bonus
               </Badge>
             )}
@@ -165,7 +165,7 @@ export const MainShopScreen: React.FC = () => {
         </Card>
         <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
           <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-6 h-6" />
-          <span className="font-bold text-cyan-400">{formatNumber(gameState.diamonds)}</span>
+          <span className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</span>
         </Card>
       </div>
 

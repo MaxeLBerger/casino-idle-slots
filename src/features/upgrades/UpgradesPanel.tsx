@@ -34,28 +34,28 @@ function UpgradeItem({
   const coinIcon = CURRENCY_ICON_ASSETS.coins;
 
   return (
-    <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#050317]/80 border border-[#312556]">
-      <div className="w-10 h-10 shrink-0 rounded-xl bg-[#0b0418] flex items-center justify-center overflow-hidden">
+    <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface/80 border border-line">
+      <div className="w-10 h-10 shrink-0 rounded-xl bg-surface-raised flex items-center justify-center overflow-hidden">
         {UI_ICON_ASSETS.upgradeMenu && (
           <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="Upgrade" className="w-7 h-7 object-contain" loading="lazy" />
         )}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-0.5">
-          <span className="text-sm font-semibold text-white">{title}</span>
-          <span className="text-[11px] text-cyan-200/80 shrink-0">
+          <span className="text-sm font-semibold text-snow">{title}</span>
+          <span className="text-1xs text-diamond-200/80 shrink-0">
             Stufe {level}/{maxLevel}
           </span>
         </div>
-        <p className="text-[11px] text-slate-300/80 line-clamp-2">{description}</p>
-        {level > 0 && <p className="text-[11px] text-emerald-300/90 mt-0.5">Aktuell: {effect}</p>}
+        <p className="text-1xs text-ink-300/80 line-clamp-2">{description}</p>
+        {level > 0 && <p className="text-1xs text-win-300/90 mt-0.5">Aktuell: {effect}</p>}
       </div>
       <Button
         type="button"
         size="sm"
         onClick={onUpgrade}
         disabled={disabled}
-        className="flex flex-col items-center justify-center px-3 py-2 h-auto min-h-11 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 text-[#050317] text-[11px] font-semibold shadow-[0_0_14px_rgba(251,191,36,0.8)] disabled:opacity-50 disabled:shadow-none min-w-[76px]"
+        className="flex flex-col items-center justify-center px-3 py-2 h-auto min-h-11 rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-ember-500 text-surface text-1xs font-semibold shadow-glow-gold disabled:opacity-50 disabled:shadow-none min-w-[76px]"
       >
         {isMaxed ? (
           <span className="uppercase tracking-[0.12em]">Max</span>
@@ -82,12 +82,12 @@ export interface UpgradesPanelProps {
 
 export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
   return (
-    <Card className="p-4 bg-[#02010d]/90 border-[#312556] space-y-3">
+    <Card className="p-4 bg-surface-deep/90 border-line space-y-3">
       <div className="flex items-center gap-2 mb-1">
         {UI_ICON_ASSETS.upgradeMenu && (
           <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="Upgrades" className="w-5 h-5 object-contain" loading="lazy" />
         )}
-        <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-slate-100">Upgrades</h1>
+        <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-ink-100">Upgrades</h1>
       </div>
 
       {UPGRADE_ORDER.map((id) => {

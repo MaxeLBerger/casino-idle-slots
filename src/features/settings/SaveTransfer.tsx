@@ -46,7 +46,7 @@ function readSlot(key: string): string | null {
 }
 
 const textareaClass =
-  'w-full min-h-20 rounded-md border border-white/15 bg-black/40 p-2 font-mono text-xs text-white break-all focus-visible:outline-2 focus-visible:outline-primary';
+  'w-full min-h-20 rounded-md border border-snow/15 bg-void/40 p-2 font-mono text-xs text-snow break-all focus-visible:outline-2 focus-visible:outline-primary';
 
 /** Spielstand als Datei oder Code sichern und wieder einlesen. */
 export const SaveTransfer: React.FC = () => {
@@ -139,7 +139,7 @@ export const SaveTransfer: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-white/60">
+        <p className="text-sm text-snow/60">
           Sichere deinen Spielstand als Datei oder Code, um ihn aufzubewahren oder auf ein anderes Gerät mitzunehmen.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -152,7 +152,7 @@ export const SaveTransfer: React.FC = () => {
         </div>
         {code && (
           <div className="flex flex-col gap-2">
-            <Label htmlFor="export-code" className="text-white">Dein Spielstand-Code</Label>
+            <Label htmlFor="export-code" className="text-snow">Dein Spielstand-Code</Label>
             <textarea id="export-code" readOnly value={code} className={textareaClass} onFocus={(e) => e.currentTarget.select()} />
             <Button variant="outline" className="h-11 self-start" onClick={() => void copyCode()}>
               Code kopieren
@@ -162,7 +162,7 @@ export const SaveTransfer: React.FC = () => {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="import-code" className="text-white">Spielstand laden</Label>
+        <Label htmlFor="import-code" className="text-snow">Spielstand laden</Label>
         {canImport ? (
           <>
             <textarea
@@ -200,7 +200,7 @@ export const SaveTransfer: React.FC = () => {
             )}
           </>
         ) : (
-          <p className="text-sm text-white/60">Laden ist nur möglich, solange der Spielstand lokal gespeichert wird.</p>
+          <p className="text-sm text-snow/60">Laden ist nur möglich, solange der Spielstand lokal gespeichert wird.</p>
         )}
       </div>
     </div>

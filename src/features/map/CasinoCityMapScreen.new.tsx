@@ -172,14 +172,14 @@ function BuildingHotspot({ building, gameState, onClick, debug }: BuildingHotspo
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
           <div className="bg-black/80 backdrop-blur-sm rounded-lg px-2 py-1 flex items-center gap-1 shadow-lg border border-white/10">
             <Lock weight="fill" className="w-3 h-3 text-gray-400" />
-            <span className="text-[9px] font-medium text-gray-300">Locked</span>
+            <span className="text-3xs font-medium text-gray-300">Locked</span>
           </div>
         </div>
       )}
 
       {/* Building name label (visible on hover) */}
       <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-        <div className="bg-black/90 text-white text-[10px] px-2 py-1 rounded whitespace-nowrap shadow-lg">
+        <div className="bg-black/90 text-white text-2xs px-2 py-1 rounded whitespace-nowrap shadow-lg">
           {building.name}
         </div>
       </div>

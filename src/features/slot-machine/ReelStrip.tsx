@@ -44,7 +44,7 @@ export function ReelStrip({ tier, pool, symbol, phase, delayMs, isWinning, isTen
         {src ? (
           <AssetImage src={src} alt={name} className={cn('reel-symbol', highlight && 'reel-symbol-win')} />
         ) : (
-          <span className="text-xs text-white/60">{name}</span>
+          <span className="text-xs text-snow/60">{name}</span>
         )}
       </div>
     );

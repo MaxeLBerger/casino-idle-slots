@@ -147,7 +147,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
   }, [sceneIndex]);
 
   return (
-    <main className="fixed inset-0 z-9999 overflow-hidden bg-[#02010d]">
+    <main className="fixed inset-0 z-9999 overflow-hidden bg-surface-deep">
       {/* Background image layer */}
       <div
         className="absolute inset-0 opacity-[0.07]"
@@ -163,24 +163,24 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, transparent 30%, rgba(2,1,13,0.85) 70%, rgba(2,1,13,1) 100%)',
+            'var(--gradient-intro-vignette)',
         }}
       />
 
       {/* Floating particle stars */}
       <div className="story-stars absolute inset-0 overflow-hidden" aria-hidden>
         {stars.map((style, i) => (
-          <span key={i} className="absolute rounded-full bg-amber-400/60" style={style} />
+          <span key={i} className="absolute rounded-full bg-gold-400/60" style={style} />
         ))}
       </div>
 
       {/* Ambient gold glow */}
-      <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-amber-500/4 blur-[120px]" />
+      <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gold-500/4 blur-[120px]" />
 
       {/* Skip button */}
       <button
         onClick={onComplete}
-        className="absolute top-5 right-5 z-50 text-xs tracking-widest uppercase text-slate-500 hover:text-slate-300 transition-colors duration-300 px-3 py-2"
+        className="absolute top-5 right-5 z-50 text-xs tracking-widest uppercase text-ink-500 hover:text-ink-300 transition-colors duration-300 px-3 py-2"
       >
         Überspringen ›
       </button>
@@ -201,22 +201,22 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="mx-auto mb-8 h-px w-24 origin-center bg-linear-to-r from-transparent via-amber-500/60 to-transparent"
+              className="mx-auto mb-8 h-px w-24 origin-center bg-linear-to-r from-transparent via-gold-500/60 to-transparent"
             />
 
             {/* Heading */}
-            <h1 className="font-[Orbitron] text-2xl md:text-3xl font-bold text-amber-400 tracking-wide min-h-10 mb-4">
+            <h1 className="font-[Orbitron] text-2xl md:text-3xl font-bold text-gold-400 tracking-wide min-h-10 mb-4">
               {heading.displayed}
               {heading.displayed !== scene.heading && (
-                <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-amber-400 animate-pulse" />
+                <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-gold-400 animate-pulse" />
               )}
             </h1>
 
             {/* Body */}
-            <p className="text-base md:text-lg leading-relaxed text-slate-300/90 min-h-16">
+            <p className="text-base md:text-lg leading-relaxed text-ink-300/90 min-h-16">
               {body.displayed}
               {headingActive && bodyActive && body.displayed !== scene.body && (
-                <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-slate-400 animate-pulse" />
+                <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-ink-400 animate-pulse" />
               )}
             </p>
 
@@ -225,7 +225,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="mx-auto mt-8 h-px w-24 origin-center bg-linear-to-r from-transparent via-amber-500/60 to-transparent"
+              className="mx-auto mt-8 h-px w-24 origin-center bg-linear-to-r from-transparent via-gold-500/60 to-transparent"
             />
 
             {/* CTA on final scene */}
@@ -238,7 +238,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
               >
                 <button
                   onClick={onComplete}
-                  className="group relative inline-flex items-center gap-2 font-[Orbitron] text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-[#02010d] bg-linear-to-r from-amber-400 to-yellow-500 px-8 py-4 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="group relative inline-flex items-center gap-2 font-[Orbitron] text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-surface-deep bg-linear-to-r from-gold-400 to-coin-500 px-8 py-4 rounded-lg shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <span>Los geht’s</span>
                   <svg
@@ -252,7 +252,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                   </svg>
 
                   {/* Pulse ring */}
-                  <span className="absolute inset-0 rounded-lg animate-ping bg-amber-400/20 pointer-events-none" />
+                  <span className="absolute inset-0 rounded-lg animate-ping bg-gold-400/20 pointer-events-none" />
                 </button>
               </m.div>
             )}
@@ -264,10 +264,10 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                   key={i}
                   className={`block rounded-full transition-all duration-500 ${
                     i === sceneIndex
-                      ? 'w-6 h-1.5 bg-amber-400'
+                      ? 'w-6 h-1.5 bg-gold-400'
                       : i < sceneIndex
-                        ? 'w-1.5 h-1.5 bg-amber-400/50'
-                        : 'w-1.5 h-1.5 bg-slate-600'
+                        ? 'w-1.5 h-1.5 bg-gold-400/50'
+                        : 'w-1.5 h-1.5 bg-ink-600'
                   }`}
                 />
               ))}

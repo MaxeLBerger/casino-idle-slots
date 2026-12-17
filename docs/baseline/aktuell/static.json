@@ -1,175 +1,87 @@
 {
  "liveTs": {
   "total": {
-   "hex": 68,
-   "rgb": 35,
+   "hex": 8,
+   "rgb": 0,
    "oklch": 0,
-   "paletteKlasse": 138,
-   "weissSchwarzKlasse": 72,
-   "tokenKlasse": 217,
-   "arbitraereSchriftgroesse": 29
+   "paletteKlasse": 0,
+   "weissSchwarzKlasse": 0,
+   "tokenKlasse": 215,
+   "arbitraereSchriftgroesse": 0
   },
   "perFile": {
    "App.tsx": {
     "tokenKlasse": 5
    },
    "components\\Confetti.tsx": {
-    "hex": 8,
-    "paletteKlasse": 11,
-    "weissSchwarzKlasse": 5,
-    "tokenKlasse": 8
+    "hex": 8
    },
-   "components\\layout\\MainLayout.tsx": {
-    "hex": 1,
-    "paletteKlasse": 3,
-    "weissSchwarzKlasse": 2
-   },
-   "components\\layout\\ScreenRouter.tsx": {
-    "rgb": 3,
-    "paletteKlasse": 5,
-    "weissSchwarzKlasse": 1,
-    "arbitraereSchriftgroesse": 1
+   "components\\layout\\TabConflictDialog.tsx": {
+    "tokenKlasse": 2
    },
    "components\\layout\\TopBar.tsx": {
-    "paletteKlasse": 6,
-    "weissSchwarzKlasse": 2,
-    "tokenKlasse": 39,
-    "arbitraereSchriftgroesse": 5
-   },
-   "components\\overlays\\SpinResultOverlay.tsx": {
-    "hex": 2,
-    "rgb": 2,
-    "paletteKlasse": 5,
-    "weissSchwarzKlasse": 4
+    "tokenKlasse": 38
    },
    "components\\PrestigeDialog.tsx": {
-    "rgb": 3,
-    "paletteKlasse": 7,
-    "weissSchwarzKlasse": 1,
-    "tokenKlasse": 47
+    "tokenKlasse": 48
    },
    "components\\Statistics.tsx": {
-    "paletteKlasse": 14,
     "tokenKlasse": 28
    },
    "ErrorFallback.tsx": {
     "tokenKlasse": 5
    },
    "features\\achievements\\AchievementsScreen.tsx": {
-    "hex": 1,
-    "paletteKlasse": 2,
-    "tokenKlasse": 12,
-    "arbitraereSchriftgroesse": 4
+    "tokenKlasse": 12
    },
    "features\\avatar\\AvatarWardrobeScreen.tsx": {
-    "hex": 1,
-    "tokenKlasse": 12,
-    "arbitraereSchriftgroesse": 1
+    "tokenKlasse": 12
    },
    "features\\challenges\\DailyChallengeScreen.tsx": {
-    "hex": 1,
-    "paletteKlasse": 8,
     "tokenKlasse": 15
    },
-   "features\\map\\CasinoCityMapScreen.tsx": {
-    "hex": 23,
-    "rgb": 19,
-    "paletteKlasse": 5,
-    "weissSchwarzKlasse": 6,
-    "arbitraereSchriftgroesse": 4
-   },
-   "features\\map\\MapHud.tsx": {
-    "hex": 2,
-    "paletteKlasse": 6,
-    "weissSchwarzKlasse": 7,
-    "arbitraereSchriftgroesse": 3
-   },
-   "features\\onboarding\\StoryIntro.tsx": {
-    "hex": 2,
-    "rgb": 2,
-    "paletteKlasse": 18
+   "features\\settings\\SaveTransfer.tsx": {
+    "tokenKlasse": 1
    },
    "features\\settings\\SettingsScreen.tsx": {
-    "hex": 1,
-    "weissSchwarzKlasse": 21
+    "tokenKlasse": 3
    },
    "features\\shop\\MainShopScreen.tsx": {
-    "paletteKlasse": 3,
-    "weissSchwarzKlasse": 2,
-    "tokenKlasse": 22,
-    "arbitraereSchriftgroesse": 3
-   },
-   "features\\slot-machine\\Paytable.tsx": {
-    "paletteKlasse": 1,
-    "weissSchwarzKlasse": 7
-   },
-   "features\\slot-machine\\ReelStrip.tsx": {
-    "weissSchwarzKlasse": 1
-   },
-   "features\\slot-machine\\SlotCasinoScreen.tsx": {
-    "rgb": 2,
-    "paletteKlasse": 1,
-    "weissSchwarzKlasse": 4
+    "tokenKlasse": 22
    },
    "features\\social\\SocialHubScreen.tsx": {
-    "paletteKlasse": 12,
-    "tokenKlasse": 24,
-    "arbitraereSchriftgroesse": 1
-   },
-   "features\\start\\StartScreen.tsx": {
-    "rgb": 3,
-    "paletteKlasse": 4,
-    "weissSchwarzKlasse": 5
-   },
-   "features\\upgrades\\UpgradesPanel.tsx": {
-    "hex": 6,
-    "rgb": 1,
-    "paletteKlasse": 7,
-    "weissSchwarzKlasse": 1,
-    "arbitraereSchriftgroesse": 4
-   },
-   "features\\workers\\WorkersPanel.tsx": {
-    "hex": 20,
-    "paletteKlasse": 11,
-    "weissSchwarzKlasse": 3,
-    "arbitraereSchriftgroesse": 3
-   },
-   "lib\\prestige.ts": {
-    "paletteKlasse": 9
+    "tokenKlasse": 24
    }
   }
  },
  "liveCss": {
   "total": {
-   "hex": 63,
-   "rgb": 31,
-   "oklch": 81,
+   "hex": 66,
+   "rgb": 65,
+   "oklch": 24,
    "paletteKlasse": 0,
    "weissSchwarzKlasse": 0,
-   "tokenKlasse": 5,
+   "tokenKlasse": 4,
    "arbitraereSchriftgroesse": 0
   },
   "perFile": {
    "index.css": {
     "hex": 29,
     "rgb": 31,
-    "oklch": 19,
-    "tokenKlasse": 1
-   },
-   "main.css": {
-    "oklch": 62,
+    "oklch": 24,
     "tokenKlasse": 4
    },
    "styles\\theme.css": {
-    "hex": 34
+    "hex": 37,
+    "rgb": 34
    }
   }
  },
  "dateien": {
-  "alle": 126,
-  "erreichbar": 79,
-  "unerreichbar": 46,
-  "unerreichbarZeilen": 6753,
+  "alle": 107,
+  "erreichbar": 93,
+  "unerreichbar": 13,
+  "unerreichbarZeilen": 3199,
   "liste": [
    "components\\Achievements.tsx",
    "components\\DailyChallenges.tsx",
@@ -179,44 +91,11 @@
    "components\\Map\\ResponsiveMapContainer.tsx",
    "components\\MapView.tsx",
    "components\\SpinHistory.tsx",
-   "components\\ui\\accordion.tsx",
-   "components\\ui\\alert-dialog.tsx",
-   "components\\ui\\aspect-ratio.tsx",
-   "components\\ui\\breadcrumb.tsx",
-   "components\\ui\\calendar.tsx",
-   "components\\ui\\carousel.tsx",
    "components\\ui\\chart.tsx",
-   "components\\ui\\checkbox.tsx",
-   "components\\ui\\collapsible.tsx",
-   "components\\ui\\command.tsx",
-   "components\\ui\\context-menu.tsx",
    "components\\ui\\drawer.tsx",
-   "components\\ui\\form.tsx",
-   "components\\ui\\hover-card.tsx",
-   "components\\ui\\input-otp.tsx",
-   "components\\ui\\input.tsx",
-   "components\\ui\\menubar.tsx",
-   "components\\ui\\navigation-menu.tsx",
-   "components\\ui\\pagination.tsx",
-   "components\\ui\\popover.tsx",
-   "components\\ui\\radio-group.tsx",
-   "components\\ui\\resizable.tsx",
-   "components\\ui\\sheet.tsx",
-   "components\\ui\\sidebar.tsx",
-   "components\\ui\\skeleton.tsx",
-   "components\\ui\\sonner.tsx",
-   "components\\ui\\table.tsx",
-   "components\\ui\\textarea.tsx",
-   "components\\ui\\toggle-group.tsx",
-   "components\\ui\\toggle.tsx",
    "components\\UserProfile.tsx",
-   "constants\\index.ts",
    "constants\\map.constants.new.ts",
-   "features\\map\\CasinoCityMapScreen.new.tsx",
-   "features\\prestige\\PrestigeScreen.tsx",
-   "features\\upgrades\\UpgradesScreen.tsx",
-   "features\\workers\\WorkersHQScreen.tsx",
-   "hooks\\use-mobile.ts"
+   "features\\map\\CasinoCityMapScreen.new.tsx"
   ]
  }
 }

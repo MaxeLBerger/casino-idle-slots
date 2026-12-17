@@ -207,7 +207,7 @@ export function HotspotBadge({ children, variant = 'notification', className }: 
     <div
       className={cn(
         'absolute -top-1 left-1/2 -translate-x-1/2',
-        'px-2 py-0.5 text-[10px] font-bold rounded-full shadow-lg whitespace-nowrap',
+        'px-2 py-0.5 text-2xs font-bold rounded-full shadow-lg whitespace-nowrap',
         'backdrop-blur-sm',
         variantStyles[variant],
         className

@@ -63,8 +63,8 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
         <div className="space-y-4 py-2">
           {/* Current Level Display */}
           <Card className="p-4 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30 text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-purple-600 to-blue-600 border-4 border-primary flex items-center justify-center mb-2">
-              <span className="text-2xl font-bold text-white">{level}</span>
+            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-4 border-primary flex items-center justify-center mb-2">
+              <span className="text-2xl font-bold text-snow">{level}</span>
             </div>
             <h3 className="text-lg font-bold">Level {level}</h3>
           </Card>
@@ -92,23 +92,23 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
             <div className="space-y-1 text-xs">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Jeder Spin</span>
-                <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.SPIN} XP</Badge>
+                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.SPIN} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Jeder Gewinn</span>
-                <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.WIN} XP</Badge>
+                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.WIN} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Upgrade-Kauf</span>
-                <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.UPGRADE} XP</Badge>
+                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.UPGRADE} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Erfolg</span>
-                <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
+                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Prestige</span>
-                <Badge variant="secondary" className="text-[10px]">+{XP_REWARDS.PRESTIGE} XP</Badge>
+                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.PRESTIGE} XP</Badge>
               </div>
             </div>
           </Card>
@@ -160,7 +160,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
               <button
                 onClick={() => setLevelDialogOpen(true)}
                 aria-label={`Level ${gameState.level}`}
-                className='w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 border-2 border-primary flex items-center justify-center text-white font-bold hover:scale-105 transition-transform'
+                className='w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-2 border-primary flex items-center justify-center text-snow font-bold hover:scale-105 transition-transform'
               >
                 {gameState.level}
               </button>
@@ -196,7 +196,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
             className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
-            <span className='text-purple-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
+            <span className='text-prestige-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.prestigePoints)}</span>
           </button>
 
           {/* Diamonds -> Shop */}
@@ -206,7 +206,7 @@ export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
             className='focus-inset flex shrink-0 items-center gap-1 bg-card/80 rounded-full px-2 sm:px-3 py-1 border border-border/50 hover:bg-card transition-colors'
           >
             <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt='' className='w-5 h-5 sm:w-6 sm:h-6 shrink-0' />
-            <span className='text-cyan-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>
+            <span className='text-diamond-400 font-bold text-xs sm:text-sm'>{formatNumber(gameState.diamonds)}</span>
           </button>
         </div>
 
