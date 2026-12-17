@@ -82,19 +82,19 @@ test('Kopfleiste mit Maximalwerten und Kartenschilder passen in 320 px', async (
   expect(overlaps).toEqual([]);
 });
 
-test('Prestige-Dialog, Einstellungskopf und Shop-Badges passen in 320 px', async ({ page }) => {
+test('VIP Lounge, Einstellungskopf und Shop-Badges passen in 320 px', async ({ page }) => {
   await start(page);
   await enter(page);
 
   await page.locator('button[aria-label="VIP Lounge"]').click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  expect(await dialog.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
-  // Auch innerhalb der Karten darf nichts abgeschnitten sein (die Belohnungskarte hat overflow-hidden).
-  const label = (await dialog.getByText('Prestigepunkte', { exact: true }).boundingBox())!;
-  const frame = (await dialog.boundingBox())!;
-  expect(label.x + label.width).toBeLessThanOrEqual(frame.x + frame.width - 24);
-  await dialog.getByRole('button', { name: 'Abbrechen' }).click();
+  // Die VIP Lounge ist ein eigener Screen: nichts läuft seitlich über, der Bestätigen-Knopf bleibt sichtbar.
+  await expect(page.getByRole('heading', { level: 1, name: 'VIP Lounge' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  const hold = (await page.getByRole('button', { name: /Gedrückt halten: Prestige/ }).boundingBox())!;
+  expect(hold.x).toBeGreaterThanOrEqual(0);
+  expect(hold.x + hold.width).toBeLessThanOrEqual(320);
+  expect(hold.y + hold.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  await page.getByRole('button', { name: 'Zurück', exact: true }).click();
 
   await page.getByRole('button', { name: 'Mehr', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Einstellungen' }).click();

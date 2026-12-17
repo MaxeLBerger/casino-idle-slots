@@ -177,7 +177,7 @@ export const STATES = [
   ['35-upgrades-max', { save: 'rich' }, (p) => go.top(p, / Coins$/)],
   ['40-prestige-gesperrt', { save: 'fresh' }, (p) => go.building(p, 'VIP Lounge')],
   ['41-prestige-bereit', { save: 'prestigeReady' }, (p) => go.building(p, 'VIP Lounge')],
-  ['42-prestige-bestaetigen', { save: 'prestigeReady' }, async (p) => { await go.building(p, 'VIP Lounge'); await click(p, 'Jetzt Prestige machen'); await wait(700); await p.locator('[role="dialog"]').evaluate((e) => { e.scrollTop = e.scrollHeight; }); await wait(300); }],
+  ['42-prestige-bestaetigen', { save: 'prestigeReady' }, async (p) => { await go.building(p, 'VIP Lounge'); const b = p.getByRole('button', { name: /Gedrückt halten: Prestige/ }); const r = await b.boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await wait(650); }],
   ['50-shop-coins', { save: 'mid' }, (p) => go.top(p, 'Shop')],
   ['51-shop-ueber-diamanten-hud', { save: 'mid' }, (p) => go.top(p, / Diamanten$/)],
   ['52-shop-diamanten-tab', { save: 'mid' }, async (p) => { await go.top(p, 'Shop'); await p.getByRole('tab', { name: /Diamanten/ }).click(); await wait(600); }],

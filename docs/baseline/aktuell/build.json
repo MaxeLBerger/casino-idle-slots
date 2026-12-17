@@ -1,15 +1,15 @@
 {
- "files": 136,
- "totalBytes": 3201839,
+ "files": 139,
+ "totalBytes": 3200257,
  "js": {
-  "n": 12,
-  "raw": 726931,
-  "gzip": 233983
+  "n": 15,
+  "raw": 727350,
+  "gzip": 235737
  },
  "css": {
   "n": 1,
-  "raw": 139359,
-  "gzip": 21919
+  "raw": 137358,
+  "gzip": 21869
  },
  "webp": {
   "n": 117,
@@ -28,43 +28,55 @@
   },
   "assets/Check.es.js": {
    "raw": 1567,
-   "gzip": 586
+   "gzip": 588
+  },
+  "assets/Coins.es.js": {
+   "raw": 7181,
+   "gzip": 2540
+  },
+  "assets/Crown.es.js": {
+   "raw": 4168,
+   "gzip": 1319
   },
   "assets/MainShopScreen.js": {
-   "raw": 15213,
-   "gzip": 4468
+   "raw": 15244,
+   "gzip": 4484
   },
   "assets/SettingsScreen.js": {
-   "raw": 19857,
-   "gzip": 7451
+   "raw": 19894,
+   "gzip": 7465
   },
   "assets/SocialHubScreen.js": {
-   "raw": 44531,
-   "gzip": 14996
+   "raw": 44567,
+   "gzip": 15013
   },
   "assets/Statistics.js": {
-   "raw": 12503,
-   "gzip": 3404
+   "raw": 12611,
+   "gzip": 3456
   },
   "assets/StoryIntro.js": {
    "raw": 5510,
    "gzip": 2373
   },
   "assets/index.css": {
-   "raw": 139359,
-   "gzip": 21919
+   "raw": 137358,
+   "gzip": 21869
   },
   "assets/index.js": {
-   "raw": 495471,
-   "gzip": 153987
+   "raw": 483160,
+   "gzip": 151160
   },
   "assets/react-vendor.js": {
    "raw": 9097,
    "gzip": 3474
   },
+  "assets/separator.js": {
+   "raw": 1169,
+   "gzip": 624
+  },
   "assets/tabs.js": {
    "raw": 3501,
-   "gzip": 1497
+   "gzip": 1494
   },
   "assets/ui-vendor.js": {
    "raw": 112459,
@@ -78,7 +90,7 @@
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 495471
+   "raw": 483160
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -86,7 +98,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 139359
+   "raw": 137358
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",
