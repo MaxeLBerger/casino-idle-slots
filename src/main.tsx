@@ -9,6 +9,8 @@ import { ErrorFallback } from './ErrorFallback.tsx'
 
 import "./main.css"
 
+const TOAST_TOP = 'calc(var(--hud-h) + 8px)'
+
 const root = createRoot(document.getElementById('root')!)
 
 initSupabase().then(
@@ -16,13 +18,13 @@ initSupabase().then(
     root.render(
       <ErrorBoundary FallbackComponent={ErrorFallback}>
         <App />
-        {/* Ein Toast zur Zeit, unter der 64 px hohen Kopfleiste. Farben: index.css */}
+        {/* Ein Toast zur Zeit, 8 px unter der Kopfleiste (Höhe --hud-h). Farben: index.css */}
         <Toaster
           theme="dark"
           position="top-center"
           visibleToasts={1}
-          offset={{ top: 72 }}
-          mobileOffset={{ top: 72, left: 8, right: 8 }}
+          offset={{ top: TOAST_TOP }}
+          mobileOffset={{ top: TOAST_TOP, left: 8, right: 8 }}
         />
       </ErrorBoundary>,
     ),

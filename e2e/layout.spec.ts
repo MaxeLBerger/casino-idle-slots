@@ -41,7 +41,45 @@ test('Erfolge erscheinen erst nach dem Titelbild, gebündelt und unter der Kopfl
   await expect(toasts(page)).toHaveCount(1);
   await expect(toasts(page)).toContainText('Neuigkeiten');
   // Gepollt, weil die Einblend-Animation in headless-Browsern verzögert anläuft.
-  await expect.poll(async () => (await toasts(page).boundingBox())?.y).toBeGreaterThanOrEqual(64);
+  const hud = (await page.locator('[data-hud]').boundingBox())!;
+  await expect.poll(async () => (await toasts(page).boundingBox())?.y).toBeGreaterThanOrEqual(hud.y + hud.height);
+});
+
+test('Kopfleiste mit Maximalwerten und Kartenschilder passen in 320 px', async ({ page }) => {
+  await page.addInitScript((value) => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('casino-idle-slots:v1', value);
+  }, JSON.stringify({
+    version: 1,
+    savedAt: Date.now(),
+    state: { hasCompletedOnboarding: true, coins: 999_999_999, diamonds: 999_999_999, prestigePoints: 7, level: 999, workers: { cashier: 50 } },
+  }));
+  await page.goto('./');
+  await enter(page);
+  await expect(page.locator('button[aria-label="Classic Lounge"]')).toBeVisible();
+
+  const hud = page.locator('[data-hud]');
+  await expect(hud).toContainText('Mio.');
+  expect(await hud.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+
+  // Schilder, Sperrgründe und Hinweise der Karte berühren sich nicht (wie overlaps in tools/audit/shots.mjs).
+  const overlaps = await page.evaluate(() => {
+    const chips = [...document.querySelectorAll('.map-mark > *')].map((element) => ({
+      name: element.textContent,
+      box: element.getBoundingClientRect(),
+    }));
+    const hits: string[] = [];
+    chips.forEach((a, i) =>
+      chips.slice(i + 1).forEach((b) => {
+        const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+        const y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        if (x > 1 && y > 1) hits.push(`${a.name} / ${b.name}`);
+      }),
+    );
+    return hits;
+  });
+  expect(overlaps).toEqual([]);
 });
 
 test('Prestige-Dialog, Einstellungskopf und Shop-Badges passen in 320 px', async ({ page }) => {

@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
-import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { XP_REWARDS } from '@/constants/game.constants';
 import { getLevelProgress, getLevelUpDiamonds } from '@/lib/progression';
 import { CurrencyPill } from '@/components/game/CurrencyPill';
-import { cn } from '@/lib/utils';
+import { AVATAR_ASSETS } from '@/constants/avatar.constants';
+import { MORE_MENU_DESTINATIONS, NAV_DESTINATIONS } from '@/constants/navigation.constants';
+import { cn, formatHudNumber } from '@/lib/utils';
 import { Star, Lightning, Trophy, DotsThreeVertical } from '@phosphor-icons/react';
 import { AssetImage } from '@/components/ui/asset-image';
 import {
@@ -14,12 +15,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { GameDialog } from '@/components/game/GameDialog';
 import { GameCard } from '@/components/game/GameCard';
 import { Progress } from '@/components/ui/progress';
@@ -34,7 +29,7 @@ interface LevelDialogProps {
 }
 
 const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, experience }) => {
-  // Die XP-Kurve wächst pro Level — die alte Rechnung `experience % 100` hätte
+  // Die XP-Kurve wächst pro Level: die alte Rechnung `experience % 100` hätte
   // ab Level 2 einen falschen Fortschritt angezeigt.
   const { xpIntoLevel, xpForNext, progress } = getLevelProgress(experience, level);
   const xpProgress = progress * 100;
@@ -116,121 +111,137 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
   );
 };
 
-export const TopBar: React.FC<{ className?: string }> = ({ className }) => {
-  const { gameState } = useGame();
+interface TopBarProps {
+  /**
+   * Eine Zeile ohne Coins und ohne Level-Text: der Automat zeigt sein Guthaben selbst im Kopf
+   * und braucht die Höhe für das Bedienpult. Die Leiste unten fehlt dort, ihre Ziele stehen
+   * dann im Menü "Mehr".
+   */
+  compact?: boolean;
+}
+
+/**
+ * Kopfleiste nach Mockup A: Zeile 1 Avatar mit Level und XP, Zeile 2 alle Währungen mit Einkommen
+ * pro Sekunde. Ab `md` steht beides in einer Zeile. Die Höhe kommt aus `--hud-h` (index.css),
+ * damit die Meldungen (main.tsx) genau darunter beginnen.
+ */
+export const TopBar: React.FC<TopBarProps> = ({ compact = false }) => {
+  const { gameState, currentCPS } = useGame();
   const { navigateTo, currentScreen } = useNavigation();
   const [levelDialogOpen, setLevelDialogOpen] = useState(false);
+  const xpId = useId();
 
-  // Bei 320 px passen Level, drei Währungen und fünf Nav-Icons nicht in eine
-  // Zeile — Shop und Settings fielen dort komplett aus der Leiste. Sichtbar
-  // bleiben die beiden häufigsten Ziele, der Rest liegt im Overflow-Menü.
-  const primaryNav = [
-    { id: 'map', icon: UI_ICON_ASSETS.map, label: 'Stadtkarte', screen: 'CITY_MAP' as const },
-    { id: 'shop', icon: UI_ICON_ASSETS.shop, label: 'Shop', screen: 'MAIN_SHOP' as const },
-  ];
-
-  const overflowNav = [
-    { id: 'achievements', icon: UI_ICON_ASSETS.prestige, label: 'Erfolge', screen: 'ACHIEVEMENTS' as const },
-    { id: 'stats', icon: UI_ICON_ASSETS.stats, label: 'Statistik', screen: 'STATISTICS' as const },
-    { id: 'settings', icon: UI_ICON_ASSETS.settings, label: 'Einstellungen', screen: 'SETTINGS' as const },
-  ];
-
-  const overflowActive = overflowNav.some((item) => item.screen === currentScreen);
+  const { xpIntoLevel, xpForNext } = getLevelProgress(gameState.experience, gameState.level);
+  const avatarSrc = AVATAR_ASSETS[gameState.avatarId ?? 'highRoller'] ?? AVATAR_ASSETS.highRoller;
+  const menu = compact ? [...NAV_DESTINATIONS, ...MORE_MENU_DESTINATIONS] : MORE_MENU_DESTINATIONS;
+  const menuActive = menu.some((item) => item.screen === currentScreen);
 
   return (
     <>
-      <div className={cn('fixed top-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-md border-b border-border/50 z-50 flex items-center justify-between gap-1 px-2 sm:px-4', className)}>
-        {/* Left: Profile/Level (Clickable) */}
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                onClick={() => setLevelDialogOpen(true)}
-                aria-label={`Level ${gameState.level}`}
-                className='w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-prestige-600 to-azure-600 border-2 border-primary flex items-center justify-center text-snow font-bold hover:scale-105 transition-transform'
-              >
-                {gameState.level}
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Level {gameState.level}: Tippe für Details</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-
+      <header
+        data-hud={compact ? 'compact' : 'full'}
+        className={cn(
+          'relative z-50 h-[var(--hud-h)] shrink-0 border-b border-border/50 bg-background/90 px-2 backdrop-blur-md sm:px-4',
+          compact
+            ? 'flex items-center gap-1.5'
+            : 'grid grid-cols-[minmax(0,1fr)_auto] content-center gap-x-2 gap-y-1.5 [grid-template-areas:"level_menu"_"pills_pills"] md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-4 md:[grid-template-areas:"level_pills_menu"]',
+        )}
+      >
+        {/* Avatar mit Level-Abzeichen, daneben Level und XP; öffnet den Level-Dialog */}
         {/*
-          Center: Currencies
-          Unter ~340 px passen drei Währungen und die Navigation nicht
-          nebeneinander. Die Nav-Buttons bleiben bei 44 px (Touch-Target), also
-          darf stattdessen diese Reihe scrollen — so kollidiert nichts und es
-          geht auch keine Information verloren.
+          Name "Level 9" aus dem sichtbaren Text (kein aria-label, das den XP-Text verschweigen würde),
+          XP als Beschreibung. Kompakt gibt es keinen Text, dort trägt aria-label den Namen.
         */}
-        <div className='flex flex-1 items-center gap-1 sm:gap-3 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-          {/* Coins -> Upgrades, Prestige -> Lounge, Diamanten -> Shop */}
-          <CurrencyPill currency="coins" value={gameState.coins} onClick={() => navigateTo('UPGRADES_LAB')} />
+        <button
+          type="button"
+          onClick={() => setLevelDialogOpen(true)}
+          aria-label={compact ? `Level ${gameState.level}` : undefined}
+          aria-describedby={compact ? undefined : xpId}
+          className={cn(
+            'group flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 rounded-xl text-left',
+            !compact && 'min-w-0 [grid-area:level] md:pr-2',
+          )}
+        >
+          <span className="relative shrink-0">
+            <span className="block h-11 w-11 overflow-hidden rounded-full border-2 border-primary bg-surface-hud transition-transform group-hover:scale-105">
+              <AssetImage src={avatarSrc} alt="" className="h-full w-full object-cover" />
+            </span>
+            <span aria-hidden className="absolute -bottom-1 -right-1.5 min-w-5 rounded-full border-2 border-background bg-prestige-600 px-1 text-center text-xs font-bold leading-4 text-snow tabular-nums">
+              {gameState.level}
+            </span>
+          </span>
+          {!compact && (
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="text-base font-bold text-snow">Level {gameState.level}</span>
+              <span id={xpId} aria-hidden className="whitespace-nowrap text-xs text-muted-foreground tabular-nums">
+                {formatHudNumber(xpIntoLevel)} / {formatHudNumber(xpForNext)} XP
+              </span>
+            </span>
+          )}
+        </button>
+
+        {/* Coins -> Upgrades, Prestige -> Lounge, Diamanten -> Shop */}
+        <div
+          className={cn(
+            'flex min-w-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2',
+            compact ? 'flex-1 justify-end' : '[grid-area:pills] md:justify-self-center',
+          )}
+        >
+          {!compact && (
+            <CurrencyPill
+              currency="coins"
+              size="hud"
+              value={gameState.coins}
+              suffix={currentCPS > 0 ? `+${formatHudNumber(currentCPS)}/s` : undefined}
+              suffixLabel={`${formatHudNumber(currentCPS)} Coins pro Sekunde`}
+              onClick={() => navigateTo('UPGRADES_LAB')}
+              className="min-w-0 flex-auto md:flex-none"
+            />
+          )}
           <CurrencyPill
             currency="prestigePoints"
+            size="hud"
             value={gameState.prestigePoints}
             onClick={() => navigateTo('PRESTIGE_LOUNGE')}
+            className={cn(!compact && 'min-w-0 flex-auto md:flex-none')}
           />
           <CurrencyPill
             currency="diamonds"
+            size="hud"
             value={gameState.diamonds}
             onClick={() => navigateTo('MAIN_SHOP', { shopTab: 'diamonds' })}
+            className={cn(!compact && 'min-w-0 flex-auto md:flex-none')}
           />
         </div>
 
-        {/* Right: Navigation */}
-        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
-          <TooltipProvider>
-            {primaryNav.map((item) => (
-              <Tooltip key={item.id}>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => navigateTo(item.screen)}
-                    aria-label={item.label}
-                    className={cn(
-                      'w-11 h-11 flex items-center justify-center rounded-full transition-colors',
-                      currentScreen === item.screen ? 'bg-primary/20' : 'hover:bg-card'
-                    )}
-                  >
-                    <AssetImage src={item.icon} alt='' className='w-6 h-6' />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{item.label}</p>
-                </TooltipContent>
-              </Tooltip>
-            ))}
-          </TooltipProvider>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                aria-label='Mehr'
-                className={cn(
-                  'w-11 h-11 flex items-center justify-center rounded-full transition-colors',
-                  overflowActive ? 'bg-primary/20' : 'hover:bg-card'
-                )}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Mehr"
+              className={cn(
+                'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-card/60 transition-colors hover:bg-card',
+                !compact && '[grid-area:menu]',
+                menuActive && 'bg-primary/20',
+              )}
+            >
+              <DotsThreeVertical size={22} weight="bold" className="text-foreground" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-44">
+            {menu.map((item) => (
+              <DropdownMenuItem
+                key={item.screen}
+                onSelect={() => navigateTo(item.screen)}
+                className={cn('h-11 gap-2', currentScreen === item.screen && 'bg-primary/20')}
               >
-                <DotsThreeVertical size={22} weight='bold' className='text-foreground' />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align='end' className='min-w-44'>
-              {overflowNav.map((item) => (
-                <DropdownMenuItem
-                  key={item.id}
-                  onSelect={() => navigateTo(item.screen)}
-                  className={cn('gap-2 h-11', currentScreen === item.screen && 'bg-primary/20')}
-                >
-                  <AssetImage src={item.icon} alt='' className='w-5 h-5' />
-                  <span>{item.label}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </div>
+                <AssetImage src={item.icon} alt="" className="h-5 w-5" />
+                <span>{item.label}</span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </header>
 
       {/* Level Dialog */}
       <LevelDialog

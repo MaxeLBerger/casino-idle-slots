@@ -96,6 +96,9 @@
   --color-avatar-ember: #f97316;
   --color-avatar-pink: #ec4899;
 
+  /* Hinweispunkt an einem Navigationsziel (Leiste unten) */
+  --color-notify: #ec4899;
+
   /* Schriftstufen unter 12 px (die Untergrenze 12 px gilt erst ab Schritt 23 bis 26) */
   --text-1xs: 11px;
   --text-2xs: 10px;
@@ -130,7 +133,6 @@
   --gradient-map-ground: linear-gradient(180deg, #1a0d3d 0%, #140a2f 25%, #0d0620 60%, #070214 100%);
   --gradient-map-asphalt: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.05) 30%, rgba(4, 1, 12, 0.75) 100%);
   --gradient-map-vignette: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, rgba(3, 1, 10, 0.55) 100%);
-  --gradient-map-frame: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(76, 29, 149, 0.35) 0%, rgba(20, 8, 48, 0.5) 45%, rgba(4, 1, 12, 0.9) 100%);
   --gradient-building-glow-locked: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(148, 163, 184, 0.14) 0%, transparent 70%);
   --gradient-building-glow-active: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251, 191, 36, 0.45) 0%, rgba(251, 191, 36, 0.12) 45%, transparent 75%);
   --gradient-building-glow: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139, 92, 246, 0.3) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 75%);

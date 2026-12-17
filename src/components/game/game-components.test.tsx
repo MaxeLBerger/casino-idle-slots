@@ -115,6 +115,22 @@ describe('CurrencyPill', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('Kopfleiste: voller Wert, Einkommen als Beschreibung statt im Namen', () => {
+    render(
+      <CurrencyPill
+        currency="coins"
+        size="hud"
+        value={48750}
+        suffix="+198/s"
+        suffixLabel="198 Coins pro Sekunde"
+        onClick={() => {}}
+      />,
+    );
+    // jsdom verliert das Leerzeichen vor dem unsichtbaren " Coins", Browser nicht (e2e/a11y.spec.ts).
+    const button = screen.getByRole('button', { name: /^48\.750 ?Coins$/, description: '198 Coins pro Sekunde' });
+    expect(button.textContent).toContain('+198/s');
+  });
+
   it('ohne Klick: kein Knopf, die Währung steht für Screenreader im Text', () => {
     const { container } = render(<CurrencyPill currency="diamonds" value={140} size="lg" />);
     expect(screen.queryByRole('button')).toBeNull();

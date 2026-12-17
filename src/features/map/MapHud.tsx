@@ -1,13 +1,17 @@
-import { CaretRight, Flag } from '@phosphor-icons/react';
-
+import { AssetImage } from '@/components/ui/asset-image';
+import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { GOALS, getNextGoal } from '@/lib/goals';
-import { formatNumber } from '@/lib/utils';
+import { formatHudNumber } from '@/lib/utils';
 
-/** Nächstes Ziel und laufendes Einkommen über der Stadtkarte. */
+/**
+ * Nächstes Ziel als Leiste unter der Karte (Mockup A): Titel, Fortschritt, "9 / 10". Steht im
+ * Fluss unter dem Gebäudefeld und verdeckt deshalb kein Gebäude. Das Einkommen pro Sekunde zeigt
+ * jetzt die Coins-Pille der Kopfleiste.
+ */
 export function MapHud() {
-  const { gameState, setGameState, currentCPS } = useGame();
+  const { gameState, setGameState } = useGame();
   const { navigateTo } = useNavigation();
   const status = getNextGoal(gameState);
 
@@ -18,40 +22,35 @@ export function MapHud() {
     navigateTo(status.goal.screen);
   };
 
+  const frame =
+    'mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border border-gold-300/30 bg-surface-hud/90 px-3 py-2 shadow-lg backdrop-blur-sm';
+
   return (
-    <div className="absolute inset-x-2 top-2 z-[70] flex flex-col gap-1.5">
+    <div className="relative z-[70] shrink-0 px-3 pb-3 pt-1">
       {status ? (
-        <button
-          type="button"
-          onClick={open}
-          className="rounded-2xl border border-gold-300/40 bg-surface-hud/95 px-3 py-2 text-left shadow-lg transition-colors hover:border-gold-300"
-        >
-          <span className="flex items-center gap-2">
-            <Flag size={16} weight="fill" className="shrink-0 text-gold-300" />
-            <span className="flex-1 text-sm font-bold text-snow">{status.goal.title}</span>
-            <CaretRight size={14} className="shrink-0 text-snow/60" />
-          </span>
-          <span className="block text-1xs text-snow/60">{status.goal.hint}</span>
-          <span className="mt-1.5 flex items-center gap-2">
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-snow/10">
+        <button type="button" onClick={open} className={`${frame} min-h-14 text-left transition-colors hover:border-gold-300`}>
+          {/* Dieselbe Medaille wie "Lounge" in der Leiste unten: kein zusätzlicher Request */}
+          <AssetImage src={UI_ICON_ASSETS.prestigeNav} alt="" className="h-10 w-10 shrink-0 object-contain" />
+          <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <span className="text-sm font-bold leading-tight text-snow">Ziel: {status.goal.title}</span>
+            {/* Im Knopf nur Bild: der Stand steht als Text "9 / 10" daneben. */}
+            <span aria-hidden className="block h-1.5 overflow-hidden rounded-full bg-snow/10">
               <span
                 className="block h-full rounded-full bg-gold-300 transition-[width] duration-500"
                 style={{ width: `${status.progress * 100}%` }}
               />
             </span>
-            <span className="text-2xs tabular-nums text-snow/60">
-              {formatNumber(status.current)} / {formatNumber(status.goal.target)} · Ziel {status.step} von {GOALS.length}
+            <span className="sr-only">
+              {status.goal.hint} Ziel {status.step} von {GOALS.length}.
             </span>
+          </span>
+          <span className="shrink-0 whitespace-nowrap text-sm font-bold tabular-nums text-snow">
+            {formatHudNumber(status.current)} / {formatHudNumber(status.goal.target)}
           </span>
         </button>
       ) : (
-        <p className="rounded-2xl border border-gold-300/40 bg-surface-hud/95 px-3 py-2 text-center text-sm font-bold text-gold-300">
-          Alle Häuser gehören dir.
-        </p>
+        <p className={`${frame} justify-center text-sm font-bold text-gold-300`}>Alle Häuser gehören dir.</p>
       )}
-      <p className="self-center rounded-full bg-void/60 px-3 py-0.5 text-1xs text-snow/80">
-        {currentCPS > 0 ? `Dein Personal verdient ${formatNumber(currentCPS)} Coins/s` : 'Noch arbeitet niemand für dich'}
-      </p>
     </div>
   );
 }

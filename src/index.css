@@ -519,6 +519,82 @@ h1, h2, h3, .orbitron {
   .spin-orb, .payline { transition: none; }
 }
 
+/*
+  Höhe der Kopfleiste (TopBar) und der Leiste unten (BottomNav). Die Meldungen (main.tsx) beginnen
+  8 px unter der Kopfleiste. Zweizeilig bis `md`, darüber eine Zeile; am Automaten immer eine.
+*/
+:root {
+  --hud-h: 108px;
+  --nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 48rem) {
+  :root { --hud-h: 64px; }
+}
+:root:has([data-hud='compact']) {
+  --hud-h: 60px;
+}
+
+/*
+  Stadtkarte: die Gebäude stehen in einem Feld fester Proportion, das in die freie Fläche passt
+  (Containerabfrage auf .map-field-box). Hochkant 4:5 mit vier Tiefenbändern, auf breiten
+  Flächen 16:9 mit drei Bändern. Die Positionen kommen als Variablen je Gebäude
+  (--t* hochkant, --w* breit, siehe BUILDING_LAYOUT in CasinoCityMapScreen.tsx).
+*/
+.map-field-box {
+  container: map-field / size;
+}
+.map-field {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: min(100cqw, 100cqh * 4 / 5);
+}
+.map-spot {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: var(--tw);
+  height: var(--th);
+  z-index: var(--tz);
+}
+.map-mark {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  left: var(--tlx);
+  top: var(--tly);
+  translate: var(--tla) 0;
+  align-items: var(--tai);
+}
+@container map-field (min-aspect-ratio: 6 / 5) {
+  .map-field {
+    aspect-ratio: 16 / 9;
+    width: min(100cqw, 100cqh * 16 / 9);
+  }
+  .map-spot {
+    left: var(--wx);
+    top: var(--wy);
+    width: var(--ww);
+    height: var(--wh);
+    z-index: var(--wz);
+  }
+  .map-mark {
+    left: var(--wlx);
+    top: var(--wly);
+    translate: var(--wla) 0;
+    align-items: var(--wai);
+  }
+}
+/* "Prestige bereit" pulsiert genau einmal (Mockup A), alles andere auf der Karte bleibt ruhig. */
+.map-pulse-once {
+  animation: map-pulse 1.2s ease-out 0.8s 1;
+}
+@keyframes map-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+  100% { box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .map-pulse-once { animation: none; } }
+
 /* Stadtkarte: aufsteigende Münze am Personalhaus */
 .map-coin {
   width: 10px;

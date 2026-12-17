@@ -10,8 +10,9 @@ await withBrowser(VIEWPORTS.d1440, async (context) => {
   let p = await openPage(context, { save: 'mid', log });
   await step('11-')(p);
   await p.keyboard.press('Escape');
-  await p.locator('button[aria-label="Shop"]').focus();
-  for (let i = 0; i < 3; i++) await p.keyboard.press('Tab'); // Mehr, Sapphire Room, Royal Palace
+  // Seit Schritt 24 liegt "Mehr" als letzter Knopf der Kopfleiste direkt vor den Gebäuden.
+  await p.locator('button[aria-label="Mehr"]').focus();
+  for (let i = 0; i < 2; i++) await p.keyboard.press('Tab'); // Sapphire Room, Royal Palace
   await p.keyboard.press('Shift+Tab');
   await wait(400);
   await p.screenshot({ path: path.join(SHOTS, '18-karte-gebaeude-fokus__d1440.png') });
