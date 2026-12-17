@@ -40,7 +40,6 @@ async function openSettings(page: Page) {
 
 test('Export, Zurücksetzen und Import ergeben denselben Spielstand', async ({ page }) => {
   await seedSave(page, 4321);
-  page.on('dialog', (dialog) => void dialog.accept());
   await page.goto('./');
   await button(page, 'Weiterspielen').click();
   await openSettings(page);
@@ -60,10 +59,16 @@ test('Export, Zurücksetzen und Import ergeben denselben Spielstand', async ({ p
   expect(overflow).toEqual([]);
 
   await button(page, 'Fortschritt zurücksetzen').click();
+  // Bestätigt wird im Spiel-Dialog, nicht mehr per window.confirm.
+  await page.getByRole('dialog', { name: 'Fortschritt zurücksetzen?' }).getByRole('button', { name: 'Zurücksetzen' }).click();
   await expect.poll(async () => (await savedState(page))?.coins).not.toBe(4321);
 
   await page.getByLabel('Spielstand laden').fill(code);
-  await Promise.all([page.waitForEvent('load'), button(page, 'Code laden').click()]);
+  await button(page, 'Code laden').click();
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('dialog', { name: 'Spielstand laden?' }).getByRole('button', { name: 'Ersetzen' }).click(),
+  ]);
 
   await expect(button(page, 'Weiterspielen')).toBeVisible();
   const after = await savedState(page);

@@ -7,7 +7,10 @@ import { WorkersPanel } from '@/features/workers/WorkersPanel';
 import { UpgradesPanel } from '@/features/upgrades/UpgradesPanel';
 import { PrestigeDialog } from '@/components/PrestigeDialog';
 import { DailyChallengeScreen } from '@/features/challenges/DailyChallengeScreen';
-import { BackButton } from '@/components/ui/BackButton';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
+import { CurrencyPill } from '@/components/game/CurrencyPill';
+import { AssetImage } from '@/components/ui/asset-image';
+import { UI_ICON_ASSETS } from '@/constants/ui.constants';
 import { lazyScreen } from './lazyScreen';
 import { formatNumber, formatDecimal } from '@/lib/utils';
 
@@ -23,34 +26,22 @@ const AchievementsScreen = lazyScreen(() =>
 );
 const Statistics = lazyScreen(() => import('@/components/Statistics').then((m) => m.Statistics));
 
-/** Gemeinsamer Scroll-Container für die einfachen Panel-Screens. */
-const ScreenScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="h-full overflow-y-auto overscroll-contain p-4 pb-24">{children}</div>
-);
-
 const WorkersScreenWrapper = () => {
   const { gameState, hireWorker, upgradeWorker, currentCPS, baseCPS, prestigeMultiplier } = useGame();
 
   return (
-    <ScreenScroll>
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <BackButton />
-          <div className="text-right">
-            <span className="text-sm text-ink-400">Coins pro Sekunde </span>
-            <span className="text-lg font-bold text-coin-400">{formatNumber(currentCPS)}/s</span>
-            <p className="text-1xs text-ink-500">
-              Basis {formatNumber(baseCPS)}/s · Prestige ×{formatDecimal(prestigeMultiplier, 2)}
-            </p>
-          </div>
-        </div>
-        <WorkersPanel
-          gameState={gameState}
-          onHire={hireWorker}
-          onUpgrade={upgradeWorker}
-        />
-      </div>
-    </ScreenScroll>
+    <ScreenShell>
+      <ScreenHeader
+        title="Casino-Personal"
+        subtitle={
+          <>
+            <span className="font-bold text-coin-400">{formatNumber(currentCPS)}/s</span> · Basis{' '}
+            {formatNumber(baseCPS)}/s · Prestige ×{formatDecimal(prestigeMultiplier, 2)}
+          </>
+        }
+      />
+      <WorkersPanel gameState={gameState} onHire={hireWorker} onUpgrade={upgradeWorker} />
+    </ScreenShell>
   );
 };
 
@@ -58,17 +49,14 @@ const UpgradesScreenWrapper = () => {
   const { gameState, buyUpgrade } = useGame();
 
   return (
-    <ScreenScroll>
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <BackButton />
-          <span className="text-sm text-ink-400">
-            Guthaben <span className="font-bold text-coin-400">{formatNumber(gameState.coins)}</span>
-          </span>
-        </div>
-        <UpgradesPanel gameState={gameState} onUpgrade={buyUpgrade} />
-      </div>
-    </ScreenScroll>
+    <ScreenShell>
+      <ScreenHeader
+        title="Upgrades"
+        icon={<AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="" className="w-6 h-6 object-contain" />}
+        action={<CurrencyPill currency="coins" value={gameState.coins} />}
+      />
+      <UpgradesPanel gameState={gameState} onUpgrade={buyUpgrade} />
+    </ScreenShell>
   );
 };
 

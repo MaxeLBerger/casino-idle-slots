@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { Chip } from '@/components/game/Chip';
 import { getAssetPath, formatNumber } from '@/lib/utils';
 import type { GameState } from '@/types/game.types';
 
@@ -44,18 +45,14 @@ export function StartScreen({ gameState, coinsPerSecond, onContinue, onNewGame }
               <div className="rounded-2xl border border-danger-400/40 bg-void/60 p-3 text-center">
                 <p className="text-sm text-snow/80">Dein gesamter Spielstand wird gelöscht.</p>
                 <div className="mt-2 flex justify-center gap-2">
-                  <button type="button" className="chip" onClick={() => setConfirming(false)}>
-                    Abbrechen
-                  </button>
-                  <button type="button" className="chip !border-danger-400 !text-danger-300" onClick={onNewGame}>
+                  <Chip onClick={() => setConfirming(false)}>Abbrechen</Chip>
+                  <Chip tone="danger" onClick={onNewGame}>
                     Löschen
-                  </button>
+                  </Chip>
                 </div>
               </div>
             ) : (
-              <button type="button" className="chip" onClick={() => setConfirming(true)}>
-                Neues Spiel
-              </button>
+              <Chip onClick={() => setConfirming(true)}>Neues Spiel</Chip>
             )}
           </>
         )}

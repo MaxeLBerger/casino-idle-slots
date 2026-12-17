@@ -10,14 +10,14 @@ import {
 } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { GameCard } from '@/components/game/GameCard';
+import { GameButton } from '@/components/game/GameButton';
+import { GameDialog } from '@/components/game/GameDialog';
+import { CurrencyPill } from '@/components/game/CurrencyPill';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { BackButton } from '@/components/ui/BackButton';
 import { AssetImage } from '@/components/ui/asset-image';
-import { formatNumber } from '@/lib/utils';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 
 interface ShopItem {
@@ -71,14 +71,14 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
-      <Card className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
+      <GameCard className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
         {item.popular && (
-          <Badge className="absolute -top-2 right-3 bg-accent text-snow text-2xs">
+          <Badge className="absolute -top-2 right-3 bg-accent text-surface text-2xs">
             <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
           </Badge>
         )}
         {item.bestValue && (
-          <Badge className="absolute -top-2 right-3 bg-primary text-snow text-2xs">
+          <Badge className="absolute -top-2 right-3 bg-primary text-primary-foreground text-2xs">
             <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
           </Badge>
         )}
@@ -96,11 +96,11 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
           </div>
         </div>
         
-        <Button
+        <GameButton
           onClick={() => onPurchase(item)}
           disabled={!canAfford}
           className="w-full"
-          variant={canAfford ? 'default' : 'secondary'}
+          variant={canAfford ? 'gold' : 'violet'}
         >
           {item.currency === 'real' ? (
             <span>{item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })}</span>
@@ -110,8 +110,8 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
               {item.price}
             </span>
           )}
-        </Button>
-      </Card>
+        </GameButton>
+      </GameCard>
     </m.div>
   );
 };
@@ -121,6 +121,7 @@ export const MainShopScreen: React.FC = () => {
   const { params } = useNavigation();
   // Der Diamanten-Knopf der TopBar übergibt shopTab: 'diamonds'.
   const [activeTab, setActiveTab] = useState<string>(params?.shopTab ?? 'coins');
+  const [comingSoon, setComingSoon] = useState(false);
 
   const handlePurchase = (item: ShopItem) => {
     if (item.currency === 'diamonds') {
@@ -136,37 +137,23 @@ export const MainShopScreen: React.FC = () => {
         };
       });
     } else {
-      // Real money purchases would go through a payment provider
-      console.log('[Shop] Real money purchase:', item);
-      alert('In-App-Käufe gibt es bald! Das hier ist eine Demo.');
+      // Echtgeld-Käufe bräuchten einen Zahlungsanbieter; bis dahin nur ein Hinweis.
+      setComingSoon(true);
     }
   };
 
   return (
-    <ScrollArea className="h-[calc(100vh-4rem)] w-full">
-      <div className="p-4 pb-24">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-        <BackButton />
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <ShoppingBag size={28} weight="fill" className="text-primary" />
-            Shop
-          </h1>
-          <p className="text-sm text-muted-foreground">Hol dir Coins, Diamanten und Sonderangebote</p>
-        </div>
-      </div>
+    <ScreenShell width="full">
+      <ScreenHeader
+        title="Shop"
+        icon={<ShoppingBag size={28} weight="fill" />}
+        subtitle="Hol dir Coins, Diamanten und Sonderangebote"
+      />
 
-      {/* Currency Display */}
-      <div className="flex gap-3 mb-6">
-        <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
-          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-6 h-6" />
-          <span className="font-bold text-primary">{formatNumber(gameState.coins)}</span>
-        </Card>
-        <Card className="flex-1 p-3 bg-card/80 border-border/50 flex items-center gap-2">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-6 h-6" />
-          <span className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</span>
-        </Card>
+      {/* Guthaben, einzeilig auch bei 320 px */}
+      <div className="flex gap-3 mb-6" aria-label="Guthaben" role="group">
+        <CurrencyPill currency="coins" value={gameState.coins} size="lg" className="flex-1" />
+        <CurrencyPill currency="diamonds" value={gameState.diamonds} size="lg" className="flex-1" />
       </div>
 
       {/* Shop Tabs */}
@@ -223,15 +210,22 @@ export const MainShopScreen: React.FC = () => {
               />
             ))}
           </div>
-          <Card className="mt-4 p-4 bg-accent/10 border-accent/30 text-center">
+          <GameCard className="mt-4 p-4 bg-accent/10 border-accent/30 text-center">
             <Gift size={32} weight="fill" className="text-accent mx-auto mb-2" />
             <p className="text-sm text-muted-foreground">
               Bald gibt es mehr Sonderangebote!
             </p>
-          </Card>
+          </GameCard>
         </TabsContent>
       </Tabs>
-      </div>
-    </ScrollArea>
+
+      <GameDialog
+        open={comingSoon}
+        onOpenChange={setComingSoon}
+        title="Bald verfügbar"
+        description="In-App-Käufe gibt es bald! Das hier ist eine Demo."
+        actions={<GameButton onClick={() => setComingSoon(false)}>Verstanden</GameButton>}
+      />
+    </ScreenShell>
   );
 };

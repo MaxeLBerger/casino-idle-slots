@@ -10,14 +10,13 @@ import {
   MagnifyingGlass
 } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { GameCard } from '@/components/game/GameCard';
+import { GameButton } from '@/components/game/GameButton';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { BackButton } from '@/components/ui/BackButton';
 import { 
   getLeaderboard, 
   LeaderboardEntry, 
@@ -56,7 +55,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: rank * 0.05 }}
   >
-    <Card className={`p-3 ${getRankStyle(rank)} ${isCurrentUser ? 'ring-2 ring-accent' : ''}`}>
+    <GameCard className={`p-3 ${getRankStyle(rank)} ${isCurrentUser ? 'ring-2 ring-accent' : ''}`}>
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 flex items-center justify-center">
           {getRankIcon(rank) || (
@@ -82,7 +81,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category
           <p className="font-bold text-primary">{formatScore(category, entry.score)}</p>
         </div>
       </div>
-    </Card>
+    </GameCard>
   </m.div>
 );
 
@@ -110,19 +109,12 @@ export const SocialHubScreen: React.FC = () => {
   }, [loadLeaderboard]);
 
   return (
-    <ScrollArea className="h-[calc(100vh-4rem)] w-full">
-      <div className="p-4 pb-24">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-        <BackButton />
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Users size={28} weight="fill" className="text-primary" />
-            Community
-          </h1>
-          <p className="text-sm text-muted-foreground">Miss dich mit anderen Spielern</p>
-        </div>
-      </div>
+    <ScreenShell width="full">
+      <ScreenHeader
+        title="Community"
+        icon={<Users size={28} weight="fill" />}
+        subtitle="Miss dich mit anderen Spielern"
+      />
 
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -177,32 +169,31 @@ export const SocialHubScreen: React.FC = () => {
               ))}
             </div>
           ) : (
-            <Card className="p-8 bg-card/50 text-center">
+            <GameCard className="p-8 bg-card/50 text-center">
               <Trophy size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
               <h3 className="font-bold text-foreground mb-1">Noch keine Daten</h3>
               <p className="text-sm text-muted-foreground">
                 Die weltweiten Bestenlisten erscheinen hier, sobald sie verfügbar sind
               </p>
-            </Card>
+            </GameCard>
           )}
         </TabsContent>
 
         {/* Friends Tab */}
         <TabsContent value="friends" className="mt-0">
-          <Card className="p-8 bg-card/50 text-center">
+          <GameCard className="p-8 bg-card/50 text-center">
             <UserCirclePlus size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-1">Freunde kommen bald</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Bald kannst du Freunde hinzufügen und gegen sie antreten!
             </p>
-            <Button variant="outline" disabled>
+            <GameButton variant="outline" disabled>
               <MagnifyingGlass size={16} className="mr-2" />
               Freunde suchen
-            </Button>
-          </Card>
+            </GameButton>
+          </GameCard>
         </TabsContent>
       </Tabs>
-      </div>
-    </ScrollArea>
+    </ScreenShell>
   );
 };

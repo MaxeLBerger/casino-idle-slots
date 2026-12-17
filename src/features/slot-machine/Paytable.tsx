@@ -21,14 +21,15 @@ export function Paytable({ machine, bet }: { machine: SlotMachineConfig; bet: nu
   ];
 
   return (
-    <details className="group rounded-2xl border border-snow/10 bg-void/40 px-4 py-3">
-      <summary className="cursor-pointer text-sm font-semibold text-snow/80">
+    <details className="group rounded-2xl border border-snow/10 bg-void/40 px-4">
+      {/* Der Innenabstand liegt auf der Zeile selbst: so ist sie 44 px hoch antippbar. */}
+      <summary className="cursor-pointer py-3 text-sm font-semibold text-snow/80">
         Gewinnplan
         <span className="ml-2 text-xs font-normal text-snow/50">
           Quote {(profile.verifiedRtp * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %
         </span>
       </summary>
-      <ul className="mt-3 space-y-1.5">
+      <ul className="mb-3 space-y-1.5">
         {rows.map(row => (
           <li key={row.key} className="flex items-center gap-3 text-sm">
             <AssetImage src={assets[row.symbol as SlotSymbolId]} alt="" className="h-8 w-8 object-contain" />

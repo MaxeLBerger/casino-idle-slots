@@ -11,11 +11,10 @@ import {
   Crown
 } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
-import { Card } from '@/components/ui/card';
+import { GameCard } from '@/components/game/GameCard';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { BackButton } from '@/components/ui/BackButton';
 import { AssetImage } from '@/components/ui/asset-image';
 import { formatNumber, formatDecimal } from '@/lib/utils';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
@@ -30,18 +29,18 @@ interface StatCardProps {
 }
 
 const StatCard: React.FC<StatCardProps> = ({ icon, label, value, subValue, color = 'text-primary' }) => (
-  <Card className="p-4 bg-card/80 border-border/50 backdrop-blur-sm">
+  <GameCard className="p-4 bg-card/80 border-border/50 backdrop-blur-sm">
     <div className="flex items-center gap-3">
       <div className={`p-2 rounded-lg bg-primary/10 ${color}`}>
         {icon}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-xs text-muted-foreground truncate">{label}</p>
-        <p className={`text-lg font-bold ${color}`}>{value}</p>
+        <p className={`text-lg font-bold whitespace-nowrap ${color}`}>{value}</p>
         {subValue && <p className="text-xs text-muted-foreground">{subValue}</p>}
       </div>
     </div>
-  </Card>
+  </GameCard>
 );
 
 export const Statistics: React.FC = () => {
@@ -61,22 +60,15 @@ export const Statistics: React.FC = () => {
   );
 
   return (
-    <ScrollArea className="h-[calc(100vh-4rem)] w-full">
-      <div className="p-4 pb-24">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-        <BackButton />
-        <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <ChartBar size={28} weight="fill" className="text-primary" />
-            Statistik
-          </h1>
-          <p className="text-sm text-muted-foreground">Deine Casino-Bilanz</p>
-        </div>
-      </div>
+    <ScreenShell width="full">
+      <ScreenHeader
+        title="Statistik"
+        icon={<ChartBar size={28} weight="fill" />}
+        subtitle="Deine Casino-Bilanz"
+      />
 
       {/* Level Progress Card */}
-      <Card className="p-4 mb-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30">
+      <GameCard className="p-4 mb-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Star size={20} weight="fill" className="text-primary" />
@@ -90,25 +82,25 @@ export const Statistics: React.FC = () => {
         <p className="text-xs text-muted-foreground mt-2">
           {xpNeeded - xpProgress} XP bis Level {gameState.level + 1}
         </p>
-      </Card>
+      </GameCard>
 
       {/* Currency Summary */}
       <div className="grid grid-cols-3 gap-3 mb-6">
-        <Card className="p-3 bg-card/80 border-border/50 text-center">
+        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
           <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Coins</p>
           <p className="font-bold text-primary">{formatNumber(gameState.coins)}</p>
-        </Card>
-        <Card className="p-3 bg-card/80 border-border/50 text-center">
+        </GameCard>
+        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
           <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="Prestige" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Prestige</p>
           <p className="font-bold text-prestige-400">{formatNumber(gameState.prestigePoints)}</p>
-        </Card>
-        <Card className="p-3 bg-card/80 border-border/50 text-center">
+        </GameCard>
+        <GameCard className="p-3 bg-card/80 border-border/50 text-center">
           <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-8 h-8 mx-auto mb-1" />
           <p className="text-xs text-muted-foreground">Diamanten</p>
           <p className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</p>
-        </Card>
+        </GameCard>
       </div>
 
       {/* Current Run Stats */}
@@ -212,8 +204,7 @@ export const Statistics: React.FC = () => {
           color="text-prestige-400"
         />
       </div>
-      </div>
-    </ScrollArea>
+    </ScreenShell>
   );
 };
 

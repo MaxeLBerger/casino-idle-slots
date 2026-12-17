@@ -5,11 +5,11 @@ import { CalendarCheck, Fire, Trophy } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { getDailyChallenge } from '@/lib/progression';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { GameCard } from '@/components/game/GameCard';
+import { GameButton } from '@/components/game/GameButton';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { BackButton } from '@/components/ui/BackButton';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { AssetImage } from '@/components/ui/asset-image';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
 import { formatNumber } from '@/lib/utils';
@@ -25,21 +25,15 @@ export const DailyChallengeScreen: React.FC = () => {
   const percent = Math.min((progress / challenge.target) * 100, 100);
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain p-4 pb-24">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center gap-3 mb-6">
-          <BackButton />
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <CalendarCheck size={26} weight="fill" className="text-primary" />
-              Event Plaza
-            </h1>
-            <p className="text-sm text-muted-foreground">Deine Tagesaufgabe</p>
-          </div>
-        </div>
+    <ScreenShell>
+      <ScreenHeader
+        title="Event Plaza"
+        icon={<CalendarCheck size={26} weight="fill" />}
+        subtitle="Deine Tagesaufgabe"
+      />
 
         <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="p-6 bg-gradient-to-br from-primary/15 to-accent/5 border-primary/30">
+          <GameCard className="p-6 bg-gradient-to-br from-primary/15 to-accent/5 border-primary/30">
             <div className="flex items-start gap-4 mb-4">
               {challenge.icon && (
                 <AssetImage
@@ -94,17 +88,17 @@ export const DailyChallengeScreen: React.FC = () => {
               </span>
             </div>
 
-            <Button
+            <GameButton
               onClick={claimDailyReward}
               disabled={!completed || claimed}
-              className="w-full h-11 bg-gradient-to-r from-gold-400 to-ember-500 text-surface font-semibold disabled:opacity-50"
+              className="w-full bg-gradient-to-r from-gold-400 to-ember-500 text-surface font-semibold disabled:opacity-50"
             >
               {claimed ? 'Bereits eingelöst' : completed ? 'Belohnung abholen' : 'Noch nicht abgeschlossen'}
-            </Button>
-          </Card>
+            </GameButton>
+          </GameCard>
         </m.div>
 
-        <Card className="p-4 mt-4 bg-card/70 border-border/50 flex items-center gap-3">
+        <GameCard className="p-4 mt-4 bg-card/70 border-border/50 flex items-center gap-3">
           <Fire size={24} weight="fill" className="text-ember-400 shrink-0" />
           <div>
             <p className="text-sm font-semibold text-foreground">
@@ -114,18 +108,17 @@ export const DailyChallengeScreen: React.FC = () => {
               Komm täglich zurück: nach 7 Tagen in Folge gibt es einen Erfolg.
             </p>
           </div>
-        </Card>
+        </GameCard>
 
-        <Button
+        <GameButton
           variant="outline"
           onClick={() => navigateTo('SOCIAL_HUB')}
-          className="w-full mt-3 h-11 gap-2"
+          className="w-full mt-3 gap-2"
         >
           <Trophy size={18} weight="fill" />
           Bestenliste ansehen
-        </Button>
-      </div>
-    </div>
+        </GameButton>
+    </ScreenShell>
   );
 };
 

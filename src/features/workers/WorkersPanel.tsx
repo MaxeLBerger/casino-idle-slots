@@ -1,7 +1,7 @@
 ﻿import { WORKER_ROLE_ASSETS, WORKER_ORDER, getWorkerUpgradeCost, getWorkerIncome, getWorkerConfig } from '@/constants/workers.constants';
-import { Card } from '@/components/ui/card';
+import { GameCard } from '@/components/game/GameCard';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { GameButton } from '@/components/game/GameButton';
 import { AssetImage } from '@/components/ui/asset-image';
 import { GameState } from '@/types';
 import { canUnlockWorker } from '@/hooks/game/useGameLoop';
@@ -126,16 +126,15 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
         </div>
       )}
       
-      <Button 
-        variant={isLocked || buttonDisabled ? 'outline' : 'default'} 
-        size="sm" 
-        disabled={buttonDisabled} 
-        onClick={buttonAction ?? undefined} 
-        className={`w-full h-11 min-h-11 text-xs font-semibold tracking-wide ${btnClasses}`}
-      >   
+      <GameButton
+        variant={isLocked || buttonDisabled ? 'outline' : 'gold'}
+        disabled={buttonDisabled}
+        onClick={buttonAction ?? undefined}
+        className={`w-full text-xs font-semibold tracking-wide ${btnClasses}`}
+      >
         {isLocked && <Lock className="w-3.5 h-3.5 mr-1.5" />}
         {buttonText}
-      </Button>
+      </GameButton>
     </div>
   );
 }
@@ -148,8 +147,7 @@ export interface WorkersPanelProps {
 
 export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps) {
   return (
-    <Card className="p-4 bg-surface-deep/90 border-line">
-      <h1 className="text-sm font-semibold tracking-[0.14em] uppercase text-ink-100 mb-4">Casino-Personal</h1>
+    <GameCard className="bg-surface-deep/90 border-line">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {WORKER_ORDER.map((roleId) => {
           const level = gameState.workers[roleId] || 0;
@@ -167,6 +165,6 @@ export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps
           );
         })}
       </div>
-    </Card>
+    </GameCard>
   );
 }

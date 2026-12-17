@@ -1,4 +1,4 @@
-import { Button } from './ui/button'
+import { GameButton } from './game/GameButton'
 
 interface LoadFailureProps {
   title: string
@@ -18,13 +18,13 @@ export function LoadFailure({ title, onReload, onLeave, leaveLabel }: LoadFailur
           Vielleicht bist du offline oder es gibt eine neue Version. Prüfe deine Verbindung und lade die Seite neu. Dein
           gespeicherter Spielstand bleibt erhalten.
         </p>
-        <Button onClick={onReload} className="w-full h-11">
+        <GameButton onClick={onReload} className="w-full">
           Neu laden
-        </Button>
+        </GameButton>
         {onLeave && (
-          <Button onClick={onLeave} variant="outline" className="w-full h-11">
+          <GameButton onClick={onLeave} variant="outline" className="w-full">
             {leaveLabel}
-          </Button>
+          </GameButton>
         )}
       </div>
     </div>

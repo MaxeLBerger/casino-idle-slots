@@ -6,7 +6,8 @@ import { useGame } from '@/contexts/GameContext';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
 import { SpinResultOverlay } from '@/components/overlays/SpinResultOverlay';
 import { Switch } from '@/components/ui/switch';
-import { BackButton } from '@/components/ui/BackButton';
+import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
+import { Chip } from '@/components/game/Chip';
 import { AssetImage } from '@/components/ui/asset-image';
 import { cn, formatNumber, getAssetPath } from '@/lib/utils';
 import { Paytable } from './Paytable';
@@ -61,7 +62,7 @@ export function SlotCasinoScreen() {
         : `${machine.reels} gleiche Symbole gewinnen`;
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain">
+    <ScreenShell bare width="full">
       <div
         className="min-h-full bg-cover bg-center"
         style={{
@@ -69,12 +70,15 @@ export function SlotCasinoScreen() {
         }}
       >
         <div className="mx-auto flex w-full max-w-xl flex-col gap-3 px-3 py-3">
-          <div className="flex items-center justify-between">
-            <BackButton />
-            <p className="text-xs text-snow/50">
-              Serie {gameState.winStreak} · Volatilität {VOLATILITY[machine.payoutProfile.volatility]}
-            </p>
-          </div>
+          {/* Der Name steht als h1 im Schild des Automaten. */}
+          <ScreenHeader
+            className="mb-0"
+            action={
+              <p className="text-xs text-snow/50">
+                Serie {gameState.winStreak} · Volatilität {VOLATILITY[machine.payoutProfile.volatility]}
+              </p>
+            }
+          />
 
           <div className="cabinet relative">
             <div className="marquee">
@@ -104,16 +108,9 @@ export function SlotCasinoScreen() {
 
           <div className="flex justify-center gap-2" role="group" aria-label="Einsatz">
             {betOptions.map(bet => (
-              <button
-                key={bet}
-                type="button"
-                disabled={isSpinning}
-                aria-pressed={currentBet === bet}
-                onClick={() => setBet(bet)}
-                className={cn('chip', currentBet === bet && 'chip-active')}
-              >
+              <Chip key={bet} disabled={isSpinning} selected={currentBet === bet} onClick={() => setBet(bet)}>
                 {formatNumber(bet)}
-              </button>
+              </Chip>
             ))}
           </div>
 
@@ -136,6 +133,6 @@ export function SlotCasinoScreen() {
           <Paytable machine={machine} bet={currentBet} />
         </div>
       </div>
-    </div>
+    </ScreenShell>
   );
 }

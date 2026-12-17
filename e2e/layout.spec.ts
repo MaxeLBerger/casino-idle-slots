@@ -73,7 +73,7 @@ test('Prestige-Dialog, Einstellungskopf und Shop-Badges passen in 320 px', async
       [...document.querySelectorAll('[data-slot="badge"]')]
         .filter((badge) => /Beliebt|Bestes Angebot/.test(badge.textContent ?? ''))
         .filter((badge) => {
-          const card = badge.closest('[data-slot="card"]')!;
+          const card = badge.closest('[data-slot="game-card"]')!;
           const inner = badge.getBoundingClientRect();
           const outer = card.getBoundingClientRect();
           return (
