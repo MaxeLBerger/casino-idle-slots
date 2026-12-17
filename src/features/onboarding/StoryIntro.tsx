@@ -180,7 +180,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
       {/* Skip button */}
       <button
         onClick={onComplete}
-        className="absolute top-3.5 right-5 z-50 min-h-11 text-xs tracking-widest uppercase text-ink-500 hover:text-ink-300 transition-colors duration-300 px-3 py-2"
+        className="absolute top-3.5 right-5 z-50 min-h-11 text-xs tracking-widest uppercase text-ink-300 hover:text-snow transition-colors duration-300 px-3 py-2"
       >
         Überspringen ›
       </button>

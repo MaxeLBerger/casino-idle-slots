@@ -75,23 +75,23 @@ const LevelDialog: React.FC<LevelDialogProps> = ({ open, onOpenChange, level, ex
             <div className="space-y-1 text-xs">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Jeder Spin</span>
-                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.SPIN} XP</Badge>
+                <Badge variant="secondary" className="text-xs">+{XP_REWARDS.SPIN} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Jeder Gewinn</span>
-                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.WIN} XP</Badge>
+                <Badge variant="secondary" className="text-xs">+{XP_REWARDS.WIN} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Upgrade-Kauf</span>
-                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.UPGRADE} XP</Badge>
+                <Badge variant="secondary" className="text-xs">+{XP_REWARDS.UPGRADE} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Erfolg</span>
-                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
+                <Badge variant="secondary" className="text-xs">+{XP_REWARDS.ACHIEVEMENT} XP</Badge>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Prestige</span>
-                <Badge variant="secondary" className="text-2xs">+{XP_REWARDS.PRESTIGE} XP</Badge>
+                <Badge variant="secondary" className="text-xs">+{XP_REWARDS.PRESTIGE} XP</Badge>
               </div>
             </div>
           </GameCard>

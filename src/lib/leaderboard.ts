@@ -141,19 +141,6 @@ export function getCategoryLabel(category: LeaderboardCategory): string {
   return labels[category]
 }
 
-export function getCategoryIcon(category: LeaderboardCategory): string {
-  const icons: Record<LeaderboardCategory, string> = {
-    coins: '💰',
-    totalSpins: '🎰',
-    biggestWin: '💎',
-    totalEarnings: '💵',
-    level: '⭐',
-    prestigePoints: '👑',
-    diamonds: '💠'
-  }
-  return icons[category]
-}
-
 export function formatScore(category: LeaderboardCategory, score: number): string {
   if (category === 'level') {
     return `Level ${score}`
