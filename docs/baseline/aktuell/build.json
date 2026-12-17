@@ -1,15 +1,15 @@
 {
  "files": 139,
- "totalBytes": 3200257,
+ "totalBytes": 3195650,
  "js": {
   "n": 15,
-  "raw": 727350,
-  "gzip": 235737
+  "raw": 726906,
+  "gzip": 235574
  },
  "css": {
   "n": 1,
-  "raw": 137358,
-  "gzip": 21869
+  "raw": 133195,
+  "gzip": 21426
  },
  "webp": {
   "n": 117,
@@ -20,51 +20,51 @@
  "chunks": {
   "assets/AchievementsScreen.js": {
    "raw": 3211,
-   "gzip": 1352
+   "gzip": 1351
   },
   "assets/AvatarWardrobeScreen.js": {
    "raw": 4011,
-   "gzip": 1797
+   "gzip": 1795
   },
   "assets/Check.es.js": {
    "raw": 1567,
-   "gzip": 588
+   "gzip": 587
   },
   "assets/Coins.es.js": {
    "raw": 7181,
-   "gzip": 2540
+   "gzip": 2539
   },
   "assets/Crown.es.js": {
    "raw": 4168,
    "gzip": 1319
   },
   "assets/MainShopScreen.js": {
-   "raw": 15244,
-   "gzip": 4484
+   "raw": 15313,
+   "gzip": 4482
   },
   "assets/SettingsScreen.js": {
    "raw": 19894,
-   "gzip": 7465
+   "gzip": 7466
   },
   "assets/SocialHubScreen.js": {
    "raw": 44567,
-   "gzip": 15013
+   "gzip": 15015
   },
   "assets/Statistics.js": {
    "raw": 12611,
-   "gzip": 3456
+   "gzip": 3458
   },
   "assets/StoryIntro.js": {
    "raw": 5510,
-   "gzip": 2373
+   "gzip": 2372
   },
   "assets/index.css": {
-   "raw": 137358,
-   "gzip": 21869
+   "raw": 133195,
+   "gzip": 21426
   },
   "assets/index.js": {
-   "raw": 483160,
-   "gzip": 151160
+   "raw": 482647,
+   "gzip": 151002
   },
   "assets/react-vendor.js": {
    "raw": 9097,
@@ -72,11 +72,11 @@
   },
   "assets/separator.js": {
    "raw": 1169,
-   "gzip": 624
+   "gzip": 623
   },
   "assets/tabs.js": {
    "raw": 3501,
-   "gzip": 1494
+   "gzip": 1493
   },
   "assets/ui-vendor.js": {
    "raw": 112459,
@@ -84,13 +84,13 @@
   },
   "index.html": {
    "raw": 831,
-   "gzip": 413
+   "gzip": 412
   }
  },
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 483160
+   "raw": 482647
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -98,7 +98,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 137358
+   "raw": 133195
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",

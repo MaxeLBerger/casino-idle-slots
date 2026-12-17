@@ -34,26 +34,27 @@ function UpgradeItem({
   const coinIcon = CURRENCY_ICON_ASSETS.coins;
 
   return (
-    <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface/80 border border-line">
+    <GameCard className="flex items-center gap-3 bg-card/70 p-3">
       <div className="w-10 h-10 shrink-0 rounded-xl bg-surface-raised flex items-center justify-center overflow-hidden">
         {UI_ICON_ASSETS.upgradeMenu && (
-          <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="Upgrade" className="w-7 h-7 object-contain" loading="lazy" />
+          <AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="" className="w-7 h-7 object-contain" loading="lazy" />
         )}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-0.5">
-          <span className="text-sm font-semibold text-snow">{title}</span>
-          <span className="text-1xs text-diamond-200/80 shrink-0">
+          <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+          <span className="text-xs text-diamond-200 shrink-0">
             Stufe {level}/{maxLevel}
           </span>
         </div>
-        <p className="text-1xs text-ink-300/80 line-clamp-2">{description}</p>
-        {level > 0 && <p className="text-1xs text-win-300/90 mt-0.5">Aktuell: {effect}</p>}
+        <p className="text-xs text-muted-foreground line-clamp-2">{description}</p>
+        {level > 0 && <p className="text-xs text-success-400 mt-0.5">Aktuell: {effect}</p>}
       </div>
       <GameButton
         onClick={onUpgrade}
         disabled={disabled}
-        className="flex flex-col items-center justify-center px-3 py-2 h-auto min-h-11 rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-ember-500 text-surface text-1xs font-semibold shadow-glow-gold disabled:opacity-50 disabled:shadow-none min-w-[76px]"
+        variant={disabled ? 'outline' : 'gold'}
+        className="flex-col gap-0 px-3 py-2 h-auto min-h-11 min-w-[76px] text-xs font-semibold disabled:opacity-100 disabled:text-muted-foreground"
       >
         {isMaxed ? (
           <span className="uppercase tracking-[0.12em]">Max</span>
@@ -61,15 +62,16 @@ function UpgradeItem({
           <>
             <div className="flex items-center gap-1">
               {coinIcon && (
-                <AssetImage src={coinIcon} alt="Coins" className="w-3.5 h-3.5 object-contain" loading="lazy" />
+                <AssetImage src={coinIcon} alt="" className="w-3.5 h-3.5 object-contain" loading="lazy" />
               )}
               <span>{formatNumber(cost)}</span>
+              <span className="sr-only">Coins</span>
             </div>
             <span className="uppercase tracking-[0.12em] mt-0.5">Upgrade</span>
           </>
         )}
       </GameButton>
-    </div>
+    </GameCard>
   );
 }
 
@@ -80,8 +82,7 @@ export interface UpgradesPanelProps {
 
 export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
   return (
-    <GameCard className="bg-surface-deep/90 border-line space-y-3">
-
+    <div className="space-y-3">
       {UPGRADE_ORDER.map((id) => {
         const config = UPGRADE_CONFIGS[id];
         const level = getUpgradeLevel(gameState, id);
@@ -103,6 +104,6 @@ export function UpgradesPanel({ gameState, onUpgrade }: UpgradesPanelProps) {
           />
         );
       })}
-    </GameCard>
+    </div>
   );
 }
