@@ -1,4 +1,4 @@
-﻿import { WORKER_ROLE_ASSETS, WORKER_ORDER, getWorkerUpgradeCost, getWorkerIncome, getWorkerConfig } from '@/constants/workers.constants';
+import { WORKER_ROLE_ASSETS, WORKER_ORDER, getWorkerUpgradeCost, getWorkerIncome, getWorkerConfig } from '@/constants/workers.constants';
 import { GameCard } from '@/components/game/GameCard';
 import { Badge } from '@/components/ui/badge';
 import { GameButton } from '@/components/game/GameButton';
@@ -6,7 +6,7 @@ import { AssetImage } from '@/components/ui/asset-image';
 import { GameState } from '@/types';
 import { canUnlockWorker } from '@/hooks/game/useGameLoop';
 import { Lock, TrendingUp, Coins } from 'lucide-react';
-import { formatNumber } from '@/lib/utils';
+import { cn, formatNumber } from '@/lib/utils';
 
 function getUnlockReason(workerId: string): string {
   const config = getWorkerConfig(workerId);
@@ -52,90 +52,84 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
   let buttonDisabled = false;
   let buttonAction: (() => void) | null = null;
 
-  if (isLocked) {
-    buttonText = unlockReason || 'Gesperrt';
-    buttonDisabled = true;
-  } else if (!isHired) {
+  if (!isLocked && !isHired) {
     buttonText = `Einstellen: ${formatNumber(upgradeCost)}`;
     buttonDisabled = !canAfford;
     buttonAction = () => onHire(roleId);
-  } else if (isMaxLevel) {
+  } else if (isHired && isMaxLevel) {
     buttonText = 'MAX';
     buttonDisabled = true;
-  } else {
+  } else if (isHired) {
     buttonText = `Upgrade: ${formatNumber(upgradeCost)}`;
     buttonDisabled = !canAfford;
     buttonAction = () => onUpgrade(roleId);
   }
 
-  const cardClasses = isLocked 
-    ? 'bg-surface/60 border-line-dim opacity-60' 
-    : isHired 
-      ? 'bg-gradient-to-br from-surface-night/90 to-surface/90 border-line-strong/50' 
-      : 'bg-surface/80 border-line';
-  const iconClasses = isHired ? 'bg-surface-plum ring-2 ring-brand-violet/30' : 'bg-surface-raised';
-  const btnClasses = !buttonDisabled && !isLocked 
-    ? 'bg-gradient-to-r from-brand-violet to-brand-indigo hover:from-brand-violet-hover hover:to-brand-indigo-hover text-snow border-0' 
-    : 'bg-transparent border-line text-ink-400';
+  // Gesperrt wird nur über Fläche und Schloss gezeigt, nicht zusätzlich über Transparenz:
+  // der Grund bleibt in voller Textfarbe lesbar.
+  const cardClasses = isLocked ? 'bg-card/40' : isHired ? 'border-primary/40 bg-card' : 'bg-card/70';
 
   return (
-    <div className={`flex flex-col p-4 rounded-2xl border transition-all duration-200 ${cardClasses}`}>
+    <GameCard className={cn('flex flex-col', cardClasses)}>
       <div className="flex items-center gap-3 mb-3">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden ${iconClasses}`}>
+        <div
+          className={cn(
+            'w-12 h-12 shrink-0 rounded-xl flex items-center justify-center overflow-hidden',
+            isHired ? 'bg-surface-plum ring-2 ring-secondary/40' : 'bg-surface-raised',
+          )}
+        >
           {isLocked ? (
-            <Lock className="w-6 h-6 text-ink-500" />
+            <Lock className="w-6 h-6 text-muted-foreground" aria-hidden="true" />
           ) : icon ? (
-            <AssetImage src={icon} alt={config.name} className="w-8 h-8 object-contain" loading="lazy" />
+            <AssetImage src={icon} alt="" className="w-8 h-8 object-contain" loading="lazy" />
           ) : null}
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-snow truncate">{config.name}</span>
+            <h2 className="text-sm font-semibold text-foreground truncate">{config.name}</h2>
             {isHired && (
-              <Badge variant="outline" className="text-2xs px-1.5 py-0.5 border-brand-violet/40 text-brand-violet-soft bg-surface-plum">
+              <Badge variant="outline" className="text-xs px-1.5 py-0.5 border-secondary/60 text-foreground bg-surface-plum">
                 Stufe {level}
               </Badge>
             )}
           </div>
-          <p className="text-1xs text-ink-400 line-clamp-1 mt-0.5">{config.description}</p>
+          <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{config.description}</p>
         </div>
       </div>
-      
-      {isHired && !isMaxLevel && (
+
+      {isHired && (
         <div className="flex items-center gap-4 mb-3 px-1">
           <div className="flex items-center gap-1.5 text-xs">
-            <Coins className="w-3.5 h-3.5 text-coin-400" />
+            <Coins className="w-3.5 h-3.5 text-coin-400" aria-hidden="true" />
             <span className="text-coin-200">{formatNumber(currentIncome)}/s</span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-win-400">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>+{formatNumber(incomeGain)}/s</span>
-          </div>
+          {isMaxLevel ? (
+            <Badge className="text-xs px-1.5 py-0.5">MAXIMAL</Badge>
+          ) : (
+            <div className="flex items-center gap-1.5 text-xs text-win-400">
+              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>+{formatNumber(incomeGain)}/s</span>
+            </div>
+          )}
         </div>
       )}
-      
-      {isHired && isMaxLevel && (
-        <div className="flex items-center gap-4 mb-3 px-1">
-          <div className="flex items-center gap-1.5 text-xs">
-            <Coins className="w-3.5 h-3.5 text-coin-400" />
-            <span className="text-coin-200">{formatNumber(currentIncome)}/s</span>
-          </div>
-          <Badge className="text-2xs px-1.5 py-0.5 bg-gradient-to-r from-gold-500 to-ember-500 text-snow border-0">
-            MAXIMAL
-          </Badge>
-        </div>
+
+      {isLocked ? (
+        <p className="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-dashed border-border px-3 text-center text-xs font-semibold text-muted-foreground">
+          <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          {unlockReason || 'Gesperrt'}
+        </p>
+      ) : (
+        <GameButton
+          variant={buttonDisabled ? 'outline' : 'gold'}
+          disabled={buttonDisabled}
+          onClick={buttonAction ?? undefined}
+          className="w-full font-semibold tracking-wide disabled:opacity-100 disabled:text-muted-foreground"
+        >
+          {buttonText}
+        </GameButton>
       )}
-      
-      <GameButton
-        variant={isLocked || buttonDisabled ? 'outline' : 'gold'}
-        disabled={buttonDisabled}
-        onClick={buttonAction ?? undefined}
-        className={`w-full text-xs font-semibold tracking-wide ${btnClasses}`}
-      >
-        {isLocked && <Lock className="w-3.5 h-3.5 mr-1.5" />}
-        {buttonText}
-      </GameButton>
-    </div>
+    </GameCard>
   );
 }
 
@@ -147,8 +141,7 @@ export interface WorkersPanelProps {
 
 export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps) {
   return (
-    <GameCard className="bg-surface-deep/90 border-line">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {WORKER_ORDER.map((roleId) => {
           const level = gameState.workers[roleId] || 0;
           return (
@@ -164,7 +157,6 @@ export function WorkersPanel({ gameState, onHire, onUpgrade }: WorkersPanelProps
             />
           );
         })}
-      </div>
-    </GameCard>
+    </div>
   );
 }

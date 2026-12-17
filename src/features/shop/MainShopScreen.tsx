@@ -61,9 +61,9 @@ interface ShopItemCardProps {
 
 const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford, type }) => {
   const getIcon = () => {
-    if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-12 h-12" />;
-    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="Diamanten" className="w-12 h-12" />;
-    return <Gift size={48} weight="fill" className="text-accent" />;
+    if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-12 h-12 shrink-0" />;
+    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-12 h-12 shrink-0" />;
+    return <Gift size={48} weight="fill" className="shrink-0 text-accent" aria-hidden="true" />;
   };
 
   return (
@@ -71,25 +71,25 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
-      <GameCard className={`relative p-4 bg-card/80 border-border/50 backdrop-blur-sm ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
+      <GameCard className={`relative bg-card/70 ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
         {item.popular && (
-          <Badge className="absolute -top-2 right-3 bg-accent text-surface text-2xs">
+          <Badge className="absolute -top-2 right-3 bg-accent text-primary-foreground text-xs">
             <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
           </Badge>
         )}
         {item.bestValue && (
-          <Badge className="absolute -top-2 right-3 bg-primary text-primary-foreground text-2xs">
+          <Badge className="absolute -top-2 right-3 bg-primary text-primary-foreground text-xs">
             <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
           </Badge>
         )}
         
         <div className="flex items-center gap-3 mb-3">
           {getIcon()}
-          <div className="flex-1">
-            <h3 className="font-bold text-foreground">{item.name}</h3>
+          <div className="flex-1 min-w-0">
+            <h2 className="font-bold text-foreground">{item.name}</h2>
             <p className="text-sm text-muted-foreground">{item.description}</p>
             {item.bonus && (
-              <Badge variant="secondary" className="mt-1 text-2xs bg-success-500/20 text-success-400">
+              <Badge variant="secondary" className="mt-1 text-xs bg-success-500/20 text-success-400">
                 +{item.bonus}% Bonus
               </Badge>
             )}
@@ -99,8 +99,8 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
         <GameButton
           onClick={() => onPurchase(item)}
           disabled={!canAfford}
-          className="w-full"
-          variant={canAfford ? 'gold' : 'violet'}
+          className="w-full disabled:opacity-100 disabled:text-muted-foreground"
+          variant={canAfford ? 'gold' : 'outline'}
         >
           {item.currency === 'real' ? (
             <span>{item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })}</span>
@@ -143,7 +143,7 @@ export const MainShopScreen: React.FC = () => {
   };
 
   return (
-    <ScreenShell width="full">
+    <ScreenShell>
       <ScreenHeader
         title="Shop"
         icon={<ShoppingBag size={28} weight="fill" />}
@@ -210,8 +210,8 @@ export const MainShopScreen: React.FC = () => {
               />
             ))}
           </div>
-          <GameCard className="mt-4 p-4 bg-accent/10 border-accent/30 text-center">
-            <Gift size={32} weight="fill" className="text-accent mx-auto mb-2" />
+          <GameCard className="mt-4 bg-accent/10 border-accent/30 text-center">
+            <Gift size={32} weight="fill" className="text-accent mx-auto mb-2" aria-hidden="true" />
             <p className="text-sm text-muted-foreground">
               Bald gibt es mehr Sonderangebote!
             </p>
