@@ -1,96 +1,84 @@
 {
- "files": 139,
- "totalBytes": 3195650,
+ "files": 147,
+ "totalBytes": 4049757,
  "js": {
-  "n": 15,
-  "raw": 726906,
-  "gzip": 235574
+  "n": 12,
+  "raw": 664837,
+  "gzip": 218088
  },
  "css": {
   "n": 1,
-  "raw": 133195,
-  "gzip": 21426
+  "raw": 128159,
+  "gzip": 23298
  },
  "webp": {
-  "n": 117,
-  "raw": 2142080,
-  "gzip": 2144949
+  "n": 127,
+  "raw": 3118748,
+  "gzip": 3122150
  },
  "favicon": 14905,
  "chunks": {
   "assets/AchievementsScreen.js": {
-   "raw": 3211,
-   "gzip": 1351
+   "raw": 3758,
+   "gzip": 1570
   },
   "assets/AvatarWardrobeScreen.js": {
-   "raw": 4011,
-   "gzip": 1795
-  },
-  "assets/Check.es.js": {
-   "raw": 1567,
-   "gzip": 587
-  },
-  "assets/Coins.es.js": {
-   "raw": 7181,
-   "gzip": 2539
-  },
-  "assets/Crown.es.js": {
-   "raw": 4168,
-   "gzip": 1319
-  },
-  "assets/MainShopScreen.js": {
-   "raw": 15313,
-   "gzip": 4482
-  },
-  "assets/SettingsScreen.js": {
-   "raw": 19894,
-   "gzip": 7466
-  },
-  "assets/SocialHubScreen.js": {
-   "raw": 44567,
-   "gzip": 15015
-  },
-  "assets/Statistics.js": {
-   "raw": 12611,
-   "gzip": 3458
-  },
-  "assets/StoryIntro.js": {
-   "raw": 5510,
-   "gzip": 2372
+   "raw": 1215,
+   "gzip": 696
   },
   "assets/index.css": {
-   "raw": 133195,
-   "gzip": 21426
+   "raw": 128159,
+   "gzip": 23298
   },
   "assets/index.js": {
-   "raw": 482647,
-   "gzip": 151002
+   "raw": 470375,
+   "gzip": 147979
+  },
+  "assets/MainShopScreen.js": {
+   "raw": 5124,
+   "gzip": 2098
   },
   "assets/react-vendor.js": {
    "raw": 9097,
    "gzip": 3474
   },
-  "assets/separator.js": {
-   "raw": 1169,
-   "gzip": 623
+  "assets/SettingsScreen.js": {
+   "raw": 20810,
+   "gzip": 7766
+  },
+  "assets/SocialHubScreen.js": {
+   "raw": 31160,
+   "gzip": 11089
+  },
+  "assets/Statistics.js": {
+   "raw": 2319,
+   "gzip": 1026
+  },
+  "assets/StoryIntro.js": {
+   "raw": 4766,
+   "gzip": 2113
   },
   "assets/tabs.js": {
    "raw": 3501,
-   "gzip": 1493
+   "gzip": 1494
   },
   "assets/ui-vendor.js": {
-   "raw": 112459,
-   "gzip": 38598
+   "raw": 112473,
+   "gzip": 38604
   },
   "index.html": {
    "raw": 831,
-   "gzip": 412
+   "gzip": 415
   }
  },
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 482647
+   "raw": 470375
+  },
+  {
+   "file": "assets/buildings/city.webp",
+   "raw": 248326
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -98,7 +86,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 133195
+   "raw": 128159
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",
@@ -106,7 +94,7 @@
   },
   {
    "file": "assets/ui-vendor.js",
-   "raw": 112459
+   "raw": 112473
   },
   {
    "file": "assets/slots/event_dragon_6/dragon_background.webp",
@@ -115,10 +103,6 @@
   {
    "file": "assets/slots/royal_4/royal_background.webp",
    "raw": 105192
-  },
-  {
-   "file": "assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
-   "raw": 85164
   },
   {
    "file": "assets/buildings/cutout/building_dragon.webp",
