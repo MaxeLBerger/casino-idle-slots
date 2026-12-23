@@ -8,17 +8,18 @@
         "mcp:dev": "cd packages/casino-mcp-server && npm run dev",
         "mcp:build": "cd packages/casino-mcp-server && npm run build",
         "mcp:start": "cd packages/casino-mcp-server && npm run start",
-        "kill": "fuser -k 5000/tcp",
         "typecheck": "tsc -b --noEmit",
         "build": "tsc -b && vite build",
         "build:fast": "tsc -b --noCheck && vite build",
         "lint": "eslint .",
         "check": "npm run typecheck && npm run lint",
         "verify:logic": "tsx scripts/verify-logic.ts",
-        "verify:rtp": "node scripts/solve-rtp.mjs",
+        "verify:rtp": "tsx scripts/solve-rtp.mjs",
         "verify:assets": "node scripts/verify-assets.mjs",
-        "optimize": "vite optimize",
         "preview": "vite preview"
+    },
+    "engines": {
+        "node": ">=22.12"
     },
     "dependencies": {
         "@hookform/resolvers": "^5.2.2",
@@ -91,7 +92,8 @@
         "tsx": "4.23.16",
         "typescript": "~5.9.3",
         "typescript-eslint": "^8.38.0",
-        "vite": "^6.3.5"
+        "vite": "^6.3.5",
+        "ws": "^8.23.2"
     },
     "workspaces": {
         "packages": [
