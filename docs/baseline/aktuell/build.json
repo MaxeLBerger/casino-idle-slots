@@ -1,0 +1,88 @@
+{
+ "files": 126,
+ "totalBytes": 4128095,
+ "js": {
+  "n": 4,
+  "raw": 758164,
+  "gzip": 230878
+ },
+ "css": {
+  "n": 1,
+  "raw": 552733,
+  "gzip": 88245
+ },
+ "webp": {
+  "n": 119,
+  "raw": 2177190,
+  "gzip": 2180126
+ },
+ "favicon": 638799,
+ "chunks": {
+  "assets/index.css": {
+   "raw": 552733,
+   "gzip": 88245
+  },
+  "assets/index.js": {
+   "raw": 507406,
+   "gzip": 154387
+  },
+  "assets/phosphor-icons.js": {
+   "raw": 78329,
+   "gzip": 19804
+  },
+  "assets/react-vendor.js": {
+   "raw": 11794,
+   "gzip": 4207
+  },
+  "assets/ui-vendor.js": {
+   "raw": 160635,
+   "gzip": 52480
+  },
+  "index.html": {
+   "raw": 1209,
+   "gzip": 531
+  }
+ },
+ "largest": [
+  {
+   "file": "favicon.png",
+   "raw": 638799
+  },
+  {
+   "file": "assets/index.css",
+   "raw": 552733
+  },
+  {
+   "file": "assets/index.js",
+   "raw": 507406
+  },
+  {
+   "file": "assets/ui-vendor.js",
+   "raw": 160635
+  },
+  {
+   "file": "assets/buildings/map_background.webp",
+   "raw": 151530
+  },
+  {
+   "file": "assets/buildings/cutout/building_emerald.webp",
+   "raw": 112480
+  },
+  {
+   "file": "assets/slots/event_dragon_6/dragon_background.webp",
+   "raw": 106256
+  },
+  {
+   "file": "assets/slots/royal_4/royal_background.webp",
+   "raw": 105192
+  },
+  {
+   "file": "assets/buildings/cutout/building_dragon.webp",
+   "raw": 82270
+  },
+  {
+   "file": "assets/buildings/cutout/building_sapphire.webp",
+   "raw": 81534
+  }
+ ]
+}
