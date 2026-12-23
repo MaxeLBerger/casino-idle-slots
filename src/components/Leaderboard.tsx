@@ -78,7 +78,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[calc(100%-1rem)] sm:max-w-3xl lg:max-w-4xl max-h-[85vh] overflow-y-auto p-0 gap-0 block">
         <DialogHeader className="p-4 sm:p-6 pb-2 sm:pb-4 space-y-1 text-left">
-          <DialogTitle className="text-lg sm:text-3xl font-bold orbitron flex items-center gap-2 sm:gap-3">
+          <DialogTitle className="text-lg sm:text-3xl font-bold font-display flex items-center gap-2 sm:gap-3">
             <Trophy size={20} weight="fill" className="text-primary sm:w-8 sm:h-8 flex-shrink-0" />
             <span>Weltweite Bestenlisten</span>
           </DialogTitle>
@@ -126,7 +126,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                         </div>
                       </div>
                     </div>
-                    <Badge variant="secondary" className="text-sm sm:text-lg font-bold orbitron px-2 sm:px-3 py-0.5 sm:py-1">
+                    <Badge variant="secondary" className="text-sm sm:text-lg font-bold font-display px-2 sm:px-3 py-0.5 sm:py-1">
                       #{playerRanks[category]}
                     </Badge>
                   </div>
@@ -195,7 +195,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                                 
                                 {/* Score */}
                                 <div className="text-right pl-1 sm:pl-2">
-                                  <div className="text-xs sm:text-2xl font-bold orbitron text-primary whitespace-nowrap">
+                                  <div className="text-xs sm:text-2xl font-bold font-display text-primary whitespace-nowrap">
                                     {formatScore(category, entry.score)}
                                   </div>
                                   {rank <= 3 && (

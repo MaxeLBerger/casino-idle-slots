@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 import { ACHIEVEMENTS } from '../src/lib/achievements';
 import type { GameState } from '../src/types/game.types';
-import { expect, test } from './fixtures';
+import { enterBuilding, expect, test } from './fixtures';
 
 const STORAGE_KEY = 'casino-idle-slots:v1';
 
@@ -75,7 +75,7 @@ test('Spin wird gutgeschrieben, Personal bleibt nach dem Neuladen', async ({ pag
 
   await page.goto('./');
   await button(page, 'Weiterspielen').click();
-  await button(page, 'Classic Lounge').click();
+  await enterBuilding(page, 'Classic Lounge');
   await expectImagesLoaded(page);
 
   // Fester Zufall: dreimal Kirsche, kein Jackpot, kein Diamant. Einsatz 10, Gewinn 43.
@@ -87,21 +87,21 @@ test('Spin wird gutgeschrieben, Personal bleibt nach dem Neuladen', async ({ pag
   await expect.poll(async () => (await savedState(page))?.coins).toBe(1000 - 10 + 43);
 
   await button(page, 'Zurück').click();
-  await button(page, 'Worker HQ').click();
-  await button(page, /^Einstellen: 50$/).click();
-  await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();
+  await enterBuilding(page, 'Personalhaus');
+  await button(page, /^Einstellen: 50,/).click();
+  await expect(page.getByText(/^Stufe 1, /)).toBeVisible();
   await expectImagesLoaded(page);
 
   await page.reload();
-  await expect(page.getByText(/· 1\/s ·/)).toBeVisible();
+  await expect(page.getByText(/, 1 \/ Sek\./)).toBeVisible();
   const state = await savedState(page);
   expect(state?.workers).toEqual({ cashier: 1 });
   // 983 nach dem Einstellen, danach kommt nur noch Idle-Einkommen dazu.
   expect(state?.coins).toBeGreaterThanOrEqual(983);
   expect(state?.lifetimeSpins).toBe(1);
   await button(page, 'Weiterspielen').click();
-  await button(page, 'Worker HQ').click();
-  await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();
+  await enterBuilding(page, 'Personalhaus');
+  await expect(page.getByText(/^Stufe 1, /)).toBeVisible();
 });
 
 test('bei 320 px Breite steht nichts seitlich über', async ({ page }) => {
@@ -115,14 +115,26 @@ test('bei 320 px Breite steht nichts seitlich über', async ({ page }) => {
   await expect(button(page, 'Classic Lounge')).toBeVisible();
   await expectNoHorizontalOverflow(page, 'Stadtkarte');
 
-  await button(page, 'Classic Lounge').click();
+  await enterBuilding(page, 'Classic Lounge');
   await expect(button(page, /^Drehen/)).toBeVisible();
   await expectNoHorizontalOverflow(page, 'Spielautomat');
 
   await button(page, 'Zurück').click();
-  await button(page, 'Worker HQ').click();
-  await expect(button(page, /^Einstellen: 50$/)).toBeVisible();
+  await enterBuilding(page, 'Personalhaus');
+  await expect(button(page, /^Einstellen: 50,/)).toBeVisible();
   await expectNoHorizontalOverflow(page, 'Personal');
+
+  for (const name of ['Ausbau', 'Erfolge', 'Shop']) {
+    await page.getByRole('navigation').getByRole('button', { name: new RegExp(`^${name}`) }).click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expectNoHorizontalOverflow(page, name);
+  }
+  for (const name of ['Statistik', 'Einstellungen']) {
+    await button(page, 'Mehr').click();
+    await page.getByRole('menuitem', { name }).click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expectNoHorizontalOverflow(page, name);
+  }
   await expectImagesLoaded(page);
 });
 
@@ -137,7 +149,9 @@ test('Nebenscreens werden unter dem Basispfad nachgeladen', async ({ page }) => 
   };
   await button(page, 'Shop').click();
   await loaded('Shop');
-  for (const name of ['Einstellungen', 'Erfolge', 'Statistik']) {
+  await button(page, 'Erfolge').click();
+  await loaded('Erfolge');
+  for (const name of ['Einstellungen', 'Statistik']) {
     await button(page, 'Mehr').click();
     await page.getByRole('menuitem', { name }).click();
     await loaded(name);
@@ -145,10 +159,10 @@ test('Nebenscreens werden unter dem Basispfad nachgeladen', async ({ page }) => 
 
   await page.reload();
   await button(page, 'Weiterspielen').click();
-  await button(page, 'Luxury Boutique').click();
+  await enterBuilding(page, 'Luxury Boutique');
   await loaded('Boutique');
   await button(page, 'Zurück').click();
-  await button(page, 'Event Plaza').click();
+  await enterBuilding(page, 'Event Plaza');
   await button(page, 'Bestenliste ansehen').click();
   await loaded('Community');
 });

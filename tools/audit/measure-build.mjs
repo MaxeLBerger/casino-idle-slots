@@ -15,6 +15,8 @@ const sum = (list) => list.reduce((a, f) => ({ n: a.n + 1, raw: a.raw + f.raw, g
 const ofType = (ext) => sum(files.filter((f) => path.extname(f.file) === ext));
 // Der Inhalts-Hash im Dateinamen ändert sich bei jedem Build und wird entfernt.
 const chunkName = (f) => f.file.replace(/-[\w-]{8}(?=\.(js|css)$)/, '');
+// Heißen zwei Chunks ohne Hash gleich (index.js), zählt der größere: er steht hinten und gewinnt.
+const byNameThenSize = (a, b) => chunkName(a).localeCompare(chunkName(b)) || a.raw - b.raw;
 
 console.log(JSON.stringify({
   files: files.length,
@@ -23,6 +25,6 @@ console.log(JSON.stringify({
   css: ofType('.css'),
   webp: ofType('.webp'),
   favicon: files.find((f) => f.file === 'favicon.png')?.raw ?? 0,
-  chunks: Object.fromEntries(files.filter((f) => /\.(js|css|html)$/.test(f.file)).map((f) => [chunkName(f), { raw: f.raw, gzip: f.gzip }]).sort()),
+  chunks: Object.fromEntries(files.filter((f) => /\.(js|css|html)$/.test(f.file)).sort(byNameThenSize).map((f) => [chunkName(f), { raw: f.raw, gzip: f.gzip }])),
   largest: [...files].sort((a, b) => b.raw - a.raw).slice(0, 10).map((f) => ({ file: chunkName(f), raw: f.raw })),
 }, null, 1));

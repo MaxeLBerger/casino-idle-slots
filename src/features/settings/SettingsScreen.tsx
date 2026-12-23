@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-// Einzelimport: das gleiche Zahnrad aus @phosphor-icons brächte rund 9 kB in diesen Chunk.
-import GearIcon from 'lucide-react/dist/esm/icons/settings';
 import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
 import { GameButton } from '@/components/game/GameButton';
 import { ConfirmDialog } from '@/components/game/GameDialog';
@@ -8,11 +6,28 @@ import { useGame } from '@/contexts/GameContext';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import { GameCard } from '@/components/game/GameCard';
-import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import { SaveTransfer } from './SaveTransfer';
+import { isDemoMode } from '@/lib/supabase';
 import { version } from '../../../package.json';
+
+interface SwitchRowProps {
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (on: boolean) => void;
+}
+
+function SwitchRow({ id, label, checked, onChange }: SwitchRowProps) {
+  return (
+    <div className="setting">
+      <Label htmlFor={id} className="flex-1 self-stretch text-[17px]">
+        {label}
+      </Label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
+}
 
 export const SettingsScreen: React.FC = () => {
   const { gameState, setGameState, resetGame } = useGame();
@@ -34,95 +49,57 @@ export const SettingsScreen: React.FC = () => {
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
-    <ScreenShell innerClassName="space-y-6">
-      {/* "Einstellungen" passt bei 320 px nur kleiner und ohne Symbol neben "Zurück" (macht ScreenHeader). */}
-      <ScreenHeader
-        title="Einstellungen"
-        icon={<GearIcon size={26} strokeWidth={2.5} />}
-        subtitle="Ton, Spielablauf und Spielstand"
-      />
+    <ScreenShell>
+      <ScreenHeader title="Einstellungen" compactBack className="mb-0" />
 
-        {/* Audio Settings */}
-        <GameCard className="p-6 bg-card/70">
-          <h2 className="mb-6 font-semibold leading-none text-foreground">Audio</h2>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="sound-effects" className="text-foreground">Soundeffekte</Label>
-              <Switch 
-                id="sound-effects" 
-                checked={preferences.soundEnabled}
-                onCheckedChange={(checked) => updatePreference('soundEnabled', checked)}
-              />
-            </div>
-            <Separator className="bg-border" />
-            <div className="flex items-center justify-between">
-              <Label htmlFor="music" className="text-foreground">Musik</Label>
-              <Switch 
-                id="music" 
-                checked={preferences.musicEnabled}
-                onCheckedChange={(checked) => updatePreference('musicEnabled', checked)}
-              />
-            </div>
-          </div>
-        </GameCard>
-
-        {/* Gameplay Settings */}
-        <GameCard className="p-6 bg-card/70">
-          <h2 className="mb-6 font-semibold leading-none text-foreground">Spielablauf</h2>
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="haptics" className="text-foreground">Vibration</Label>
-              <Switch 
-                id="haptics" 
-                checked={preferences.hapticsEnabled}
-                onCheckedChange={(checked) => updatePreference('hapticsEnabled', checked)}
-              />
-            </div>
-            
-            <Separator className="bg-border" />
-            
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <Label className="text-foreground">Auto-Spins am Stück</Label>
-                <span className="text-sm text-muted-foreground">{preferences.autoSpinBatchSize} Spins</span>
-              </div>
-              <Slider 
-                aria-label="Auto-Spins am Stück"
-                value={[preferences.autoSpinBatchSize]} 
-                min={10} 
-                max={100} 
-                step={10}
-                onValueChange={(vals) => updatePreference('autoSpinBatchSize', vals[0] ?? preferences.autoSpinBatchSize)}
-                className="py-2"
-              />
-            </div>
-          </div>
-        </GameCard>
-
-        {/* Account / Data */}
-        <GameCard className="p-6 bg-card/70">
-          <h2 className="mb-6 font-semibold leading-none text-foreground">Spieldaten</h2>
-          <div className="space-y-4">
-            <SaveTransfer />
-            <Separator className="bg-border" />
-            <div className="flex flex-col gap-2">
-              <p className="text-sm text-muted-foreground">
-                Dein Spielstand wird derzeit lokal auf diesem Gerät gespeichert.
-              </p>
-              <GameButton
-                variant="danger"
-                onClick={() => setConfirmReset(true)}
-                className="w-full sm:w-auto self-start mt-2"
-              >
-                Fortschritt zurücksetzen
-              </GameButton>
-            </div>
-          </div>
-        </GameCard>
-
-        <div className="text-center text-xs text-muted-foreground pt-4">
-          v{version} • Casino Idle Slots
+      <section>
+        <h2 className="section-title">Ton</h2>
+        <div className="panel">
+          <SwitchRow id="sound-effects" label="Soundeffekte" checked={preferences.soundEnabled} onChange={(on) => updatePreference('soundEnabled', on)} />
+          <SwitchRow id="music" label="Musik" checked={preferences.musicEnabled} onChange={(on) => updatePreference('musicEnabled', on)} />
         </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">Spielablauf</h2>
+        <div className="panel">
+          <SwitchRow id="haptics" label="Vibration" checked={preferences.hapticsEnabled} onChange={(on) => updatePreference('hapticsEnabled', on)} />
+          <div className="setting flex-wrap gap-y-0 pt-4 pb-3">
+            <span>Auto-Spins am Stück</span>
+            <span className="font-display text-xl leading-none font-bold">{preferences.autoSpinBatchSize}</span>
+            <Slider
+              aria-label="Auto-Spins am Stück"
+              value={[preferences.autoSpinBatchSize]}
+              min={10}
+              max={100}
+              step={10}
+              onValueChange={(vals) => updatePreference('autoSpinBatchSize', vals[0] ?? preferences.autoSpinBatchSize)}
+              className="basis-full"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">Spielstand</h2>
+        <div className="panel p-4">
+          <SaveTransfer />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">Neu anfangen</h2>
+        <div className="panel flex flex-col gap-3 p-4">
+          <p className="text-muted-foreground">
+            {isDemoMode && 'Dein Spielstand liegt nur auf diesem Gerät. '}Beim Zurücksetzen wird alles vollständig gelöscht.
+          </p>
+          <GameButton variant="danger" onClick={() => setConfirmReset(true)} className="w-full sm:w-auto sm:self-start">
+            Fortschritt zurücksetzen
+          </GameButton>
+        </div>
+      </section>
+
+      <p className="mt-6 text-center text-sm text-muted-foreground">Casino Idle Slots, Version {version}</p>
 
       <ConfirmDialog
         open={confirmReset}

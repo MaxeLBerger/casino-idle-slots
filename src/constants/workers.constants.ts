@@ -1,13 +1,13 @@
-﻿// Worker asset paths (for avatar/visual display)
+﻿// Porträts des Personals: freigestellt, 320 px, unten bündig (scripts/build-cutouts.py)
 export const WORKER_ROLE_ASSETS: Record<string, string> = {
-  cashier: '/assets/ui_items/ui_worker_dealer.webp',
-  host: '/assets/ui_items/ui_worker_host.webp',
-  security: '/assets/ui_items/ui_worker_security.webp',
-  analyst: '/assets/ui_items/ui_worker_analyst.webp',
-  vip_concierge: '/assets/ui_items/ui_worker_vip_concierge.webp',
-  marketing: '/assets/ui_items/ui_worker_marketing.webp',
-  technician: '/assets/ui_items/ui_worker_technician.webp',
-  manager: '/assets/ui_items/ui_worker_elegant.webp',
+  cashier: '/assets/staff/staff_cashier.webp',
+  host: '/assets/staff/staff_host.webp',
+  security: '/assets/staff/staff_security.webp',
+  analyst: '/assets/staff/staff_analyst.webp',
+  vip_concierge: '/assets/staff/staff_vip_concierge.webp',
+  marketing: '/assets/staff/staff_marketing.webp',
+  technician: '/assets/staff/staff_technician.webp',
+  manager: '/assets/staff/staff_manager.webp',
 };
 
 import type { WorkerConfig, WorkerRoleId } from '@/types/game.types';

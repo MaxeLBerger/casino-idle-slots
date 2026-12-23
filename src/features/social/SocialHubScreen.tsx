@@ -1,94 +1,36 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { m } from 'framer-motion';
-import { 
-  Users, 
-  Trophy, 
-  Medal,
-  Crown,
-  Sparkle,
-  UserCirclePlus,
-  MagnifyingGlass
-} from '@phosphor-icons/react';
+import { useState, useEffect, useCallback } from 'react';
+import { Trophy, UserCirclePlus } from '@phosphor-icons/react';
 import { useGame } from '@/contexts/GameContext';
-import { GameCard } from '@/components/game/GameCard';
 import { GameButton } from '@/components/game/GameButton';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
-import { Badge } from '@/components/ui/badge';
+import { ScenePage } from '@/components/game/ScenePage';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { AssetImage } from '@/components/ui/asset-image';
 import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants';
-import { 
-  getLeaderboard, 
-  LeaderboardEntry, 
-  LeaderboardCategory,
-  getCategoryLabel,
-  formatScore
-} from '@/lib/leaderboard';
+import { useNavigation } from '@/contexts/NavigationContext';
+import { getLeaderboard, LeaderboardEntry, LeaderboardCategory, getCategoryLabel, formatScore } from '@/lib/leaderboard';
+import { cn } from '@/lib/utils';
 
 const CATEGORIES: LeaderboardCategory[] = ['coins', 'totalSpins', 'biggestWin', 'totalEarnings', 'level', 'prestigePoints'];
 
-const getRankIcon = (rank: number) => {
-  if (rank === 1) return <Crown size={20} weight="fill" className="text-coin-400" aria-hidden="true" />;
-  if (rank === 2) return <Medal size={20} weight="fill" className="text-steel-400" />;
-  if (rank === 3) return <Medal size={20} weight="fill" className="text-ember-600" />;
-  return null;
-};
-
-const getRankStyle = (rank: number) => {
-  if (rank === 1) return 'bg-gradient-to-r from-coin-500/20 to-coin-600/10 border-coin-500/50';
-  if (rank === 2) return 'bg-gradient-to-r from-steel-400/20 to-steel-500/10 border-steel-400/50';
-  if (rank === 3) return 'bg-gradient-to-r from-ember-500/20 to-ember-600/10 border-ember-500/50';
-  return 'bg-card/50 border-border/50';
-};
-
-interface LeaderboardItemProps {
-  entry: LeaderboardEntry;
-  rank: number;
-  category: LeaderboardCategory;
-  isCurrentUser: boolean;
+/** Leerer Bereich mit Symbol, kurzer Erklärung und einem Weg weiter. */
+function EmptyState({ icon, title, text, children }: { icon: React.ReactNode; title: string; text: string; children?: React.ReactNode }) {
+  return (
+    <div className="panel grid justify-items-center gap-2 px-6 py-8 text-center">
+      <span aria-hidden="true" className="text-gold-400">
+        {icon}
+      </span>
+      <h2 className="text-2xl">{title}</h2>
+      <p className="text-muted-foreground">{text}</p>
+      {children}
+    </div>
+  );
 }
 
-const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ entry, rank, category, isCurrentUser }) => (
-  <m.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: rank * 0.05 }}
-  >
-    <GameCard className={`p-3 ${getRankStyle(rank)} ${isCurrentUser ? 'ring-2 ring-accent' : ''}`}>
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 flex items-center justify-center">
-          {getRankIcon(rank) || (
-            <span className="text-sm font-bold text-muted-foreground">#{rank}</span>
-          )}
-          {rank <= 3 && <span className="sr-only">Platz {rank}</span>}
-        </div>
-        
-        <Avatar className="w-10 h-10 border-2 border-border">
-          <AvatarFallback className="bg-primary/20 text-primary">
-            {entry.username.charAt(0).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
-        
-        <div className="flex-1 min-w-0">
-          <p className="font-bold text-foreground truncate">
-            {entry.username}
-            {isCurrentUser && <Badge className="ml-2 text-xs">Du</Badge>}
-          </p>
-          <p className="text-xs text-muted-foreground">Level {entry.level}</p>
-        </div>
-        
-        <div className="text-right">
-          <p className="font-bold text-primary">{formatScore(category, entry.score)}</p>
-        </div>
-      </div>
-    </GameCard>
-  </m.div>
-);
-
-export const SocialHubScreen: React.FC = () => {
+/** Bestenliste und Freunde in der Trophäenhalle. Ohne Backend bleibt die Liste leer. */
+export function SocialHubScreen() {
   const { userId } = useGame();
+  const { navigateTo } = useNavigation();
   const [activeTab, setActiveTab] = useState('leaderboard');
   const [selectedCategory, setSelectedCategory] = useState<LeaderboardCategory>('coins');
   const [leaderboardData, setLeaderboardData] = useState<LeaderboardEntry[]>([]);
@@ -111,36 +53,23 @@ export const SocialHubScreen: React.FC = () => {
   }, [loadLeaderboard]);
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Community"
-        icon={<Users size={28} weight="fill" />}
-        subtitle="Miss dich mit anderen Spielern"
-      />
-
-      {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="w-full mb-4 bg-card/50">
-          <TabsTrigger value="leaderboard" className="flex-1 gap-1">
-            <Trophy size={16} weight="fill" /> Bestenliste
-          </TabsTrigger>
-          <TabsTrigger value="friends" className="flex-1 gap-1">
-            <Users size={16} weight="fill" /> Freunde
-          </TabsTrigger>
+    <ScenePage scene="achievements" title="Community" note="Miss dich mit anderen Spielern">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
+        <TabsList className="segments">
+          <TabsTrigger value="leaderboard">Bestenliste</TabsTrigger>
+          <TabsTrigger value="friends">Freunde</TabsTrigger>
         </TabsList>
 
-        {/* Leaderboard Tab */}
-        <TabsContent value="leaderboard" className="mt-0 space-y-4">
-          {/* Category Selector */}
+        <TabsContent value="leaderboard" className="grid gap-4">
           <Select value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as LeaderboardCategory)}>
-            <SelectTrigger aria-label={`Kategorie: ${getCategoryLabel(selectedCategory)}`} className="w-full h-12 bg-card/50">
+            <SelectTrigger aria-label={`Kategorie: ${getCategoryLabel(selectedCategory)}`} className="h-12 w-full bg-card text-base">
               <SelectValue placeholder="Kategorie wählen" />
             </SelectTrigger>
             <SelectContent>
-              {CATEGORIES.map(category => (
+              {CATEGORIES.map((category) => (
                 <SelectItem key={category} value={category}>
                   <div className="flex items-center gap-2">
-                    <AssetImage src={CATEGORY_ICON_ASSETS[category]} alt="" className="w-6 h-6 object-contain" />
+                    <AssetImage src={CATEGORY_ICON_ASSETS[category]} alt="" className="size-6 object-contain" />
                     <span className="font-medium">{getCategoryLabel(category)}</span>
                   </div>
                 </SelectItem>
@@ -148,54 +77,53 @@ export const SocialHubScreen: React.FC = () => {
             </SelectContent>
           </Select>
 
-          {/* Leaderboard List */}
           {isLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <m.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-              >
-                <Sparkle size={32} weight="fill" className="text-primary" />
-              </m.div>
-            </div>
+            <p role="status" className="py-12 text-center text-muted-foreground">
+              Bestenliste wird geladen ...
+            </p>
           ) : leaderboardData.length > 0 ? (
-            <div className="space-y-2">
-              {leaderboardData.map((entry, index) => (
-                <LeaderboardItem
-                  key={entry.userId}
-                  entry={entry}
-                  rank={index + 1}
-                  category={selectedCategory}
-                  isCurrentUser={entry.userId === userId}
-                />
-              ))}
-            </div>
+            <ol className="grid gap-2">
+              {leaderboardData.map((entry, index) => {
+                const isCurrentUser = entry.userId === userId;
+                return (
+                  <li key={entry.userId} className={cn('leader', isCurrentUser && 'leader-me')}>
+                    <span className="leader-rank">
+                      <span className="sr-only">Platz </span>
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">
+                        {entry.username}
+                        {isCurrentUser && <span className="ml-2 text-accent">Du</span>}
+                      </p>
+                      <p className="text-sm">Level {entry.level}</p>
+                    </div>
+                    <p className="font-display text-xl leading-none font-bold">{formatScore(selectedCategory, entry.score)}</p>
+                  </li>
+                );
+              })}
+            </ol>
           ) : (
-            <GameCard className="p-8 bg-card/70 text-center">
-              <Trophy size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-              <h2 className="font-bold text-foreground mb-1">Noch keine Daten</h2>
-              <p className="text-sm text-muted-foreground">
-                Die weltweiten Bestenlisten erscheinen hier, sobald sie verfügbar sind
-              </p>
-            </GameCard>
+            <EmptyState
+              icon={<Trophy size={48} weight="fill" />}
+              title="Noch keine Bestenliste"
+              text="Hier stehen die besten Spieler, sobald es Online-Konten gibt. Deine eigenen Rekorde findest du in der Statistik."
+            >
+              <GameButton variant="violet" className="mt-2" onClick={() => navigateTo('STATISTICS')}>
+                Zur Statistik
+              </GameButton>
+            </EmptyState>
           )}
         </TabsContent>
 
-        {/* Friends Tab */}
-        <TabsContent value="friends" className="mt-0">
-          <GameCard className="p-8 bg-card/70 text-center">
-            <UserCirclePlus size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
-            <h2 className="font-bold text-foreground mb-1">Freunde kommen bald</h2>
-            <p className="text-sm text-muted-foreground mb-4">
-              Bald kannst du Freunde hinzufügen und gegen sie antreten!
-            </p>
-            <GameButton variant="outline" disabled>
-              <MagnifyingGlass size={16} aria-hidden="true" />
-              Freunde suchen
-            </GameButton>
-          </GameCard>
+        <TabsContent value="friends">
+          <EmptyState
+            icon={<UserCirclePlus size={48} weight="fill" />}
+            title="Freunde kommen bald"
+            text="Dann kannst du Freunde hinzufügen und gegen sie antreten."
+          />
         </TabsContent>
       </Tabs>
-    </ScreenShell>
+    </ScenePage>
   );
-};
+}

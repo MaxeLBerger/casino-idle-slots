@@ -7,8 +7,6 @@ import { SlotTierId } from './game.types';
 
 export type WinTier = 'small' | 'big' | 'mega' | 'jackpot' | 'ultra';
 
-export type ConfettiIntensity = 'low' | 'medium' | 'high' | 'mega' | 'jackpot' | 'ultra';
-
 export type SlotVolatility = 'low' | 'medium' | 'high' | 'extreme';
 
 export type ReelPhase = 'idle' | 'shuffle' | 'spin' | 'stop' | 'win';

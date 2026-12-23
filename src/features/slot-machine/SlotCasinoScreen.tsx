@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 
+import { MAP_BUILDINGS } from '@/constants/map.constants';
 import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { useGame } from '@/contexts/GameContext';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
 import { SpinResultOverlay } from '@/components/overlays/SpinResultOverlay';
-import { Switch } from '@/components/ui/switch';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
-import { GameButton } from '@/components/game/GameButton';
-import { CurrencyPill } from '@/components/game/CurrencyPill';
-import { formatNumber, getAssetPath } from '@/lib/utils';
+import { ScreenShell } from '@/components/game/ScreenShell';
+import { formatAmount, formatNumber, getAssetPath } from '@/lib/utils';
 import { Paytable } from './Paytable';
 import { SlotReels } from './SlotReels';
 import { WinStrip } from './WinStrip';
@@ -33,6 +31,7 @@ export function SlotCasinoScreen() {
   const [spinCount, setSpinCount] = useState(0);
 
   const machine = SLOT_MACHINE_CONFIGS[gameState.currentSlotMachine ?? 0] ?? SLOT_MACHINE_CONFIGS[0];
+  const name = MAP_BUILDINGS.find(b => b.slotMachineIndex === (gameState.currentSlotMachine ?? 0))?.name ?? machine.name;
   const canSpin = gameState.coins >= currentBet && !isSpinning;
   const autoRounds = gameState.preferences.autoSpinBatchSize ?? 10;
 
@@ -66,116 +65,100 @@ export function SlotCasinoScreen() {
   };
 
   const message = isSpinning && !revealed
-    ? 'Die Walzen drehen …'
+    ? 'Walzen laufen'
     : revealed
       ? 'Kein Gewinn'
       : gameState.coins < currentBet
-        ? 'Zu wenig Coins für diesen Einsatz'
-        : `${machine.reels} gleiche Symbole gewinnen`;
-  const lineHit = lastWin > 0 && lastWinMatched >= machine.reels;
+        ? 'Zu wenig Coins'
+        : 'Viel Glück';
+  const lineHit = lastWin > 0;
 
   return (
-    <ScreenShell bare width="full">
-      <div
-        className="flex min-h-full flex-col bg-cover bg-center"
-        style={{
-          backgroundImage: `var(--scrim-slot), url(${getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`)})`,
-        }}
-      >
-        <div className="slot-layout mx-auto flex w-full max-w-xl flex-1 flex-col gap-3 px-3 pt-3">
-          <ScreenHeader
-            compactBack
-            align="center"
-            className="mb-0 max-sm:grid-cols-[auto_minmax(0,1fr)_auto] lg:col-span-2"
-            title={
-              <span className="orbitron block min-w-0 text-balance break-words text-sm leading-tight font-black uppercase tracking-[0.08em] text-gold-300 drop-shadow-glow-gold-md min-[390px]:text-lg min-[390px]:tracking-[0.12em] sm:text-2xl">
-                {machine.name}
-              </span>
-            }
-            action={
-              <>
-                {/* Unter 390 px die kompakte Pille, damit der Name des Automaten Platz hat. */}
-                <CurrencyPill currency="coins" value={gameState.coins} size="sm" className="min-[390px]:hidden" />
-                <CurrencyPill currency="coins" value={gameState.coins} size="lg" className="hidden min-[390px]:flex" />
-              </>
-            }
-          />
-
-          <div className="cabinet relative">
-            <div className="marquee" aria-hidden />
-            <SlotReels tier={machine.tier} pool={machine.symbols} reels={reels} hit={lastWin > 0} />
-            <WinStrip
-              win={lastWin}
-              detail={describeWin(machine, lastWinSymbol, lastWinMatched, lastWinMultiplier)}
-              message={message}
-            />
-
-            {lastWin > 0 && (
-              <SpinResultOverlay
-                key={spinCount}
-                winAmount={lastWin}
-                winTier={lastWinTier}
-                multiplier={lastWinMultiplier}
+    <div
+      className="slot-room"
+      data-tier={machine.tier}
+      style={{
+        ['--reels' as string]: machine.reels,
+        backgroundImage: `var(--scrim-slot), url(${getAssetPath(`${machine.assetBasePath}/${machine.backgroundImage}`)})`,
+      }}
+    >
+      <ScreenShell bare width="full">
+        <div className="slot-layout">
+          <div className="cabinet">
+            <div className="cabinet-sign">
+              <span aria-hidden className="bulbs" />
+              <h1>{name}</h1>
+              <span aria-hidden className="bulbs bulbs-off" />
+            </div>
+            <div className="cabinet-frame">
+              <SlotReels tier={machine.tier} pool={machine.symbols} reels={reels} hit={lineHit} />
+              <WinStrip
+                win={lastWin}
+                detail={describeWin(machine, lastWinSymbol, lastWinMatched, lastWinMultiplier)}
+                message={message}
               />
-            )}
+            </div>
           </div>
 
-          <div className="slot-panel flex flex-1 flex-col gap-3">
-            <Paytable machine={machine} highlight={lineHit ? lastWinSymbol : null} />
+          {lastWin > 0 && (
+            <SpinResultOverlay
+              key={spinCount}
+              winAmount={lastWin}
+              winTier={lastWinTier}
+              multiplier={lastWinMultiplier}
+            />
+          )}
 
-            {/* Bedienpult: auf dem Handy unten im Daumenbereich, auch wenn der Automat scrollt. */}
-            <div className="slot-deck">
-              <div className="slot-deck-side items-start">
-                <span id="slot-bet-label" className="slot-deck-label">Einsatz</span>
-                <div role="group" aria-labelledby="slot-bet-label" className="slot-stepper">
-                  {/* aria-disabled statt disabled: der Fokus bleibt auf dem Knopf, auch am Rand. */}
-                  <GameButton
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Einsatz senken"
-                    aria-disabled={lowerBet === undefined || isSpinning}
-                    onClick={() => setBet(lowerBet)}
-                    className="rounded-lg"
-                  >
-                    <StepIcon plus={false} />
-                  </GameButton>
-                  <output aria-live="polite" className="min-w-9 px-0.5 text-center text-base font-bold text-gold-300">
-                    {formatNumber(currentBet)}
-                  </output>
-                  <GameButton
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Einsatz erhöhen"
-                    aria-disabled={higherBet === undefined || isSpinning}
-                    onClick={() => setBet(higherBet)}
-                    className="rounded-lg"
-                  >
-                    <StepIcon plus />
-                  </GameButton>
-                </div>
+          <Paytable machine={machine} name={name} bet={currentBet} />
+
+          {/* Bedienpult: unten im Daumenbereich, auch wenn der Automat scrollt. */}
+          <div className="slot-deck">
+            <div className="slot-deck-side">
+              <div role="group" aria-labelledby="slot-bet-label" className="slot-stepper">
+                {/* aria-disabled statt disabled: der Fokus bleibt auf dem Knopf, auch am Rand. */}
+                <button
+                  type="button"
+                  aria-label="Einsatz senken"
+                  aria-disabled={lowerBet === undefined || isSpinning}
+                  onClick={() => setBet(lowerBet)}
+                >
+                  <StepIcon plus={false} />
+                </button>
+                <output aria-live="polite">{formatNumber(currentBet)}</output>
+                <button
+                  type="button"
+                  aria-label="Einsatz erhöhen"
+                  aria-disabled={higherBet === undefined || isSpinning}
+                  onClick={() => setBet(higherBet)}
+                >
+                  <StepIcon plus />
+                </button>
               </div>
+              <span id="slot-bet-label">Einsatz</span>
+            </div>
 
-              {/* aria-disabled statt disabled: sonst verliert der Knopf beim Drehen den Tastaturfokus. */}
-              <button type="button" onClick={handleSpin} aria-disabled={!canSpin} className="spin-orb">
-                Drehen
-                <span className="sr-only"> für {formatNumber(currentBet)} Coins</span>
+            {/* aria-disabled statt disabled: sonst verliert der Knopf beim Drehen den Tastaturfokus. */}
+            <button type="button" onClick={handleSpin} aria-disabled={!canSpin} className="spin-orb">
+              Drehen
+              <span className="sr-only"> für {formatAmount(currentBet)} Coins</span>
+            </button>
+
+            <div className="slot-deck-side">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoSpin}
+                aria-label={`Auto-Spin, ${autoRounds} Runden`}
+                onClick={() => setAutoSpin(!autoSpin)}
+                className="slot-auto"
+              >
+                {autoSpin ? 'Stopp' : `Auto ${autoRounds}`}
               </button>
-
-              <div className="slot-deck-side items-end">
-                <span className="slot-deck-label">{autoRounds} Runden</span>
-                <label className="slot-auto">
-                  <Switch
-                    checked={autoSpin}
-                    onCheckedChange={setAutoSpin}
-                    aria-label={`Auto-Spin, ${autoRounds} Runden`}
-                  />
-                  <span className="slot-auto-text text-sm font-semibold text-snow/90">Auto</span>
-                </label>
-              </div>
+              <span aria-hidden>Serie</span>
             </div>
           </div>
         </div>
-      </div>
-    </ScreenShell>
+      </ScreenShell>
+    </div>
   );
 }

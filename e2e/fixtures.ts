@@ -1,6 +1,6 @@
 // Browser mit Wegwerf-Profil unter dem Temp-Ordner. Aufgeräumt wird per Profilname, nie per PID:
 // Edge startet sich unter Windows selbst neu, die gestartete Prozess-ID ist dann wertlos.
-import { test as base, chromium, expect } from '@playwright/test';
+import { test as base, chromium, expect, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -112,5 +112,11 @@ export const test = base.extend<{ problems: string[] }>({
     { auto: true },
   ],
 });
+
+/** Haus in der Stadt antippen und über den Knopf der Infokarte betreten. */
+export async function enterBuilding(page: Page, name: string) {
+  await page.getByRole('button', { name, exact: true }).click();
+  await page.getByRole('region', { name, exact: true }).locator('button').last().click();
+}
 
 export { expect };

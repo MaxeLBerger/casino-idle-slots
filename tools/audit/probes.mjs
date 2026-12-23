@@ -24,7 +24,7 @@ await withBrowser(VIEWPORTS.d1440, async (context) => {
 
   p = await openPage(context, { save: 'mid' });
   await step('11-')(p);
-  await p.locator('button[aria-label="Worker HQ"]').focus();
+  await p.locator('button[aria-label="Personalhaus"]').focus();
   await p.keyboard.press('Enter');
   await wait(900);
   out.fokusNachScreenwechsel = await p.evaluate(() => (document.activeElement === document.body ? 'body' : document.activeElement.textContent.trim().slice(0, 30)));

@@ -59,6 +59,8 @@ function DialogContent({
   )
 }
 
+const DialogTrigger = DialogPrimitive.Trigger
+
 function DialogHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -101,4 +103,5 @@ export {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 }

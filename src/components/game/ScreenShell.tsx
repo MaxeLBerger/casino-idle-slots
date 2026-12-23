@@ -82,7 +82,7 @@ export function ScreenHeader({
     <div className={cn('min-w-0', align === 'center' ? 'text-center' : 'flex-1')}>
       <h1
         className={cn(
-          'text-xl min-[390px]:text-2xl font-bold text-foreground flex items-center gap-2',
+          'text-[26px] min-[390px]:text-[32px] leading-none font-bold text-foreground flex items-center gap-2',
           align === 'center' && 'justify-center',
         )}
       >

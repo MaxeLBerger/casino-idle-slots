@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Button } from '@/components/ui/button';
 import { Chip } from './Chip';
-import { CurrencyPill } from './CurrencyPill';
 import { GameButton } from './GameButton';
 import { GameCard } from './GameCard';
 import { ConfirmDialog, GameDialog } from './GameDialog';
@@ -102,40 +101,6 @@ describe('ScreenHeader', () => {
     const root = container.firstElementChild as HTMLElement;
     expect(root.className).toContain('overflow-y-auto');
     expect(root.firstElementChild?.className).toContain('max-w-2xl');
-  });
-});
-
-describe('CurrencyPill', () => {
-  it('als Knopf: Name mit Wert, 44 px Trefferfläche', () => {
-    const onClick = vi.fn();
-    render(<CurrencyPill currency="coins" value={48750} onClick={onClick} />);
-    const button = screen.getByRole('button', { name: '48,8K Coins' });
-    expect(button.className).toContain('min-h-11');
-    fireEvent.click(button);
-    expect(onClick).toHaveBeenCalledOnce();
-  });
-
-  it('Kopfleiste: voller Wert, Einkommen als Beschreibung statt im Namen', () => {
-    render(
-      <CurrencyPill
-        currency="coins"
-        size="hud"
-        value={48750}
-        suffix="+198/s"
-        suffixLabel="198 Coins pro Sekunde"
-        onClick={() => {}}
-      />,
-    );
-    // jsdom verliert das Leerzeichen vor dem unsichtbaren " Coins", Browser nicht (e2e/a11y.spec.ts).
-    const button = screen.getByRole('button', { name: /^48\.750 ?Coins$/, description: '198 Coins pro Sekunde' });
-    expect(button.textContent).toContain('+198/s');
-  });
-
-  it('ohne Klick: kein Knopf, die Währung steht für Screenreader im Text', () => {
-    const { container } = render(<CurrencyPill currency="diamonds" value={140} size="lg" />);
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(container.textContent).toBe('140 Diamanten');
-    expect((container.firstElementChild as HTMLElement).className).toContain('whitespace-nowrap');
   });
 });
 

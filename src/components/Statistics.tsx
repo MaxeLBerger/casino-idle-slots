@@ -1,210 +1,89 @@
-import React from 'react';
-import { 
-  ChartBar, 
-  Trophy, 
-  Coins, 
-  Lightning, 
-  Target,
-  Clock,
-  TrendUp,
-  Star,
-  Crown
-} from '@phosphor-icons/react';
-import { useGame } from '@/contexts/GameContext';
-import { GameCard } from '@/components/game/GameCard';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
+import { ScenePage } from '@/components/game/ScenePage';
 import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
-import { AssetImage } from '@/components/ui/asset-image';
-import { formatNumber, formatDecimal } from '@/lib/utils';
-import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
+import { useGame } from '@/contexts/GameContext';
 import { getLevelProgress } from '@/lib/progression';
+import { formatDecimal, formatHudNumber } from '@/lib/utils';
 
-interface StatCardProps {
-  icon: React.ReactNode;
-  label: string;
-  value: string | number;
-  subValue?: string;
-  color?: string;
-}
+/** Gewinnquote in Prozent, ohne Spins ein Strich statt einer erfundenen Null. */
+const winRate = (wins: number, spins: number) => (spins > 0 ? `${formatDecimal((wins / spins) * 100, 1)} %` : '-');
 
-const StatCard: React.FC<StatCardProps> = ({ icon, label, value, subValue, color = 'text-primary' }) => (
-  <GameCard className="bg-card/70">
-    <div className="flex items-center gap-3">
-      <div className={`p-2 rounded-lg bg-primary/10 ${color}`}>
-        {icon}
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs text-muted-foreground truncate">{label}</p>
-        <p className={`text-lg font-bold whitespace-nowrap ${color}`}>{value}</p>
-        {subValue && <p className="text-xs text-muted-foreground">{subValue}</p>}
-      </div>
-    </div>
-  </GameCard>
-);
+/** Das Büro: Level, Bilanz dieses Laufs neben der Gesamtbilanz, darunter Serien und Rekorde. */
+export function Statistics() {
+  const { gameState: state } = useGame();
+  const { xpIntoLevel, xpForNext } = getLevelProgress(state.experience, state.level);
+  const lifetime = {
+    spins: state.lifetimeSpins ?? 0,
+    wins: state.lifetimeWins ?? 0,
+    earnings: state.lifetimeEarnings ?? 0,
+    best: state.lifetimeBiggestWin ?? 0,
+  };
 
-export const Statistics: React.FC = () => {
-  const { gameState } = useGame();
+  const rows = [
+    ['Spins', formatHudNumber(state.totalSpins), formatHudNumber(lifetime.spins)],
+    ['Gewinne', formatHudNumber(state.totalWins), formatHudNumber(lifetime.wins)],
+    ['Gewinnquote', winRate(state.totalWins, state.totalSpins), winRate(lifetime.wins, lifetime.spins)],
+    ['Einnahmen', formatHudNumber(state.totalEarnings), formatHudNumber(lifetime.earnings)],
+    ['Größter Gewinn', formatHudNumber(state.biggestWin), formatHudNumber(lifetime.best)],
+  ] as const;
 
-  const winRate = gameState.totalSpins > 0 
-    ? formatDecimal((gameState.totalWins / gameState.totalSpins) * 100, 1) 
-    : '0,0';
-
-  const lifetimeWinRate = (gameState.lifetimeSpins ?? 0) > 0
-    ? formatDecimal(((gameState.lifetimeWins ?? 0) / (gameState.lifetimeSpins ?? 1)) * 100, 1)
-    : '0,0';
-
-  const { xpIntoLevel: xpProgress, xpForNext: xpNeeded } = getLevelProgress(
-    gameState.experience,
-    gameState.level,
-  );
+  const records = [
+    [state.maxWinStreak, 'Gewinne in Folge, Rekord'],
+    [state.winStreak, 'Gewinne in Folge, gerade'],
+    [state.loginStreak, state.loginStreak === 1 ? 'Tag in Folge gespielt' : 'Tage in Folge gespielt'],
+    [state.prestigePoints, 'Prestigepunkte'],
+    [state.prestigeLevel, 'Mal neu gestartet'],
+    [state.totalUpgrades, 'Ausbaustufen in diesem Lauf'],
+  ] as const;
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Statistik"
-        icon={<ChartBar size={28} weight="fill" />}
-        subtitle="Deine Casino-Bilanz"
-      />
-
-      {/* Level Progress Card */}
-      <GameCard className="mb-6 bg-gradient-to-br from-primary/20 to-accent/10 border-primary/30">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <Star size={20} weight="fill" className="text-primary" />
-            <span className="font-bold">Level {gameState.level}</span>
-          </div>
-          <span className="text-sm text-muted-foreground">
-            {xpProgress} / {xpNeeded} XP
-          </span>
+    <ScenePage scene="stats" title="Statistik" note="Deine Casino-Bilanz">
+      <section className="panel p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h2 className="text-3xl leading-none">Level {state.level}</h2>
+          <p className="text-sm text-muted-foreground">
+            Noch {(xpForNext - xpIntoLevel).toLocaleString('de-DE')} XP bis Level {state.level + 1}
+          </p>
         </div>
-        <Progress value={(xpProgress / xpNeeded) * 100} aria-label="Erfahrung bis zum nächsten Level" className="h-2" />
-        <p className="text-xs text-muted-foreground mt-2">
-          {xpNeeded - xpProgress} XP bis Level {gameState.level + 1}
-        </p>
-      </GameCard>
+        <Progress value={(xpIntoLevel / xpForNext) * 100} aria-label="Erfahrung bis zum nächsten Level" className="mt-3 h-3" />
+      </section>
 
-      {/* Currency Summary */}
-      <div className="grid grid-cols-3 gap-3 mb-6">
-        <GameCard className="p-3 bg-card/70 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-8 h-8 mx-auto mb-1" />
-          <p className="text-xs text-muted-foreground">Coins</p>
-          <p className="font-bold text-primary">{formatNumber(gameState.coins)}</p>
-        </GameCard>
-        <GameCard className="p-3 bg-card/70 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.prestigePoints} alt="" className="w-8 h-8 mx-auto mb-1" />
-          <p className="text-xs text-muted-foreground">Prestige</p>
-          <p className="font-bold text-prestige-400">{formatNumber(gameState.prestigePoints)}</p>
-        </GameCard>
-        <GameCard className="p-3 bg-card/70 text-center">
-          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-8 h-8 mx-auto mb-1" />
-          <p className="text-xs text-muted-foreground">Diamanten</p>
-          <p className="font-bold text-diamond-400">{formatNumber(gameState.diamonds)}</p>
-        </GameCard>
-      </div>
+      <section>
+        <h2 className="section-title">Bilanz</h2>
+        <div className="panel">
+          <table className="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span className="sr-only">Wert</span>
+                </th>
+                <th scope="col">Dieser Lauf</th>
+                <th scope="col">Insgesamt</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([label, run, all]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td>{run}</td>
+                  <td>{all}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      {/* Current Run Stats */}
-      <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
-        <Lightning size={20} weight="fill" className="text-accent" />
-        Aktueller Lauf
-      </h2>
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <StatCard
-          icon={<Target size={20} weight="fill" />}
-          label="Spins"
-          value={formatNumber(gameState.totalSpins)}
-          color="text-azure-400"
-        />
-        <StatCard
-          icon={<Trophy size={20} weight="fill" />}
-          label="Gewinne"
-          value={formatNumber(gameState.totalWins)}
-          subValue={`${winRate}% Gewinnquote`}
-          color="text-success-400"
-        />
-        <StatCard
-          icon={<Coins size={20} weight="fill" />}
-          label="Einnahmen"
-          value={formatNumber(gameState.totalEarnings)}
-          color="text-primary"
-        />
-        <StatCard
-          icon={<Crown size={20} weight="fill" />}
-          label="Größter Gewinn"
-          value={formatNumber(gameState.biggestWin)}
-          color="text-coin-400"
-        />
-      </div>
-
-      <Separator className="my-4" />
-
-      {/* Lifetime Stats */}
-      <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
-        <TrendUp size={20} weight="fill" className="text-prestige-400" />
-        Gesamtstatistik
-      </h2>
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <StatCard
-          icon={<Target size={20} weight="fill" />}
-          label="Spins gesamt"
-          value={formatNumber(gameState.lifetimeSpins ?? 0)}
-          color="text-azure-400"
-        />
-        <StatCard
-          icon={<Trophy size={20} weight="fill" />}
-          label="Gewinne gesamt"
-          value={formatNumber(gameState.lifetimeWins ?? 0)}
-          subValue={`${lifetimeWinRate}% Gewinnquote`}
-          color="text-success-400"
-        />
-        <StatCard
-          icon={<Coins size={20} weight="fill" />}
-          label="Einnahmen gesamt"
-          value={formatNumber(gameState.lifetimeEarnings ?? 0)}
-          color="text-primary"
-        />
-        <StatCard
-          icon={<Crown size={20} weight="fill" />}
-          label="Größter Gewinn aller Zeiten"
-          value={formatNumber(gameState.lifetimeBiggestWin ?? 0)}
-          color="text-coin-400"
-        />
-      </div>
-
-      <Separator className="my-4" />
-
-      {/* Streaks & Records */}
-      <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
-        <Star size={20} weight="fill" className="text-coin-400" />
-        Rekorde und Serien
-      </h2>
-      <div className="grid grid-cols-2 gap-3">
-        <StatCard
-          icon={<Lightning size={20} weight="fill" />}
-          label="Aktuelle Gewinnserie"
-          value={gameState.winStreak}
-          color="text-ember-400"
-        />
-        <StatCard
-          icon={<Trophy size={20} weight="fill" />}
-          label="Längste Gewinnserie"
-          value={gameState.maxWinStreak}
-          color="text-coin-400"
-        />
-        <StatCard
-          icon={<Clock size={20} weight="fill" />}
-          label="Login-Serie"
-          value={`${gameState.loginStreak} ${gameState.loginStreak === 1 ? 'Tag' : 'Tage'}`}
-          color="text-diamond-400"
-        />
-        <StatCard
-          icon={<TrendUp size={20} weight="fill" />}
-          label="Gekaufte Upgrades"
-          value={gameState.totalUpgrades}
-          color="text-prestige-400"
-        />
-      </div>
-    </ScreenShell>
+      <section>
+        <h2 className="section-title">Serien und Rekorde</h2>
+        <ul className="records">
+          {records.map(([value, label]) => (
+            <li key={label} className="record">
+              <strong>{formatHudNumber(value ?? 0)}</strong>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </ScenePage>
   );
-};
-
+}

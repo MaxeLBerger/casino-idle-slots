@@ -1,4 +1,5 @@
 import { ActionUiId, UiIconId } from '@/types';
+import type { UpgradeId } from '@/types/game.types';
 
 export const UI_ICON_ASSETS: Record<UiIconId, string> = {
   map: '/assets/ui_items/ui_map.webp',
@@ -68,3 +69,13 @@ export const UPGRADE_ICON_ASSETS = {
   reelSpeedLevel2: '/assets/ui_items/ui_upgrade_reel_speed_level_2.webp',
   workerEfficiency: '/assets/ui_items/ui_upgrade_worker_efficiency.webp',
 } as const;
+
+/** Symbol jeder Ausbaustufe im Screen "Ausbau". */
+export const UPGRADE_ICONS: Record<UpgradeId, string> = {
+  idleIncome: UPGRADE_ICON_ASSETS.coinMultiplier,
+  workerEfficiency: UPGRADE_ICON_ASSETS.workerEfficiency,
+  spinPower: UPGRADE_ICON_ASSETS.featureFrequency,
+  luckyCharm: UPGRADE_ICON_ASSETS.jackpotChance,
+  offlineEarnings: UPGRADE_ICON_ASSETS.offlineEarnings,
+  reelSpeed: UPGRADE_ICON_ASSETS.reelSpeedLevel1,
+};

@@ -11,44 +11,39 @@ Bausteine statt eines eigenen `<button>` mit Tailwind-Klassen.
 
 | Baustein | Datei | Wofür |
 |---|---|---|
-| `ScreenShell`, `ScreenHeader` | `ScreenShell.tsx` | Rahmen und Kopf jedes Screens |
+| `ScenePage` | `ScenePage.tsx` | Nebenscreen mit gemaltem Raum als Kopf |
+| `ScreenShell`, `ScreenHeader` | `ScreenShell.tsx` | Scroll-Rahmen und schlichter Kopf (Einstellungen) |
 | `GameButton` | `GameButton.tsx` | jeder Knopf (Gold, Violett, Ghost, Outline, Gefahr) |
 | `GameCard` | `GameCard.tsx` | Fläche für zusammengehörige Inhalte |
 | `Chip` | `Chip.tsx` | runde Auswahl (Einsatz) und Nebenknöpfe |
-| `CurrencyPill` | `CurrencyPill.tsx` | Währung mit Symbol und Wert |
+| `Reward` | `Reward.tsx` | Belohnung mit Symbol und Betrag |
 | `GameDialog`, `ConfirmDialog` | `GameDialog.tsx` | Dialoge; ersetzt `window.confirm` und `alert` |
 
 Tests: [game-components.test.tsx](../src/components/game/game-components.test.tsx).
 
-## ScreenShell und ScreenHeader
+## ScenePage, ScreenShell und ScreenHeader
 
-![Screen-Kopf der Upgrades: Zurück, Symbol, Titel und Guthaben als Aktion](design-system/screen-header.png)
+![Kopf der Erfolge: Raumbild, Zurück, Titel und eine Zeile dazu](design-system/screen-header.png)
 
 ```tsx
-<ScreenShell>
-  <ScreenHeader
-    title="Upgrades"
-    icon={<AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="" className="w-6 h-6" />}
-    subtitle="Optional, eine Zeile"
-    action={<CurrencyPill currency="coins" value={gameState.coins} />}
-  />
+<ScenePage scene="achievements" title="Erfolge" note="7 von 20 Medaillen">
   ...
-</ScreenShell>
+</ScenePage>
 ```
 
+- `ScenePage` ist der Standard für Nebenscreens. Die Räume stehen in `SCENES`
+  ([scene.constants.ts](../src/constants/scene.constants.ts)), die Bilder baut `scripts/build-scenes.py`.
+  `flush` lässt den seitlichen Abstand weg (farbige Reihen), `action` setzt einen Knopf oben rechts
+  (Klasse `scene-button`), `stage` stellt etwas in den Raum und macht den Kopf höher (Boutique).
+- Der Titel wird zur `h1`; `useScreenFocus` fokussiert sie nach jedem Screenwechsel und setzt daraus
+  `document.title`.
 - `ScreenShell` ist der eigene Scroll-Container des Screens (`h-full overflow-y-auto`, siehe
-  `MainLayout`: `<main>` scrollt nicht selbst). `width="default"` ist die zentrierte Lesespalte
-  (`max-w-2xl`), `width="full"` die volle Breite, `bare` lässt den Innenabstand weg (Automat mit
-  eigenem Hintergrund).
-- `ScreenHeader` ist die **einzige** Kopf-Implementierung (`git grep "<h1" -- src` zeigt sonst nur
-  Titelbild, Intro und unsichtbare Überschriften). Der Titel wird zur `h1`;
-  `useScreenFocus` fokussiert sie nach jedem Screenwechsel und setzt daraus `document.title`.
-  Ohne `title` bleibt nur Zurück und Aktion, die `h1` steht dann im Inhalt.
-- Zurück ruft `goBack()`, `onBack` ersetzt das. `compactBack` zeigt nur den Pfeil als 44-px-Quadrat
-  (Name bleibt "Zurück"), `align="center"` setzt den Titel mittig zwischen Zurück und Aktion. Beides
-  nutzt der Automat (Schritt 23, Mockup A: Name des Automaten als Titel, Guthaben als Aktion).
-- Unter 390 px wird der Titel `text-xl`, unter 360 px fällt das Symbol weg, damit lange Titel
-  ("Einstellungen") neben "Zurück" passen.
+  `MainLayout`: `<main>` scrollt nicht selbst). `ScenePage` bringt ihn mit.
+- `ScreenHeader` ist der schlichte Kopf ohne Bild (Einstellungen). Zurück ruft `goBack()`, `onBack`
+  ersetzt das; `compactBack` zeigt nur den Pfeil als 44-px-Quadrat.
+
+Wiederkehrende Flächen stehen als Klassen in `index.css`: `.panel`, `.section-title`, `.segments`
+(Umschalter) und `.band*` (farbige Reihen).
 
 ## GameButton
 
@@ -94,25 +89,6 @@ Stepper (Minus, Wert, Plus aus `GameButton`), der Chip bleibt für Auswahl- und 
 
 Aussehen aus `.chip` in `index.css` (dort auch die 44 px Mindesthöhe). `selected` setzt
 `aria-pressed`; ohne `selected` ist der Chip ein normaler Knopf.
-
-## CurrencyPill
-
-![Währungen in der Kopfleiste, jede ein 44-px-Knopf](design-system/currency.png)
-
-```tsx
-<CurrencyPill currency="coins" value={gameState.coins} onClick={() => navigateTo('UPGRADES_LAB')} />
-<CurrencyPill currency="diamonds" value={gameState.diamonds} size="lg" className="flex-1" />
-```
-
-Der Wert ist immer einzeilig. Mit `onClick` ist die Pille ein Knopf mit dem Namen "48,8K Coins";
-die sichtbare Pille bleibt kompakt, der Knopf darum hält die 44 px. Ohne `onClick` steht der
-Währungsname unsichtbar im Text. `size="sm"` für kompakte Stellen, `lg` für Guthaben-Zeilen; `suffix`
-für Zusätze wie "+198/s".
-
-`size="hud"` ist die Kachel der Kopfleiste (Schritt 24, Mockup A): 44 px hoch, so breit wie ihr Knopf,
-Werte über `formatHudNumber` (voll bis 99.999, darüber höchstens drei Ziffern mit Einheit, abgerundet).
-Wird es eng, rutscht der Zusatz unter den Wert, statt überzustehen; so passen bei 320 px alle drei
-Währungen auch mit Maximalwerten in eine Zeile.
 
 ## Kopfleiste und Leiste unten
 
