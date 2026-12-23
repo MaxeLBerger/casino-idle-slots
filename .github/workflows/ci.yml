@@ -1,24 +1,41 @@
 name: Prüfen
 
-# Typen, Lint, Build, Spiellogik und Auszahlungsquoten bei jedem Pull Request.
+# Typen, Lint, Build, Build-Größen, Spiellogik und Asset-Pfade.
+# Läuft bei jedem Pull Request (ohne Branch-Filter, weil Branches gestapelt werden).
+# deploy.yml ruft diese Datei vor dem Veröffentlichen auf: so laufen die Prüfungen auch
+# bei jedem Push auf main, ohne ein zweites Mal zu starten.
 on:
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Ein neuer Stand im selben PR bricht den alten Lauf ab. Läufe für main werden nie abgebrochen.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Vergleich mit docs/baseline/aktuell (Toleranz +1 %). Wächst der Build gewollt,
+      # kommt die neue build.json mit Begründung im PR dorthin.
+      - name: Build-Größen prüfen
+        run: |
+          mkdir -p .audit-out
+          node tools/audit/measure-build.mjs dist > .audit-out/build.json
+          node tools/audit/compare.mjs docs/baseline/aktuell .audit-out --only=build
       - run: npm run verify:logic
       - run: npm run verify:assets
