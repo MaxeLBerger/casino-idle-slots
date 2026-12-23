@@ -230,12 +230,20 @@ function hash(value: number): number {
   return (h ^ (h >>> 16)) >>> 0
 }
 
+function swap(order: number[], i: number, j: number): void {
+  const a = order[i]
+  const b = order[j]
+  if (a === undefined || b === undefined) return
+  order[i] = b
+  order[j] = a
+}
+
 /** Gemischte Reihenfolge von 0 bis count-1 für einen Block von `count` Tagen. */
 function shuffledOrder(block: number, count: number): number[] {
   const order = Array.from({ length: count }, (_, i) => i)
   for (let i = count - 1; i > 0; i--) {
     const j = hash(block * count + i) % (i + 1)
-    ;[order[i], order[j]] = [order[j], order[i]]
+    swap(order, i, j)
   }
   return order
 }
@@ -249,9 +257,9 @@ function pickIndex(date: string, count: number): number {
   const block = Math.floor(day / count)
   const order = shuffledOrder(block, count)
   if (order[0] === shuffledOrder(block - 1, count)[count - 1]) {
-    ;[order[0], order[1]] = [order[1], order[0]]
+    swap(order, 0, 1)
   }
-  return order[day - block * count]
+  return order[day - block * count] ?? 0
 }
 
 function legacyPickIndex(date: string, count: number): number {
@@ -260,7 +268,7 @@ function legacyPickIndex(date: string, count: number): number {
 }
 
 export function generateDailyChallenge(date: string, rule = DAILY_CHALLENGE_RULE): DailyChallenge {
-  const challenges: Omit<DailyChallenge, 'id'>[] = [
+  const challenges: [Omit<DailyChallenge, 'id'>, ...Omit<DailyChallenge, 'id'>[]] = [
     {
       title: 'Dreh-Rausch',
       description: 'Schaffe 20 Spins',
@@ -323,7 +331,7 @@ export function generateDailyChallenge(date: string, rule = DAILY_CHALLENGE_RULE
   ]
   
   const pick = rule < DAILY_CHALLENGE_RULE ? legacyPickIndex : pickIndex
-  const selectedChallenge = challenges[pick(date, challenges.length)]
+  const selectedChallenge = challenges[pick(date, challenges.length)] ?? challenges[0]
   
   return {
     id: `daily-${date}`,

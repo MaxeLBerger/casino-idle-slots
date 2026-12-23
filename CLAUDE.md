@@ -160,7 +160,7 @@ Fonts (Inter, Orbitron) are self-hosted from the `@fontsource-variable/*` packag
 - Mobile-first: 44px minimum touch targets, layouts must hold at 320px width, avoid layout shift.
 - Visual theme is "Midnight Luxury Lounge": dark violet/blue, gold accents, cyan/pink highlights, glossy Vegas nightlife. No cartoon styling.
 - UI text is German.
-- `strictNullChecks` is on but full `strict` is not; `@typescript-eslint/no-explicit-any` is disabled.
+- `strict` and `noUncheckedIndexedAccess` are on, lint is type-aware; `@typescript-eslint/no-explicit-any` is disabled.
 
 ## Deployment
 

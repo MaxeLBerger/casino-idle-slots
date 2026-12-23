@@ -54,7 +54,7 @@ function AppShell() {
     navigateTo('CITY_MAP')
     // Defer save to next tick so React's batched state update has applied
     // before we persist, ensuring hasCompletedOnboarding: true is saved
-    setTimeout(() => saveGame(), 0)
+    setTimeout(() => void saveGame(), 0)
   }, [setGameState, saveGame, navigateTo])
 
   useEffect(() => {

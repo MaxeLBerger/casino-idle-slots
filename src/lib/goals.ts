@@ -93,6 +93,7 @@ export function getNextGoal(state: GameState): GoalStatus | null {
   const index = GOALS.findIndex(goal => goal.current(state) < goal.target);
   if (index < 0) return null;
   const goal = GOALS[index];
+  if (!goal) return null;
   const current = Math.max(0, goal.current(state));
   return { goal, current, progress: Math.min(1, current / goal.target), step: index + 1 };
 }

@@ -36,10 +36,10 @@ vi.mock('@/lib/supabase', () => {
           }),
       }),
     }),
-    upsert: (row: Record<string, any>) => {
+    upsert: (row: object) => {
       db.upserts += 1;
       // Wie die Datenbank: nur was JSON übersteht, kommt an.
-      const stored = JSON.parse(JSON.stringify(row));
+      const stored = JSON.parse(JSON.stringify(row)) as Record<string, unknown>;
       return respond(() => {
         if (!db.saveError) db.row = stored;
         return { error: db.saveError };
@@ -57,7 +57,7 @@ vi.mock('@/lib/supabase', () => {
 });
 
 async function mount() {
-  const view = renderHook(() => useSupabaseGameState<GameState>(DEFAULT_GAME_STATE));
+  const view = renderHook(() => useSupabaseGameState(DEFAULT_GAME_STATE));
   await flush();
   const hook = () => {
     const [value, setValue, deleteValue, isLoading, userId, saveImmediately, , lastSeenAt, status] = view.result.current;
@@ -107,18 +107,20 @@ describe('Rundlauf saveToSupabase / loadFromSupabase', () => {
 
   it('speichert die Gesamteinnahmen für die Bestenliste als Lauf plus Lifetime', async () => {
     await saveAndReload(FULL_STATE);
-    const row = db.row as Row;
-    expect(row.statistics.totalEarnings).toBe(FULL_STATE.totalEarnings + FULL_STATE.lifetimeEarnings!);
+    const row = db.row as Row & { statistics: Record<string, unknown> };
+    expect(row.statistics.totalEarnings).toBe(FULL_STATE.totalEarnings + FULL_STATE.lifetimeEarnings);
     expect(row.statistics.currentRunEarnings).toBe(FULL_STATE.totalEarnings);
     expect(row.user_id).toBe('user-1');
     expect(row.last_spin_at).toBe('2026-12-13T10:00:00.000Z');
   });
 
   it('überträgt nur die neuesten 50 Spins', async () => {
-    const spinHistory = Array.from({ length: 60 }, (_, i) => ({ ...FULL_STATE.spinHistory[0], id: `s${i}` }));
+    const [spin] = FULL_STATE.spinHistory;
+    if (!spin) throw new Error('Fixture ohne Spin');
+    const spinHistory = Array.from({ length: 60 }, (_, i) => ({ ...spin, id: `s${i}` }));
     const loaded = await saveAndReload({ ...FULL_STATE, spinHistory });
     expect(loaded.spinHistory).toHaveLength(50);
-    expect(loaded.spinHistory[0].id).toBe('s0');
+    expect(loaded.spinHistory[0]?.id).toBe('s0');
   });
 
   it('ersetzt leere Werte durch Ersatzwerte', async () => {
@@ -186,7 +188,7 @@ describe('Fehler und Sonderfälle', () => {
     expect(ok).toBe(false);
     expect(started).toBe(false);
     expect(db.upserts + db.deletes).toBe(0);
-    expect(db.row!.coins).toBe(1_000_000);
+    expect(db.row.coins).toBe(1_000_000);
   });
 
   it('behandelt eine Ausnahme beim Laden wie einen Ladefehler', async () => {
@@ -279,7 +281,7 @@ describe('Fehler und Sonderfälle', () => {
     await advance(65_000, 1000);
     await act(async () => { window.dispatchEvent(new Event('pagehide')); });
     expect(db.upserts).toBe(0);
-    expect(db.row!.coins).toBe(9000);
+    expect(db.row.coins).toBe(9000);
   });
 
   it('speichert ohne angemeldeten Nutzer nicht', async () => {

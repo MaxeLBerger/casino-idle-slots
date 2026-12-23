@@ -27,7 +27,7 @@ export function Confetti({ active, intensity = 'medium' }: ConfettiProps) {
 
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div')
-      const color = colors[Math.floor(Math.random() * colors.length)]
+      const color = colors[Math.floor(Math.random() * colors.length)] ?? ''
       const shape = shapes[Math.floor(Math.random() * shapes.length)]
       const size = Math.random() * 10 + 5
       const startX = Math.random() * 100

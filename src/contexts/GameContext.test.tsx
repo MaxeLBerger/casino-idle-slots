@@ -12,6 +12,14 @@ import type { GameState } from '@/types/game.types';
 vi.mock('@/lib/supabase', () => ({ isDemoMode: true, supabase: null, hasBackendFeatures: false }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), dismiss: vi.fn() } }));
 
+type ErrorToast = {
+  id: string;
+  duration: number;
+  dismissible: boolean;
+  description?: string;
+  action: { label: string; onClick: (event: { preventDefault: () => void }) => void };
+};
+
 const HOUR = 3_600_000;
 /** Alle Erfolge schon erreicht: so verfälschen ihre Prämien die Rechnungen nicht. */
 const ALL_DONE = ACHIEVEMENTS.map(a => a.id);
@@ -296,7 +304,7 @@ describe('Tagesaufgabe und Neustart', () => {
 
   it('wechselt die Tagesaufgabe im laufenden Tab nach Mitternacht', async () => {
     const { state } = await start({ lifetimeSpins: 80 });
-    act(() => vi.setSystemTime(new Date(2026, 11, 14, 23, 59, 58)));
+    act(() => { vi.setSystemTime(new Date(2026, 11, 14, 23, 59, 58)); });
     await advance(500, 500);
     const before = state().dailyChallengeDate;
     await advance(4000, 1000);
@@ -328,7 +336,7 @@ describe('Hinweise zum Spielstand', () => {
     const { state } = await start();
     expect(state().coins).toBe(DEFAULT_GAME_STATE.coins);
     expect(toast.error).toHaveBeenCalledTimes(1);
-    const [title, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    const [title, options] = vi.mocked(toast.error).mock.calls[0] as unknown as [string, ErrorToast];
     expect(title).toBe('Spielstand konnte nicht gelesen werden');
     expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu anfangen' } });
 
@@ -346,7 +354,7 @@ describe('Hinweise zum Spielstand', () => {
   it('meldet ein gescheitertes "Neu anfangen" mit Hinweis zum Neuladen und lässt den Hinweis stehen', async () => {
     localStorage.setItem(STORAGE_KEY, '{kaputt');
     await start();
-    const [, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    const [, options] = vi.mocked(toast.error).mock.calls[0] as unknown as [string, ErrorToast];
     // Ein anderer Tab hat den Hauptschlüssel inzwischen verändert.
     localStorage.setItem(STORAGE_KEY, '{anders');
 
@@ -355,13 +363,13 @@ describe('Hinweise zum Spielstand', () => {
     expect(event.preventDefault).toHaveBeenCalled();
     expect(toast.dismiss).not.toHaveBeenCalled();
     expect(toast.success).not.toHaveBeenCalledWith('Neuer Spielstand wird ab jetzt gespeichert.');
-    const [title, failure] = vi.mocked(toast.error).mock.calls[vi.mocked(toast.error).mock.calls.length - 1] as [string, any];
+    const [title, failure] = vi.mocked(toast.error).mock.calls[vi.mocked(toast.error).mock.calls.length - 1] as unknown as [string, ErrorToast];
     expect(title).toBe('Neu anfangen nicht möglich');
     expect(failure).toMatchObject({
       id: options.id,
       duration: Infinity,
       dismissible: false,
-      description: expect.stringContaining('lade die Seite neu'),
+      description: expect.stringContaining('lade die Seite neu') as unknown,
       action: { label: 'Neu laden' },
     });
     expect(localStorage.getItem(STORAGE_KEY)).toBe('{anders');
@@ -373,7 +381,7 @@ describe('Hinweise zum Spielstand', () => {
     localStorage.setItem('casino-idle-slots:v1:corrupt:3', 'c');
     localStorage.setItem(STORAGE_KEY, '{kaputt');
     await start();
-    const [, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    const [, options] = vi.mocked(toast.error).mock.calls[0] as unknown as [string, ErrorToast];
     expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu laden' } });
   });
 
@@ -387,7 +395,7 @@ describe('Hinweise zum Spielstand', () => {
     await advance(35_000, 1000);
     expect(toast.error).toHaveBeenCalledTimes(1);
     expect(toast.error).toHaveBeenCalledWith('Speichern fehlgeschlagen', expect.objectContaining({
-      description: expect.stringContaining('Browser-Speicher ist voll'),
+      description: expect.stringContaining('Browser-Speicher ist voll') as unknown,
     }));
   });
 
@@ -399,7 +407,7 @@ describe('Hinweise zum Spielstand', () => {
 });
 
 describe('Level-Up', () => {
-  const levelToasts = () => vi.mocked(toast.success).mock.calls.filter(([title]) => String(title).startsWith('Level '));
+  const levelToasts = () => vi.mocked(toast.success).mock.calls.filter(([title]) => typeof title === 'string' && title.startsWith('Level '));
 
   it('meldet beim Laden eines hohen Levels nichts', async () => {
     await start({ level: 12, experience: 5000 });

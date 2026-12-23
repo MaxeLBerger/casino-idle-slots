@@ -49,8 +49,9 @@ const buildReels = (config: SlotMachineConfig, previous?: SlotReelView[]): SlotR
 
 const resolveBetFor = (state: GameState, config: SlotMachineConfig, override?: number): number => {
   const options = config.betOptions?.length ? config.betOptions : [10];
-  const candidate = override ?? state.currentBet ?? options[0];
-  return options.includes(candidate) ? candidate : options[0];
+  const smallest = options[0] ?? 10;
+  const candidate = override ?? state.currentBet ?? smallest;
+  return options.includes(candidate) ? candidate : smallest;
 };
 
 export const useSlotMachine = () => {
@@ -244,7 +245,7 @@ export const useSlotMachine = () => {
     setReels(prev => prev.map(reel => ({ ...reel, phase: 'idle', isWinning: false, isTense: false })));
     isSpinningRef.current = false;
     setIsSpinning(false);
-    saveGame();
+    void saveGame();
   }, [saveGame, setGameState]);
 
   // ---------------------------------------------------------------------------
@@ -275,7 +276,7 @@ export const useSlotMachine = () => {
       if (!cancelled) setAutoSpin(false);
     };
 
-    run();
+    void run();
     return () => {
       cancelled = true;
     };
