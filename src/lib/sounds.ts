@@ -42,7 +42,12 @@ const getAudioContext = () => {
       return null
     }
   }
-  
+
+  // Browser starten den Kontext ohne Geste angehalten; nach dem ersten Klick fortsetzen.
+  if (audioContext && audioContext.state === 'suspended') {
+    void audioContext.resume().catch(() => {})
+  }
+
   return audioContext
 }
 
