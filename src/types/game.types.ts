@@ -102,7 +102,6 @@ export interface PlayerPreferences {
   soundEnabled: boolean;
   musicEnabled: boolean;
   hapticsEnabled: boolean;
-  autoSpinEnabled: boolean;
   autoSpinBatchSize: number;
 }
 

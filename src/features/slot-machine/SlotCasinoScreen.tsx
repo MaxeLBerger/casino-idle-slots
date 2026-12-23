@@ -16,12 +16,13 @@ const VOLATILITY = { low: 'niedrig', medium: 'mittel', high: 'hoch', extreme: 'e
 
 export function SlotCasinoScreen() {
   const { gameState, setGameState } = useGame();
-  const { spin, isSpinning, lastWin, lastWinTier, lastWinMultiplier, reels, currentBet, betOptions, revealed } =
-    useSlotMachine();
+  const {
+    spin, isSpinning, autoSpin, setAutoSpin,
+    lastWin, lastWinTier, lastWinMultiplier, reels, currentBet, betOptions, revealed,
+  } = useSlotMachine();
   const [spinCount, setSpinCount] = useState(0);
 
   const machine = SLOT_MACHINE_CONFIGS[gameState.currentSlotMachine ?? 0] ?? SLOT_MACHINE_CONFIGS[0];
-  const autoSpin = gameState.preferences.autoSpinEnabled;
   const canSpin = gameState.coins >= currentBet && !isSpinning;
 
   const handleSpin = () => {
@@ -45,15 +46,8 @@ export function SlotCasinoScreen() {
     return () => window.removeEventListener('keydown', onKey);
   }, [canSpin, currentBet, spin]);
 
-  const update = (patch: { currentBet?: number; autoSpinEnabled?: boolean }) => {
-    setGameState(prev => ({
-      ...prev,
-      currentBet: patch.currentBet ?? prev.currentBet,
-      preferences: {
-        ...prev.preferences,
-        autoSpinEnabled: patch.autoSpinEnabled ?? prev.preferences.autoSpinEnabled,
-      },
-    }));
+  const setBet = (bet: number) => {
+    setGameState(prev => ({ ...prev, currentBet: bet }));
   };
 
   const message = isSpinning && !revealed
@@ -115,7 +109,7 @@ export function SlotCasinoScreen() {
                 type="button"
                 disabled={isSpinning}
                 aria-pressed={currentBet === bet}
-                onClick={() => update({ currentBet: bet })}
+                onClick={() => setBet(bet)}
                 className={cn('chip', currentBet === bet && 'chip-active')}
               >
                 {formatNumber(bet)}
@@ -135,7 +129,7 @@ export function SlotCasinoScreen() {
             <span className="text-sm font-semibold text-white/80">
               Auto-Spin ({gameState.preferences.autoSpinBatchSize ?? 10} Runden)
             </span>
-            <Switch checked={autoSpin} onCheckedChange={checked => update({ autoSpinEnabled: checked })} />
+            <Switch checked={autoSpin} onCheckedChange={setAutoSpin} />
           </label>
 
           <Paytable machine={machine} bet={currentBet} />
