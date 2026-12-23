@@ -1,0 +1,259 @@
+/** Ist-Verhalten des GameProvider mit echter Persistenz im Demo-Modus. */
+import { act, renderHook } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toast } from 'sonner';
+import { GameProvider, useGame } from '@/contexts/GameContext';
+import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
+import { ACHIEVEMENTS } from '@/lib/achievements';
+import { advance, flush, readSave, TODAY, useFixedClock, writeSave } from '@/test/helpers';
+import type { GameState } from '@/types/game.types';
+
+vi.mock('@/lib/supabase', () => ({ isDemoMode: true, supabase: null, hasBackendFeatures: false }));
+vi.mock('sonner', () => ({ toast: { success: vi.fn() } }));
+
+const HOUR = 3_600_000;
+/** Alle Erfolge schon erreicht: so verfälschen ihre Prämien die Rechnungen nicht. */
+const ALL_DONE = ACHIEVEMENTS.map(a => a.id);
+
+async function start(save?: Partial<GameState>, awayMs = 0) {
+  if (save) writeSave({ unlockedAchievements: ALL_DONE, ...save }, Date.now() - awayMs);
+  const wrapper = ({ children }: { children: ReactNode }) => <GameProvider>{children}</GameProvider>;
+  const view = renderHook(() => useGame(), { wrapper });
+  await flush();
+  return {
+    game: () => view.result.current,
+    state: () => view.result.current.gameState,
+  };
+}
+
+/** Führt eine Aktion in act aus und gibt ihren Rückgabewert zurück. */
+function run<T>(action: () => T): T {
+  let result!: T;
+  act(() => { result = action(); });
+  return result;
+}
+
+beforeEach(() => {
+  useFixedClock();
+  vi.mocked(toast.success).mockClear();
+});
+afterEach(() => vi.useRealTimers());
+
+describe('Sitzungsstart', () => {
+  it('startet ohne Stand mit den Standardwerten, Login-Serie 1 und heutiger Tagesaufgabe', async () => {
+    const { game, state } = await start();
+    expect(game().isLoading).toBe(false);
+    expect(game().userId).toBe('demo-user');
+    expect(game().offlineEarnings).toBeNull();
+    expect(state()).toMatchObject({
+      coins: DEFAULT_GAME_STATE.coins,
+      loginStreak: 1,
+      lastLoginDate: TODAY,
+      dailyChallengeDate: TODAY,
+      lastTimestamp: Date.now(),
+    });
+  });
+
+  it('schreibt den Offline-Ertrag gut und zeigt ihn an', async () => {
+    const { game, state } = await start(
+      { coins: 100, workers: { cashier: 1 }, lastLoginDate: '2026-12-13', loginStreak: 2 },
+      HOUR,
+    );
+    expect(game().offlineEarnings).toBe(1800);
+    expect(state()).toMatchObject({
+      coins: 1900,
+      totalEarnings: 1800,
+      lifetimeEarnings: 1800,
+      loginStreak: 3,
+    });
+    act(() => game().dismissOfflineEarnings());
+    expect(game().offlineEarnings).toBeNull();
+  });
+
+  // IST: wird in Schritt 08 geändert
+  it('zeigt "Willkommen zurück" schon nach 10 Sekunden Abwesenheit', async () => {
+    const { game } = await start({ workers: { cashier: 1 } }, 10_000);
+    expect(game().offlineEarnings).toBe(5);
+  });
+
+  // IST: wird in Schritt 08 geändert
+  it('verwirft den Offline-Ertrag, wenn beim Laden ein Erfolg freigeschaltet wird', async () => {
+    const { game, state } = await start(
+      { coins: 100, workers: { cashier: 1 }, lifetimeSpins: 1, unlockedAchievements: [] },
+      HOUR,
+    );
+    expect(game().offlineEarnings).toBe(1800);
+    expect(state().unlockedAchievements).toEqual(['first-spin']);
+    expect(state().coins).toBe(150); // statt 1950
+    expect(state().lastLoginDate).toBe(''); // auch Serie und Tageswechsel gehen verloren
+  });
+
+  // IST: wird in Schritt 07 geändert
+  it('überschreibt einen defekten Stand sofort mit dem Standardstand', async () => {
+    localStorage.setItem('casino-idle-slots:v1', '{kaputt');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await start();
+    expect(readSave()?.state.coins).toBe(DEFAULT_GAME_STATE.coins);
+  });
+});
+
+describe('Erfolge', () => {
+  it('schaltet erreichte Erfolge frei, zahlt Prämien und meldet sie', async () => {
+    const { state } = await start({ coins: 0, totalUpgrades: 1, unlockedAchievements: [] });
+    expect(state()).toMatchObject({
+      unlockedAchievements: ['upgrade-beginner'],
+      coins: 100,
+      diamonds: 5,
+      experience: 50,
+    });
+    expect(toast.success).toHaveBeenCalledTimes(1);
+    expect(toast.success).toHaveBeenCalledWith('Erfolg: Upgrade-Neuling', {
+      description: 'Kauf dein erstes Upgrade · +100 Coins',
+    });
+  });
+});
+
+describe('Passives Einkommen', () => {
+  it('erhöht Coins und beide Einnahmezähler jede Sekunde', async () => {
+    const { game, state } = await start({ coins: 0, workers: { cashier: 3 } });
+    expect(game().currentCPS).toBe(2);
+    await advance(3000, 1000);
+    expect(state()).toMatchObject({ coins: 6, totalEarnings: 6, lifetimeEarnings: 6 });
+  });
+});
+
+describe('Worker', () => {
+  it('stellt ein und befördert zu den Kosten aus der Konfiguration', async () => {
+    const { game, state } = await start({ coins: 200 });
+
+    run(() => game().hireWorker('cashier'));
+    expect(state().coins).toBe(150);
+    expect(state().workers).toEqual({ cashier: 1 });
+
+    run(() => game().upgradeWorker('cashier'));
+    expect(state().coins).toBe(150 - 57);
+    expect(state().workers).toEqual({ cashier: 2 });
+  });
+
+  it('lehnt doppelt, gesperrt, unbezahlbar, nicht eingestellt und Höchststufe ab', async () => {
+    const { game, state } = await start({ coins: 10, workers: { cashier: 100 } });
+    const before = state();
+
+    expect(run(() => game().hireWorker('cashier'))).toBe(false);
+    expect(run(() => game().hireWorker('security'))).toBe(false);
+    expect(run(() => game().upgradeWorker('cashier'))).toBe(false);
+    expect(run(() => game().upgradeWorker('host'))).toBe(false);
+    expect(state().workers).toEqual(before.workers);
+    expect(state().coins).toBe(10);
+  });
+
+  it('lehnt Einstellen und Befördern ohne Guthaben ab', async () => {
+    const { game, state } = await start({ coins: 10, workers: { cashier: 5 } });
+    expect(run(() => game().hireWorker('host'))).toBe(false);
+    expect(run(() => game().upgradeWorker('cashier'))).toBe(false);
+    expect(state().coins).toBe(10);
+  });
+
+  // IST: wird in Schritt 08 geändert
+  it('meldet Erfolg nicht verlässlich: Käufe gelingen, melden aber false', async () => {
+    const { game, state } = await start({ coins: 1000 });
+    const first = run(() => game().hireWorker('cashier'));
+    const second = run(() => game().upgradeWorker('cashier'));
+    const third = run(() => game().upgradeWorker('cashier'));
+    expect(state().workers.cashier).toBe(3);
+    expect([first, second, third]).toEqual([false, false, false]);
+  });
+});
+
+describe('Upgrades', () => {
+  it('bucht Kosten, Stufe und XP', async () => {
+    const { game, state } = await start({ coins: 1000 });
+    run(() => game().buyUpgrade('idleIncome'));
+    expect(state()).toMatchObject({
+      coins: 850,
+      idleIncomeLevel: 1,
+      idleIncomePerSecond: 2,
+      totalUpgrades: 1,
+      experience: 5,
+    });
+  });
+
+  it('lässt den Stand bei zu wenig Coins unverändert', async () => {
+    const { game, state } = await start({ coins: 100 });
+    expect(run(() => game().buyUpgrade('idleIncome'))).toBe(false);
+    expect(state()).toMatchObject({ coins: 100, idleIncomeLevel: 0, experience: 0 });
+  });
+});
+
+describe('Prestige', () => {
+  it('setzt den Lauf zurück, vergibt Punkte und XP und meldet es', async () => {
+    const { game, state } = await start({
+      coins: 50_000,
+      totalEarnings: 25_000,
+      lifetimeEarnings: 25_000,
+      workers: { cashier: 4 },
+    });
+    expect(game().canPrestige).toBe(true);
+    expect(game().prestigeReward).toBe(2);
+
+    run(() => game().handlePrestige());
+    expect(state()).toMatchObject({
+      coins: 1200,
+      totalEarnings: 0,
+      lifetimeEarnings: 25_000,
+      prestigePoints: 2,
+      prestigeLevel: 1,
+      workers: {},
+      experience: 100,
+      level: 2,
+    });
+  });
+
+  it('tut unter der Mindest-Einnahme nichts', async () => {
+    const { game, state } = await start({ coins: 5000, totalEarnings: 9999 });
+    expect(game().canPrestige).toBe(false);
+    expect(game().prestigeReward).toBe(0);
+    expect(run(() => game().handlePrestige())).toBe(false);
+    expect(state()).toMatchObject({ coins: 5000, prestigeLevel: 0 });
+  });
+});
+
+describe('Tagesaufgabe und Neustart', () => {
+  it('zahlt die Belohnung genau einmal', async () => {
+    const { game, state } = await start({
+      coins: 0,
+      dailyChallengeDate: TODAY,
+      dailyChallengeCompleted: true,
+    });
+    run(() => game().claimDailyReward());
+    // Der 14.12.2026 ist eine "10 Gewinne"-Aufgabe mit 1500 Coins.
+    expect(state()).toMatchObject({ coins: 1500, diamonds: 10, experience: 50, dailyChallengeClaimed: true });
+    expect(toast.success).toHaveBeenCalledWith('Tagesaufgabe abgeschlossen!', {
+      description: '+1.500 Coins · +10 Diamanten',
+    });
+
+    expect(run(() => game().claimDailyReward())).toBe(false);
+    expect(state().coins).toBe(1500);
+  });
+
+  // IST: wird in Schritt 08 geändert
+  it('resetGame setzt den Stand zurück, lässt aber den Offline-Dialog stehen', async () => {
+    const { game, state } = await start({ coins: 9999, workers: { cashier: 1 } }, HOUR);
+    act(() => game().resetGame());
+    expect(state().coins).toBe(DEFAULT_GAME_STATE.coins);
+    expect(state().workers).toEqual({});
+    expect(game().offlineEarnings).toBe(1800);
+  });
+
+  it('saveGame schreibt den aktuellen Stand', async () => {
+    const { game } = await start({ coins: 5 });
+    await act(() => game().saveGame());
+    expect(readSave()?.state.coins).toBe(5);
+  });
+
+  it('useGame ohne Provider wirft', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => renderHook(() => useGame())).toThrow('useGame must be used within a GameProvider');
+  });
+});
