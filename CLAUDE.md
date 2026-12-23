@@ -117,7 +117,7 @@ Auto-spin runs a fixed batch (`preferences.autoSpinBatchSize`) and switches itse
 
 ### Assets: the single most common source of production bugs
 
-The app deploys to a **subdirectory** (`/casino-idle-slots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`. Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
+The app deploys to a **subdirectory** (`/casino-idle-slots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`; `VITE_BASE=/` builds for a root origin (Cloudflare Pages). Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
 
 Asset paths are centralized as constants, not inlined: `asset.constants.ts` (slot symbols), `ui.constants.ts` (UI/category/challenge/upgrade icons), `economy.constants.ts` (currency), `game.constants.ts` (prestige ranks), `workers.constants.ts` (worker portraits), `map.constants.ts` (buildings), `avatar.constants.ts`. Add the path there first.
 
@@ -164,7 +164,7 @@ Fonts (Inter, Orbitron) are self-hosted from the `@fontsource-variable/*` packag
 
 ## Deployment
 
-**Every push to `main` publishes the game**, documentation-only merges included. [deploy.yml](.github/workflows/deploy.yml) runs the CI checks, builds with `NODE_ENV=production` and publishes `dist/` to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. See [DEPLOYMENT.md](DEPLOYMENT.md).
+**Every push to `main` publishes the game**, documentation-only merges included. [deploy.yml](.github/workflows/deploy.yml) runs the CI checks, builds with `NODE_ENV=production` and publishes `dist/` to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. `public/_headers` (frame-ancestors for the NoGames32 portal) only takes effect on Cloudflare Pages. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## User Reverts (DO NOT re-apply)
 
