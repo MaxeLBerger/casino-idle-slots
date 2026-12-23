@@ -11,6 +11,7 @@
  */
 
 import type { UpgradeId, UpgradeDefinition } from '@/types/game.types';
+import { formatDecimal } from '@/lib/utils';
 
 export const UPGRADE_ORDER: UpgradeId[] = [
   'idleIncome',
@@ -26,57 +27,57 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
     id: 'idleIncome',
     stateKey: 'idleIncomeLevel',
     name: 'Passives Einkommen',
-    description: 'Deine Lounge wirft dauerhaft mehr Coins pro Sekunde ab.',
+    description: 'Deine Lounge verdient von allein.',
     baseCost: 150,
     costScaling: 1.25,
     benefitPerLevel: 2,
     maxLevel: 100,
-    format: (level) => `+${level * 2}/s`,
+    format: (level) => `+${level * 2} / Sek.`,
   },
   workerEfficiency: {
     id: 'workerEfficiency',
     stateKey: 'workerEfficiencyLevel',
     name: 'Personal-Effizienz',
-    description: 'Dein gesamtes Personal arbeitet effizienter.',
+    description: 'Dein ganzes Personal verdient mehr.',
     baseCost: 5000,
     costScaling: 1.3,
     benefitPerLevel: 0.05,
     maxLevel: 40,
-    format: (level) => `+${(level * 5).toFixed(0)}% Personal-Einkommen`,
+    format: (level) => `+${level * 5} %`,
   },
   spinPower: {
     id: 'spinPower',
     stateKey: 'spinPowerLevel',
     name: 'Spin-Kraft',
-    description: 'Jeder Spin bringt deutlich mehr Erfahrung.',
+    description: 'Jeder Spin bringt mehr Erfahrung.',
     baseCost: 250,
     costScaling: 1.35,
     benefitPerLevel: 0.15,
     maxLevel: 20,
-    format: (level) => `+${(level * 15).toFixed(0)}% XP`,
+    format: (level) => `+${level * 15} % XP`,
   },
   luckyCharm: {
     id: 'luckyCharm',
     stateKey: 'jackpotChanceLevel',
     name: 'Glücksbringer',
-    description: 'Erhöht die Chance, beim Spin einen Diamanten zu finden.',
+    description: 'Chance auf einen Diamanten pro Spin.',
     baseCost: 1200,
     costScaling: 1.4,
     benefitPerLevel: 0.0025,
     maxLevel: 20,
-    format: (level) => `${((0.005 + level * 0.0025) * 100).toFixed(2)}% pro Spin`,
+    format: (level) => `${formatDecimal((0.005 + level * 0.0025) * 100, 2)} %`,
   },
   offlineEarnings: {
     id: 'offlineEarnings',
     stateKey: 'offlineEarningsLevel',
     name: 'Nachtschicht',
-    description: 'Längere Offline-Laufzeit und ein höherer Offline-Satz.',
+    description: 'Dein Casino verdient auch, wenn du weg bist.',
     baseCost: 2000,
     costScaling: 1.4,
     benefitPerLevel: 1,
     maxLevel: 12,
     format: (level) =>
-      `${BASE_OFFLINE_HOURS + level}h · ${((BASE_OFFLINE_RATE + level * 0.02) * 100).toFixed(0)}%`,
+      `${BASE_OFFLINE_HOURS + level} Std., ${((BASE_OFFLINE_RATE + level * 0.02) * 100).toFixed(0)} %`,
   },
   reelSpeed: {
     id: 'reelSpeed',
@@ -87,7 +88,7 @@ export const UPGRADE_CONFIGS: Record<UpgradeId, UpgradeDefinition> = {
     costScaling: 1.5,
     benefitPerLevel: 0.05,
     maxLevel: 10,
-    format: (level) => `${(level * 5).toFixed(0)}% schneller`,
+    format: (level) => `${level * 5} % schneller`,
   },
 };
 

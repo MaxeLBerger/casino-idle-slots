@@ -9,33 +9,33 @@
 }
 
 :root {
-  --background: oklch(0.15 0.08 300);
-  --foreground: oklch(0.95 0.05 85);
+  --background: #1f0e38;
+  --foreground: #f4eefb;
 
-  --card: oklch(0.25 0.12 300);
-  --card-foreground: oklch(0.98 0 0);
+  --card: #2f1756;
+  --card-foreground: #f8f4fd;
 
-  --popover: oklch(0.25 0.12 300);
-  --popover-foreground: oklch(0.98 0 0);
+  --popover: #21103a;
+  --popover-foreground: #f8f4fd;
 
-  --primary: oklch(0.75 0.15 85);
-  --primary-foreground: oklch(0.15 0 0);
+  --primary: #ffc83d;
+  --primary-foreground: #2b1500;
 
-  --secondary: oklch(0.45 0.18 300);
-  --secondary-foreground: oklch(0.98 0 0);
+  --secondary: #54309a;
+  --secondary-foreground: #ffffff;
 
-  --muted: oklch(0.30 0.10 300);
-  --muted-foreground: oklch(0.75 0.02 300);
+  --muted: #3d2167;
+  --muted-foreground: #cfc2e2;
 
-  --accent: oklch(0.70 0.15 210);
-  --accent-foreground: oklch(0.98 0 0);
+  --accent: #38e0d2;
+  --accent-foreground: #07211f;
 
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
+  --destructive: #c62f3b;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.35 0.08 300);
-  --input: oklch(0.35 0.08 300);
-  --ring: oklch(0.70 0.15 210);
+  --border: #573788;
+  --input: #573788;
+  --ring: #6ff0e4;
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -74,16 +74,19 @@
   --radius-2xl: calc(var(--radius) * 3);
   --radius-full: 9999px;
 
-  --font-orbitron: 'Orbitron', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
 body {
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
-h1, h2, h3, .orbitron {
-  font-family: var(--font-orbitron);
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .slot-symbol {
@@ -246,231 +249,292 @@ h1, h2, h3, .orbitron {
 }
 
 /* ---------------------------------------------------------------------------
-   Automat (Variante A: Kabinett mit Bedienpult)
+   Automat: Kabinett mit leuchtendem Schild, Goldrahmen und Elfenbeinwalzen im Raum des Casinos.
+   Farben je Casino über data-tier: --cab hell, --cab-deep dunkel, --cab-glow Licht des Schilds.
    --------------------------------------------------------------------------- */
-.slot-layout {
-  padding-bottom: 12px;
+.slot-room {
+  --cab: #8d1420;
+  --cab-deep: #3c060d;
+  --cab-glow: #ff8a2b;
+  /* Zellhöhe: was der Bildschirm hergibt, aber nie viel höher als eine Walze breit ist. */
+  --cell: clamp(56px, min((100dvh - 372px) / 3, (min(100vw, 560px) - 60px) / var(--reels) * 1.6), 124px);
+  position: absolute;
+  inset: calc(var(--hud-h) * -1) 0 0;
+  padding-top: var(--hud-h);
+  background-position: 50% 0;
+  background-size: cover;
 }
-@media (min-width: 1024px) {
-  /* Desktop: Automat links, Gewinnplan und Pult als Pult-Fläche rechts daneben statt breiter leerer Seiten. */
-  .slot-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 34rem) 25rem;
-    justify-content: center;
-    align-content: start;
-    column-gap: 24px;
-    max-width: none;
-    padding-bottom: 24px;
-  }
-  .slot-panel {
-    border-radius: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(11, 4, 24, 0.7);
-    padding: 16px;
-  }
-  .paytable-chip { min-height: 64px; font-size: 1rem; }
-}
+.slot-room[data-tier='sapphire'] { --cab: #12619c; --cab-deep: #06223f; --cab-glow: #48d8ff; }
+.slot-room[data-tier='emerald'] { --cab: #0d6b46; --cab-deep: #04271a; --cab-glow: #3cffa0; }
+.slot-room[data-tier='royal'] { --cab: #6d2aa0; --cab-deep: #260a40; --cab-glow: #d68aff; }
+.slot-room[data-tier='celestial'] { --cab: #34508c; --cab-deep: #0e1836; --cab-glow: #8ab4ff; }
+.slot-room[data-tier='dragonEvent'] { --cab: #b3310f; --cab-deep: #420b04; --cab-glow: #ffb03b; }
 
-.cabinet {
-  --cell: clamp(52px, 11vh, 112px);
+.slot-layout {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-radius: 28px;
-  border: 3px solid #b7862f;
-  background: linear-gradient(180deg, #3a1352 0%, #1a0930 45%, #0d0420 100%);
-  box-shadow: 0 0 0 4px #2a0f3d, 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(251, 191, 36, 0.12);
-  padding: 10px 12px 12px;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 12px 10px 0;
 }
-@media (min-width: 1024px) {
-  .cabinet { --cell: clamp(56px, 14vh, 128px); }
+.cabinet { width: 100%; }
+.cabinet-sign {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 72px;
+  margin: 0 26px -10px;
+  border: 4px solid #e9b13d;
+  border-radius: 44px 44px 12px 12px;
+  background: linear-gradient(var(--cab), var(--cab-deep));
+  box-shadow: 0 0 34px color-mix(in srgb, var(--cab-glow) 45%, transparent), inset 0 3px 0 rgba(255, 255, 255, 0.2);
 }
+.cabinet-sign h1 {
+  color: #fff3d0;
+  text-shadow: 0 0 12px var(--cab-glow), 0 2px 0 var(--cab-deep);
+  white-space: nowrap;
+  font-size: 31px;
+  font-weight: 800;
+}
+/* Lampenreihen oben und unten im Schild, sie leuchten im Wechsel. */
+.bulbs {
+  position: absolute;
+  inset: 4px 26px auto;
+  height: 7px;
+  background: radial-gradient(circle, #fff2b8 2.6px, transparent 3.2px) 0 0 / 16px 7px round;
+  animation: bulbs 1.1s steps(1) infinite;
+}
+.bulbs-off { inset: auto 8px 4px; animation-delay: -0.55s; }
+@keyframes bulbs { 50% { opacity: 0.35; } }
 
-/* Lichterkette: helle und dunkle Punkte im Wechsel, die Punkte tauschen im Takt. */
-.marquee {
-  height: 12px;
-  margin-inline: 8px;
-  background:
-    radial-gradient(circle at 6px 50%, var(--color-amber-200) 0 2.5px, transparent 3.5px),
-    radial-gradient(circle at 18px 50%, rgba(255, 255, 255, 0.28) 0 2.5px, transparent 3.5px);
-  background-size: 24px 12px;
-  background-repeat: round no-repeat;
-  filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.6));
-  animation: marquee-chase 1.2s steps(2) infinite;
+.cabinet-frame {
+  padding: 14px 12px 12px;
+  border-radius: 22px;
+  background: linear-gradient(100deg, #8a5a12, #ffe08a 14%, #c98a1f 34%, #f9d271 62%, #8a5a12);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.7);
 }
-
 .reel-window {
   position: relative;
   display: flex;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 18px;
-  background: #05020f;
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+  gap: 5px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--cab-deep);
 }
-
 .reel {
   position: relative;
   flex: 1;
-  max-width: calc(var(--cell) * 1.3);
   min-width: 0;
   height: calc(var(--cell) * 3);
   overflow: hidden;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #0b0620, #1d1238 50%, #0b0620);
-  /* Eigene Ebene: die Symbole (schwarzer Grund) blenden nur gegen den Walzengrund, siehe .reel-column. */
-  isolation: isolate;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #cbb98f, #fffaf0 28%, #fffaf0 72%, #cbb98f);
 }
-
-/* Die Symbol-Grafiken haben schwarzen Grund: per screen verschwindet er auf dem Walzengrund. */
-.reel-column { mix-blend-mode: screen; }
-
-/* Obere und untere Reihe gedimmt, die Gewinnlinie bleibt hell. */
+/* Walzenrundung: oben und unten dunkel, die mittlere Reihe zählt und bleibt hell. */
 .reel::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 2, 15, 0.55) 0 33.3%, transparent 33.3% 66.7%, rgba(5, 2, 15, 0.55) 66.7%);
+  background: linear-gradient(rgba(26, 9, 5, 0.82), rgba(26, 9, 5, 0.12) 31%, transparent 34% 66%, rgba(26, 9, 5, 0.12) 69%, rgba(26, 9, 5, 0.82));
 }
-
-.reel-win { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55); }
-.reel-tense { box-shadow: 0 0 0 2px #e879f9, 0 0 26px rgba(232, 121, 249, 0.75); }
-
-.reel-cell { display: flex; align-items: center; justify-content: center; height: var(--cell); }
-.reel-symbol { width: 78%; height: 78%; object-fit: contain; }
-.reel-symbol-win { animation: symbol-win 0.7s ease-in-out infinite alternate; }
-
-/* Der laufende Streifen blendet nicht (kostete beim ersten Spin einen Frame von rund 60 ms am Desktop),
-   sondern läuft auf schwarzem Grund, auf dem der Grund der Grafiken nicht auffällt. */
-.reel-roll { animation: reel-roll linear infinite; filter: blur(1.5px); background: #05020f; }
+.reel-tense { box-shadow: 0 0 0 3px var(--cab-glow), 0 0 26px var(--cab-glow); }
+.reel-cell { display: flex; align-items: center; justify-content: center; height: var(--cell); padding: 0 4%; }
+.reel-symbol { width: 100%; height: 84%; object-fit: contain; }
+.reel-symbol-win { animation: symbol-win 0.5s ease-in-out infinite alternate; }
+.reel-roll { animation: reel-roll linear infinite; filter: blur(1.5px); }
 /* Dauer = REEL_LAND_MS in useSlotMachine.ts */
 .reel-land { animation: reel-land 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25); }
 
-/* Gewinnlinie: Band über der mittleren Reihe, über die ganze Fensterbreite. */
+/* Gewinnlinie: rote Zeiger links und rechts, bei einem Treffer ein goldener Rahmen. */
 .payline {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(8px + var(--cell));
-  height: var(--cell);
+  z-index: 3;
+  inset: calc(5px + var(--cell)) 0;
+  border-block: 3px solid transparent;
   pointer-events: none;
-  border-block: 2px solid var(--color-cyan-400);
-  background: rgba(34, 211, 238, 0.07);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
-  transition: background-color 200ms, box-shadow 200ms;
 }
-.payline-hit {
-  background: rgba(34, 211, 238, 0.16);
-  box-shadow: 0 0 22px rgba(34, 211, 238, 0.6), inset 0 0 18px rgba(34, 211, 238, 0.25);
+.payline::before,
+.payline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  margin-top: -10px;
+  border: 10px solid transparent;
 }
+.payline::before { left: -8px; border-left-color: #e3222f; }
+.payline::after { right: -8px; border-right-color: #e3222f; }
+.payline-hit { border-color: var(--color-gold-400); box-shadow: 0 0 20px rgba(255, 200, 61, 0.7); }
 
 /* Ergebniszeile unter den Walzen */
 .win-meter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  border-radius: 14px;
-  border: 1px solid rgba(34, 211, 238, 0.3);
-  background: rgba(8, 14, 40, 0.85);
-  padding: 6px 12px;
-  text-align: center;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin-top: 9px;
+  padding-inline: 10px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--cab-deep) 55%, #0a0306);
+  color: #ffd76b;
 }
-.win-meter-hit { border-color: rgba(34, 211, 238, 0.6); animation: meter-pop 0.35s ease-out; }
+.win-meter-hit { animation: meter-pop 0.35s ease-out; }
 
-/* Gewinnplan als Symbolleiste */
-.paytable-chip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 48px;
-  min-width: 0;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(11, 4, 24, 0.8);
-  padding: 4px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-white);
-  isolation: isolate;
+/* Gewinnplan */
+.slot-plan-button { margin-top: 10px; background: rgba(12, 6, 24, 0.72); color: var(--color-snow); font-size: 15px; }
+.plan-symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #cbb98f, #fffaf0 28%, #fffaf0 72%, #cbb98f);
 }
-/* Schwarzer Grund der Symbol-Grafik verschwindet auf der Fläche des Feldes. */
-.paytable-chip img { mix-blend-mode: screen; }
-.paytable-chip-hit {
-  border-color: var(--color-cyan-400);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
-}
+.plan-symbol img { width: 40px; height: 40px; object-fit: contain; }
 
-/* Bedienpult */
+/* Bedienpult: klebt unten, der Verlauf hält den Text über dem Raum lesbar. */
 .slot-deck {
   position: sticky;
   bottom: 0;
   z-index: 10;
-  margin-top: auto;
   display: grid;
-  grid-template-columns: auto auto auto;
-  justify-content: space-between;
-  align-items: end;
-  gap: 8px;
-  padding-top: 16px;
-  padding-bottom: 4px;
-  background: linear-gradient(180deg, transparent, rgba(5, 3, 23, 0.96) 14px);
-}
-@media (max-width: 359px) {
-  /* Sehr schmal: kleinerer Drehknopf, "Auto" steht nur noch im Namen des Schalters. */
-  .slot-deck { gap: 6px; }
-  .slot-deck .spin-orb { width: 84px; height: 84px; font-size: 0.8125rem; border-width: 4px; }
-  .slot-auto-text { display: none; }
-  .slot-auto { padding-inline: 12px; }
-}
-@media (min-width: 1024px) {
-  .slot-deck { position: static; background: none; }
-}
-.slot-deck-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.slot-deck-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
-}
-.slot-stepper,
-.slot-auto {
-  display: flex;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: 48px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(11, 4, 24, 0.85);
+  width: 100%;
+  margin-top: auto;
+  padding: 24px 0 calc(24px + env(safe-area-inset-bottom, 0px));
 }
-.slot-stepper { padding: 1px; }
-.slot-auto { gap: 6px; padding: 0 12px 0 8px; cursor: pointer; }
+.slot-deck::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(9, 3, 16, 0.92) 34%);
+}
+.slot-deck-side { display: grid; justify-items: center; gap: 5px; min-width: 0; font-size: 14px; color: #e5d8f2; }
+.slot-stepper { display: flex; align-items: center; }
+.slot-stepper button,
+.slot-auto { display: grid; place-items: center; min-height: 44px; border-radius: 11px; background: var(--color-muted); color: var(--color-snow); }
+.slot-stepper button { width: 44px; }
+.slot-stepper button[aria-disabled='true'] { color: rgba(255, 255, 255, 0.35); cursor: default; }
+.slot-stepper output { min-width: 34px; padding-inline: 3px; text-align: center; font: 700 20px/1 var(--font-display); }
+.slot-auto { min-width: 84px; padding-inline: 12px; font-size: 15px; font-weight: 600; }
+.slot-auto[aria-checked='true'] { background: var(--color-accent); color: var(--color-accent-foreground); }
 
 .spin-orb {
+  width: 92px;
+  height: 92px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #ffe89a, #ffc02e 52%, #e88a00);
+  box-shadow: 0 0 0 6px #5b2f00, 0 0 0 9px #ffd76b, 0 9px 0 9px #7d4300, 0 14px 34px 8px rgba(0, 0, 0, 0.6);
+  color: #3c1900;
+  font: 800 26px/1 var(--font-display);
+  transition: transform 80ms;
+}
+.spin-orb:active:not([aria-disabled='true']) { transform: translateY(5px); }
+.spin-orb[aria-disabled='true'] { filter: saturate(0.5) brightness(0.82); cursor: not-allowed; }
+@media (max-width: 359px) {
+  .slot-layout { padding-inline: 8px; }
+  .slot-deck::before { inset-inline: -8px; }
+  .cabinet-sign h1 { font-size: 26px; }
+  .spin-orb { width: 82px; height: 82px; font-size: 23px; }
+  /* Der Betrag rückt über die Knöpfe, sonst stößt der Regler an den Drehknopf. */
+  .slot-stepper { display: grid; grid-template-columns: 44px 44px; gap: 2px 4px; }
+  .slot-stepper output { grid-area: 1 / 1 / 2 / 3; }
+}
+@media (max-height: 700px) {
+  .slot-layout { padding-top: 6px; }
+  .cabinet-sign { height: 60px; }
+  .slot-plan-button { margin-top: 6px; }
+  .slot-deck { padding-block: 12px 18px; }
+  .spin-orb { width: 82px; height: 82px; font-size: 23px; }
+}
+
+/* Handy quer: Pult neben dem Kabinett statt darüber */
+@media (max-height: 500px) and (min-width: 640px) {
+  .slot-room { --cell: clamp(48px, (100dvh - 232px) / 3, 80px); }
+  .slot-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 410px) 356px;
+    grid-template-rows: 1fr auto;
+    justify-content: center;
+    column-gap: 20px;
+    max-width: none;
+  }
+  .cabinet { grid-row: 1 / 3; align-self: start; }
+  .cabinet-sign { height: 52px; }
+  .bulbs-off { display: none; }
+  .slot-plan-button { place-self: end center; }
+  .slot-deck { position: static; margin: 0; }
+  .slot-deck::before { display: none; }
+}
+
+/* Titel auf dem Startbild, wie ein Schild über der Stadt */
+.title-sign {
+  color: #fff;
+  text-shadow: 0 4px 0 #a11622, 0 0 34px #ff7a2b;
+  text-wrap: balance;
+  font-size: clamp(54px, 17vw, 96px);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+/* Gewinnszene über allem (SpinResultOverlay) */
+.win-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
   display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
-  border-radius: 999px;
-  border: 5px solid #6b4a12;
-  background: radial-gradient(circle at 50% 32%, var(--color-amber-200) 0%, var(--color-amber-400) 45%, var(--color-amber-600) 100%);
-  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 32px rgba(251, 191, 36, 0.45), inset 0 -6px 14px rgba(120, 53, 15, 0.45);
-  font-family: var(--font-orbitron);
-  font-size: 0.9375rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #3b1d06;
-  transition: transform 80ms, box-shadow 80ms;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 45%, rgba(90, 26, 0, 0.86), rgba(11, 4, 25, 0.93) 72%);
+  text-align: center;
+  cursor: pointer;
+  animation: scene-in 0.2s ease-out;
 }
-@media (min-width: 400px) {
-  .spin-orb { width: 112px; height: 112px; font-size: 1rem; }
+.win-scene[data-tier='ultra'] { background: radial-gradient(circle at 50% 45%, rgba(110, 12, 96, 0.88), rgba(11, 4, 25, 0.94) 72%); }
+.win-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 200vmax;
+  height: 200vmax;
+  margin: -100vmax;
+  background: repeating-conic-gradient(rgba(255, 200, 61, 0.13) 0 9deg, transparent 9deg 24deg);
+  mask-image: radial-gradient(closest-side, #000, transparent 50%);
+  animation: win-rays 40s linear infinite;
 }
-.spin-orb:active:not([aria-disabled='true']) { transform: scale(0.96); }
-.spin-orb[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.win-title {
+  max-width: 9ch;
+  color: #fff;
+  text-shadow: 0 4px 0 #a11622, 0 0 34px #ff7a2b;
+  text-wrap: balance;
+  font-size: clamp(52px, 16vw, 92px);
+  font-weight: 800;
+  line-height: 0.9;
+  animation: win-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+.win-amount {
+  margin-top: 10px;
+  color: var(--color-gold-400);
+  text-shadow: 0 4px 0 #8a4b00;
+  font: 800 clamp(64px, 20vw, 120px) / 1 var(--font-display);
+}
+.win-factor { font-size: 18px; font-weight: 600; color: #ffe9bd; }
+.win-coin { position: absolute; top: -50px; animation: win-coin linear infinite; }
+@keyframes scene-in { from { opacity: 0; } }
+@keyframes win-pop { from { transform: scale(0.3); } }
+@keyframes win-rays { to { transform: rotate(360deg); } }
+@keyframes win-coin { to { transform: translateY(calc(100vh + 80px)) rotate(500deg); } }
 
 .chip {
   min-width: 4rem;
@@ -486,126 +550,524 @@ h1, h2, h3, .orbitron {
 .chip:disabled { opacity: 0.6; }
 .chip-danger { @apply border-danger-400 text-danger-300; }
 
-.spin-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border-radius: 999px;
-  border: 2px solid #fde68a;
-  background: linear-gradient(180deg, #fbbf24, #f97316 60%, #db2777);
-  padding: 14px;
-  font-size: 1.35rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #1a0930;
-  box-shadow: 0 6px 0 #7c2d12, 0 0 30px rgba(251, 191, 36, 0.45);
-  transition: transform 80ms, box-shadow 80ms;
-}
-.spin-button:active:not([aria-disabled='true'], :disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #7c2d12; }
-.spin-button:disabled,
-.spin-button[aria-disabled='true'] { opacity: 0.5; }
-
 @keyframes reel-roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 @keyframes reel-land { from { transform: translateY(calc(var(--cell) * -0.9)); } to { transform: translateY(0); } }
-/* Ohne drop-shadow: die Grafik ist ein undurchsichtiges Quadrat, ihr Schatten wäre ein Kasten. */
-@keyframes symbol-win { from { transform: scale(1); } to { transform: scale(1.16); filter: brightness(1.25); } }
-@keyframes marquee-chase { to { background-position: 24px 0, 24px 0; } }
+@keyframes symbol-win { from { transform: scale(1); } to { transform: scale(1.14); } }
 @keyframes meter-pop { 50% { transform: scale(1.04); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .reel-symbol-win, .win-meter-hit { animation: none; }
-  .spin-orb, .payline { transition: none; }
+  .bulbs, .reel-symbol-win, .win-meter-hit, .win-scene, .win-title, .win-rays { animation: none; }
+  .spin-orb { transition: none; }
 }
 
-/*
-  Höhe der Kopfleiste (TopBar) und der Leiste unten (BottomNav). Die Meldungen (main.tsx) beginnen
-  8 px unter der Kopfleiste. Zweizeilig bis `md`, darüber eine Zeile; am Automaten immer eine.
-*/
-:root {
-  --hud-h: 108px;
-  --nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
-}
-@media (min-width: 48rem) {
-  :root { --hud-h: 64px; }
-}
-:root:has([data-hud='compact']) {
-  --hud-h: 60px;
-}
-
-/*
-  Stadtkarte: die Gebäude stehen in einem Feld fester Proportion, das in die freie Fläche passt
-  (Containerabfrage auf .map-field-box). Hochkant 4:5 mit vier Tiefenbändern, auf breiten
-  Flächen 16:9 mit drei Bändern. Die Positionen kommen als Variablen je Gebäude
-  (--t* hochkant, --w* breit, siehe BUILDING_LAYOUT in CasinoCityMapScreen.tsx).
-*/
-.map-field-box {
-  container: map-field / size;
-}
-.map-field {
+/* ---------------------------------------------------------------------------
+   Nebenscreens: gemalter Raum als Kopf (ScenePage), darunter der Inhalt
+   --------------------------------------------------------------------------- */
+.scene-page { display: flex; flex-direction: column; max-width: 56rem; min-height: 100%; margin-inline: auto; }
+.scene {
   position: relative;
-  aspect-ratio: 4 / 5;
-  width: min(100cqw, 100cqh * 4 / 5);
+  flex: none;
+  height: clamp(132px, 23dvh, 200px);
+  overflow: hidden;
+  background: var(--color-surface-plum);
 }
-.map-spot {
+.scene-tall { height: clamp(210px, 38dvh, 340px); }
+.scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Oben dunkler für die Knöpfe, unten läuft der Raum in den Seitenhintergrund aus. */
+.scene::after {
+  content: '';
   position: absolute;
-  left: var(--tx);
-  top: var(--ty);
-  width: var(--tw);
-  height: var(--th);
-  z-index: var(--tz);
+  inset: 0;
+  background: linear-gradient(rgba(18, 7, 31, 0.4), rgba(18, 7, 31, 0) 34%, rgba(31, 14, 56, 0.62) 68%, var(--background) 98%);
 }
-.map-mark {
+.scene-button {
   position: absolute;
+  z-index: 2;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(18, 7, 31, 0.78);
+  color: var(--color-snow);
+}
+.scene-button:hover { background: var(--color-line-dim); }
+.scene-title { position: absolute; z-index: 1; right: 16px; bottom: 8px; left: 16px; }
+.scene-title h1 { font-size: 40px; line-height: 1; text-shadow: 0 2px 10px rgba(12, 6, 24, 0.9); }
+.scene-title p { margin-top: 5px; font-size: 16px; line-height: 1.25; color: #eadffa; text-shadow: 0 1px 6px rgba(12, 6, 24, 0.95); }
+.scene-body { display: flex; flex: 1; flex-direction: column; padding-block: 14px 28px; }
+@media (min-width: 56rem) {
+  .scene { height: clamp(170px, 27dvh, 250px); }
+  .scene-tall { height: clamp(240px, 42dvh, 400px); }
+  .scene, .scene-image { border-radius: 0 0 20px 20px; }
+  .scene-title h1 { font-size: 48px; }
+}
+@media (max-height: 500px) {
+  .scene { height: 112px; }
+  .scene-tall { height: 190px; }
+  /* Titel neben statt unter dem Zurück-Knopf */
+  .scene-title { left: 68px; }
+  .lounge-confirm { position: static; }
+}
+
+/* Fläche für zusammengehörige Zeilen */
+.panel { border-radius: 18px; background: var(--color-card); }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-block: 22px 10px; font-size: 24px; }
+section:first-child > .section-title { margin-top: 0; }
+.section-title span { font: 600 15px/1 var(--font-sans); color: var(--color-muted-foreground); }
+
+/* Umschalter (Tabs): die Auswahl ist türkis. */
+.segments { display: flex; width: 100%; padding: 4px; border-radius: 16px; background: var(--color-surface-black); }
+.segments button { flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; font: 700 19px/1 var(--font-display); color: var(--color-muted-foreground); }
+.segments button[data-state='active'] { background: var(--color-accent); color: var(--color-accent-foreground); }
+
+/* ---------------------------------------------------------------------------
+   Shop: Ware liegt als Haufen im Licht, darunter Betrag und Preis
+   --------------------------------------------------------------------------- */
+.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.shop-item { display: flex; flex-direction: column; align-items: center; padding: 8px 10px 14px; border: 0; border-radius: 18px; text-align: center; background: radial-gradient(circle at 50% 74px, #6b3bb0, var(--color-card) 62%); }
+.shop-item-best { grid-column: 1 / -1; background: radial-gradient(circle at 50% 74px, #c98a1f, #5a2f16 66%); }
+.shop-flag { height: 24px; font-size: 14px; }
+.shop-pile { position: relative; width: 132px; height: 88px; }
+.shop-pile img { position: absolute; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(12, 6, 24, 0.5)); }
+.shop-amount { font: 700 32px/1 var(--font-display); color: var(--color-snow); }
+@media (min-width: 40rem) {
+  .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------------------------------------------------------------------------
+   Boutique: der Avatar steht im Scheinwerfer, darunter die Garderobe
+   --------------------------------------------------------------------------- */
+.stage-avatar { position: absolute; bottom: 0; left: 50%; height: 84%; aspect-ratio: 1; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 6px 18px rgba(12, 6, 24, 0.7)); animation: stage-in 0.3s ease-out; }
+@keyframes stage-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+@media (prefers-reduced-motion: reduce) { .stage-avatar { animation: none; } }
+.wardrobe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 40rem) { .wardrobe { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.outfit { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #5b2f8f; text-align: center; }
+.outfit:nth-child(3n + 2) { background: #7d2338; }
+.outfit:nth-child(3n) { background: #1f5a78; }
+.outfit img { width: 100%; aspect-ratio: 1; object-fit: contain; object-position: 50% 100%; }
+.outfit-text { display: grid; flex: 1; align-content: center; gap: 2px; min-height: 58px; padding: 7px 6px; background: rgba(18, 7, 31, 0.62); }
+.outfit-name { font: 700 clamp(16px, 4.6vw, 18px)/1.1 var(--font-display); }
+.outfit[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--color-accent); }
+.outfit:disabled { background: var(--color-card); cursor: not-allowed; }
+.outfit:disabled img { filter: brightness(0) opacity(0.45); }
+
+/* ---------------------------------------------------------------------------
+   Event Plaza: die Tagesaufgabe als Eintrittskarte mit Lochkante, darunter die Stempelkarte
+   --------------------------------------------------------------------------- */
+.ticket { position: relative; border-radius: 20px; background: linear-gradient(150deg, #8a2c6d, #5b2f8f 60%); }
+.ticket-top { padding: 18px 18px 20px; }
+.ticket-stub { position: relative; padding: 18px; border-top: 3px dashed rgba(255, 255, 255, 0.35); }
+/* Einkerbungen links und rechts an der Lochkante */
+.ticket-stub::before, .ticket-stub::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--background); }
+.ticket-stub::before { left: -12px; }
+.ticket-stub::after { right: -12px; }
+.stamps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.stamp { display: grid; place-items: center; aspect-ratio: 1; max-width: 56px; border: 2px dashed var(--color-line-strong); border-radius: 50%; font: 700 19px/1 var(--font-display); color: var(--color-muted-foreground); }
+.stamp-done { border: 0; background: var(--color-gold-400); color: var(--color-primary-foreground); }
+
+/* ---------------------------------------------------------------------------
+   VIP Lounge: was bleibt, was neu startet, und der Weg durch die Ränge
+   --------------------------------------------------------------------------- */
+.lounge-list { display: grid; align-content: start; gap: 7px; padding: 14px; border-radius: 18px; font-size: 15px; }
+.lounge-keep { background: #14533f; }
+.lounge-reset { background: #7d2338; }
+.lounge-list div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+.lounge-list dd { font-weight: 700; }
+.ranks { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ranks::before { content: ''; position: absolute; top: 28px; right: 12.5%; left: 12.5%; height: 4px; border-radius: 4px; background: var(--color-line-strong); }
+.rank { position: relative; display: grid; justify-items: center; gap: 5px; text-align: center; font-size: 14px; line-height: 1.2; color: var(--color-muted-foreground); }
+.rank img { width: 56px; height: 56px; object-fit: contain; }
+.rank:not(.rank-now) img { filter: grayscale(1) brightness(0.6); }
+.rank-now { font-weight: 700; color: var(--color-gold-300); }
+.rank-now img { filter: drop-shadow(0 0 10px rgba(255, 200, 61, 0.75)); }
+
+/* ---------------------------------------------------------------------------
+   Statistik
+   --------------------------------------------------------------------------- */
+.stats-table { width: 100%; border-collapse: collapse; }
+.stats-table th, .stats-table td { padding: 11px 0; border-top: 1px solid var(--color-border); text-align: right; }
+.stats-table tr > :first-child { padding-left: 16px; text-align: left; font-weight: 500; }
+.stats-table tr > :last-child { padding-right: 16px; }
+.stats-table thead th { border-top: 0; font-size: 14px; font-weight: 600; color: var(--color-muted-foreground); }
+.stats-table tr > :not(:first-child) { padding-left: 8px; }
+.stats-table td { white-space: nowrap; font: 700 21px/1.1 var(--font-display); }
+.stats-table td:last-child { color: var(--color-gold-300); }
+.records { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 40rem) { .records { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.record { padding: 14px 16px; border-radius: 18px; background: #5b2f8f; font-size: 15px; line-height: 1.25; }
+.record strong { display: block; margin-bottom: 4px; font: 700 34px/1 var(--font-display); }
+.record:nth-child(6n + 2), .record:nth-child(6n + 6) { background: #7d2338; }
+.record:nth-child(6n + 3), .record:nth-child(6n + 5) { background: #1f5a78; }
+
+/* Einstellungen: eine Zeile je Schalter, die ganze Zeile ist die Beschriftung. */
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding-inline: 16px; font-size: 17px; font-weight: 500; }
+.setting + .setting { border-top: 1px solid var(--color-border); }
+
+/* Bestenliste: die ersten drei in Gold, Silber und Bronze */
+.leader { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px 8px 12px; border-radius: 14px; background: var(--color-card); }
+.leader-rank { text-align: center; font: 700 24px/1 var(--font-display); }
+.leader:nth-child(1) { background: linear-gradient(100deg, #a8640c, #5a2f16); }
+.leader:nth-child(2) { background: linear-gradient(100deg, #6c7390, #353a55); }
+.leader:nth-child(3) { background: linear-gradient(100deg, #8d4a22, #452212); }
+.leader-me { box-shadow: 0 0 0 3px var(--color-accent); }
+
+/* ---------------------------------------------------------------------------
+   Farbige Reihen: Personal (Porträt auf der Unterkante) und Ausbau (Symbol)
+   --------------------------------------------------------------------------- */
+.band-list { --lead: 112px; --buy: 100px; }
+.band-list-icons { --lead: 84px; }
+.band {
+  display: grid;
+  grid-template-columns: var(--lead) minmax(0, 1fr) var(--buy);
+  align-items: center;
+  gap: 10px;
+  min-height: 118px;
+  padding-right: 14px;
+  overflow: hidden;
+  border-top: 2px solid #1d0c35;
+  background: #7d2338;
+}
+.band:nth-child(4n + 2) { background: #5b2f8f; }
+.band:nth-child(4n + 3) { background: #1f5a78; }
+.band:nth-child(4n) { background: #7a4a16; }
+.band.band-locked { grid-template-columns: var(--lead) minmax(0, 1fr); background: #2f1756; }
+.band-portrait { align-self: end; width: 112px; height: 112px; object-fit: contain; object-position: 50% 100%; }
+.band-locked .band-portrait { filter: brightness(0) opacity(0.45); }
+.band-icon { justify-self: center; width: 64px; height: 64px; margin-left: 10px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(12, 6, 24, 0.55)); }
+.band-buy { flex-direction: column; gap: 2px; height: auto; min-height: 66px; padding: 7px 6px; }
+.band-done { text-align: center; font: 700 18px/1.15 var(--font-display); }
+@media (min-width: 48rem) {
+  .band-list { --lead: 140px; --buy: 150px; overflow: hidden; border-radius: 20px; }
+  .band { gap: 20px; padding-right: 24px; }
+  .band-portrait { justify-self: center; }
+  .band-icon { width: 78px; height: 78px; }
+}
+@media (max-width: 359px) {
+  .band-list { --lead: 84px; --buy: 92px; }
+  .band-list-icons { --lead: 60px; }
+  .band { gap: 8px; padding-right: 8px; }
+  .band-portrait { width: 88px; height: 88px; }
+  .band-icon { width: 48px; height: 48px; margin-left: 6px; }
+  .band h2 { font-size: 18px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Erfolge: Medaillenwand. Offene Medaillen füllen ihren Rand türkis (--done in Prozent).
+   --------------------------------------------------------------------------- */
+.medal-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 14px 6px; padding: 16px 8px; }
+.medal { display: grid; justify-items: center; align-content: start; gap: 9px; min-width: 0; border-radius: 12px; }
+.medal-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-accent) calc(var(--done) * 1%), #54357f 0);
+}
+.medal-disc::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--color-surface-raised); }
+.medal-disc img { position: relative; width: 46px; height: 46px; object-fit: contain; }
+.medal-won .medal-disc { background: linear-gradient(150deg, #ffe7a8, #e9a21f 45%, #a8640c 70%, #ffd766); box-shadow: 0 5px 14px rgba(12, 6, 24, 0.55); }
+.medal-won .medal-disc::before { background: radial-gradient(circle at 50% 30%, #8a4fd0, #3c1a6b 75%); }
+.medal:not(.medal-won) .medal-disc img { filter: grayscale(1) brightness(0.75); }
+.medal-mark {
+  position: absolute;
+  bottom: -5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #54357f;
+  font: 700 15px/1 var(--font-display);
+  color: var(--color-snow);
+}
+.medal-won .medal-mark { background: var(--color-gold-400); color: var(--color-primary-foreground); }
+.medal-name { font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; }
+.medal:not(.medal-won) .medal-name { color: var(--color-muted-foreground); }
+.medal:hover .medal-disc { filter: brightness(1.12); }
+
+/* ---------------------------------------------------------------------------
+   Kopfleiste und Leiste unten
+   --------------------------------------------------------------------------- */
+/* Die Meldungen (main.tsx) beginnen 8 px unter der Kopfleiste. */
+:root {
+  --hud-h: 64px;
+  --nav-h: calc(68px + env(safe-area-inset-bottom, 0px));
+}
+.hud {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: var(--hud-h);
+  padding-inline: 10px;
+}
+@media (min-width: 48rem) { .hud { gap: 12px; padding-inline: 20px; } }
+.hud-solid { background: var(--color-surface-hud); border-bottom: 1px solid var(--color-line); }
+/* Verlauf statt Fläche: Stadt und Automatenraum laufen darunter durch. */
+.hud-clear::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -24px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(12, 6, 24, 0.94) 45%, rgba(12, 6, 24, 0));
+}
+.hud-level {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-right: 5px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-accent) var(--xp), rgba(255, 255, 255, 0.18) 0);
+}
+.hud-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 0; background: var(--color-line-dim); }
+.hud-level-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font: 700 14px/20px var(--font-display);
+}
+.hud-balance { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; min-height: 48px; text-align: left; }
+.hud-coins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--color-gold-400);
+  font: 700 28px/1 var(--font-display);
+}
+.hud-coin { width: 24px; height: 24px; object-fit: contain; }
+.hud-income { margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 1.2; color: #d9cdeb; }
+.hud-chip {
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-surface-raised) 85%, transparent);
+  white-space: nowrap;
+  font: 700 20px/1 var(--font-display);
+}
+.hud-solid .hud-chip { background: var(--color-line-dim); }
+.hud-chip img { width: 20px; height: 20px; object-fit: contain; }
+.hud-more { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
+.hud-chip:hover, .hud-more:hover { background: var(--color-muted); }
+@media (max-width: 359px) {
+  .hud { gap: 4px; padding-inline: 6px; }
+  .hud-coins { gap: 4px; font-size: 23px; }
+  .hud-coin { width: 20px; height: 20px; }
+  .hud-chip { padding-inline: 7px; font-size: 17px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Stadt (CasinoCityMapScreen). Das Gemälde (.city-stage) ist mindestens so hoch wie die Fläche und
+   auf dem Handy mindestens so breit; was übersteht, ist Himmel oder Seitenrand. Unten bleibt Platz
+   für die Zielleiste, das Bild läuft dort in die dunkle Straße aus.
+   --------------------------------------------------------------------------- */
+.city {
+  --city-ratio: 0.5618;
+  --city-foot: 44px;
+  container: city / size;
+  position: absolute;
+  inset: calc(var(--hud-h) * -1) 0 0;
+  overflow: hidden;
+  background: #0d0719;
+}
+.city-backdrop {
+  position: absolute;
+  inset: -4%;
+  background-position: 50% 60%;
+  background-size: cover;
+  opacity: 0.55;
+}
+/* Auf niedrigen Bildschirmen ist das Gemälde höher als die Fläche: dann lässt es sich schieben. */
+.city-scroll {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  left: var(--tlx);
-  top: var(--tly);
-  translate: var(--tla) 0;
-  align-items: var(--tai);
+  overflow: hidden auto;
+  scrollbar-width: none;
 }
-@container map-field (min-aspect-ratio: 6 / 5) {
-  .map-field {
-    aspect-ratio: 16 / 9;
-    width: min(100cqw, 100cqh * 16 / 9);
-  }
-  .map-spot {
-    left: var(--wx);
-    top: var(--wy);
-    width: var(--ww);
-    height: var(--wh);
-    z-index: var(--wz);
-  }
-  .map-mark {
-    left: var(--wlx);
-    top: var(--wly);
-    translate: var(--wla) 0;
-    align-items: var(--wai);
+.city-stage {
+  position: relative;
+  left: 50%;
+  flex: none;
+  margin: auto 0 var(--city-foot);
+  width: max(calc((100cqh - var(--city-foot)) * var(--city-ratio)), min(100cqw, 500px));
+  aspect-ratio: 1200 / 2136;
+  transform: translateX(-50%);
+}
+.city-image {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+@container city (min-width: 640px) {
+  .city-image {
+    mask-image: linear-gradient(#000 95%, transparent), linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+    mask-composite: intersect;
   }
 }
-/* "Prestige bereit" pulsiert genau einmal (Mockup A), alles andere auf der Karte bleibt ruhig. */
-.map-pulse-once {
-  animation: map-pulse 1.2s ease-out 0.8s 1;
+.city-shade {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11, 4, 25, 0.6) 45%, transparent);
 }
+.city-light { position: absolute; border-radius: 50%; opacity: 0.45; animation: city-breathe ease-in-out infinite; }
+.city-light-flicker { animation-name: city-flicker; }
+.city-window {
+  position: absolute;
+  width: 0.8%;
+  height: 0.65%;
+  background: #ffd98a;
+  box-shadow: 0 0 6px #ffb84a;
+  opacity: 0;
+  animation: city-window steps(1) infinite;
+}
+.city-jet {
+  position: absolute;
+  left: 50.7%;
+  top: 66.6%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e9fbff;
+  animation: city-jet 1.5s ease-out infinite;
+}
+.city-fog {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 12%;
+  background:
+    radial-gradient(ellipse 22% 50% at 25% 50%, rgba(178, 140, 235, 0.2), transparent),
+    radial-gradient(ellipse 28% 44% at 68% 56%, rgba(178, 140, 235, 0.16), transparent);
+  animation: city-fog 26s ease-in-out infinite alternate;
+}
+.city-fog-back { animation-direction: alternate-reverse; animation-duration: 34s; }
+/* Münze steigt am Personalhaus auf, solange das Personal verdient. */
+.city-coin {
+  position: absolute;
+  left: 17%;
+  top: 46%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-gold-400);
+  box-shadow: inset 0 0 0 2px #e08f12;
+  animation: city-coin 1.8s ease-out infinite;
+}
+@keyframes city-breathe { 50% { opacity: 1; } }
+@keyframes city-flicker { 0%, 41%, 44%, 70%, 100% { opacity: 0.9; } 42%, 43%, 71% { opacity: 0.15; } }
+@keyframes city-window { 0% { opacity: 0; } 38% { opacity: 0.85; } 81% { opacity: 0; } }
+@keyframes city-jet {
+  0% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(calc(var(--jet-x) * 0.6), -26px); }
+  100% { transform: translate(var(--jet-x), 14px); opacity: 0; }
+}
+@keyframes city-fog { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+@keyframes city-coin { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-44px); opacity: 0; } }
+
+.city-area { position: absolute; border-radius: 16px; }
+.city-area:focus-visible { outline-offset: -3px; }
+.city-mark {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.city-sign {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #21103a;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  font: 700 16px/1 var(--font-display);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.city-sign-open { background: var(--color-gold-400); color: var(--color-primary-foreground); }
+.city-sign-locked { background: rgba(26, 12, 48, 0.92); color: #e2d8f0; }
+.city-sign-selected { outline: 3px solid var(--color-accent); }
+.city-area:hover + .city-mark .city-sign { filter: brightness(1.12); }
+.city-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #1b0b33;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+@container city (max-width: 359px) { .city-sign { padding: 5px 7px; font-size: 14px; } }
+
+.city-dock { position: absolute; z-index: 10; right: 10px; bottom: 10px; left: 10px; }
+.city-card { border: 1px solid var(--color-line-strong); background: var(--color-surface-plum); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); }
+.city-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 14px;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 14px 14px 18px;
+  border-radius: 20px;
+  animation: city-sheet 0.22s ease-out;
+}
+@keyframes city-sheet { from { transform: translateY(24px); opacity: 0; } }
+.city-sheet-close { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-muted-foreground); }
+.city-crop { position: relative; display: block; width: 84px; height: 84px; overflow: hidden; border-radius: 12px; }
+.city-crop img { position: absolute; max-width: none; height: auto; }
+.city-crop-locked { filter: brightness(0.55) saturate(0.6); }
+.city-progress { display: block; flex: 1 0 auto; height: 8px; overflow: hidden; border-radius: 999px; background: rgba(0, 0, 0, 0.4); }
+.city-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transition: width 0.5s; }
+
+/* Breite Bildschirme: Ziel und Infokarte stehen neben der Stadt, nicht über ihr. */
+@container city (min-width: 1000px) {
+  .city-dock {
+    right: auto;
+    bottom: 32px;
+    left: calc(50% + 100cqh * var(--city-ratio) / 2 + 8px);
+    width: min(360px, calc(50cqw - 100cqh * var(--city-ratio) / 2 - 24px));
+  }
+  .city-sign { font-size: 18px; }
+}
+
+/* "Prestige bereit" pulsiert genau einmal, alles andere atmet nur. */
+.map-pulse-once { animation: map-pulse 1.2s ease-out 0.8s 1; }
 @keyframes map-pulse {
   0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
   100% { box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); }
 }
-@media (prefers-reduced-motion: reduce) { .map-pulse-once { animation: none; } }
-
-/* Stadtkarte: aufsteigende Münze am Personalhaus */
-.map-coin {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: #fbbf24;
-  box-shadow: 0 0 8px #fbbf24;
-  animation: map-coin 1.6s ease-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .map-pulse-once, .city-light, .city-fog, .city-sheet { animation: none; }
+  .city-light { opacity: 0.8; }
+  .city-window, .city-jet, .city-coin { display: none; }
 }
-@keyframes map-coin { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
-@media (prefers-reduced-motion: reduce) { .map-coin { display: none; } }
 
 /* Meldungen (sonner) im Spiel-Theme. Die Selektoren sind so lang, weil sonner sein CSS selbst nachlädt. */
 [data-sonner-toaster][data-sonner-theme='dark'] [data-sonner-toast][data-styled='true'] {

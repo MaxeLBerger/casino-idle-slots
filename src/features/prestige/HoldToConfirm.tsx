@@ -95,8 +95,8 @@ export function HoldToConfirm({
         aria-disabled={disabled || undefined}
         aria-describedby={hintId}
         className={cn(
-          'relative block min-h-14 w-full touch-manipulation select-none overflow-hidden rounded-xl border border-primary/60 bg-card text-base font-bold text-foreground [-webkit-touch-callout:none]',
-          disabled && 'border-border text-muted-foreground',
+          'relative block min-h-14 w-full touch-manipulation select-none overflow-hidden rounded-xl border-2 border-primary bg-gold-500/25 font-display text-xl font-bold text-foreground [-webkit-touch-callout:none]',
+          disabled && 'border-border bg-card text-muted-foreground',
         )}
         onPointerDown={(event) => {
           if (event.pointerType === 'mouse' && event.button !== 0) return

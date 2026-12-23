@@ -119,7 +119,7 @@ export const MAP_BUILDINGS: MapBuilding[] = [
   // === WORKER HQ - Office buildings (left side, middle) ===
   {
     id: 'facility_worker_hq',
-    name: 'Worker HQ',
+    name: 'Personalhaus',
     description: 'Hier verwaltest du dein Personal.',
     type: 'facility',
     position: { x: 14, y: 49 },

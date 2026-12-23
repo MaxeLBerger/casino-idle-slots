@@ -1,6 +1,8 @@
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
 
+import { GameButton } from '@/components/game/GameButton';
+import { CITY_IMAGE } from '@/constants/city.constants';
 import { getAssetPath } from '@/lib/utils';
 
 interface StoryIntroProps {
@@ -150,9 +152,9 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
     <main className="fixed inset-0 z-9999 overflow-hidden bg-surface-deep">
       {/* Background image layer */}
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-40"
         style={{
-          backgroundImage: `url(${getAssetPath('/assets/buildings/map_background.webp')})`,
+          backgroundImage: `url(${getAssetPath(CITY_IMAGE)})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -205,7 +207,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
             />
 
             {/* Heading */}
-            <h1 className="font-[Orbitron] text-2xl md:text-3xl font-bold text-gold-400 tracking-wide min-h-10 mb-4">
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-snow min-h-11 mb-4">
               {heading.displayed}
               {heading.displayed !== scene.heading && (
                 <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-gold-400 animate-pulse" />
@@ -213,7 +215,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
             </h1>
 
             {/* Body */}
-            <p className="text-base md:text-lg leading-relaxed text-ink-300/90 min-h-16">
+            <p className="text-lg md:text-xl leading-relaxed text-snow/90 min-h-16">
               {body.displayed}
               {headingActive && bodyActive && body.displayed !== scene.body && (
                 <span className="inline-block w-0.5 h-[1em] ml-0.5 align-middle bg-ink-400 animate-pulse" />
@@ -236,24 +238,9 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
                 animate="visible"
                 className="mt-10"
               >
-                <button
-                  onClick={onComplete}
-                  className="group relative inline-flex items-center gap-2 font-[Orbitron] text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-surface-deep bg-linear-to-r from-gold-400 to-coin-500 px-8 py-4 rounded-lg shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-105 active:scale-95 transition-all duration-300"
-                >
-                  <span>Los geht’s</span>
-                  <svg
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-
-                  {/* Pulse ring */}
-                  <span className="absolute inset-0 rounded-lg animate-ping bg-gold-400/20 pointer-events-none" />
-                </button>
+                <GameButton size="lg" onClick={onComplete} className="min-h-15 px-12 text-2xl">
+                  Los geht’s
+                </GameButton>
               </m.div>
             )}
 

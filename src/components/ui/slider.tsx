@@ -40,13 +40,13 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:mx-[14px] data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
+          "bg-void/40 relative grow overflow-hidden rounded-full data-[orientation=horizontal]:mx-[14px] data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
         )}
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
           className={cn(
-            "bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+            "bg-accent absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
           )}
         />
       </SliderPrimitive.Track>
@@ -55,9 +55,9 @@ function Slider({
           data-slot="slider-thumb"
           aria-label={ariaLabel}
           key={index}
-          // 44 x 44 px Trefferfläche, sichtbar bleibt der 16-px-Knopf in der Mitte. Radix hält den ganzen
-          // Griff innerhalb der Leiste, deshalb ist die Schiene um 14 px je Seite eingerückt (wie mit 16 px).
-          className="relative block size-11 shrink-0 rounded-full disabled:pointer-events-none disabled:opacity-50 before:absolute before:inset-[14px] before:rounded-full before:border before:border-primary before:bg-background before:shadow-sm before:ring-ring/50 before:transition-[color,box-shadow] hover:before:ring-4"
+          // 44 x 44 px Trefferfläche, sichtbar bleibt der 26-px-Knopf in der Mitte. Radix hält den ganzen
+          // Griff innerhalb der Leiste, deshalb ist die Schiene um 14 px je Seite eingerückt.
+          className="relative block size-11 shrink-0 rounded-full disabled:pointer-events-none disabled:opacity-50 before:absolute before:inset-[9px] before:rounded-full before:bg-snow before:shadow-sm before:ring-ring/50 before:transition-[color,box-shadow] hover:before:ring-4"
         />
       ))}
     </SliderPrimitive.Root>

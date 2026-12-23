@@ -1,7 +1,7 @@
 // Layoutfehler bei 320 px: Dialogbreite, Einstellungskopf, Badges und Meldungen.
 import type { Page } from '@playwright/test';
 
-import { expect, test } from './fixtures';
+import { enterBuilding, expect, test } from './fixtures';
 
 test.use({ viewport: { width: 320, height: 640 } });
 
@@ -45,7 +45,7 @@ test('Erfolge erscheinen erst nach dem Titelbild, gebündelt und unter der Kopfl
   await expect.poll(async () => (await toasts(page).boundingBox())?.y).toBeGreaterThanOrEqual(hud.y + hud.height);
 });
 
-test('Kopfleiste mit Maximalwerten und Kartenschilder passen in 320 px', async ({ page }) => {
+test('Kopfleiste mit Maximalwerten und Schilder der Stadt passen in 320 px', async ({ page }) => {
   await page.addInitScript((value) => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', '1');
@@ -86,7 +86,7 @@ test('VIP Lounge, Einstellungskopf und Shop-Badges passen in 320 px', async ({ p
   await start(page);
   await enter(page);
 
-  await page.locator('button[aria-label="VIP Lounge"]').click();
+  await enterBuilding(page, 'VIP Lounge');
   // Die VIP Lounge ist ein eigener Screen: nichts läuft seitlich über, der Bestätigen-Knopf bleibt sichtbar.
   await expect(page.getByRole('heading', { level: 1, name: 'VIP Lounge' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

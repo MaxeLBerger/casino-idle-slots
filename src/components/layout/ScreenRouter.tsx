@@ -7,12 +7,9 @@ import { WorkersPanel } from '@/features/workers/WorkersPanel';
 import { UpgradesPanel } from '@/features/upgrades/UpgradesPanel';
 import { PrestigeScreen } from '@/features/prestige/PrestigeScreen';
 import { DailyChallengeScreen } from '@/features/challenges/DailyChallengeScreen';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
-import { CurrencyPill } from '@/components/game/CurrencyPill';
-import { AssetImage } from '@/components/ui/asset-image';
-import { UI_ICON_ASSETS } from '@/constants/ui.constants';
+import { ScenePage } from '@/components/game/ScenePage';
 import { lazyScreen } from './lazyScreen';
-import { formatNumber, formatDecimal } from '@/lib/utils';
+import { formatHudNumber } from '@/lib/utils';
 
 // Nebenscreens laden erst beim ersten Öffnen.
 const MainShopScreen = lazyScreen(() => import('@/features/shop/MainShopScreen').then((m) => m.MainShopScreen));
@@ -27,21 +24,12 @@ const AchievementsScreen = lazyScreen(() =>
 const Statistics = lazyScreen(() => import('@/components/Statistics').then((m) => m.Statistics));
 
 const WorkersScreenWrapper = () => {
-  const { gameState, hireWorker, upgradeWorker, currentCPS, baseCPS, prestigeMultiplier } = useGame();
+  const { gameState, hireWorker, upgradeWorker, currentCPS } = useGame();
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Casino-Personal"
-        subtitle={
-          <>
-            <span className="font-bold text-coin-400">{formatNumber(currentCPS)}/s</span> · Basis{' '}
-            {formatNumber(baseCPS)}/s · Prestige ×{formatDecimal(prestigeMultiplier, 2)}
-          </>
-        }
-      />
+    <ScenePage flush scene="staff" title="Personal" note={`Dein Casino verdient ${formatHudNumber(currentCPS)} / Sek.`}>
       <WorkersPanel gameState={gameState} onHire={hireWorker} onUpgrade={upgradeWorker} />
-    </ScreenShell>
+    </ScenePage>
   );
 };
 
@@ -49,14 +37,9 @@ const UpgradesScreenWrapper = () => {
   const { gameState, buyUpgrade } = useGame();
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Upgrades"
-        icon={<AssetImage src={UI_ICON_ASSETS.upgradeMenu} alt="" className="w-6 h-6 object-contain" />}
-        action={<CurrencyPill currency="coins" value={gameState.coins} />}
-      />
+    <ScenePage flush scene="workshop" title="Ausbau" note="Verbesserungen für diesen Lauf">
       <UpgradesPanel gameState={gameState} onUpgrade={buyUpgrade} />
-    </ScreenShell>
+    </ScenePage>
   );
 };
 

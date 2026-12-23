@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils'
  * Jede Größe hält mindestens 44 x 44 px Trefferfläche (`min-h-11`, `min-w-11`).
  */
 const gameButtonVariants = cva(
-  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        gold: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
-        violet: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
+        gold: 'bg-primary font-display text-lg leading-none font-bold text-primary-foreground shadow-press hover:bg-gold-300 active:translate-y-[3px] active:shadow-press-down disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none',
+        violet: 'bg-secondary text-secondary-foreground shadow-press-violet hover:bg-secondary/90 active:translate-y-[3px] active:shadow-none',
         // Beim Darüberfahren bleibt der Text hell; weiß auf Cyan (früher) hatte nur 2,3:1 Kontrast.
         ghost: 'hover:bg-snow/10',
         outline: 'border bg-background shadow-xs hover:bg-input/50 dark:bg-input/30 dark:border-input',

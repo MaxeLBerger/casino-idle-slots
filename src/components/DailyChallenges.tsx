@@ -81,7 +81,7 @@ export function DailyChallenges({
                 className="w-12 h-12 object-contain flex-shrink-0"
               />
               <div className="flex-1">
-                <h3 className="text-2xl font-bold orbitron mb-1">{dailyChallenge.title}</h3>
+                <h3 className="text-2xl font-bold font-display mb-1">{dailyChallenge.title}</h3>
                 <p className="text-muted-foreground">{dailyChallenge.description}</p>
               </div>
             </div>

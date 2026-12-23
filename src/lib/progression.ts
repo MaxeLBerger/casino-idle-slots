@@ -142,7 +142,10 @@ export function getAchievementProgress(state: GameState, achievement: Achievemen
 }
 
 /** Diamanten pro freigeschaltetem Achievement. */
-const ACHIEVEMENT_DIAMONDS = 5;
+export const ACHIEVEMENT_DIAMONDS = 5;
+
+/** Diamanten für die geschaffte Tagesaufgabe. */
+export const DAILY_CHALLENGE_DIAMONDS = 10;
 
 export interface AchievementResult {
   state: GameState;
@@ -282,7 +285,7 @@ export function claimDailyChallenge(state: GameState): DailyClaimResult {
     totalEarnings: (state.totalEarnings ?? 0) + challenge.reward,
     lifetimeEarnings: (state.lifetimeEarnings ?? 0) + challenge.reward,
     prestigePoints: (state.prestigePoints ?? 0) + (challenge.rewardPrestige ?? 0),
-    diamonds: (state.diamonds ?? 0) + 10,
+    diamonds: (state.diamonds ?? 0) + DAILY_CHALLENGE_DIAMONDS,
   };
   next = grantXp(next, XP_REWARDS.DAILY_CHALLENGE, false).state;
 

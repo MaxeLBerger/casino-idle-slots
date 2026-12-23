@@ -175,7 +175,7 @@ export function UserProfile({
                   <Coins size={16} weight="fill" className="text-primary sm:w-5 sm:h-5" />
                   <span className="text-xs sm:text-sm font-semibold">Coins</span>
                 </div>
-                <div className="text-lg sm:text-2xl font-bold orbitron tabular-nums truncate">
+                <div className="text-lg sm:text-2xl font-bold font-display tabular-nums truncate">
                   {coins.toLocaleString('de-DE')}
                 </div>
               </Card>
@@ -185,7 +185,7 @@ export function UserProfile({
                   <Trophy size={16} weight="fill" className="text-accent sm:w-5 sm:h-5" />
                   <span className="text-xs sm:text-sm font-semibold">Prestige</span>
                 </div>
-                <div className="text-lg sm:text-2xl font-bold orbitron tabular-nums truncate">
+                <div className="text-lg sm:text-2xl font-bold font-display tabular-nums truncate">
                   {prestigePoints}
                 </div>
               </Card>
@@ -195,7 +195,7 @@ export function UserProfile({
                   <Lightning size={16} weight="fill" className="text-secondary sm:w-5 sm:h-5" />
                   <span className="text-xs sm:text-sm font-semibold">Spins im aktuellen Lauf</span>
                 </div>
-                <div className="text-lg sm:text-2xl font-bold orbitron tabular-nums truncate">
+                <div className="text-lg sm:text-2xl font-bold font-display tabular-nums truncate">
                   {totalSpins.toLocaleString('de-DE')}
                 </div>
               </Card>
@@ -209,19 +209,19 @@ export function UserProfile({
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <Card className="p-2 sm:p-3 bg-muted/30">
                   <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Spins gesamt</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeSpins.toLocaleString('de-DE')}</div>
+                  <div className="text-sm sm:text-lg font-bold font-display tabular-nums truncate">{lifetimeSpins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
                   <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Gewinne gesamt</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums truncate">{lifetimeWins.toLocaleString('de-DE')}</div>
+                  <div className="text-sm sm:text-lg font-bold font-display tabular-nums truncate">{lifetimeWins.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
                   <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Größter Gewinn</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-yellow-500 truncate">{lifetimeBiggestWin.toLocaleString('de-DE')}</div>
+                  <div className="text-sm sm:text-lg font-bold font-display tabular-nums text-yellow-500 truncate">{lifetimeBiggestWin.toLocaleString('de-DE')}</div>
                 </Card>
                 <Card className="p-2 sm:p-3 bg-muted/30">
                   <div className="text-2xs sm:text-xs text-muted-foreground mb-1">Einnahmen gesamt</div>
-                  <div className="text-sm sm:text-lg font-bold orbitron tabular-nums text-primary truncate">{lifetimeEarnings.toLocaleString('de-DE')}</div>
+                  <div className="text-sm sm:text-lg font-bold font-display tabular-nums text-primary truncate">{lifetimeEarnings.toLocaleString('de-DE')}</div>
                 </Card>
               </div>
             </div>

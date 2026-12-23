@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 import { ACHIEVEMENTS } from '../src/lib/achievements';
 import type { GameState } from '../src/types/game.types';
-import { expect, test } from './fixtures';
+import { enterBuilding, expect, test } from './fixtures';
 
 const STORAGE_KEY = 'casino-idle-slots:v1';
 
@@ -92,9 +92,9 @@ test('zweiter Tab speichert nicht, Kauf im ersten bleibt; Übernahme und geschlo
   await expect(tabNotice(second)).toBeVisible();
 
   // Kauf in Tab A, Neuladen von A, während B offen ist.
-  await button(page, 'Worker HQ').click();
-  await button(page, /^Einstellen: 50$/).click();
-  await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();
+  await enterBuilding(page, 'Personalhaus');
+  await button(page, /^Einstellen: 50,/).click();
+  await expect(page.getByText(/^Stufe 1, /)).toBeVisible();
   await page.reload();
   await expect(tabNotice(page)).toHaveCount(0);
   await expect.poll(async () => (await savedState(page))?.workers).toEqual({ cashier: 1 });
@@ -105,8 +105,8 @@ test('zweiter Tab speichert nicht, Kauf im ersten bleibt; Übernahme und geschlo
   await expect(tabNotice(page)).toBeVisible();
   await expect(tabNotice(second)).toHaveCount(0);
   await button(second, 'Weiterspielen').click();
-  await button(second, 'Worker HQ').click();
-  await expect(second.getByText('Stufe 1', { exact: true })).toBeVisible();
+  await enterBuilding(second, 'Personalhaus');
+  await expect(second.getByText(/^Stufe 1, /)).toBeVisible();
 
   // B wird geschlossen: A kann sofort wieder übernehmen.
   await second.close();

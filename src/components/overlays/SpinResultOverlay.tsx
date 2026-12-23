@@ -1,160 +1,129 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
-import { AssetImage } from '@/components/ui/asset-image';
-import { Confetti } from '@/components/Confetti';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
-import { formatNumber } from '@/lib/utils';
+import { formatAmount, getAssetPath } from '@/lib/utils';
 import type { WinTier } from '@/types';
+
+type SceneTier = Exclude<WinTier, 'small'>;
 
 interface SpinResultOverlayProps {
   winAmount: number;
   winTier?: WinTier | null;
   multiplier?: number;
-  onComplete?: () => void;
 }
 
-const TIER_COPY: Record<Exclude<WinTier, 'small'>, { label: string; color: string; confetti: 'high' | 'mega' | 'jackpot' | 'ultra' }> = {
-  big: { label: 'GROSSER GEWINN', color: 'text-gold-300', confetti: 'high' },
-  mega: { label: 'RIESENGEWINN', color: 'text-diamond-300', confetti: 'mega' },
-  jackpot: { label: 'JACKPOT', color: 'text-win-200', confetti: 'jackpot' },
-  ultra: { label: 'ULTRA-JACKPOT', color: 'text-magenta-300', confetti: 'ultra' },
+const SCENES: Record<SceneTier, { label: string; coins: number }> = {
+  big: { label: 'Großer Gewinn', coins: 16 },
+  mega: { label: 'Riesengewinn', coins: 24 },
+  jackpot: { label: 'Jackpot', coins: 34 },
+  ultra: { label: 'Ultra-Jackpot', coins: 44 },
 };
 
-function CountUp({ value, duration = 2.5 }: { value: number, duration?: number }) {
-  const [displayValue, setDisplayValue] = useState(0);
+/** So lange zählt der Betrag hoch und so lange bleibt die Szene stehen. */
+const COUNT_MS = 1300;
+const SCENE_MS = 4000;
 
+function useCountUp(value: number, instant: boolean): number {
+  const [shown, setShown] = useState(0);
   useEffect(() => {
-    const start = 0;
-    const end = value;
-    const startTime = performance.now();
-
-    const update = (currentTime: number) => {
-      const elapsed = (currentTime - startTime) / 1000;
-      const progress = Math.min(elapsed / duration, 1);
-      
-      // Ease out quart
-      const ease = 1 - Math.pow(1 - progress, 4);
-      
-      setDisplayValue(Math.floor(start + (end - start) * ease));
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      }
+    if (instant) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / COUNT_MS, 1);
+      setShown(Math.round(value * (1 - Math.pow(1 - progress, 4))));
+      if (progress < 1) frame = requestAnimationFrame(tick);
     };
-
-    requestAnimationFrame(update);
-  }, [value, duration]);
-
-  return <>{formatNumber(displayValue)}</>;
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, instant]);
+  return instant ? value : shown;
 }
 
-export const SpinResultOverlay: React.FC<SpinResultOverlayProps> = ({ winAmount, winTier, multiplier, onComplete }) => {
-  const [show, setShow] = useState(false);
-  const [activeTier, setActiveTier] = useState<Exclude<WinTier, 'small'> | null>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+/**
+ * Gewinnszene über dem ganzen Bildschirm: Titel, hochzählender Betrag, Münzregen. Kleine Gewinne
+ * stehen nur in der Zeile unter den Walzen. Der Aufrufer gibt je Spin einen eigenen `key`; beim
+ * nächsten Spin verschwindet die Szene mit ihm.
+ */
+export function SpinResultOverlay({ winAmount, winTier, multiplier }: SpinResultOverlayProps) {
+  const [open, setOpen] = useState(true);
+  if (!open || winAmount <= 0 || !winTier || winTier === 'small') return null;
+  return <WinScene tier={winTier} amount={winAmount} multiplier={multiplier} onClose={() => setOpen(false)} />;
+}
 
-  // Fokus ins Overlay und danach zurück, damit Escape und Enter es schließen.
+interface WinSceneProps {
+  tier: SceneTier;
+  amount: number;
+  multiplier?: number;
+  onClose: () => void;
+}
+
+function WinScene({ tier, amount, multiplier, onClose }: WinSceneProps) {
+  const reduce = useReducedMotion() ?? false;
+  const shown = useCountUp(amount, reduce);
+  const scene = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
   useEffect(() => {
-    if (!show) return;
-    const dialog = dialogRef.current;
+    close.current = onClose;
+  });
+
+  // Fokus in die Szene und danach zurück, damit Escape und Enter sie schließen.
+  useEffect(() => {
+    const dialog = scene.current;
     const previous = document.activeElement as HTMLElement | null;
-    // Einem offenen Dialog (Level, Tab-Hinweis) nimmt der Gewinn den Fokus nicht weg.
-    if (!dialog || previous?.closest('[role="dialog"]')) return;
-    dialog.focus({ preventScroll: true });
+    const timer = setTimeout(() => close.current(), SCENE_MS);
+    // Einem offenen Dialog (Level, Gewinnplan) nimmt der Gewinn den Fokus nicht weg.
+    const takesFocus = dialog !== null && !previous?.closest('[role="dialog"]');
+    if (takesFocus) dialog.focus({ preventScroll: true });
     return () => {
+      clearTimeout(timer);
+      if (!takesFocus) return;
       const current = document.activeElement;
       if (current === document.body || dialog.contains(current)) previous?.focus({ preventScroll: true });
     };
-  }, [show]);
+  }, []);
 
-  useEffect(() => {
-    if (winAmount > 0 && winTier && winTier !== 'small') {
-      const tier = winTier === 'mega' || winTier === 'jackpot' || winTier === 'ultra' ? winTier : 'big';
-      
-      // Defer state updates to avoid synchronous render warnings
-      const startTimer = setTimeout(() => {
-        setActiveTier(tier);
-        setShow(true);
-      }, 0);
-
-      const timer = setTimeout(() => {
-        setShow(false);
-        setActiveTier(null);
-        onComplete?.();
-      }, 4000); // Extended duration for count up
-      
-      return () => {
-        clearTimeout(startTimer);
-        clearTimeout(timer);
-      }
-    }
-  }, [winAmount, winTier, onComplete]);
-
-  if (!activeTier) {
-    return null;
-  }
-
-  const tierMeta = TIER_COPY[activeTier];
-
+  const { label, coins } = SCENES[tier];
   return (
-    <AnimatePresence>
-      {show && (
-        <m.div
-          initial={{ opacity: 0, scale: 0.75 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.1 }}
-          onClick={() => setShow(false)}
-          ref={dialogRef}
-          role="dialog"
-          aria-label={`${tierMeta.label}: ${formatNumber(winAmount)} Coins`}
-          tabIndex={-1}
-          onKeyDown={(event) => {
-            if (!['Escape', 'Enter', ' '].includes(event.key)) return;
-            event.preventDefault();
-            if (!event.repeat) setShow(false);
-          }}
-          className="focus-inset absolute inset-0 z-50 flex cursor-pointer items-center justify-center rounded-[25px] bg-void/80 backdrop-blur-sm"
-        >
-          <Confetti active={true} intensity={tierMeta.confetti} />
-          
-          <div className="flex flex-col items-center gap-4 p-8 rounded-3xl border-2 border-snow/20 bg-gradient-to-b from-dialog-top to-dialog-bottom shadow-dialog-deep relative overflow-hidden">
-            {/* Shine effect */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-snow/5 to-transparent pointer-events-none" />
-            
-            <m.h2 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className={`text-center text-2xl sm:text-4xl font-black tracking-wider ${tierMeta.color} drop-shadow-glow-snow orbitron`}
-            >
-              {tierMeta.label}
-            </m.h2>
-            
-            <m.div 
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.4, type: "spring" }}
-              className="text-3xl sm:text-5xl font-bold text-snow drop-shadow-md flex items-center"
-            >
-              <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="Coins" className="w-10 h-10 sm:w-14 sm:h-14 mr-2" />
-              <CountUp value={winAmount} />
-            </m.div>
-
-            {multiplier && multiplier > 1 && (
-              <m.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-                className="text-xl text-diamond-300 font-mono"
-              >
-                {multiplier}× Einsatz
-              </m.div>
-            )}
-          </div>
-        </m.div>
+    <div
+      ref={scene}
+      role="dialog"
+      aria-label={`${label}: ${formatAmount(amount)} Coins`}
+      tabIndex={-1}
+      onClick={onClose}
+      onKeyDown={(event) => {
+        if (!['Escape', 'Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        if (!event.repeat) onClose();
+      }}
+      className="win-scene focus-inset"
+      data-tier={tier}
+    >
+      {!reduce && (
+        <div aria-hidden>
+          {Array.from({ length: coins }, (_, i) => (
+            <img
+              key={i}
+              src={getAssetPath(CURRENCY_ICON_ASSETS.coins)}
+              alt=""
+              className="win-coin"
+              style={{
+                left: `${(i * 37) % 97}%`,
+                width: 22 + (i % 4) * 8,
+                animationDelay: `${-((i * 0.31) % 1.9)}s`,
+                animationDuration: `${1.6 + (i % 5) * 0.14}s`,
+              }}
+            />
+          ))}
+        </div>
       )}
-    </AnimatePresence>
+      <div className="win-rays" aria-hidden />
+      <h2 className="win-title">{label}</h2>
+      <p className="win-amount">{formatAmount(shown)}</p>
+      {multiplier !== undefined && multiplier > 1 && (
+        <p className="win-factor">{multiplier.toLocaleString('de-DE', { maximumFractionDigits: 2 })}× Einsatz</p>
+      )}
+    </div>
   );
-};
-
+}

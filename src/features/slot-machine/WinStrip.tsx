@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
-import { cn, formatNumber } from '@/lib/utils';
+import { cn, formatAmount } from '@/lib/utils';
 
 /** Dauer, in der die Gewinnzahl hochzählt. */
 const COUNT_UP_MS = 600;
@@ -23,7 +23,7 @@ function CountUp({ value }: { value: number }) {
     return () => cancelAnimationFrame(frame);
   }, [value, reduce]);
 
-  return <>{formatNumber(reduce ? value : shown)}</>;
+  return <>{formatAmount(reduce ? value : shown)}</>;
 }
 
 interface WinStripProps {
@@ -31,27 +31,27 @@ interface WinStripProps {
   win: number;
   /** "3 Glocken · 6,5× Einsatz" */
   detail: string;
-  /** Text ohne Gewinn: Hinweis, "Die Walzen drehen …", "Kein Gewinn". */
+  /** Text ohne Gewinn: Hinweis, "Walzen laufen", "Kein Gewinn". */
   message: string;
 }
 
 /** Ergebniszeile unter den Walzen: kleine Gewinne stehen hier statt in einem Overlay. */
 export function WinStrip({ win, detail, message }: WinStripProps) {
-  const live = win > 0 ? `Gewinn: +${formatNumber(win)} (${detail})` : message;
+  const live = win > 0 ? `Gewinn: +${formatAmount(win)} (${detail})` : message;
   return (
     <div className={cn('win-meter', win > 0 && 'win-meter-hit')}>
       <p aria-live="polite" className="sr-only">
         {live}
       </p>
       {win > 0 ? (
-        <p aria-hidden className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-3">
-          <span className="orbitron text-2xl font-black text-gold-300 drop-shadow-glow-gold-md">
+        <p aria-hidden className="flex min-w-0 items-baseline justify-center gap-x-2.5 whitespace-nowrap">
+          <span className="font-display text-[26px] leading-none font-bold">
             +<CountUp value={win} />
           </span>
-          <span className="text-sm font-semibold text-diamond-300">{detail}</span>
+          <span className="text-sm font-semibold text-[#ffe9bd]">{detail}</span>
         </p>
       ) : (
-        <p aria-hidden className="text-sm font-semibold text-snow/70">
+        <p aria-hidden className="font-display text-xl leading-none font-bold">
           {message}
         </p>
       )}

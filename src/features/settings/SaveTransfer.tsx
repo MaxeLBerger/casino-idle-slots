@@ -154,7 +154,7 @@ export const SaveTransfer: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-snow/60">
+        <p className="text-muted-foreground">
           Sichere deinen Spielstand als Datei oder Code, um ihn aufzubewahren oder auf ein anderes Gerät mitzunehmen.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -215,7 +215,7 @@ export const SaveTransfer: React.FC = () => {
             )}
           </>
         ) : (
-          <p className="text-sm text-snow/60">Laden ist nur möglich, solange der Spielstand lokal gespeichert wird.</p>
+          <p className="text-muted-foreground">Laden ist nur möglich, solange der Spielstand lokal gespeichert wird.</p>
         )}
       </div>
 

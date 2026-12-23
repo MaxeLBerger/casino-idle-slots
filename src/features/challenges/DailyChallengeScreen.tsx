@@ -1,125 +1,102 @@
-import React from 'react';
-import { m } from 'framer-motion';
-import { CalendarCheck, Fire, Trophy } from '@phosphor-icons/react';
+import { Check, Trophy } from '@phosphor-icons/react';
 
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
-import { getDailyChallenge } from '@/lib/progression';
-import { GameCard } from '@/components/game/GameCard';
+import { DAILY_CHALLENGE_DIAMONDS, getDailyChallenge } from '@/lib/progression';
 import { GameButton } from '@/components/game/GameButton';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
+import { Reward } from '@/components/game/Reward';
+import { ScenePage } from '@/components/game/ScenePage';
 import { AssetImage } from '@/components/ui/asset-image';
-import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
-import { formatNumber } from '@/lib/utils';
+import { Progress } from '@/components/ui/progress';
+import { formatAmount } from '@/lib/utils';
 
-export const DailyChallengeScreen: React.FC = () => {
+/** So viele Tage in Folge braucht der Erfolg "Treuer Spieler". */
+const STREAK_GOAL = 7;
+
+/** Event Plaza: die Tagesaufgabe als Eintrittskarte, darunter die Stempelkarte der Login-Serie. */
+export function DailyChallengeScreen() {
   const { gameState, claimDailyReward } = useGame();
   const { navigateTo } = useNavigation();
 
   const challenge = getDailyChallenge(gameState);
-  const progress = gameState.dailyChallengeProgress ?? 0;
+  const progress = Math.min(gameState.dailyChallengeProgress ?? 0, challenge.target);
   const completed = gameState.dailyChallengeCompleted ?? false;
   const claimed = gameState.dailyChallengeClaimed ?? false;
-  const percent = Math.min((progress / challenge.target) * 100, 100);
+  const streak = gameState.loginStreak ?? 0;
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Event Plaza"
-        icon={<CalendarCheck size={26} weight="fill" />}
-        subtitle="Deine Tagesaufgabe"
-      />
-
-        <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <GameCard className="p-6 bg-gradient-to-br from-primary/15 to-accent/5 border-primary/30">
-            <div className="flex items-start gap-4 mb-4">
-              {challenge.icon && (
-                <AssetImage
-                  src={challenge.icon}
-                  alt=""
-                  className="w-14 h-14 object-contain shrink-0"
-                  loading="lazy"
-                />
-              )}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-xl font-bold text-foreground">{challenge.title}</h2>
-                  {completed && (
-                    <Badge className="bg-win-500/20 text-win-300 border-win-500/40">
-                      Geschafft
-                    </Badge>
-                  )}
-                </div>
-                <p className="text-sm text-muted-foreground">{challenge.description}</p>
-              </div>
+    <ScenePage
+      scene="event"
+      title="Event Plaza"
+      note={claimed ? 'Morgen gibt es eine neue Aufgabe' : completed ? 'Deine Belohnung liegt bereit' : 'Deine Aufgabe für heute'}
+    >
+      <article className="ticket">
+        <div className="ticket-top">
+          <div className="flex items-center gap-4">
+            <AssetImage src={challenge.icon} alt="" className="size-[72px] shrink-0 object-contain" />
+            <div className="min-w-0">
+              <h2 className="text-3xl leading-none">{challenge.title}</h2>
+              <p className="mt-1.5 text-base">{challenge.description}</p>
             </div>
-
-            <div className="mb-4">
-              <div className="flex items-center justify-between text-sm mb-1">
-                <span className="text-muted-foreground">Fortschritt</span>
-                <span className="font-semibold text-foreground">
-                  {formatNumber(Math.min(progress, challenge.target))} / {formatNumber(challenge.target)}
-                </span>
-              </div>
-              <Progress value={percent} aria-label="Fortschritt der Tagesaufgabe" className="h-2.5" />
-            </div>
-
-            <div className="flex items-center gap-4 text-sm mb-5">
-              <span className="flex items-center gap-1.5">
-                <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-5 h-5" loading="lazy" />
-                <span className="font-semibold text-primary">+{formatNumber(challenge.reward)}</span>
-              </span>
-              {challenge.rewardPrestige ? (
-                <span className="flex items-center gap-1.5">
-                  <AssetImage
-                    src={CURRENCY_ICON_ASSETS.prestigePoints}
-                    alt=""
-                    className="w-5 h-5"
-                    loading="lazy"
-                  />
-                  <span className="font-semibold text-prestige-300">+{challenge.rewardPrestige}</span>
-                </span>
-              ) : null}
-              <span className="flex items-center gap-1.5">
-                <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-5 h-5" loading="lazy" />
-                <span className="font-semibold text-diamond-300">+10</span>
-              </span>
-            </div>
-
-            <GameButton
-              onClick={claimDailyReward}
-              disabled={!completed || claimed}
-              variant={!completed || claimed ? 'outline' : 'gold'}
-              className="w-full font-semibold disabled:opacity-100 disabled:text-muted-foreground"
-            >
-              {claimed ? 'Bereits eingelöst' : completed ? 'Belohnung abholen' : 'Noch nicht abgeschlossen'}
-            </GameButton>
-          </GameCard>
-        </m.div>
-
-        <GameCard className="mt-4 bg-card/70 flex items-center gap-3">
-          <Fire size={24} weight="fill" className="text-ember-400 shrink-0" aria-hidden="true" />
-          <div>
-            <p className="text-sm font-semibold text-foreground">
-              Login-Serie: {gameState.loginStreak ?? 0} {gameState.loginStreak === 1 ? 'Tag' : 'Tage'}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Komm täglich zurück: nach 7 Tagen in Folge gibt es einen Erfolg.
-            </p>
           </div>
-        </GameCard>
+          <div className="mt-4 flex items-center gap-3">
+            <Progress value={(progress / challenge.target) * 100} aria-label="Fortschritt der Tagesaufgabe" className="h-3 flex-1" />
+            <span className="font-display text-xl leading-none font-bold">
+              {formatAmount(progress)} / {formatAmount(challenge.target)}
+            </span>
+          </div>
+        </div>
+        <div className="ticket-stub">
+          <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-sm">{claimed ? 'Erhalten' : 'Belohnung'}</span>
+            <Reward currency="coins" amount={challenge.reward} />
+            <Reward currency="diamonds" amount={DAILY_CHALLENGE_DIAMONDS} />
+            {challenge.rewardPrestige ? <Reward currency="prestigePoints" amount={challenge.rewardPrestige} /> : null}
+          </div>
+          {claimed ? (
+            <p className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-void/30 font-semibold">
+              <Check size={20} weight="bold" className="text-accent" aria-hidden="true" />
+              Belohnung abgeholt
+            </p>
+          ) : completed ? (
+            <GameButton size="lg" className="w-full text-xl" onClick={claimDailyReward}>
+              Belohnung abholen
+            </GameButton>
+          ) : (
+            <GameButton size="lg" className="w-full text-xl" onClick={() => navigateTo('SLOT_MACHINE')}>
+              Zum Automaten
+            </GameButton>
+          )}
+        </div>
+      </article>
 
-        <GameButton
-          variant="outline"
-          onClick={() => navigateTo('SOCIAL_HUB')}
-          className="w-full mt-3 gap-2"
-        >
-          <Trophy size={18} weight="fill" aria-hidden="true" />
-          Bestenliste ansehen
-        </GameButton>
-    </ScreenShell>
+      <section aria-labelledby="streak">
+        <h2 id="streak" className="section-title">
+          Login-Serie
+          <span>
+            {streak} {streak === 1 ? 'Tag' : 'Tage'}
+          </span>
+        </h2>
+        <div className="panel p-4">
+          <div className="stamps" aria-hidden="true">
+            {Array.from({ length: STREAK_GOAL }, (_, index) => (
+              <span key={index} className={index < streak ? 'stamp stamp-done' : 'stamp'}>
+                {index < streak ? <Check size={20} weight="bold" /> : index + 1}
+              </span>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {streak >= STREAK_GOAL
+              ? 'Stempelkarte voll. Den Erfolg „Treuer Spieler“ hast du damit geschafft.'
+              : 'Komm jeden Tag vorbei: Nach 7 Tagen in Folge gibt es einen Erfolg.'}
+          </p>
+        </div>
+      </section>
+
+      <GameButton variant="violet" size="lg" onClick={() => navigateTo('SOCIAL_HUB')} className="mt-5 w-full">
+        <Trophy size={20} weight="fill" aria-hidden="true" />
+        Bestenliste ansehen
+      </GameButton>
+    </ScenePage>
   );
-};
-
+}

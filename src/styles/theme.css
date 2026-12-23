@@ -1,6 +1,6 @@
 /*
- * Designtokens des Spiels ("Midnight Luxury Lounge"). Alle Werte stammen aus dem
- * Erscheinungsbild vor Schritt 21; die Tokens benennen es nur, sie ändern es nicht.
+ * Designtokens des Spiels, Richtung "Lebende Stadt": warmes Violett, Neon und Gold.
+ * Gold heißt immer Geld oder Hauptaktion, Türkis heißt Fortschritt oder Auswahl.
  *
  * Aufbau:
  * 1. Semantische Grundfarben (Fläche, Text, Rand, Fokus) stehen als shadcn-Tokens in
@@ -9,28 +9,28 @@
  * 2. Hier: Währungs- und Statusfarben als Namen für die Tailwind-Palette
  *    (gold = amber, coin = yellow, diamond = cyan, prestige = purple, success = green,
  *    win = emerald, danger = red ...), die Flächenstufen des dunklen Violetts, Glühen und Schatten,
- *    die Schriftstufen unter 12 px und die Verläufe der Stadtkarte.
+ *    die Schriftstufen unter 12 px.
  * Neue Farben kommen als Token hierher und werden als Klasse (`text-gold-300`) benutzt,
  * nicht als Hex- oder rgba-Wert im Bauteil.
  */
 
 @theme inline {
   /* Währungen und Status: Namen für die Tailwind-Palette (gleiche Werte) */
-  --color-gold-200: var(--color-amber-200);
-  --color-gold-300: var(--color-amber-300);
-  --color-gold-400: var(--color-amber-400);
-  --color-gold-500: var(--color-amber-500);
-  --color-coin-200: var(--color-yellow-200);
-  --color-coin-400: var(--color-yellow-400);
-  --color-coin-500: var(--color-yellow-500);
-  --color-coin-600: var(--color-yellow-600);
+  --color-gold-200: #ffe7a8;
+  --color-gold-300: #ffd766;
+  --color-gold-400: #ffc83d;
+  --color-gold-500: #e9a21f;
+  --color-coin-200: #ffe7a8;
+  --color-coin-400: #ffc83d;
+  --color-coin-500: #f2b32a;
+  --color-coin-600: #c98a1f;
   --color-ember-400: var(--color-orange-400);
   --color-ember-500: var(--color-orange-500);
   --color-ember-600: var(--color-orange-600);
   --color-ember-700: var(--color-orange-700);
-  --color-diamond-200: var(--color-cyan-200);
-  --color-diamond-300: var(--color-cyan-300);
-  --color-diamond-400: var(--color-cyan-400);
+  --color-diamond-200: #c4fbf5;
+  --color-diamond-300: #7df0e6;
+  --color-diamond-400: #38e0d2;
   --color-prestige-300: var(--color-purple-300);
   --color-prestige-400: var(--color-purple-400);
   --color-prestige-500: var(--color-purple-500);
@@ -67,22 +67,22 @@
 
 @theme {
   /* Flächen des dunklen Violetts, von tief nach erhöht */
-  --color-surface-black: #0a0a0a;
-  --color-surface-deep: #02010d;
-  --color-surface: #050317;
-  --color-surface-raised: #0b0418;
-  --color-surface-hud: #14082e;
-  --color-surface-night: #0a0520;
-  --color-surface-plum: #1a0a30;
-  --color-night-map: #05011a;
-  --color-dialog-top: #1a1a2e;
-  --color-dialog-bottom: #0f0f1a;
-  --color-plum: #1a0930;
+  --color-surface-black: #12071f;
+  --color-surface-deep: #0c0618;
+  --color-surface: #160a2a;
+  --color-surface-raised: #1b0b33;
+  --color-surface-hud: #160a2a;
+  --color-surface-night: #160a2a;
+  --color-surface-plum: #21103a;
+  --color-night-map: #1a0c30;
+  --color-dialog-top: #2f1756;
+  --color-dialog-bottom: #1b0b33;
+  --color-plum: #2b1500;
 
   /* Ränder auf dunklen Flächen */
-  --color-line-dim: #1a1030;
-  --color-line: #312556;
-  --color-line-strong: #4a3080;
+  --color-line-dim: #2a1448;
+  --color-line: #4a2d74;
+  --color-line-strong: #573788;
 
   /* Violett-Akzent (Personal) */
   --color-brand-violet: #8b5cf6;
@@ -107,6 +107,10 @@
   --text-5xs: 7px;
 
   /* Glühen und Schatten */
+  /* Harte Kante unter goldenen und violetten Knöpfen; gedrückt sinkt der Knopf um 3 px. */
+  --shadow-press: 0 4px 0 #b06e00;
+  --shadow-press-violet: 0 4px 0 #2b1560;
+  --shadow-press-down: 0 1px 0 #b06e00;
   --shadow-glow-gold: 0 0 14px rgba(251, 191, 36, 0.8);
   --shadow-dialog-deep: 0 0 50px rgba(0, 0, 0, 0.8);
   --shadow-avatar-ring: 0 0 24px rgba(248, 250, 252, 0.6);
@@ -122,23 +126,8 @@
 }
 
 :root {
-  /* Stadtkarte: Himmel, Boden, Glühen, Raster */
-  --color-skyline-far-top: #2a1758;
-  --color-skyline-far-bottom: #150a33;
-  --map-iso-line-a: rgba(167, 139, 250, 0.16);
-  --map-iso-line-b: rgba(103, 232, 249, 0.13);
-  --mask-map-ground: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 12%, #000 45%, #000 100%);
-  --gradient-map-sky: linear-gradient(180deg, #05011a 0%, #0a0325 22%, #150a3a 40%, #1b0d42 48%, #12072e 58%, #0a0320 74%, #050112 100%);
-  --gradient-map-horizon-glow: radial-gradient(ellipse 70% 70% at 50% 38%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.12) 50%, transparent 100%);
-  --gradient-map-ground: linear-gradient(180deg, #1a0d3d 0%, #140a2f 25%, #0d0620 60%, #070214 100%);
-  --gradient-map-asphalt: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.05) 30%, rgba(4, 1, 12, 0.75) 100%);
-  --gradient-map-vignette: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 40%, rgba(3, 1, 10, 0.55) 100%);
-  --gradient-building-glow-locked: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(148, 163, 184, 0.14) 0%, transparent 70%);
-  --gradient-building-glow-active: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251, 191, 36, 0.45) 0%, rgba(251, 191, 36, 0.12) 45%, transparent 75%);
-  --gradient-building-glow: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139, 92, 246, 0.3) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 75%);
-
   /* Hintergrund-Abdunklung über Bildern */
-  --scrim-slot: linear-gradient(rgba(3, 1, 13, 0.82), rgba(5, 3, 23, 0.94));
-  --scrim-start: linear-gradient(rgba(5, 2, 20, 0.55), rgba(5, 2, 20, 0.95));
+  --scrim-slot: linear-gradient(rgba(12, 6, 24, 0.1) 30%, rgba(9, 3, 16, 0.86) 80%);
+  --scrim-start: linear-gradient(rgba(12, 6, 24, 0) 38%, rgba(12, 6, 24, 0.94) 78%);
   --gradient-intro-vignette: radial-gradient(ellipse at center, transparent 30%, rgba(2, 1, 13, 0.85) 70%, rgba(2, 1, 13, 1) 100%);
 }

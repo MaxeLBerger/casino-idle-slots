@@ -6,9 +6,8 @@ import { GOALS, getNextGoal } from '@/lib/goals';
 import { formatHudNumber } from '@/lib/utils';
 
 /**
- * Nächstes Ziel als Leiste unter der Karte (Mockup A): Titel, Fortschritt, "9 / 10". Steht im
- * Fluss unter dem Gebäudefeld und verdeckt deshalb kein Gebäude. Das Einkommen pro Sekunde zeigt
- * jetzt die Coins-Pille der Kopfleiste.
+ * Nächstes Ziel als Leiste am Fuß der Stadt: Titel, Fortschritt, "9 / 10". Öffnet man die
+ * Infokarte eines Hauses, tritt sie an diese Stelle.
  */
 export function MapHud() {
   const { gameState, setGameState } = useGame();
@@ -22,35 +21,31 @@ export function MapHud() {
     navigateTo(status.goal.screen);
   };
 
-  const frame =
-    'mx-auto flex w-full max-w-md items-center gap-3 rounded-2xl border border-gold-300/30 bg-surface-hud/90 px-3 py-2 shadow-lg backdrop-blur-sm';
+  const frame = 'city-card mx-auto flex w-full max-w-[460px] items-center gap-3 rounded-2xl px-3';
+
+  if (!status) {
+    return <p className={`${frame} min-h-12 justify-center font-semibold text-gold-400`}>Alle Häuser gehören dir.</p>;
+  }
 
   return (
-    <div className="relative z-[70] shrink-0 px-3 pb-3 pt-1">
-      {status ? (
-        <button type="button" onClick={open} className={`${frame} min-h-14 text-left transition-colors hover:border-gold-300`}>
-          {/* Dieselbe Medaille wie "Lounge" in der Leiste unten: kein zusätzlicher Request */}
-          <AssetImage src={UI_ICON_ASSETS.prestigeNav} alt="" className="h-10 w-10 shrink-0 object-contain" />
-          <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span className="text-sm font-bold leading-tight text-snow">Ziel: {status.goal.title}</span>
-            {/* Im Knopf nur Bild: der Stand steht als Text "9 / 10" daneben. */}
-            <span aria-hidden className="block h-1.5 overflow-hidden rounded-full bg-snow/10">
-              <span
-                className="block h-full rounded-full bg-gold-300 transition-[width] duration-500"
-                style={{ width: `${status.progress * 100}%` }}
-              />
-            </span>
-            <span className="sr-only">
-              {status.goal.hint} Ziel {status.step} von {GOALS.length}.
-            </span>
-          </span>
-          <span className="shrink-0 whitespace-nowrap text-sm font-bold tabular-nums text-snow">
-            {formatHudNumber(status.current)} / {formatHudNumber(status.goal.target)}
-          </span>
-        </button>
-      ) : (
-        <p className={`${frame} justify-center text-sm font-bold text-gold-300`}>Alle Häuser gehören dir.</p>
-      )}
-    </div>
+    <button type="button" onClick={open} className={`${frame} min-h-13 py-1.5 text-left hover:bg-card`}>
+      <AssetImage src={UI_ICON_ASSETS.prestigeNav} alt="" className="h-9 w-9 shrink-0 object-contain" />
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span className="font-display text-lg leading-none font-bold">
+          <span className="sr-only">Nächstes Ziel: </span>
+          {status.goal.title}
+        </span>
+        {/* Im Knopf nur Bild: der Stand steht als Text "9 / 10" daneben. */}
+        <span aria-hidden className="city-progress">
+          <span style={{ width: `${status.progress * 100}%` }} />
+        </span>
+        <span className="sr-only">
+          {status.goal.hint} Ziel {status.step} von {GOALS.length}.
+        </span>
+      </span>
+      <span className="shrink-0 whitespace-nowrap font-display text-lg font-bold">
+        {formatHudNumber(status.current)} / {formatHudNumber(status.goal.target)}
+      </span>
+    </button>
   );
 }

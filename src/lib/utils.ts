@@ -10,7 +10,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ['1xs', '2xs', '3xs', '4xs', '5xs'],
-      shadow: ['glow-gold', 'dialog-deep', 'avatar-ring'],
+      shadow: ['press', 'press-violet', 'press-down', 'glow-gold', 'dialog-deep', 'avatar-ring'],
       'drop-shadow': [
         'glow-snow',
         'glow-gold-lg',
@@ -136,4 +136,9 @@ export function getAssetPath(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
 
   return `${base.endsWith('/') ? base : `${base}/`}${cleanPath}`;
+}
+
+/** Gewinne und Preise ausgeschrieben ("4.200"), erst ab einer Million gekürzt. */
+export function formatAmount(num: number): string {
+  return Math.abs(num) < 1_000_000 ? Math.floor(num).toLocaleString('de-DE') : formatHudNumber(num);
 }

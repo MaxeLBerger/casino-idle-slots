@@ -1,7 +1,7 @@
 // Tastatur, Screenreader und reduzierte Bewegung.
 import type { Page } from '@playwright/test';
 
-import { expect, test } from './fixtures';
+import { enterBuilding, expect, test } from './fixtures';
 
 async function enter(page: Page) {
   const state = {
@@ -26,9 +26,16 @@ const heading = (page: Page, name: string) => page.getByRole('heading', { level:
 
 test('Fokus folgt dem Screen und bleibt nach dem Spin auf dem Drehknopf', async ({ page }) => {
   await enter(page);
-  await expect(heading(page, 'Stadtkarte')).toBeFocused();
+  await expect(heading(page, 'Deine Stadt')).toBeFocused();
 
-  await page.locator('button[aria-label="Classic Lounge"]').press('Enter');
+  // Haus wählen: der Fokus liegt auf dem Knopf der Infokarte, Escape führt zurück zum Haus.
+  const lounge = page.locator('button[aria-label="Classic Lounge"]');
+  await lounge.press('Enter');
+  await expect(page.getByRole('button', { name: 'Spielen', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(lounge).toBeFocused();
+  await lounge.press('Enter');
+  await page.getByRole('button', { name: 'Spielen', exact: true }).press('Enter');
   await expect(page.locator('main h1')).toBeFocused();
   await expect(page).toHaveTitle(/ \| Casino Idle Slots$/);
 
@@ -47,19 +54,19 @@ test('Fokus folgt dem Screen und bleibt nach dem Spin auf dem Drehknopf', async 
   await expect(spin).toBeFocused();
 
   await page.getByRole('button', { name: 'Zurück', exact: true }).press('Enter');
-  await expect(heading(page, 'Stadtkarte')).toBeFocused();
+  await expect(heading(page, 'Deine Stadt')).toBeFocused();
 });
 
 test('Gewinn-Overlay ist ein Dialog, den Escape schließt', async ({ page }) => {
   await enter(page);
-  await page.locator('button[aria-label="Classic Lounge"]').click();
+  await enterBuilding(page, 'Classic Lounge');
   await page.evaluate(() => {
     Math.random = () => 0.0001;
   });
   const spin = page.getByRole('button', { name: /^Drehen/ });
   await spin.focus();
   await page.keyboard.press('Enter');
-  const win = page.getByRole('dialog', { name: /(JACKPOT|GEWINN).*Coins/ });
+  const win = page.getByRole('dialog', { name: /(Jackpot|Gewinn).*Coins/i });
   await expect(win).toBeFocused({ timeout: 15_000 });
   await page.keyboard.press('Escape');
   await expect(win).toBeHidden();
@@ -70,8 +77,10 @@ test('Währungen, Balken und gesperrte Gebäude sagen, was sie sind', async ({ p
   await enter(page);
   await expect(page.getByRole('button', { name: /\d.* Coins$/ })).toBeVisible();
 
-  await page.locator('button[aria-label^="Royal Palace"]').click({ force: true });
-  await expect(page.locator('[data-sonner-toast]').filter({ hasText: 'Royal Palace' })).toBeVisible();
+  await page.locator('button[aria-label^="Royal Palace"]').click();
+  const sheet = page.getByRole('region', { name: 'Royal Palace' });
+  await expect(sheet).toContainText('15 Prestige-Punkten');
+  await expect(sheet.getByRole('button', { name: 'Spielen' })).toHaveCount(0);
 
   await page.getByRole('button', { name: /^Level \d/ }).click();
   await expect(page.getByRole('progressbar', { name: /Erfahrung/ })).toHaveAttribute('aria-valuenow', /\d/);

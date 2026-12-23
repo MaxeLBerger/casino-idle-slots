@@ -1,122 +1,139 @@
-import React, { useState } from 'react';
-import { m } from 'framer-motion';
-import { 
-  ShoppingBag, 
-  Coins, 
-  Diamond,
-  Gift,
-  Star,
-  Lightning
-} from '@phosphor-icons/react';
+import { useState } from 'react';
+
 import { useGame } from '@/contexts/GameContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { GameCard } from '@/components/game/GameCard';
 import { GameButton } from '@/components/game/GameButton';
 import { GameDialog } from '@/components/game/GameDialog';
-import { CurrencyPill } from '@/components/game/CurrencyPill';
-import { ScreenHeader, ScreenShell } from '@/components/game/ScreenShell';
+import { ScenePage } from '@/components/game/ScenePage';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AssetImage } from '@/components/ui/asset-image';
 import { CURRENCY_ICON_ASSETS } from '@/constants/economy.constants';
+import { ACHIEVEMENT_DIAMONDS, DAILY_CHALLENGE_DIAMONDS } from '@/lib/progression';
+import { cn, formatAmount } from '@/lib/utils';
 
 interface ShopItem {
   id: string;
   name: string;
-  description: string;
   amount: number;
+  /** Zugabe in Prozent. */
+  bonus?: number;
+  /** Liegt zusätzlich im Paket. */
+  extraDiamonds?: number;
   price: number;
   currency: 'diamonds' | 'real';
-  bonus?: number;
   popular?: boolean;
   bestValue?: boolean;
 }
 
 const COIN_PACKS: ShopItem[] = [
-  { id: 'coins_1', name: 'Starterstapel', description: '10.000 Coins', amount: 10000, price: 10, currency: 'diamonds' },
-  { id: 'coins_2', name: 'Silbervorrat', description: '50.000 Coins', amount: 50000, price: 45, currency: 'diamonds', bonus: 10 },
-  { id: 'coins_3', name: 'Goldtresor', description: '150.000 Coins', amount: 150000, price: 120, currency: 'diamonds', bonus: 25, popular: true },
-  { id: 'coins_4', name: 'Diamanten-Schatzkammer', description: '500.000 Coins', amount: 500000, price: 350, currency: 'diamonds', bonus: 40, bestValue: true },
-  { id: 'coins_5', name: 'Königliches Vermögen', description: '1.500.000 Coins', amount: 1500000, price: 900, currency: 'diamonds', bonus: 50 },
+  { id: 'coins_1', name: 'Starterstapel', amount: 10000, price: 10, currency: 'diamonds' },
+  { id: 'coins_2', name: 'Silbervorrat', amount: 50000, price: 45, currency: 'diamonds', bonus: 10 },
+  { id: 'coins_3', name: 'Goldtresor', amount: 150000, price: 120, currency: 'diamonds', bonus: 25, popular: true },
+  { id: 'coins_4', name: 'Schatzkammer', amount: 500000, price: 350, currency: 'diamonds', bonus: 40 },
+  { id: 'coins_5', name: 'Königliches Vermögen', amount: 1500000, price: 900, currency: 'diamonds', bonus: 50, bestValue: true },
 ];
 
 const DIAMOND_PACKS: ShopItem[] = [
-  { id: 'diamonds_1', name: 'Kleiner Beutel', description: '50 Diamanten', amount: 50, price: 0.99, currency: 'real' },
-  { id: 'diamonds_2', name: 'Mittlerer Sack', description: '150 Diamanten', amount: 150, price: 2.99, currency: 'real', bonus: 10 },
-  { id: 'diamonds_3', name: 'Große Truhe', description: '400 Diamanten', amount: 400, price: 6.99, currency: 'real', bonus: 20, popular: true },
-  { id: 'diamonds_4', name: 'Schatzfund', description: '1.000 Diamanten', amount: 1000, price: 14.99, currency: 'real', bonus: 35, bestValue: true },
-  { id: 'diamonds_5', name: 'Königlicher Hort', description: '2.500 Diamanten', amount: 2500, price: 34.99, currency: 'real', bonus: 50 },
+  { id: 'diamonds_1', name: 'Kleiner Beutel', amount: 50, price: 0.99, currency: 'real' },
+  { id: 'diamonds_2', name: 'Mittlerer Sack', amount: 150, price: 2.99, currency: 'real', bonus: 10 },
+  { id: 'diamonds_3', name: 'Große Truhe', amount: 400, price: 6.99, currency: 'real', bonus: 20, popular: true },
+  { id: 'diamonds_4', name: 'Schatzfund', amount: 1000, price: 14.99, currency: 'real', bonus: 35 },
+  { id: 'diamonds_5', name: 'Königlicher Hort', amount: 2500, price: 34.99, currency: 'real', bonus: 50, bestValue: true },
 ];
 
-const SPECIAL_OFFERS: ShopItem[] = [
-  { id: 'special_1', name: 'Starterpaket', description: '5.000 Coins + 20 Diamanten', amount: 5000, price: 0.99, currency: 'real', popular: true },
-];
+const STARTER_PACK: ShopItem = {
+  id: 'special_1',
+  name: 'Starterpaket',
+  amount: 5000,
+  extraDiamonds: 20,
+  price: 0.99,
+  currency: 'real',
+};
+
+/** Woher Diamanten kommen, solange man sie nicht kaufen kann. */
+const DIAMOND_SOURCES = [
+  ['Tagesaufgabe schaffen', `+${DAILY_CHALLENGE_DIAMONDS}`],
+  ['Erfolg freischalten', `+${ACHIEVEMENT_DIAMONDS}`],
+  ['Level aufsteigen', '+2'],
+  ['Jedes fünfte Level', '+10'],
+  ['Glücksfund beim Drehen', '+1'],
+] as const;
+
+/** Lage und Größe der Stücke im Haufen (links, unten, Kante in Pixeln), hinten zuerst. */
+const PILE_SPOTS = [
+  [43, 40, 46], [22, 32, 46], [64, 32, 46], [2, 18, 46], [84, 18, 46], [43, 22, 46], [20, 4, 46], [66, 4, 46], [43, 0, 46],
+] as const;
+/** Kleine Pakete: wenige, dafür große Stücke. */
+const FEW_SPOTS: Record<number, readonly (readonly [number, number, number])[]> = {
+  1: [[28, 4, 76]],
+  3: [[36, 26, 60], [4, 4, 60], [68, 4, 60]],
+};
+
+function Pile({ icon, count }: { icon: string; count: number }) {
+  return (
+    <span className="shop-pile" aria-hidden="true">
+      {(FEW_SPOTS[count] ?? PILE_SPOTS.slice(-count)).map(([left, bottom, size]) => (
+        <AssetImage key={`${left}-${bottom}`} src={icon} alt="" style={{ left, bottom, width: size, height: size }} />
+      ))}
+    </span>
+  );
+}
+
+/** Menge samt Zugabe. */
+const total = (item: ShopItem) => item.amount + (item.bonus ? Math.floor(item.amount * (item.bonus / 100)) : 0);
 
 interface ShopItemCardProps {
   item: ShopItem;
+  /** Wie voll der Haufen ist, 1 bis 9. */
+  size: number;
+  goods: 'coins' | 'diamonds';
+  affordable: boolean;
   onPurchase: (item: ShopItem) => void;
-  canAfford: boolean;
-  type: 'coins' | 'diamonds' | 'special';
 }
 
-const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford, type }) => {
-  const getIcon = () => {
-    if (type === 'coins') return <AssetImage src={CURRENCY_ICON_ASSETS.coins} alt="" className="w-12 h-12 shrink-0" />;
-    if (type === 'diamonds') return <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-12 h-12 shrink-0" />;
-    return <Gift size={48} weight="fill" className="shrink-0 text-accent" aria-hidden="true" />;
-  };
+function ShopItemCard({ item, size, goods, affordable, onPurchase }: ShopItemCardProps) {
+  const unit = goods === 'coins' ? 'Coins' : 'Diamanten';
+  const price =
+    item.currency === 'real'
+      ? item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })
+      : String(item.price);
 
   return (
-    <m.div
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-    >
-      <GameCard className={`relative bg-card/70 ${item.popular ? 'ring-2 ring-accent' : ''} ${item.bestValue ? 'ring-2 ring-primary' : ''}`}>
-        {item.popular && (
-          <Badge className="absolute -top-2 right-3 bg-accent text-primary-foreground text-xs">
-            <Star size={10} weight="fill" className="mr-0.5" /> Beliebt
-          </Badge>
+    <GameCard className={cn('shop-item', item.bestValue && 'shop-item-best')}>
+      <span className="h-6">
+        {item.popular && <Badge className="shop-flag bg-accent text-accent-foreground">Beliebt</Badge>}
+        {item.bestValue && <Badge className="shop-flag bg-snow text-primary-foreground">Bestes Angebot</Badge>}
+      </span>
+      <Pile icon={CURRENCY_ICON_ASSETS[goods]} count={size} />
+      <h2 className="mt-2 text-base font-semibold">{item.name}</h2>
+      <p className="shop-amount mt-1">
+        {total(item).toLocaleString('de-DE')}
+        <span className="sr-only"> {unit}</span>
+      </p>
+      <p className="mt-1 mb-3 min-h-5 text-sm">
+        {item.extraDiamonds ? `und ${item.extraDiamonds} Diamanten` : item.bonus ? `mit ${item.bonus} % Bonus` : unit}
+      </p>
+      <GameButton
+        onClick={() => onPurchase(item)}
+        disabled={!affordable}
+        aria-label={`${item.name} kaufen: ${price}${item.currency === 'diamonds' ? ' Diamanten' : ''}`}
+        className="mt-auto w-full max-w-72 text-xl"
+      >
+        {item.currency === 'diamonds' && (
+          <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="size-5 object-contain" />
         )}
-        {item.bestValue && (
-          <Badge className="absolute -top-2 right-3 bg-primary text-primary-foreground text-xs">
-            <Lightning size={10} weight="fill" className="mr-0.5" /> Bestes Angebot
-          </Badge>
-        )}
-        
-        <div className="flex items-center gap-3 mb-3">
-          {getIcon()}
-          <div className="flex-1 min-w-0">
-            <h2 className="font-bold text-foreground">{item.name}</h2>
-            <p className="text-sm text-muted-foreground">{item.description}</p>
-            {item.bonus && (
-              <Badge variant="secondary" className="mt-1 text-xs bg-success-500/20 text-success-400">
-                +{item.bonus}% Bonus
-              </Badge>
-            )}
-          </div>
-        </div>
-        
-        <GameButton
-          onClick={() => onPurchase(item)}
-          disabled={!canAfford}
-          className="w-full disabled:opacity-100 disabled:text-muted-foreground"
-          variant={canAfford ? 'gold' : 'outline'}
-        >
-          {item.currency === 'real' ? (
-            <span>{item.price.toLocaleString('de-DE', { style: 'currency', currency: 'USD' })}</span>
-          ) : (
-            <span className="flex items-center gap-1">
-              <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="w-4 h-4" />
-              {item.price}
-            </span>
-          )}
-        </GameButton>
-      </GameCard>
-    </m.div>
+        {price}
+      </GameButton>
+    </GameCard>
   );
-};
+}
 
-export const MainShopScreen: React.FC = () => {
+const PILE_SIZES = [1, 3, 5, 7, 9];
+
+/** Der Tresor: Coins gegen Diamanten, Diamanten und Angebote noch ohne Kauf. */
+export function MainShopScreen() {
   const { gameState, setGameState } = useGame();
   const { params } = useNavigation();
   // Der Diamanten-Knopf der TopBar übergibt shopTab: 'diamonds'.
@@ -125,16 +142,9 @@ export const MainShopScreen: React.FC = () => {
 
   const handlePurchase = (item: ShopItem) => {
     if (item.currency === 'diamonds') {
-      if (gameState.diamonds < item.price) return;
-      
-      setGameState(prev => {
-        if (!prev) return prev;
-        const bonusAmount = item.bonus ? Math.floor(item.amount * (item.bonus / 100)) : 0;
-        return {
-          ...prev,
-          diamonds: prev.diamonds - item.price,
-          coins: prev.coins + item.amount + bonusAmount,
-        };
+      setGameState((prev) => {
+        if (!prev || prev.diamonds < item.price) return prev;
+        return { ...prev, diamonds: prev.diamonds - item.price, coins: prev.coins + total(item) };
       });
     } else {
       // Echtgeld-Käufe bräuchten einen Zahlungsanbieter; bis dahin nur ein Hinweis.
@@ -143,89 +153,76 @@ export const MainShopScreen: React.FC = () => {
   };
 
   return (
-    <ScreenShell>
-      <ScreenHeader
-        title="Shop"
-        icon={<ShoppingBag size={28} weight="fill" />}
-        subtitle="Hol dir Coins, Diamanten und Sonderangebote"
-      />
-
-      {/* Guthaben, einzeilig auch bei 320 px */}
-      <div className="flex gap-3 mb-6" aria-label="Guthaben" role="group">
-        <CurrencyPill currency="coins" value={gameState.coins} size="lg" className="flex-1" />
-        <CurrencyPill currency="diamonds" value={gameState.diamonds} size="lg" className="flex-1" />
-      </div>
-
-      {/* Shop Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="w-full mb-4 bg-card/50">
-          <TabsTrigger value="coins" className="flex-1 gap-1">
-            <Coins size={16} weight="fill" /> Coins
-          </TabsTrigger>
-          <TabsTrigger value="diamonds" className="flex-1 gap-1">
-            <Diamond size={16} weight="fill" /> Diamanten
-          </TabsTrigger>
-          <TabsTrigger value="special" className="flex-1 gap-1">
-            <Gift size={16} weight="fill" /> Angebote
-          </TabsTrigger>
+    <ScenePage scene="shop" title="Shop" note={`Du hast ${formatAmount(gameState.diamonds)} Diamanten`}>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
+        <TabsList className="segments">
+          <TabsTrigger value="coins">Coins</TabsTrigger>
+          <TabsTrigger value="diamonds">Diamanten</TabsTrigger>
+          <TabsTrigger value="special">Angebote</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="coins" className="mt-0">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {COIN_PACKS.map(item => (
+        <TabsContent value="coins">
+          <div className="shop-grid">
+            {COIN_PACKS.map((item, index) => (
               <ShopItemCard
                 key={item.id}
                 item={item}
-                type="coins"
+                size={PILE_SIZES[index] ?? 1}
+                goods="coins"
+                affordable={gameState.diamonds >= item.price}
                 onPurchase={handlePurchase}
-                canAfford={gameState.diamonds >= item.price}
               />
             ))}
           </div>
         </TabsContent>
 
-        <TabsContent value="diamonds" className="mt-0">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {DIAMOND_PACKS.map(item => (
+        <TabsContent value="diamonds">
+          <section className="panel mb-4 px-4 py-3">
+            <h2 className="text-xl">So verdienst du Diamanten</h2>
+            <dl className="mt-1 divide-y divide-border">
+              {DIAMOND_SOURCES.map(([source, amount]) => (
+                <div key={source} className="flex items-center justify-between gap-3 py-2">
+                  <dt>{source}</dt>
+                  <dd className="flex items-center gap-1.5 font-display text-xl leading-none font-bold">
+                    <AssetImage src={CURRENCY_ICON_ASSETS.diamonds} alt="" className="size-5 object-contain" />
+                    {amount}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <div className="shop-grid">
+            {DIAMOND_PACKS.map((item, index) => (
               <ShopItemCard
                 key={item.id}
                 item={item}
-                type="diamonds"
+                size={PILE_SIZES[index] ?? 1}
+                goods="diamonds"
+                affordable
                 onPurchase={handlePurchase}
-                canAfford={true} // Real money, always "affordable"
               />
             ))}
           </div>
         </TabsContent>
 
-        <TabsContent value="special" className="mt-0">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {SPECIAL_OFFERS.map(item => (
-              <ShopItemCard
-                key={item.id}
-                item={item}
-                type="special"
-                onPurchase={handlePurchase}
-                canAfford={item.currency === 'real' || gameState.diamonds >= item.price}
-              />
-            ))}
+        <TabsContent value="special">
+          <div className="grid justify-items-center gap-4">
+            <div className="w-full max-w-sm">
+              <ShopItemCard item={STARTER_PACK} size={9} goods="coins" affordable onPurchase={handlePurchase} />
+            </div>
+            <p className="text-center text-muted-foreground">Bald gibt es hier mehr Angebote.</p>
           </div>
-          <GameCard className="mt-4 bg-accent/10 border-accent/30 text-center">
-            <Gift size={32} weight="fill" className="text-accent mx-auto mb-2" aria-hidden="true" />
-            <p className="text-sm text-muted-foreground">
-              Bald gibt es mehr Sonderangebote!
-            </p>
-          </GameCard>
         </TabsContent>
       </Tabs>
 
       <GameDialog
+        centered
         open={comingSoon}
         onOpenChange={setComingSoon}
         title="Bald verfügbar"
-        description="In-App-Käufe gibt es bald! Das hier ist eine Demo."
+        description="Käufe mit echtem Geld gibt es noch nicht. Dir wurde nichts berechnet."
         actions={<GameButton onClick={() => setComingSoon(false)}>Verstanden</GameButton>}
       />
-    </ScreenShell>
+    </ScenePage>
   );
-};
+}

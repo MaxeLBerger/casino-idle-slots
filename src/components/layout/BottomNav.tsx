@@ -9,7 +9,7 @@ import type { GameScreen } from '@/types/navigation.types';
 import { NAV_DESTINATIONS } from '@/constants/navigation.constants';
 
 /**
- * Navigation unten nach Mockup A: fünf Ziele im Daumenbereich. Der Punkt an "Personal" erscheint,
+ * Navigation unten: fünf Ziele im Daumenbereich. Der Punkt an "Personal" erscheint,
  * sobald eine Kraft eingestellt oder ausgebaut werden kann (dieselbe Regel wie "Ausbau möglich"
  * auf der Karte).
  */
@@ -30,7 +30,7 @@ const NavItems = memo(function NavItems({ current, navigateTo, workerReady }: Na
   return (
     <nav
       aria-label="Hauptnavigation"
-      className="relative z-40 h-[var(--nav-h)] shrink-0 border-t border-border/50 bg-background/95 backdrop-blur-md"
+      className="relative z-40 h-[var(--nav-h)] shrink-0 border-t border-line bg-surface-hud"
     >
       <ul className="mx-auto flex h-full max-w-xl items-stretch gap-1 px-2 py-1.5">
         {NAV_DESTINATIONS.map((item) => {
@@ -43,12 +43,12 @@ const NavItems = memo(function NavItems({ current, navigateTo, workerReady }: Na
                 onClick={() => navigateTo(item.screen)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'focus-inset flex min-h-11 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold transition-colors',
-                  active ? 'bg-card text-gold-300' : 'text-snow/80 hover:bg-card/60 hover:text-snow',
+                  'focus-inset flex min-h-11 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-[13px] font-semibold leading-tight transition-colors',
+                  active ? 'bg-muted text-snow' : 'text-muted-foreground hover:bg-muted/50 hover:text-snow',
                 )}
               >
                 <span className="relative">
-                  <AssetImage src={item.icon} alt="" className="h-6 w-6 object-contain" />
+                  <AssetImage src={item.icon} alt="" className={cn('h-7 w-7 object-contain', !active && 'opacity-80')} />
                   {dot && (
                     <span
                       aria-hidden

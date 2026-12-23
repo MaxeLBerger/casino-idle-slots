@@ -82,7 +82,7 @@ function AppShell() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-dvh bg-background flex items-center justify-center">
         <GameCard className="p-8 text-center">
           <m.div
             animate={{ rotate: 360 }}
@@ -91,7 +91,7 @@ function AppShell() {
           >
             <Sparkle size={48} weight="fill" className="text-primary" />
           </m.div>
-          <h2 className="text-2xl font-bold orbitron mb-2">Casino wird geladen …</h2>
+          <h2 className="text-2xl font-bold font-display mb-2">Casino wird geladen …</h2>
         </GameCard>
       </div>
     )
@@ -127,7 +127,7 @@ function AppShell() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="w-full h-screen"
+          className="w-full h-dvh"
         >
           <StoryIntro onComplete={handleOnboardingComplete} onLeave={handleOnboardingComplete} />
         </m.div>
@@ -137,7 +137,7 @@ function AppShell() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="w-full h-screen"
+          className="w-full h-dvh"
         >
           <MainLayout>
             <ScreenRouter />

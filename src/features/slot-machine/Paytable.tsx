@@ -1,50 +1,75 @@
 import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constants';
 import { AssetImage } from '@/components/ui/asset-image';
-import { cn } from '@/lib/utils';
+import { GameButton } from '@/components/game/GameButton';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { formatAmount } from '@/lib/utils';
 import type { SlotMachineConfig } from '@/types';
-import { formatFactor, formatMultiplier, lineMultiplier, symbolName } from './win-text';
+import { formatMultiplier, lineMultiplier, symbolName } from './win-text';
 
-const VOLATILITY = { low: 'niedrig', medium: 'mittel', high: 'hoch', extreme: 'extrem' } as const;
+const VOLATILITY = {
+  low: 'niedrig, oft kleine Gewinne',
+  medium: 'mittel',
+  high: 'hoch, selten große Gewinne',
+  extreme: 'extrem, sehr selten sehr große Gewinne',
+} as const;
 
 interface PaytableProps {
   machine: SlotMachineConfig;
-  /** Symbol der zuletzt getroffenen vollen Linie; sein Feld leuchtet. */
-  highlight?: string | null;
+  name: string;
+  bet: number;
 }
 
-/** Gewinnplan als immer sichtbare Symbolleiste, direkt aus der Maschinenkonfiguration. */
-export function Paytable({ machine, highlight = null }: PaytableProps) {
+/** Knopf "Gewinnplan" mit Dialog, direkt aus der Maschinenkonfiguration und für den aktuellen Einsatz. */
+export function Paytable({ machine, name, bet }: PaytableProps) {
   const profile = machine.payoutProfile;
   const assets = SLOT_SYMBOL_ASSETS[machine.tier];
-  const rows = machine.symbols
-    .map(symbol => ({ symbol, multiplier: lineMultiplier(machine, symbol) }))
-    .sort((a, b) => a.multiplier - b.multiplier);
+  const lines = machine.symbols
+    .map((symbol) => ({ symbol, count: machine.reels, multiplier: lineMultiplier(machine, symbol) }))
+    .sort((a, b) => b.multiplier - a.multiplier);
+  const rows = [
+    { symbol: 'ultra', title: 'Ultra-Jackpot', multiplier: profile.ultraJackpotMultiplier },
+    { symbol: 'wild', title: 'Jackpot', multiplier: profile.jackpotMultiplier },
+    ...lines.map((line) => ({ ...line, title: `${machine.reels} ${symbolName(line.symbol, machine.reels)}` })),
+  ];
   const rtp = (profile.verifiedRtp * 100).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <section aria-labelledby="paytable-title" className="flex flex-col gap-2">
-      <h2 id="paytable-title" className="sr-only">Gewinnplan</h2>
-      <ul className="grid grid-cols-4 gap-2 lg:grid-cols-2">
-        {rows.map(row => (
-          <li key={row.symbol} className={cn('paytable-chip', highlight === row.symbol && 'paytable-chip-hit')}>
-            <AssetImage
-              src={assets[row.symbol as SlotSymbolId]}
-              alt=""
-              className="size-6 shrink-0 object-contain min-[390px]:size-7 lg:size-10"
-            />
-            <span className="sr-only">{`${machine.reels} ${symbolName(row.symbol, machine.reels)}: `}</span>
-            <span>{formatFactor(row.multiplier)}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="flex justify-between gap-3 text-xs text-snow/70">
-        <p>{machine.reels} gleiche auf der Linie gewinnen</p>
-        <p className="shrink-0">Quote {rtp} %</p>
-      </div>
-      <p className="text-xs text-snow/60">
-        Paar {formatMultiplier(profile.consolationMultiplier)} · Jackpot {formatMultiplier(profile.jackpotMultiplier)} ·
-        Ultra-Jackpot {formatMultiplier(profile.ultraJackpotMultiplier)} · Volatilität {VOLATILITY[profile.volatility]}
-      </p>
-    </section>
+    <Dialog>
+      <DialogTrigger asChild>
+        <GameButton variant="ghost" className="slot-plan-button">
+          Gewinnplan
+        </GameButton>
+      </DialogTrigger>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-popover p-5 sm:max-w-md">
+        <DialogHeader className="pr-8 text-left">
+          <DialogTitle className="text-3xl">Gewinnplan</DialogTitle>
+          <DialogDescription>
+            {name}, Einsatz {formatAmount(bet)}. Nur die mittlere Reihe zählt.
+          </DialogDescription>
+        </DialogHeader>
+        <ul className="grid gap-1.5">
+          {rows.map((row) => (
+            <li key={row.symbol} className="flex items-center gap-3 rounded-xl bg-muted/50 py-1 pr-4 pl-1">
+              <span className="plan-symbol">
+                <AssetImage src={assets[row.symbol as SlotSymbolId]} alt="" />
+              </span>
+              <span className="flex-1 font-semibold">{row.title}</span>
+              <span className="text-sm text-muted-foreground">{formatMultiplier(row.multiplier)}</span>
+              <span className="min-w-16 text-right font-display text-xl font-bold text-gold-400">
+                {formatAmount(Math.floor(bet * row.multiplier))}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          <dt className="text-muted-foreground">Trostpreis</dt>
+          <dd>Ein Paar bringt {formatMultiplier(profile.consolationMultiplier)} Einsatz</dd>
+          <dt className="text-muted-foreground">Quote</dt>
+          <dd>{rtp} % fließen im Schnitt zurück</dd>
+          <dt className="text-muted-foreground">Schwankung</dt>
+          <dd>{VOLATILITY[profile.volatility]}</dd>
+        </dl>
+      </DialogContent>
+    </Dialog>
   );
 }
