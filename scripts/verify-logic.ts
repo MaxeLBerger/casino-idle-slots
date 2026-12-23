@@ -32,9 +32,10 @@ import {
   claimDailyChallenge,
   updateLoginStreak,
   getTodayKey,
+  getDailyChallenge,
 } from '@/lib/progression';
 import { calculatePrestigeReward, calculatePrestigeMultiplier, applyPrestige } from '@/lib/prestige';
-import { ACHIEVEMENTS } from '@/lib/achievements';
+import { ACHIEVEMENTS, generateDailyChallenge } from '@/lib/achievements';
 import { evaluateSpin } from '@/lib/slot-engine';
 import { GOALS, getNextGoal } from '@/lib/goals';
 import type { GameState } from '@/types/game.types';
@@ -313,17 +314,29 @@ section('Achievements');
 section('Tagesaufgaben');
 // ---------------------------------------------------------------------------
 {
-  let state = rolloverDailyChallenge({ ...fresh(), lifetimeSpins: 500 });
-  check('Rollover setzt das heutige Datum', state.dailyChallengeDate === getTodayKey());
+  // Feste Uhrzeit: sonst hängt das Ergebnis vom Ausführungstag ab.
+  const noon = new Date(2026, 11, 14, 12);
+  let state = rolloverDailyChallenge({ ...fresh(), lifetimeSpins: 500 }, noon);
+  check('Rollover setzt das heutige Datum', state.dailyChallengeDate === '2026-12-14');
   check('Baseline übernimmt den aktuellen Stand', state.dailyChallengeBaseline.spins === 500);
   check('Fortschritt startet bei 0', state.dailyChallengeProgress === 0);
 
   // 20 Spins später
-  state = updateDailyChallengeProgress({ ...state, lifetimeSpins: 520 });
-  const challengeIsSpins = state.dailyChallengeProgress === 20;
+  state = updateDailyChallengeProgress({ ...state, lifetimeSpins: 520 }, 0, noon);
+  const expected = getDailyChallenge(state).type === 'spins' ? 20 : 0;
   check('Fortschritt misst die Differenz zur Baseline (falls Spin-Aufgabe)',
-    challengeIsSpins || state.dailyChallengeProgress === 0,
+    state.dailyChallengeProgress === expected,
     `progress=${state.dailyChallengeProgress}`);
+
+  const perTitle = new Map<string, number>();
+  for (let i = 0; i < 365; i++) {
+    const day = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
+    const { title } = generateDailyChallenge(day);
+    perTitle.set(title, (perTitle.get(title) ?? 0) + 1);
+  }
+  check('2027: jede Aufgabe an mindestens 10 % der Tage',
+    perTitle.size === 7 && Math.min(...perTitle.values()) >= 37,
+    [...perTitle.values()].join('/'));
 
   // Nicht abgeschlossen -> nicht einlösbar
   const openChallenge: GameState = { ...state, dailyChallengeCompleted: false };
@@ -346,7 +359,9 @@ section('Login-Streak');
 // ---------------------------------------------------------------------------
 {
   const today = getTodayKey();
-  const yesterday = getTodayKey(new Date(Date.now() - 86400_000));
+  const previousDay = new Date();
+  previousDay.setDate(previousDay.getDate() - 1);
+  const yesterday = getTodayKey(previousDay);
 
   const firstLogin = updateLoginStreak({ ...fresh(), lastLoginDate: '' });
   check('erster Login startet bei 1', firstLogin.loginStreak === 1, `streak=${firstLogin.loginStreak}`);
