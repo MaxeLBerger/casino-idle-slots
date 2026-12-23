@@ -1,0 +1,16 @@
+{
+  // Typprüfung für alles außerhalb von src/: Skripte, Tests im Browser und Konfiguration.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tools.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": [
+    "src/vite-end.d.ts",
+    "scripts/**/*.ts",
+    "e2e",
+    "playwright.config.ts",
+    "vitest.config.ts",
+    "vite.config.ts"
+  ]
+}

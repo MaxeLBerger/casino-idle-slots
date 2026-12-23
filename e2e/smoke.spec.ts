@@ -1,0 +1,123 @@
+import type { Page } from '@playwright/test';
+
+import { ACHIEVEMENTS } from '../src/lib/achievements';
+import { expect, test } from './fixtures';
+
+const STORAGE_KEY = 'casino-idle-slots:v1';
+
+/**
+ * Legt vor dem ersten Laden einen Spielstand an, beim Neuladen nicht noch einmal.
+ * Alle Erfolge gelten als erreicht, damit keine Belohnung die Coins verändert.
+ */
+async function seedSave(page: Page) {
+  const state = {
+    hasCompletedOnboarding: true,
+    coins: 1000,
+    unlockedAchievements: ACHIEVEMENTS.map((achievement) => achievement.id),
+  };
+  await page.addInitScript(
+    ([key, value]) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem(key, value);
+    },
+    [STORAGE_KEY, JSON.stringify({ version: 1, savedAt: Date.now(), state })],
+  );
+}
+
+const savedState = (page: Page) =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null')?.state, STORAGE_KEY);
+
+/** Alle Bilder im Dokument müssen geladen und darstellbar sein (auch die mit loading="lazy"). */
+async function expectImagesLoaded(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.images]
+          .map((img) => {
+            img.loading = 'eager';
+            return img.complete && img.naturalWidth > 0 ? null : img.getAttribute('src');
+          })
+          .filter((src) => src !== null),
+      ),
+    )
+    .toEqual([]);
+}
+
+/** Weder die Seite noch ein Scroll-Bereich darf seitlich überstehen. */
+async function expectNoHorizontalOverflow(page: Page, screen: string) {
+  const overflow = await page.evaluate(() =>
+    [document.documentElement, ...document.querySelectorAll('.overflow-y-auto')]
+      .map((element) => element.scrollWidth - element.clientWidth)
+      .filter((pixels) => pixels > 0),
+  );
+  expect(overflow, `horizontaler Überlauf auf: ${screen}`).toEqual([]);
+}
+
+const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
+
+test('neuer Spieler kommt vom Titelbild auf die Stadtkarte', async ({ page }) => {
+  await page.goto('./');
+  await button(page, 'Spiel starten').click();
+  await button(page, 'Überspringen ›').click();
+  await expect(button(page, 'Classic Lounge')).toBeVisible();
+  await expectImagesLoaded(page);
+});
+
+test('Spin wird gutgeschrieben, Personal bleibt nach dem Neuladen', async ({ page }) => {
+  await seedSave(page);
+  // Nach dem Neuladen kann je nach Dauer ein Offline-Ertrag gemeldet werden.
+  await page.addLocatorHandler(button(page, 'Einsammeln'), (collect) => collect.click());
+
+  await page.goto('./');
+  await button(page, 'Weiterspielen').click();
+  await button(page, 'Classic Lounge').click();
+  await expectImagesLoaded(page);
+
+  // Fester Zufall: dreimal Kirsche, kein Jackpot, kein Diamant. Einsatz 10, Gewinn 43.
+  await page.evaluate(() => {
+    Math.random = () => 0.2;
+  });
+  await button(page, /^Drehen/).click();
+  await expect(page.getByText('Gewinn: +43')).toBeVisible();
+  await expect.poll(async () => (await savedState(page)).coins).toBe(1000 - 10 + 43);
+
+  await button(page, 'Zurück').click();
+  await button(page, 'Worker HQ').click();
+  await button(page, /^Einstellen: 50$/).click();
+  await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();
+  await expectImagesLoaded(page);
+
+  await page.reload();
+  await expect(page.getByText(/· 1\/s ·/)).toBeVisible();
+  const state = await savedState(page);
+  expect(state.workers).toEqual({ cashier: 1 });
+  // 983 nach dem Einstellen, danach kommt nur noch Idle-Einkommen dazu.
+  expect(state.coins).toBeGreaterThanOrEqual(983);
+  expect(state.lifetimeSpins).toBe(1);
+  await button(page, 'Weiterspielen').click();
+  await button(page, 'Worker HQ').click();
+  await expect(page.getByText('Stufe 1', { exact: true })).toBeVisible();
+});
+
+test('bei 320 px Breite steht nichts seitlich über', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seedSave(page);
+  await page.goto('./');
+  await expect(button(page, 'Weiterspielen')).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'Titelbild');
+
+  await button(page, 'Weiterspielen').click();
+  await expect(button(page, 'Classic Lounge')).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'Stadtkarte');
+
+  await button(page, 'Classic Lounge').click();
+  await expect(button(page, /^Drehen/)).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'Spielautomat');
+
+  await button(page, 'Zurück').click();
+  await button(page, 'Worker HQ').click();
+  await expect(button(page, /^Einstellen: 50$/)).toBeVisible();
+  await expectNoHorizontalOverflow(page, 'Personal');
+  await expectImagesLoaded(page);
+});

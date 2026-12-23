@@ -1,6 +1,6 @@
 name: Prüfen
 
-# Typen, Lint, Build, Build-Größen, Spiellogik und Asset-Pfade.
+# Typen, Lint, Unit-Tests, Build, Build-Größen, Spiellogik, Asset-Pfade und Smoke-Test im Browser.
 # Läuft bei jedem Pull Request (ohne Branch-Filter, weil Branches gestapelt werden).
 # deploy.yml ruft diese Datei vor dem Veröffentlichen auf: so laufen die Prüfungen auch
 # bei jedem Push auf main, ohne ein zweites Mal zu starten.
@@ -29,6 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm test
       - run: npm run build
       # Vergleich mit docs/baseline/aktuell (Toleranz +1 %). Wächst der Build gewollt,
       # kommt die neue build.json mit Begründung im PR dorthin.
@@ -39,3 +40,13 @@ jobs:
           node tools/audit/compare.mjs docs/baseline/aktuell .audit-out --only=build
       - run: npm run verify:logic
       - run: npm run verify:assets
+      # Nur Chromium, zwischengespeichert je Playwright-Version. Die Systempakete prüft install jedes Mal.
+      - id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Baut selbst noch einmal und prüft gegen vite preview unter /casino-idle-slots/.
+      - run: npm run test:e2e

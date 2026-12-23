@@ -7,6 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev          # Vite dev server (http://localhost:5173)
 npm run check        # typecheck + lint — run before considering a feature done
+npm test             # Vitest unit/component tests (src/**/*.test.ts(x), jsdom)
+npm run test:watch   # same, in watch mode
+npm run test:e2e     # Playwright smoke test against a fresh production build
 npm run typecheck    # tsc -b --noEmit
 npm run lint         # eslint .
 npm run build        # tsc -b && vite build (strict — use this)
@@ -14,7 +17,11 @@ npm run build:fast   # skips type checking, quick iteration only
 npm run preview      # serve the production build
 ```
 
-There is no test framework in this repo (no Vitest/Playwright/Jest). Verification is `npm run check`, `npm run build`, the two scripts below, and manual browser testing at 320px width minimum.
+Verification is `npm run check`, `npm test`, `npm run build`, the scripts below, the smoke test, and manual browser testing at 320px width minimum.
+
+- Vitest ([vitest.config.ts](vitest.config.ts)) reuses the Vite config, so the `@/` alias works. No globals: import `describe`/`it`/`expect` from `vitest`; [src/test/setup.ts](src/test/setup.ts) cleans up Testing Library and `localStorage`.
+- [e2e/smoke.spec.ts](e2e/smoke.spec.ts) builds, serves `vite preview` under `/casino-idle-slots/` (port 4317, override with `E2E_PORT`) in demo mode and overwrites `dist/`. It fails on assets outside the base path or missing, page errors, a spin that is not credited, lost state after reload and horizontal overflow at 320px. On Windows it drives the installed Edge; CI uses Playwright's Chromium. Always import `test` from [e2e/fixtures.ts](e2e/fixtures.ts) (throwaway profile, cleanup by profile name).
+- `npm run typecheck` also covers `scripts/*.ts`, `e2e/` and the config files via [tsconfig.tools.json](tsconfig.tools.json).
 
 ```bash
 npm run verify:logic   # 109 assertions over the real game logic (idle loop, upgrades, prestige, XP, achievements, challenges, slot config)
@@ -22,9 +29,9 @@ npm run verify:assets  # every referenced asset path exists, no image above 400 
 npm run verify:rtp     # solver that prints paste-ready paytables; the RTP assertions live in verify:logic
 ```
 
-`verify:logic` pulls `tsx` via npx (not a dependency) and exits non-zero on failure. Both are the closest thing to a test suite here — extend `scripts/verify-logic.ts` when you add game logic.
+`verify:logic` runs on the pinned `tsx` devDependency and exits non-zero on failure. Extend `scripts/verify-logic.ts` when you add game logic.
 
-`npm run check` passes without errors or warnings. `.github/workflows/ci.yml` runs check, build, verify:logic and verify:assets on every pull request.
+`npm run check` passes without errors or warnings. `.github/workflows/ci.yml` runs check, test, build, verify:logic, verify:assets and test:e2e on every pull request; `deploy.yml` reuses it as its gate.
 
 ### MCP dev server
 

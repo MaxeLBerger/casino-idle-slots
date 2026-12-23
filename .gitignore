@@ -47,6 +47,8 @@ coverage
 *.coverage
 .nyc_output
 .vitest
+test-results/
+playwright-report/
 
 # Temporary files
 *.tmp
