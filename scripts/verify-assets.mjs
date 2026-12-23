@@ -15,6 +15,10 @@ const ALPHA_REQUIRED = [
   /^public[\\/]assets[\\/]ui_items[\\/]/,
   /^public[\\/]assets[\\/]actions[\\/]action_(spin_button|autospintoggle|loading_spinner)\.webp$/,
   /^public[\\/]assets[\\/]slots[\\/](jackpot|scatter_galaxy_chip|bonus_vault_door)\.webp$/,
+  // Walzensymbole stehen auf Elfenbein, Porträts auf farbigen Reihen.
+  /^public[\\/]assets[\\/]slots[\\/][a-z_0-9]+[\\/](?!.*_background\.webp$)/,
+  /^public[\\/]assets[\\/]staff[\\/]/,
+  /^public[\\/]assets[\\/]avatars[\\/]/,
 ];
 function webpHasAlpha(file) {
   const b = readFileSync(file);
