@@ -5,8 +5,9 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Base URL für Deployment auf https://maximilianhaak.de/casino-idle-slots/
-  base: process.env.NODE_ENV === 'production' ? '/casino-idle-slots/' : '/',
+  // Basispfad: GitHub Pages liefert unter /casino-idle-slots/ aus. Eine eigene
+  // Adresse (z. B. Cloudflare Pages) baut mit VITE_BASE=/ an der Wurzel.
+  base: process.env.VITE_BASE ?? (process.env.NODE_ENV === 'production' ? '/casino-idle-slots/' : '/'),
   
   plugins: [
     react(),
