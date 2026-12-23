@@ -60,8 +60,8 @@ async function mount() {
   const view = renderHook(() => useSupabaseGameState<GameState>(DEFAULT_GAME_STATE));
   await flush();
   const hook = () => {
-    const [value, setValue, deleteValue, isLoading, userId, saveImmediately, , lastSeenAt] = view.result.current;
-    return { value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSeenAt };
+    const [value, setValue, deleteValue, isLoading, userId, saveImmediately, , lastSeenAt, status] = view.result.current;
+    return { value, setValue, deleteValue, isLoading, userId, saveImmediately, lastSeenAt, status };
   };
   return { hook, unmount: view.unmount };
 }
@@ -167,15 +167,36 @@ describe('Fehler und Sonderfälle', () => {
     expect(console.error).not.toHaveBeenCalled();
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('überschreibt nach einem Ladefehler den vorhandenen Stand mit dem Standardstand', async () => {
+  it('speichert nach einem Ladefehler nichts und löscht nichts', async () => {
     db.row = { user_id: 'user-1', coins: 1_000_000 };
     db.loadError = { code: '500' };
     const { hook } = await mount();
     expect(hook().value).toBe(DEFAULT_GAME_STATE);
+    expect(hook().status).toMatchObject({ loadError: 'unavailable', canStartOver: false });
 
     await act(async () => hook().setValue(prev => ({ ...prev, coins: prev.coins + 1 })));
-    expect(db.row!.coins).toBe(201);
+    await advance(65_000, 1000);
+    let ok = true;
+    await act(async () => { ok = await hook().saveImmediately(); });
+    await act(async () => { window.dispatchEvent(new Event('pagehide')); });
+    await act(() => hook().deleteValue());
+    let started = true;
+    act(() => { started = hook().status.startOver(); });
+
+    expect(ok).toBe(false);
+    expect(started).toBe(false);
+    expect(db.upserts + db.deletes).toBe(0);
+    expect(db.row!.coins).toBe(1_000_000);
+  });
+
+  it('behandelt eine Ausnahme beim Laden wie einen Ladefehler', async () => {
+    // Kaputte Zeile: der Zugriff wirft beim Auslesen.
+    db.row = new Proxy({}, { get: () => { throw new Error('kaputt'); } }) as Row;
+    const { hook } = await mount();
+    expect(hook().status.loadError).toBe('unavailable');
+    await act(async () => hook().setValue(prev => ({ ...prev, coins: 1 })));
+    await advance(35_000, 1000);
+    expect(db.upserts).toBe(0);
   });
 
   it('meldet einen Speicherfehler als false', async () => {
@@ -186,16 +207,41 @@ describe('Fehler und Sonderfälle', () => {
     expect(ok).toBe(false);
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('verwirft Speicherwünsche, solange ein Request läuft', async () => {
+  it('holt Speicherwünsche nach, die während eines Requests kommen', async () => {
+    const { hook } = await mount();
+    db.delay = 3000;
+    await act(async () => hook().setValue(prev => ({ ...prev, coins: 1 })));
+    await act(async () => hook().setValue(prev => ({ ...prev, coins: 2 })));
+    await act(async () => hook().setValue(prev => ({ ...prev, coins: 3 })));
+
+    await advance(10_000, 500);
+    // Erster Request plus genau ein Nachzügler mit dem neuesten Stand.
+    expect(db.upserts).toBe(2);
+    expect(db.row!.coins).toBe(3);
+  });
+
+  it('liefert saveImmediately während eines Requests das Ergebnis des Nachzüglers', async () => {
     const { hook } = await mount();
     db.delay = 3000;
     await act(async () => hook().setValue(prev => ({ ...prev, coins: 1 })));
     await act(async () => hook().setValue(prev => ({ ...prev, coins: 2 })));
 
-    await advance(10_000, 500);
-    expect(db.upserts).toBe(1);
-    expect(db.row!.coins).toBe(1);
+    let ok: boolean | undefined;
+    await act(async () => { void hook().saveImmediately().then(r => { ok = r; }); });
+    expect(ok).toBeUndefined();
+    await advance(6000, 500);
+    expect(ok).toBe(true);
+    expect(db.row!.coins).toBe(2);
+  });
+
+  it('meldet Speicherfehler im Status und hebt die Meldung nach Erfolg auf', async () => {
+    const { hook } = await mount();
+    db.saveError = { message: 'nein' };
+    await act(async () => { await hook().saveImmediately(); });
+    expect(hook().status.saveError).toBe('failed');
+    db.saveError = null;
+    await act(async () => { await hook().saveImmediately(); });
+    expect(hook().status.saveError).toBeNull();
   });
 
   it('sichert bei pagehide auch ins Backend', async () => {
@@ -206,16 +252,34 @@ describe('Fehler und Sonderfälle', () => {
     expect(db.row!.coins).toBe(2);
   });
 
-  // IST (Nebenbefund, kein Schritt geplant): Braucht das Laden länger als ein Render,
-  // wird der 30-s-Autosave nie eingerichtet.
-  it('richtet keinen Autosave ein, wenn das Backend verzögert antwortet', async () => {
+  // Früher wurde der Autosave nie eingerichtet, wenn das Laden länger als ein Render dauerte.
+  it('richtet den Autosave auch ein, wenn das Backend verzögert antwortet', async () => {
     db.delay = 100;
     const { hook } = await mount();
     await advance(100);
     expect(hook().isLoading).toBe(false);
 
+    // Die sofortige Speicherung scheitert; nur der Autosave kann sie nachholen.
+    db.delay = 0;
+    db.saveError = { message: 'nein' };
+    await act(async () => hook().setValue(prev => ({ ...prev, coins: 5 })));
+    db.saveError = null;
+    expect(db.upserts).toBe(1);
+
+    await advance(30_000, 1000);
+    expect(db.upserts).toBe(2);
+    expect(db.row!.coins).toBe(5);
+  });
+
+  it('überschreibt neueren Fortschritt eines anderen Geräts nicht, solange hier nichts geändert wurde', async () => {
+    db.row = { user_id: 'user-1', coins: 10 };
+    await mount();
+    db.row = { user_id: 'user-1', coins: 9000 };
+
     await advance(65_000, 1000);
+    await act(async () => { window.dispatchEvent(new Event('pagehide')); });
     expect(db.upserts).toBe(0);
+    expect(db.row!.coins).toBe(9000);
   });
 
   it('speichert ohne angemeldeten Nutzer nicht', async () => {

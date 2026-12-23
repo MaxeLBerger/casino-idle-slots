@@ -6,11 +6,11 @@ import { toast } from 'sonner';
 import { GameProvider, useGame } from '@/contexts/GameContext';
 import { DEFAULT_GAME_STATE } from '@/constants/game.constants';
 import { ACHIEVEMENTS } from '@/lib/achievements';
-import { advance, flush, readSave, TODAY, useFixedClock, writeSave } from '@/test/helpers';
+import { advance, flush, readSave, STORAGE_KEY, TODAY, useFixedClock, writeSave } from '@/test/helpers';
 import type { GameState } from '@/types/game.types';
 
 vi.mock('@/lib/supabase', () => ({ isDemoMode: true, supabase: null, hasBackendFeatures: false }));
-vi.mock('sonner', () => ({ toast: { success: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), dismiss: vi.fn() } }));
 
 const HOUR = 3_600_000;
 /** Alle Erfolge schon erreicht: so verfälschen ihre Prämien die Rechnungen nicht. */
@@ -37,6 +37,8 @@ function run<T>(action: () => T): T {
 beforeEach(() => {
   useFixedClock();
   vi.mocked(toast.success).mockClear();
+  vi.mocked(toast.error).mockClear();
+  vi.mocked(toast.dismiss).mockClear();
 });
 afterEach(() => vi.useRealTimers());
 
@@ -89,12 +91,12 @@ describe('Sitzungsstart', () => {
     expect(state().lastLoginDate).toBe(''); // auch Serie und Tageswechsel gehen verloren
   });
 
-  // IST: wird in Schritt 07 geändert
-  it('überschreibt einen defekten Stand sofort mit dem Standardstand', async () => {
+  it('lässt einen defekten Stand beim Sitzungsstart unangetastet', async () => {
     localStorage.setItem('casino-idle-slots:v1', '{kaputt');
     vi.spyOn(console, 'error').mockImplementation(() => {});
     await start();
-    expect(readSave()?.state.coins).toBe(DEFAULT_GAME_STATE.coins);
+    expect(localStorage.getItem('casino-idle-slots:v1')).toBe('{kaputt');
+    expect(localStorage.getItem('casino-idle-slots:v1:corrupt')).toBe('{kaputt');
   });
 });
 
@@ -255,5 +257,83 @@ describe('Tagesaufgabe und Neustart', () => {
   it('useGame ohne Provider wirft', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => renderHook(() => useGame())).toThrow('useGame must be used within a GameProvider');
+  });
+});
+
+describe('Hinweise zum Spielstand', () => {
+  beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
+
+  it('meldet einen unlesbaren Stand und speichert erst nach "Neu anfangen"', async () => {
+    localStorage.setItem(STORAGE_KEY, '{kaputt');
+    const { state } = await start();
+    expect(state().coins).toBe(DEFAULT_GAME_STATE.coins);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    const [title, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    expect(title).toBe('Spielstand konnte nicht gelesen werden');
+    expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu anfangen' } });
+
+    await advance(35_000, 1000);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('{kaputt');
+
+    const event = { preventDefault: vi.fn() };
+    act(() => options.action.onClick(event));
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(toast.dismiss).toHaveBeenCalledWith(options.id);
+    expect(readSave()?.state.loginStreak).toBe(1);
+    expect(toast.success).toHaveBeenCalledWith('Neuer Spielstand wird ab jetzt gespeichert.');
+  });
+
+  it('meldet ein gescheitertes "Neu anfangen" mit Hinweis zum Neuladen und lässt den Hinweis stehen', async () => {
+    localStorage.setItem(STORAGE_KEY, '{kaputt');
+    await start();
+    const [, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    // Ein anderer Tab hat den Hauptschlüssel inzwischen verändert.
+    localStorage.setItem(STORAGE_KEY, '{anders');
+
+    const event = { preventDefault: vi.fn() };
+    act(() => options.action.onClick(event));
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(toast.dismiss).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalledWith('Neuer Spielstand wird ab jetzt gespeichert.');
+    const [title, failure] = vi.mocked(toast.error).mock.calls[vi.mocked(toast.error).mock.calls.length - 1] as [string, any];
+    expect(title).toBe('Neu anfangen nicht möglich');
+    expect(failure).toMatchObject({
+      id: options.id,
+      duration: Infinity,
+      dismissible: false,
+      description: expect.stringContaining('lade die Seite neu'),
+      action: { label: 'Neu laden' },
+    });
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('{anders');
+  });
+
+  it('macht auch die Hinweise ohne Neuanfang nicht wegwischbar', async () => {
+    localStorage.setItem('casino-idle-slots:v1:corrupt', 'a');
+    localStorage.setItem('casino-idle-slots:v1:corrupt:2', 'b');
+    localStorage.setItem('casino-idle-slots:v1:corrupt:3', 'c');
+    localStorage.setItem(STORAGE_KEY, '{kaputt');
+    await start();
+    const [, options] = vi.mocked(toast.error).mock.calls[0] as [string, any];
+    expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu laden' } });
+  });
+
+  it('meldet einen vollen Speicher einmal statt bei jedem Speichern', async () => {
+    const { game } = await start({ coins: 5 });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('voll', 'QuotaExceededError');
+    });
+    await act(() => game().saveGame());
+    await act(() => game().saveGame());
+    await advance(35_000, 1000);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    expect(toast.error).toHaveBeenCalledWith('Speichern fehlgeschlagen', expect.objectContaining({
+      description: expect.stringContaining('Browser-Speicher ist voll'),
+    }));
+  });
+
+  it('zeigt bei einem gesunden Stand keinen Hinweis', async () => {
+    await start({ coins: 5 });
+    await advance(35_000, 1000);
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });
