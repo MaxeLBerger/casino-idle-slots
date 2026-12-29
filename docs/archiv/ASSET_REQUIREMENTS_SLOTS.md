@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Slot Machine Asset Requirements (High-Roller Edition)
 
 To attract high-value players ("whales"), the visual style must shift from "Web App" to **"Premium Vegas Casino"**.

@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # 🎰 CasinoIdleSlots - Architecture Documentation
 
 ## Overview
@@ -235,7 +237,7 @@ npm run preview      # Preview production build
 
 ### Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds `/dist` and publishes it to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. See [DEPLOYMENT.md](DEPLOYMENT.md).
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds `/dist` and publishes it to GitHub Pages at `https://maximilianhaak.de/casino-idle-slots/`. See [DEPLOYMENT.md](../../DEPLOYMENT.md).
 
 **Important:** Vite `base` config must be `/casino-idle-slots/` for production.
 

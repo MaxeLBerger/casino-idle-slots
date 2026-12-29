@@ -1,10 +1,10 @@
 {
   "global": {
-    "symbol_style": "Stylized 3D mobile game icon with a clear, bold silhouette, smooth shading and high contrast, designed to be perfectly readable at small mobile icon size. Simple geometry, one main object, no noisy details, subtle rim light, isolated on a pure black background.",
+    "symbol_style": "Stylized 3D mobile game icon with a clear, bold silhouette, smooth shading and high contrast, designed to be perfectly readable at small mobile icon size. Simple geometry, one main object, no noisy details, subtle rim light, isolated on a fully transparent background (real alpha channel, no black or colored backdrop).",
     "background_style": "Stylized 3D casino environment, rendered for a 9:16 mobile screen. Clean composition with a clear focal area in the center, soft depth of field, reduced noise and clutter, slightly simplified shapes, designed as a game background with space for UI overlays.",
     "map_style": "Isometric stylized 3D building, clean shapes and moderate detail, dark purple night sky and subtle neon rim light, color grading consistent with the slot symbols, designed as a clear game UI asset without noisy surroundings.",
-    "ui_icon_style": "Stylized 3D UI icon with flat lighting, thick outline and very high contrast, readable at 32x32 px on a mobile HUD. Simple, bold silhouette, isolated on a pure black background.",
-    "avatar_style": "Stylized 3D casino avatar character in the same rendering style as the slot symbols. Clear, bold silhouette, friendly expression, minimal but readable facial detail, smooth shading, designed to be used as a small portrait icon on mobile, isolated on black.",
+    "ui_icon_style": "Stylized 3D UI icon with flat lighting, thick outline and very high contrast, readable at 32x32 px on a mobile HUD. Simple, bold silhouette, isolated on a fully transparent background (real alpha channel, no black or colored backdrop).",
+    "avatar_style": "Stylized 3D casino avatar character in the same rendering style as the slot symbols. Clear, bold silhouette, friendly expression, minimal but readable facial detail, smooth shading, designed to be used as a small portrait icon on mobile, isolated on a fully transparent background (real alpha channel, no black or colored backdrop).",
     "defaults": {
       "symbol_suffix": "--v 6.0",
       "background_suffix": "--ar 9:16 --v 6.0",

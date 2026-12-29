@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Generated Asset Prompts (Authoring Master)
 
 > Diese Datei ist nur ein Nachschlagewerk für final generierte Beispiele. **Quelle der Wahrheit für Beschreibungen und Logik ist `CHATGPT_CONTEXT_PROMPT.md`.**

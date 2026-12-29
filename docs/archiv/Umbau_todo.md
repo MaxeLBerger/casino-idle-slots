@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Umbau TODO – Asset-Integration & Mobile UX
 
 - [x] Schritt 1: Typ-IDs für Slots, Map, UI, Währungen, Worker, Avatare anlegen (`types/*`)

@@ -1,4 +1,6 @@
-﻿#  Code Review - Casino Idle Slots
+﻿> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
+#  Code Review - Casino Idle Slots
 
 **Review Datum:** 17. November 2025  
 **Reviewer:** AI Code Review Bot  

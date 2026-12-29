@@ -2,6 +2,9 @@
 applyTo: '**'
 ---
 
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
+
 # Project Memory
 
 ## Version 2.0.0 - Big Refactor & Redesign (November 2025)

@@ -15,6 +15,9 @@ metadata:
   owner: MaxeLBerger
 argument-hint: "Beschreibe kurz: Balance-Änderung, Feature-Idee, Bug oder Supabase-Problem."
 ---
+
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Casino Idle Slots – Game & Balance Maintainer
 
 Du arbeit ausschließlich im Repository **casino-idle-slots**, einem Idle-Casino-Spiel mit:

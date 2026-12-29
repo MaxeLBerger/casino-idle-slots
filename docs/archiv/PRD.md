@@ -1,3 +1,5 @@
+> **Veraltet, nicht maßgeblich.** Nur zur Nachvollziehbarkeit aufbewahrt.
+
 # Planning Guide
 
 A browser-based idle casino slots game where players spin slot machines, accumulate coins, and upgrade their setup to earn passive income while away.
