@@ -217,10 +217,49 @@ export interface DailyChallenge {
   rewardPrestige?: number
 }
 
-export function generateDailyChallenge(date: string): DailyChallenge {
+/**
+ * Auswahlregel der Tagesaufgabe. Stände mit Regel 1 haben ihre laufende Aufgabe
+ * noch nach der alten Zeichensumme bekommen und behalten sie bis zum Tageswechsel.
+ */
+export const DAILY_CHALLENGE_RULE = 2
+
+/** Kleiner deterministischer Ganzzahl-Hash. */
+function hash(value: number): number {
+  let h = Math.imul(value ^ (value >>> 16), 0x45d9f3b)
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b)
+  return (h ^ (h >>> 16)) >>> 0
+}
+
+/** Gemischte Reihenfolge von 0 bis count-1 für einen Block von `count` Tagen. */
+function shuffledOrder(block: number, count: number): number[] {
+  const order = Array.from({ length: count }, (_, i) => i)
+  for (let i = count - 1; i > 0; i--) {
+    const j = hash(block * count + i) % (i + 1)
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  return order
+}
+
+/**
+ * Jede Aufgabe kommt je Block einmal dran, in wechselnder Reihenfolge. An der
+ * Blockgrenze wird getauscht, damit nie dieselbe Aufgabe zweimal hintereinander kommt.
+ */
+function pickIndex(date: string, count: number): number {
+  const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000) || 0
+  const block = Math.floor(day / count)
+  const order = shuffledOrder(block, count)
+  if (order[0] === shuffledOrder(block - 1, count)[count - 1]) {
+    ;[order[0], order[1]] = [order[1], order[0]]
+  }
+  return order[day - block * count]
+}
+
+function legacyPickIndex(date: string, count: number): number {
   const seed = date.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-  const random = (seed * 9301 + 49297) % 233280 / 233280
-  
+  return Math.floor((seed * 9301 + 49297) % 233280 / 233280 * count)
+}
+
+export function generateDailyChallenge(date: string, rule = DAILY_CHALLENGE_RULE): DailyChallenge {
   const challenges: Omit<DailyChallenge, 'id'>[] = [
     {
       title: 'Dreh-Rausch',
@@ -283,7 +322,8 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     }
   ]
   
-  const selectedChallenge = challenges[Math.floor(random * challenges.length)]
+  const pick = rule < DAILY_CHALLENGE_RULE ? legacyPickIndex : pickIndex
+  const selectedChallenge = challenges[pick(date, challenges.length)]
   
   return {
     id: `daily-${date}`,

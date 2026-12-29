@@ -282,6 +282,32 @@ describe('Tagesaufgabe und Neustart', () => {
     expect(game().offlineEarnings).toBeNull();
   });
 
+  it('resetGame beginnt sofort Login-Serie und Tagesaufgabe, nicht erst nach dem Neuladen', async () => {
+    const { game, state } = await start({ loginStreak: 5, lastLoginDate: '2026-12-13', lifetimeSpins: 80 });
+    act(() => game().resetGame());
+    expect(state()).toMatchObject({
+      loginStreak: 1,
+      lastLoginDate: TODAY,
+      dailyChallengeDate: TODAY,
+      dailyChallengeProgress: 0,
+      dailyChallengeBaseline: { spins: 0, wins: 0, earnings: 0 },
+    });
+  });
+
+  it('wechselt die Tagesaufgabe im laufenden Tab nach Mitternacht', async () => {
+    const { state } = await start({ lifetimeSpins: 80 });
+    act(() => vi.setSystemTime(new Date(2026, 11, 14, 23, 59, 58)));
+    await advance(500, 500);
+    const before = state().dailyChallengeDate;
+    await advance(4000, 1000);
+    expect(before).toBe(TODAY);
+    expect(state()).toMatchObject({
+      dailyChallengeDate: '2026-12-15',
+      dailyChallengeProgress: 0,
+      dailyChallengeBaseline: { spins: 80, wins: 0, earnings: 0 },
+    });
+  });
+
   it('saveGame schreibt den aktuellen Stand', async () => {
     const { game } = await start({ coins: 5 });
     await act(() => game().saveGame());

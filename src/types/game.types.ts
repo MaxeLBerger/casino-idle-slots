@@ -171,6 +171,8 @@ export interface GameState {
   unlockedAchievements: string[];
   achievementProgress: Record<string, number>;
   dailyChallengeDate: string;
+  /** Auswahlregel der laufenden Aufgabe; 1 = Stand von vor der lokalen Zeit. */
+  dailyChallengeRule: number;
   dailyChallengeProgress: number;
   dailyChallengeCompleted: boolean;
   dailyChallengeClaimed: boolean;
@@ -197,6 +199,8 @@ export interface GameState {
   // Timestamps
   lastTimestamp: number;
   lastLoginDate: string;
+  /** `false`: `lastLoginDate` stammt aus einem alten Stand und ist ein UTC-Datum. */
+  loginDateIsLocal: boolean;
   spinHistory: SpinResult[];
 }
 
