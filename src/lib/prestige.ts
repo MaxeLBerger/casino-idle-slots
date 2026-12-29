@@ -14,8 +14,9 @@ export function calculatePrestigeReward(totalEarnings: number): number {
   
   // Find the highest tier the player has reached
   for (let i = tiers.length - 1; i >= 0; i--) {
-    if (totalEarnings >= tiers[i].threshold) {
-      return tiers[i].points;
+    const tier = tiers[i];
+    if (tier && totalEarnings >= tier.threshold) {
+      return tier.points;
     }
   }
   
@@ -138,7 +139,7 @@ export type PrestigeRank = {
   threshold: number;
 };
 
-const PRESTIGE_RANKS: PrestigeRank[] = [
+const PRESTIGE_RANKS: [PrestigeRank, ...PrestigeRank[]] = [
   { name: 'Novice', label: 'Neuling', color: 'text-gray-400', threshold: 0 },
   { name: 'Bronze', label: 'Bronze', color: 'text-orange-700', threshold: 10 },
   { name: 'Silver', label: 'Silber', color: 'text-slate-400', threshold: 25 },
@@ -152,8 +153,9 @@ const PRESTIGE_RANKS: PrestigeRank[] = [
 
 export function getPrestigeRank(points: number): PrestigeRank {
   for (let i = PRESTIGE_RANKS.length - 1; i >= 0; i--) {
-    if (points >= PRESTIGE_RANKS[i].threshold) {
-      return PRESTIGE_RANKS[i];
+    const rank = PRESTIGE_RANKS[i];
+    if (rank && points >= rank.threshold) {
+      return rank;
     }
   }
   return PRESTIGE_RANKS[0];

@@ -105,7 +105,7 @@ function upgrade(state: GameState, id: UpgradeId): GameState {
 
 export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [gameState, setGameState, , isLoading, userId, saveGameStateImmediately, , lastSeenAt, persistence] =
-    useSupabaseGameState<GameState>(DEFAULT_GAME_STATE);
+    useSupabaseGameState(DEFAULT_GAME_STATE);
 
   const [offlineEarnings, setOfflineEarnings] = useState<number | null>(null);
 

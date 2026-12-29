@@ -38,5 +38,5 @@ export function writeSave(state: unknown, savedAt = Date.now(), version = 1) {
 
 export function readSave(): { version: number; savedAt: number; state: GameState } | null {
   const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : null;
+  return raw ? (JSON.parse(raw) as { version: number; savedAt: number; state: GameState }) : null;
 }

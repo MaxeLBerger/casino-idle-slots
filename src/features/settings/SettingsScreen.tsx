@@ -14,7 +14,7 @@ export const SettingsScreen: React.FC = () => {
   const { gameState, setGameState, resetGame } = useGame();
   const { preferences } = gameState;
 
-  const updatePreference = (key: keyof typeof preferences, value: any) => {
+  const updatePreference = <K extends keyof typeof preferences>(key: K, value: (typeof preferences)[K]) => {
     setGameState(prev => {
       if (!prev) return prev;
       return {
@@ -98,7 +98,7 @@ export const SettingsScreen: React.FC = () => {
                 min={10} 
                 max={100} 
                 step={10}
-                onValueChange={(vals) => updatePreference('autoSpinBatchSize', vals[0])}
+                onValueChange={(vals) => updatePreference('autoSpinBatchSize', vals[0] ?? preferences.autoSpinBatchSize)}
                 className="py-2"
               />
             </div>

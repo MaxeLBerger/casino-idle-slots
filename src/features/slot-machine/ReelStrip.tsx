@@ -34,7 +34,7 @@ export function ReelStrip({ tier, pool, symbol, phase, delayMs, isWinning, isTen
 
   const assets = SLOT_SYMBOL_ASSETS[tier];
   const position = Math.max(0, pool.indexOf(symbol));
-  const neighbour = (offset: number) => pool[(position + offset + index + pool.length * 2) % pool.length];
+  const neighbour = (offset: number) => pool[(position + offset + index + pool.length * 2) % pool.length] ?? symbol;
   const strip = [...pool, ...pool.slice().reverse()];
 
   const cell = (name: string, key: string, highlight = false) => {

@@ -246,7 +246,7 @@ export function UserProfile({
                   )}
                 </div>
                 <Button
-                  onClick={handleManualSave}
+                  onClick={() => void handleManualSave()}
                   disabled={isSaving}
                   className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
                 >

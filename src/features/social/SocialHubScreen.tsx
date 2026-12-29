@@ -106,7 +106,7 @@ export const SocialHubScreen: React.FC = () => {
   }, [selectedCategory]);
 
   useEffect(() => {
-    loadLeaderboard();
+    void loadLeaderboard();
   }, [loadLeaderboard]);
 
   return (

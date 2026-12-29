@@ -13,7 +13,7 @@ interface Scene {
   body: string;
 }
 
-const SCENES: Scene[] = [
+const SCENES: [Scene, ...Scene[]] = [
   {
     id: 1,
     heading: 'Die Stadt schläft nie …',
@@ -100,7 +100,7 @@ export default function StoryIntro({ onComplete }: StoryIntroProps) {
     })),
   );
 
-  const scene = SCENES[sceneIndex];
+  const scene = SCENES[sceneIndex] ?? SCENES[0];
   const isLastScene = sceneIndex === SCENES.length - 1;
 
   const heading = useTypewriter(scene.heading, TYPEWRITER_SPEED, headingActive);

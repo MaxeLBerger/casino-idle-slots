@@ -16,7 +16,7 @@ export async function getCurrentUser(): Promise<UserInfo | null> {
   }
 
   // Demo mode: return guest user
-  if (isDemoMode) {
+  if (isDemoMode || !supabase) {
     userCache = {
       id: 'demo-user',
       login: 'DemoPlayer',
@@ -27,17 +27,18 @@ export async function getCurrentUser(): Promise<UserInfo | null> {
   }
 
   try {
-    const { data: { user }, error } = await supabase!.auth.getUser()
+    const { data: { user }, error } = await supabase.auth.getUser()
     
     if (error || !user) {
       userCache = null
       return null
     }
 
+    const meta = user.user_metadata as { user_name?: string; avatar_url?: string } | undefined
     userCache = {
       id: user.id,
-      login: user.user_metadata?.user_name || user.email?.split('@')[0] || 'Anonym',
-      avatarUrl: user.user_metadata?.avatar_url || '',
+      login: meta?.user_name || user.email?.split('@')[0] || 'Anonym',
+      avatarUrl: meta?.avatar_url || '',
       email: user.email || ''
     }
 
@@ -51,7 +52,7 @@ export async function getCurrentUser(): Promise<UserInfo | null> {
 
 export async function signInWithGitHub(): Promise<boolean> {
   // Demo mode: no-op
-  if (isDemoMode) {
+  if (isDemoMode || !supabase) {
     console.log('[Auth] Demo mode - sign in not available')
     return false
   }
@@ -66,7 +67,7 @@ export async function signInWithGitHub(): Promise<boolean> {
     
     console.log('[Auth] Signing in with GitHub, redirect to:', redirectTo)
     
-    const { error } = await supabase!.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: {
         redirectTo
@@ -87,13 +88,13 @@ export async function signInWithGitHub(): Promise<boolean> {
 
 export async function signOut(): Promise<void> {
   // Demo mode: no-op
-  if (isDemoMode) {
+  if (isDemoMode || !supabase) {
     userCache = null
     return
   }
 
   try {
-    await supabase!.auth.signOut()
+    await supabase.auth.signOut()
     userCache = null
   } catch (error) {
     console.error('[Auth] Error signing out:', error)
@@ -102,12 +103,12 @@ export async function signOut(): Promise<void> {
 
 export function onAuthStateChange(callback: (user: User | null) => void) {
   // Demo mode: immediate callback with demo user
-  if (isDemoMode) {
+  if (isDemoMode || !supabase) {
     callback(null)
     return () => {}
   }
 
-  const { data: { subscription } } = supabase!.auth.onAuthStateChange((_event, session) => {
+  const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
     userCache = undefined
     callback(session?.user || null)
   })

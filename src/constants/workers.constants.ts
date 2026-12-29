@@ -118,9 +118,15 @@ export const WORKER_ORDER: WorkerRoleId[] = [
   'manager',
 ];
 
+/** Nachschlagen mit beliebiger Id, etwa aus einem gespeicherten Stand. */
+export function getWorkerConfig(workerId: string): WorkerConfig | undefined {
+  const configs: Partial<Record<string, WorkerConfig>> = WORKER_CONFIGS;
+  return configs[workerId];
+}
+
 // Calculate the cost to upgrade a worker to the next level
 export function getWorkerUpgradeCost(workerId: string, currentLevel: number): number {
-  const config = WORKER_CONFIGS[workerId];
+  const config = getWorkerConfig(workerId);
   if (!config) return Infinity;
   if (currentLevel >= config.maxLevel) return Infinity;
   return Math.floor(config.baseCost * Math.pow(config.costMultiplier, currentLevel));
@@ -128,7 +134,7 @@ export function getWorkerUpgradeCost(workerId: string, currentLevel: number): nu
 
 // Calculate the income per second for a worker at a given level
 export function getWorkerIncome(workerId: string, level: number): number {
-  const config = WORKER_CONFIGS[workerId];
+  const config = getWorkerConfig(workerId);
   if (!config || level <= 0) return 0;
   return config.baseIncome + config.incomePerLevel * (level - 1);
 }

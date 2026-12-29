@@ -9,6 +9,22 @@ export interface LeaderboardEntry {
   timestamp: number
 }
 
+/** Spalten der Ansicht `leaderboard`, soweit sie hier gelesen werden. */
+interface LeaderboardRow {
+  id: string
+  username?: string | null
+  display_name?: string | null
+  avatar?: string | null
+  coins?: number | null
+  level?: number | null
+  prestige_points?: number | null
+  diamonds?: number | null
+  total_spins?: number | null
+  biggest_win?: number | null
+  total_earnings?: number | null
+  updated_at: string
+}
+
 // Demo mode: Return empty leaderboard
 const DEMO_LEADERBOARD: LeaderboardEntry[] = []
 
@@ -36,7 +52,7 @@ const leaderboardCache: Record<string, { data: LeaderboardEntry[]; timestamp: nu
 
 export async function getLeaderboard(category: LeaderboardCategory): Promise<LeaderboardEntry[]> {
   // Demo mode: return empty leaderboard
-  if (isDemoMode) {
+  if (isDemoMode || !supabase) {
     console.log('[Leaderboard] Demo mode - leaderboard unavailable')
     return DEMO_LEADERBOARD
   }
@@ -48,7 +64,7 @@ export async function getLeaderboard(category: LeaderboardCategory): Promise<Lea
   }
   
   try {
-    let query = supabase!
+    let query = supabase
       .from('leaderboard')
       .select('*')
       .limit(MAX_LEADERBOARD_SIZE)
@@ -65,7 +81,7 @@ export async function getLeaderboard(category: LeaderboardCategory): Promise<Lea
 
     if (!data) return []
 
-    const entries: LeaderboardEntry[] = data.map((row: any) => {
+    const entries: LeaderboardEntry[] = (data as LeaderboardRow[]).map(row => {
       let score = 0
       
       if (category === 'coins') score = row.coins || 0
@@ -97,8 +113,8 @@ export async function getLeaderboard(category: LeaderboardCategory): Promise<Lea
   }
 }
 
-export async function submitScore(): Promise<boolean> {
-  return true
+export function submitScore(): Promise<boolean> {
+  return Promise.resolve(true)
 }
 
 export async function getPlayerRank(category: LeaderboardCategory, userId: string): Promise<number | null> {

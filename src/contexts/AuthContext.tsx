@@ -16,7 +16,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   useEffect(() => {
     // Initial check
-    getCurrentUser().then(u => {
+    void getCurrentUser().then(u => {
       setUser(u);
       setIsLoading(false);
     });
@@ -25,10 +25,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const unsubscribe = onAuthStateChange((u) => {
       if (u) {
         // Map Supabase User to UserInfo
+        const meta = u.user_metadata as { user_name?: string; avatar_url?: string } | undefined;
         const userInfo: UserInfo = {
           id: u.id,
-          login: u.user_metadata?.user_name || u.email?.split('@')[0] || 'Anonym',
-          avatarUrl: u.user_metadata?.avatar_url || '',
+          login: meta?.user_name || u.email?.split('@')[0] || 'Anonym',
+          avatarUrl: meta?.avatar_url || '',
           email: u.email || ''
         };
         setUser(userInfo);

@@ -144,10 +144,10 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                       <Sparkle size={32} weight="fill" className="text-primary" />
                     </motion.div>
                   </div>
-                ) : leaderboardData[category]?.length > 0 ? (
+                ) : (leaderboardData[category]?.length ?? 0) > 0 ? (
                   <div className="space-y-2">
                     <AnimatePresence mode="popLayout">
-                      {leaderboardData[category].map((entry, index) => {
+                      {leaderboardData[category]?.map((entry, index) => {
                         const rank = index + 1
                         const isCurrentUser = entry.userId === currentUserId
                         
@@ -173,7 +173,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
                                 {/* Avatar */}
                                 <Avatar className="w-8 h-8 sm:w-12 sm:h-12 border-2 border-border hidden xs:block">
                                   <AvatarImage src={entry.avatarUrl} alt={entry.username} />
-                                  <AvatarFallback>{entry.username[0].toUpperCase()}</AvatarFallback>
+                                  <AvatarFallback>{entry.username.charAt(0).toUpperCase()}</AvatarFallback>
                                 </Avatar>
                                 
                                 {/* Info */}
@@ -233,7 +233,7 @@ export function Leaderboard({ open, onOpenChange, currentUserId }: LeaderboardPr
             <CloudArrowUp size={14} weight="fill" className="sm:w-4 sm:h-4" />
             <span>Ranglisten werden laufend aktualisiert</span>
           </div>
-          <Button onClick={loadLeaderboards} variant="outline" size="sm" className="h-7 sm:h-9 text-xs sm:text-sm">
+          <Button onClick={() => void loadLeaderboards()} variant="outline" size="sm" className="h-7 sm:h-9 text-xs sm:text-sm">
             <ArrowUp size={14} className="mr-1 sm:mr-2 sm:w-4 sm:h-4" />
             Aktualisieren
           </Button>
