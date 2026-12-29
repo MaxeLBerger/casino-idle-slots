@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Check, CoatHanger } from '@phosphor-icons/react';
 
 import { useGame } from '@/contexts/GameContext';
@@ -60,7 +60,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
             const isActive = gameState.avatarId === id;
 
             return (
-              <motion.button
+              <m.button
                 key={id}
                 type="button"
                 onClick={() => selectAvatar(id)}
@@ -92,7 +92,7 @@ export const AvatarWardrobeScreen: React.FC = () => {
                     {isLocked ? `Ab Level ${requiredLevel}` : isActive ? 'Ausgewählt' : 'Verfügbar'}
                   </span>
                 </Card>
-              </motion.button>
+              </m.button>
             );
           })}
         </div>

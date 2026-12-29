@@ -6,15 +6,22 @@ import { CasinoCityMapScreen } from '@/features/map/CasinoCityMapScreen';
 import { WorkersPanel } from '@/features/workers/WorkersPanel';
 import { UpgradesPanel } from '@/features/upgrades/UpgradesPanel';
 import { PrestigeDialog } from '@/components/PrestigeDialog';
-import { MainShopScreen } from '@/features/shop/MainShopScreen';
-import { SettingsScreen } from '@/features/settings/SettingsScreen';
-import { AvatarWardrobeScreen } from '@/features/avatar/AvatarWardrobeScreen';
-import { SocialHubScreen } from '@/features/social/SocialHubScreen';
-import { AchievementsScreen } from '@/features/achievements/AchievementsScreen';
 import { DailyChallengeScreen } from '@/features/challenges/DailyChallengeScreen';
-import { Statistics } from '@/components/Statistics';
 import { BackButton } from '@/components/ui/BackButton';
+import { lazyScreen } from './lazyScreen';
 import { formatNumber, formatDecimal } from '@/lib/utils';
+
+// Nebenscreens laden erst beim ersten Öffnen.
+const MainShopScreen = lazyScreen(() => import('@/features/shop/MainShopScreen').then((m) => m.MainShopScreen));
+const SettingsScreen = lazyScreen(() => import('@/features/settings/SettingsScreen').then((m) => m.SettingsScreen));
+const AvatarWardrobeScreen = lazyScreen(() =>
+  import('@/features/avatar/AvatarWardrobeScreen').then((m) => m.AvatarWardrobeScreen),
+);
+const SocialHubScreen = lazyScreen(() => import('@/features/social/SocialHubScreen').then((m) => m.SocialHubScreen));
+const AchievementsScreen = lazyScreen(() =>
+  import('@/features/achievements/AchievementsScreen').then((m) => m.AchievementsScreen),
+);
+const Statistics = lazyScreen(() => import('@/components/Statistics').then((m) => m.Statistics));
 
 /** Gemeinsamer Scroll-Container für die einfachen Panel-Screens. */
 const ScreenScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => (

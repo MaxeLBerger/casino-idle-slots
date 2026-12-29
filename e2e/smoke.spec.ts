@@ -125,3 +125,56 @@ test('bei 320 px Breite steht nichts seitlich über', async ({ page }) => {
   await expectNoHorizontalOverflow(page, 'Personal');
   await expectImagesLoaded(page);
 });
+
+test('Nebenscreens werden unter dem Basispfad nachgeladen', async ({ page }) => {
+  await seedSave(page);
+  await page.goto('./');
+  await button(page, 'Weiterspielen').click();
+
+  const loaded = async (title: string) => {
+    await expect(page.getByRole('heading', { name: title }).first()).toBeVisible();
+    await expectImagesLoaded(page);
+  };
+  await button(page, 'Shop').click();
+  await loaded('Shop');
+  for (const name of ['Einstellungen', 'Erfolge', 'Statistik']) {
+    await button(page, 'Mehr').click();
+    await page.getByRole('menuitem', { name }).click();
+    await loaded(name);
+  }
+
+  await page.reload();
+  await button(page, 'Weiterspielen').click();
+  await button(page, 'Luxury Boutique').click();
+  await loaded('Boutique');
+  await button(page, 'Zurück').click();
+  await button(page, 'Event Plaza').click();
+  await button(page, 'Bestenliste ansehen').click();
+  await loaded('Community');
+});
+
+test('fehlt ein Chunk, bleibt das Spiel samt Spielstand stehen', async ({ page, problems }) => {
+  await seedSave(page);
+  // Wie nach einem neuen Deploy oder offline: der Chunk des Shops kommt nicht an.
+  await page.route('**/assets/MainShopScreen-*.js', (route) => route.abort());
+  await page.goto('./');
+  await button(page, 'Weiterspielen').click();
+  await button(page, 'Shop').click();
+
+  await expect(page.getByRole('alert')).toContainText('Dieser Bereich konnte nicht geladen werden');
+  await button(page, 'Zurück').click();
+  await expect(button(page, 'Classic Lounge')).toBeVisible();
+
+  await button(page, 'Shop').click();
+  await page.unroute('**/assets/MainShopScreen-*.js');
+  await button(page, 'Neu laden').click();
+  await button(page, 'Weiterspielen').click();
+  await button(page, 'Shop').click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /Diamanten/ })).toBeVisible();
+  expect((await savedState(page))?.coins).toBe(1000);
+
+  // Erwartet sind nur die Meldungen zum abgebrochenen Chunk.
+  expect(problems.filter((problem) => problem.startsWith('pageerror'))).toEqual([]);
+  problems.length = 0;
+});

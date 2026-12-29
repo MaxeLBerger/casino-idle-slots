@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { CalendarCheck, Fire, Trophy } from '@phosphor-icons/react';
 
 import { useGame } from '@/contexts/GameContext';
@@ -38,7 +38,7 @@ export const DailyChallengeScreen: React.FC = () => {
           </div>
         </div>
 
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+        <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
           <Card className="p-6 bg-gradient-to-br from-primary/15 to-accent/5 border-primary/30">
             <div className="flex items-start gap-4 mb-4">
               {challenge.icon && (
@@ -102,7 +102,7 @@ export const DailyChallengeScreen: React.FC = () => {
               {claimed ? 'Bereits eingelöst' : completed ? 'Belohnung abholen' : 'Noch nicht abgeschlossen'}
             </Button>
           </Card>
-        </motion.div>
+        </m.div>
 
         <Card className="p-4 mt-4 bg-card/70 border-border/50 flex items-center gap-3">
           <Fire size={24} weight="fill" className="text-orange-400 shrink-0" />

@@ -2,8 +2,8 @@
  "ungedrosselt": {
   "startbuttonNachMs": 490,
   "erstlade": {
-   "requests": 10,
-   "kB": 481,
+   "requests": 9,
+   "kB": 435,
    "byType": {
     "Document": {
      "n": 1,
@@ -11,11 +11,11 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Image": {
      "n": 1,
@@ -31,12 +31,12 @@
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
-    "53 kB ui-vendor-SVgaQ0cl.js",
+    "148 kB index-CcoSG2_z.js",
     "48 kB inter-latin-wght-normal-B-_oQOMI.woff2",
-    "27 kB index-Dt97QD0P.css",
-    "20 kB phosphor-icons-K-veBL_U.js"
+    "38 kB ui-vendor-BzaGDUMJ.js",
+    "22 kB index-DRVl3h26.css",
+    "15 kB favicon.png"
    ],
    "fremdHosts": [
     "127.0.0.1:5312"
@@ -51,8 +51,8 @@
    "heapMB": 5
   },
   "nachKarte": {
-   "requests": 26,
-   "kB": 1296,
+   "requests": 25,
+   "kB": 1250,
    "byType": {
     "Document": {
      "n": 1,
@@ -60,11 +60,11 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Image": {
      "n": 17,
@@ -80,8 +80,8 @@
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
+    "148 kB index-CcoSG2_z.js",
     "110 kB building_emerald.webp",
     "81 kB building_dragon.webp",
     "80 kB building_sapphire.webp",
@@ -116,8 +116,8 @@
    "longTasks": 0
   },
   "gesamt": {
-   "requests": 34,
-   "kB": 1404,
+   "requests": 33,
+   "kB": 1358,
    "byType": {
     "Document": {
      "n": 1,
@@ -125,11 +125,11 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Image": {
      "n": 24,
@@ -145,8 +145,8 @@
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
+    "148 kB index-CcoSG2_z.js",
     "110 kB building_emerald.webp",
     "81 kB building_dragon.webp",
     "80 kB building_sapphire.webp",
@@ -163,8 +163,8 @@
  "mobil": {
   "startbuttonNachMs": 2361,
   "erstlade": {
-   "requests": 10,
-   "kB": 481,
+   "requests": 9,
+   "kB": 435,
    "byType": {
     "Document": {
      "n": 1,
@@ -172,32 +172,32 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Other": {
      "n": 1,
      "kB": 15
     },
-    "Image": {
-     "n": 1,
-     "kB": 148
-    },
     "Font": {
      "n": 2,
      "kB": 59
+    },
+    "Image": {
+     "n": 1,
+     "kB": 148
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
-    "53 kB ui-vendor-SVgaQ0cl.js",
+    "148 kB index-CcoSG2_z.js",
     "48 kB inter-latin-wght-normal-B-_oQOMI.woff2",
-    "27 kB index-Dt97QD0P.css",
-    "20 kB phosphor-icons-K-veBL_U.js"
+    "38 kB ui-vendor-BzaGDUMJ.js",
+    "22 kB index-DRVl3h26.css",
+    "15 kB favicon.png"
    ],
    "fremdHosts": [
     "127.0.0.1:5312"
@@ -212,8 +212,8 @@
    "heapMB": 5
   },
   "nachKarte": {
-   "requests": 26,
-   "kB": 1296,
+   "requests": 25,
+   "kB": 1250,
    "byType": {
     "Document": {
      "n": 1,
@@ -221,28 +221,28 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Other": {
      "n": 1,
      "kB": 15
     },
-    "Image": {
-     "n": 17,
-     "kB": 964
-    },
     "Font": {
      "n": 2,
      "kB": 59
+    },
+    "Image": {
+     "n": 17,
+     "kB": 964
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
+    "148 kB index-CcoSG2_z.js",
     "110 kB building_emerald.webp",
     "81 kB building_dragon.webp",
     "80 kB building_sapphire.webp",
@@ -277,8 +277,8 @@
    "longTasks": 1
   },
   "gesamt": {
-   "requests": 34,
-   "kB": 1404,
+   "requests": 33,
+   "kB": 1358,
    "byType": {
     "Document": {
      "n": 1,
@@ -286,28 +286,28 @@
     },
     "Stylesheet": {
      "n": 1,
-     "kB": 27
+     "kB": 22
     },
     "Script": {
-     "n": 4,
-     "kB": 230
+     "n": 3,
+     "kB": 189
     },
     "Other": {
      "n": 2,
      "kB": 15
     },
-    "Image": {
-     "n": 24,
-     "kB": 1072
-    },
     "Font": {
      "n": 2,
      "kB": 59
+    },
+    "Image": {
+     "n": 24,
+     "kB": 1072
     }
    },
    "groesste": [
-    "154 kB index-Blq5Fsbd.js",
     "148 kB map_background.webp",
+    "148 kB index-CcoSG2_z.js",
     "110 kB building_emerald.webp",
     "81 kB building_dragon.webp",
     "80 kB building_sapphire.webp",

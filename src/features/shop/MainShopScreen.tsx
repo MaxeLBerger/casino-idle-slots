@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { 
   ShoppingBag, 
   Coins, 
@@ -67,7 +67,7 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
   };
 
   return (
-    <motion.div
+    <m.div
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
@@ -112,7 +112,7 @@ const ShopItemCard: React.FC<ShopItemCardProps> = ({ item, onPurchase, canAfford
           )}
         </Button>
       </Card>
-    </motion.div>
+    </m.div>
   );
 };
 
