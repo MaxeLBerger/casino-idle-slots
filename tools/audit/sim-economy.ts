@@ -1,6 +1,7 @@
 // Ökonomie-Simulation mit den echten Modulen aus src/. Aufruf: cd tools/audit && npm run --silent sim
 import { DEFAULT_GAME_STATE as D } from '@/constants/game.constants';
 import { SLOT_MACHINE_CONFIGS as M } from '@/constants/slot.constants';
+import { MAP_BUILDINGS } from '@/constants/map.constants';
 import { WORKER_CONFIGS, WORKER_ORDER, getWorkerUpgradeCost } from '@/constants/workers.constants';
 import { calculateCurrentCPS, canUnlockWorker } from '@/hooks/game/useGameLoop';
 import { purchaseUpgrade, getUpgradeCost, getUpgradeLevel } from '@/lib/upgrades';
@@ -14,7 +15,7 @@ const med=(a:number[])=>[...a].sort((x,y)=>x-y)[a.length>>1];
 // spin-only run until 10k turnover
 function run(pp:number){
   let coins=calculatePrestigeStartingCoins(pp,200), earned=0, spins=0, sec=0;
-  const ms=M.filter(m=>m.prestigeCost<=pp);
+  const ms=M.filter((_,i)=>MAP_BUILDINGS.some(b=>b.slotMachineIndex===i && (b.requiredPrestige??0)<=pp));
   while(earned<10000 && spins<5000){
     // highest affordable bet leaving >=2 tries
     let best:any=null; for(const m of ms) for(const b of m.betOptions!) if(b<=coins/2 && (!best||b>best.b)) best={m,b};

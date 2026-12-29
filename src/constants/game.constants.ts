@@ -20,15 +20,13 @@ const EVENT_TOKEN_IDS: EventTokenId[] = [
   'limitedPass',
 ];
 
-export const createDefaultEventTokenBalances = (): Record<EventTokenId, number> =>
+const createDefaultEventTokenBalances = (): Record<EventTokenId, number> =>
   EVENT_TOKEN_IDS.reduce((acc, token) => {
     acc[token] = 0;
     return acc;
   }, {} as Record<EventTokenId, number>);
 
-export const DEFAULT_EVENT_TOKEN_BALANCES = createDefaultEventTokenBalances();
-
-export const DEFAULT_PLAYER_PREFERENCES: PlayerPreferences = {
+const DEFAULT_PLAYER_PREFERENCES: PlayerPreferences = {
   soundEnabled: true,
   musicEnabled: true,
   hapticsEnabled: true,
@@ -125,17 +123,6 @@ export const DEFAULT_GAME_STATE: GameState = {
 // UPGRADE CONFIGURATION
 // ============================================================================
 
-export const UPGRADE_BASE_COSTS = {
-  SPIN_POWER: 50,
-  IDLE_INCOME: 100,
-} as const;
-
-export const UPGRADE_SCALING = {
-  COST_MULTIPLIER: 1.5,
-  SPIN_POWER_BENEFIT: 0.5,
-  IDLE_INCOME_BENEFIT: 1,
-} as const;
-
 // ============================================================================
 // LEVEL & EXPERIENCE
 // ============================================================================
@@ -195,13 +182,4 @@ export const PRESTIGE_RANK_ASSETS = {
   master: '/assets/ranks/rank_diamond.webp',     // TODO: Add rank_master.png
   grandmaster: '/assets/ranks/rank_diamond.webp', // TODO: Add rank_grandmaster.png
   legend: '/assets/ranks/rank_diamond.webp',     // TODO: Add rank_legend.png
-} as const;
-
-// ============================================================================
-// STORAGE KEYS
-// ============================================================================
-
-export const STORAGE_KEYS = {
-  GAME_STATE: 'casino-game-state',
-  USER_PREFERENCES: 'user-preferences',
 } as const;

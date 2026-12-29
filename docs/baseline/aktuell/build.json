@@ -1,30 +1,30 @@
 {
- "files": 130,
- "totalBytes": 3317437,
+ "files": 128,
+ "totalBytes": 3257745,
  "js": {
   "n": 4,
-  "raw": 766694,
-  "gzip": 233684
+  "raw": 766463,
+  "gzip": 233785
  },
  "css": {
   "n": 1,
-  "raw": 179983,
-  "gzip": 26661
+  "raw": 138604,
+  "gzip": 21848
  },
  "webp": {
-  "n": 119,
-  "raw": 2177190,
-  "gzip": 2180126
+  "n": 117,
+  "raw": 2159108,
+  "gzip": 2161998
  },
  "favicon": 14905,
  "chunks": {
   "assets/index.css": {
-   "raw": 179983,
-   "gzip": 26661
+   "raw": 138604,
+   "gzip": 21848
   },
   "assets/index.js": {
-   "raw": 515905,
-   "gzip": 157053
+   "raw": 515674,
+   "gzip": 157154
   },
   "assets/phosphor-icons.js": {
    "raw": 78327,
@@ -46,11 +46,7 @@
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 515905
-  },
-  {
-   "file": "assets/index.css",
-   "raw": 179983
+   "raw": 515674
   },
   {
    "file": "assets/ui-vendor.js",
@@ -59,6 +55,10 @@
   {
    "file": "assets/buildings/map_background.webp",
    "raw": 151530
+  },
+  {
+   "file": "assets/index.css",
+   "raw": 138604
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",

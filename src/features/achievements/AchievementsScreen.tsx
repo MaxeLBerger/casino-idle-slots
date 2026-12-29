@@ -169,4 +169,3 @@ export const AchievementsScreen: React.FC = () => {
   );
 };
 
-export default AchievementsScreen;

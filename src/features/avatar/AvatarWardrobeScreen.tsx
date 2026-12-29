@@ -101,4 +101,3 @@ export const AvatarWardrobeScreen: React.FC = () => {
   );
 };
 
-export default AvatarWardrobeScreen;

@@ -122,31 +122,6 @@ export function getUnlockedMilestones(prestigePoints: number) {
 }
 
 /**
- * Get the prestige tier based on total earnings
- */
-export function getPrestigeTier(totalEarnings: number) {
-  const tiers = PRESTIGE_CONFIG.EARNINGS_TIERS;
-  
-  for (let i = tiers.length - 1; i >= 0; i--) {
-    if (totalEarnings >= tiers[i].threshold) {
-      return {
-        tier: i,
-        threshold: tiers[i].threshold,
-        points: tiers[i].points,
-        nextTier: i < tiers.length - 1 ? tiers[i + 1] : null
-      };
-    }
-  }
-  
-  return {
-    tier: 0,
-    threshold: tiers[0].threshold,
-    points: tiers[0].points,
-    nextTier: tiers.length > 1 ? tiers[1] : null
-  };
-}
-
-/**
  * Format prestige bonus text for display
  */
 export function formatPrestigeBonus(prestigePoints: number): string {
@@ -163,7 +138,7 @@ export type PrestigeRank = {
   threshold: number;
 };
 
-export const PRESTIGE_RANKS: PrestigeRank[] = [
+const PRESTIGE_RANKS: PrestigeRank[] = [
   { name: 'Novice', label: 'Neuling', color: 'text-gray-400', threshold: 0 },
   { name: 'Bronze', label: 'Bronze', color: 'text-orange-700', threshold: 10 },
   { name: 'Silver', label: 'Silber', color: 'text-slate-400', threshold: 25 },

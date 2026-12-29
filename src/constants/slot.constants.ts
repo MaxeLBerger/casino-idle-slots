@@ -4,7 +4,6 @@
  */
 
 import { SlotMachineConfig } from '@/types';
-import { SLOT_SYMBOL_ASSETS } from './asset.constants';
 
 // ============================================================================
 // SYMBOL SETS
@@ -13,7 +12,7 @@ import { SLOT_SYMBOL_ASSETS } from './asset.constants';
 // Hinweis: SYMBOL_SETS enthalten die logischen Symbol-Keys, nicht die Emojis.
 // Die tatsächlichen PNGs werden über assetBasePath + "key.png" geladen.
 
-export const SYMBOL_SETS = [
+const SYMBOL_SETS = [
   // Classic Lounge (Tier 1)
   ['cherry', 'bell', 'seven', 'bar'],
   // Sapphire Room (Tier 2)
@@ -26,22 +25,6 @@ export const SYMBOL_SETS = [
   ['planet', 'atom', 'robot', 'infinity'],
 ] as const;
 
-// Mapping von logischen Symbol-Keys zu konkreten PNG-Dateinamen pro Maschine.
-// So können wir flexible Keys behalten und trotzdem exakt auf die generierten
-// Assets in /public/assets/slots/* zeigen.
-
-export const SYMBOL_ASSET_MAP = SLOT_SYMBOL_ASSETS;
-
-// ============================================================================
-// SPECIAL SYMBOLS
-// ============================================================================
-
-// Jackpot-Symbole basieren auf den logischen Keys. Für Classic/Sapphire
-// können wir hier später wichtige High-Tier-Symbole hinterlegen.
-
-export const JACKPOT_SYMBOLS = ['seven', 'bar', 'gem', 'ice7', 'dragon'] as const;
-export const ULTRA_JACKPOT_SYMBOLS = ['infinity', 'robot', 'planet'] as const;
-
 // ============================================================================
 // SLOT MACHINE CONFIGURATIONS
 // ============================================================================
@@ -52,7 +35,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'classic',
     rows: 1, 
     reels: 3, 
-    prestigeCost: 0, 
     symbols: SYMBOL_SETS[0] as unknown as string[],
     assetBasePath: '/assets/slots/classic_1',
     backgroundImage: 'classic_background.webp',
@@ -94,7 +76,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'sapphire',
     rows: 2, 
     reels: 3, 
-    prestigeCost: 5, 
     symbols: SYMBOL_SETS[1] as unknown as string[],
     assetBasePath: '/assets/slots/sapphire_2',
     backgroundImage: 'sapphire_background.webp',
@@ -136,7 +117,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'emerald',
     rows: 3, 
     reels: 3, 
-    prestigeCost: 10, 
     symbols: SYMBOL_SETS[2] as unknown as string[],
     assetBasePath: '/assets/slots/emerald_3',
     backgroundImage: 'emerald_background.webp',
@@ -178,7 +158,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'royal',
     rows: 3, 
     reels: 4, 
-    prestigeCost: 15, 
     symbols: SYMBOL_SETS[3] as unknown as string[],
     assetBasePath: '/assets/slots/royal_4',
     backgroundImage: 'royal_background.webp',
@@ -220,7 +199,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'celestial',
     rows: 4, 
     reels: 5, 
-    prestigeCost: 20, 
     symbols: SYMBOL_SETS[4] as unknown as string[],
     assetBasePath: '/assets/slots/celestial_5',
     backgroundImage: 'celestial_background.webp',
@@ -263,7 +241,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     tier: 'dragonEvent',
     rows: 3,
     reels: 5,
-    prestigeCost: 50,
     symbols: ['dragon', 'coin', 'lantern', 'firecracker'] as string[],
     assetBasePath: '/assets/slots/event_dragon_6',
     backgroundImage: 'dragon_background.webp',
@@ -301,16 +278,6 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     },
   },
 ];
-
-// ============================================================================
-// SPIN CONFIGURATION
-// ============================================================================
-
-export const SPIN_TIMING = {
-  REEL_SPIN_INTERVAL: 100,
-  BASE_STOP_TIME: 1500,
-  REEL_STOP_DELAY: 500,
-} as const;
 
 // ============================================================================
 // WIN TIERS

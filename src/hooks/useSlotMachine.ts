@@ -25,7 +25,7 @@ const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 /** Pause zwischen zwei Spins eines Auto-Spin-Durchlaufs. */
 const AUTO_SPIN_GAP_MS = 250;
 /** Dauer der Landebewegung einer Walze (siehe .reel-land in index.css). */
-export const REEL_LAND_MS = 320;
+const REEL_LAND_MS = 320;
 /** Zusätzliche Drehzeit der letzten Walze, wenn alle anderen gleich sind. */
 const TENSION_MS = 900;
 

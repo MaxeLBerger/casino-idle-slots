@@ -63,7 +63,6 @@ export interface SlotMachineConfig {
   name: string;
   rows: number;
   reels: number;
-  prestigeCost: number;
   symbols: string[];
   tier: SlotTierId;
   /** Multiplikator für Idle-Einkommen je Maschine */

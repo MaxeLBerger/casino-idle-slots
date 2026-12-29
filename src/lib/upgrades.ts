@@ -25,14 +25,6 @@ export function getUpgradeCost(id: UpgradeId, currentLevel: number): number {
   return Math.floor(config.baseCost * Math.pow(config.costScaling, currentLevel));
 }
 
-export function isUpgradeMaxed(state: GameState, id: UpgradeId): boolean {
-  return getUpgradeLevel(state, id) >= UPGRADE_CONFIGS[id].maxLevel;
-}
-
-export function canAffordUpgrade(state: GameState, id: UpgradeId): boolean {
-  return state.coins >= getUpgradeCost(id, getUpgradeLevel(state, id));
-}
-
 /**
  * Kauft ein Upgrade. Gibt den unveränderten State zurück, wenn der Kauf nicht
  * möglich ist — der Aufrufer kann die Referenzgleichheit als Fehlschlag lesen.

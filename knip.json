@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/*.{mjs,ts}",
+        "src/components/{Achievements,DailyChallenges,Leaderboard,MapView,SpinHistory,UserProfile}.tsx",
+        "src/components/Map/index.ts",
+        "src/features/map/CasinoCityMapScreen.new.tsx"
+      ]
+    },
+    "tools/audit": {
+      "entry": [
+        "*.{mjs,ts}"
+      ]
+    }
+  }
+}
