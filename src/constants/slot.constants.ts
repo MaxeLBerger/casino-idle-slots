@@ -63,6 +63,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 93.76% (12.25% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.94,
+      verifiedRtp: 0.9376,
       volatility: 'low',
       jackpotChance: 0.00078,
       ultraJackpotChance: 0.00011,
@@ -104,6 +105,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 95.06% (7.77% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.952,
+      verifiedRtp: 0.9506,
       volatility: 'medium',
       jackpotChance: 0.00065,
       ultraJackpotChance: 0.000092,
@@ -145,6 +147,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 95.65% (7.06% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.955,
+      verifiedRtp: 0.9565,
       volatility: 'medium',
       jackpotChance: 0.00055,
       ultraJackpotChance: 0.000077,
@@ -186,6 +189,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 96.06% (1.96% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.962,
+      verifiedRtp: 0.9606,
       volatility: 'high',
       jackpotChance: 0.00045,
       ultraJackpotChance: 0.000065,
@@ -227,6 +231,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 96.66% (0.61% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.968,
+      verifiedRtp: 0.9666,
       volatility: 'high',
       jackpotChance: 0.00038,
       ultraJackpotChance: 0.000055,
@@ -269,6 +274,7 @@ export const SLOT_MACHINE_CONFIGS: SlotMachineConfig[] = [
     // Verified exact RTP: 98.72% (0.75% full-match hit rate)
     payoutProfile: {
       rtpTarget: 0.985,
+      verifiedRtp: 0.9872,
       volatility: 'extreme',
       jackpotChance: 0.00028,
       ultraJackpotChance: 0.000039,

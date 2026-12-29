@@ -154,6 +154,7 @@ for (const r of results) {
 console.log('\n===== paste-ready =====\n');
 for (const r of results) {
   console.log(`// ${r.cfg.name}: exact RTP ${(r.rtp * 100).toFixed(2)}% (target ${(r.cfg.rtpTarget * 100).toFixed(1)}%)`);
+  console.log(`      verifiedRtp: ${Number(r.rtp.toFixed(4))},`);
   console.log(`      jackpotChance: ${r.jackpotChance},`);
   console.log(`      ultraJackpotChance: ${r.ultraChance},`);
   console.log(`      consolationMultiplier: ${r.consolation},`);

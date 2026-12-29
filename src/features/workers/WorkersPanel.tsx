@@ -6,12 +6,7 @@ import { AssetImage } from '@/components/ui/asset-image';
 import { GameState } from '@/types';
 import { canUnlockWorker } from '@/hooks/game/useGameLoop';
 import { Lock, TrendingUp, Coins } from 'lucide-react';
-
-function formatNumber(num: number): string {
-  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
-  if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
-  return Math.floor(num).toString();
-}
+import { formatNumber } from '@/lib/utils';
 
 function getUnlockReason(workerId: string): string {
   const config = WORKER_CONFIGS[workerId];
@@ -110,11 +105,11 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
         <div className="flex items-center gap-4 mb-3 px-1">
           <div className="flex items-center gap-1.5 text-xs">
             <Coins className="w-3.5 h-3.5 text-yellow-400" />
-            <span className="text-yellow-200">{currentIncome.toFixed(1)}/s</span>
+            <span className="text-yellow-200">{formatNumber(currentIncome)}/s</span>
           </div>
           <div className="flex items-center gap-1.5 text-xs text-emerald-400">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>+{incomeGain.toFixed(1)}/s</span>
+            <span>+{formatNumber(incomeGain)}/s</span>
           </div>
         </div>
       )}
@@ -123,7 +118,7 @@ function WorkerCard({ roleId, level, coins, workers, prestigePoints, onHire, onU
         <div className="flex items-center gap-4 mb-3 px-1">
           <div className="flex items-center gap-1.5 text-xs">
             <Coins className="w-3.5 h-3.5 text-yellow-400" />
-            <span className="text-yellow-200">{currentIncome.toFixed(1)}/s</span>
+            <span className="text-yellow-200">{formatNumber(currentIncome)}/s</span>
           </div>
           <Badge className="text-[10px] px-1.5 py-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
             MAXIMAL

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
+import { version } from '../../../package.json';
 
 export const SettingsScreen: React.FC = () => {
   const { gameState, setGameState, resetGame } = useGame();
@@ -126,7 +127,7 @@ export const SettingsScreen: React.FC = () => {
         </Card>
 
         <div className="text-center text-xs text-white/30 pt-4">
-          v1.0.0 • Casino Idle Slots
+          v{version} • Casino Idle Slots
         </div>
       </div>
     </div>

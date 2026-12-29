@@ -20,6 +20,8 @@ export interface SlotPaytable {
 export interface SlotPayoutProfile {
   /** Target Return-To-Player for balancing */
   rtpTarget: number;
+  /** Exakt geprüfte Quote (scripts/solve-rtp.mjs), nur zur Anzeige im Gewinnplan */
+  verifiedRtp: number;
   /** Volatility informs UI copy + win cadence */
   volatility: SlotVolatility;
   /** Chance (0-1) to trigger jackpot override each spin */

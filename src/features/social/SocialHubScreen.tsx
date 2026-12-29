@@ -181,7 +181,7 @@ export const SocialHubScreen: React.FC = () => {
               <Trophy size={48} weight="fill" className="text-muted-foreground mx-auto mb-3" />
               <h3 className="font-bold text-foreground mb-1">Noch keine Daten</h3>
               <p className="text-sm text-muted-foreground">
-                Verbinde Supabase, um die weltweiten Bestenlisten zu sehen
+                Die weltweiten Bestenlisten erscheinen hier, sobald sie verfügbar sind
               </p>
             </Card>
           )}
