@@ -80,10 +80,13 @@ export const test = base.extend<{ problems: string[] }>({
       const problems: string[] = [];
       const base = new URL(baseURL!);
 
-      // Keine fremden Server: Schriften durch leeres CSS ersetzen, damit der Lauf ohne Netz stabil ist.
-      await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
-        route.fulfill({ status: 200, contentType: 'text/css', body: '' }),
-      );
+      // Alles kommt vom eigenen Server (Schriften sind selbst gehostet), sonst schlägt der Lauf an.
+      page.on('request', (request) => {
+        const url = new URL(request.url());
+        if (url.protocol.startsWith('http') && url.origin !== base.origin) {
+          problems.push(`fremder Server: ${url.host}`);
+        }
+      });
 
       page.on('response', (response) => {
         const url = new URL(response.url());

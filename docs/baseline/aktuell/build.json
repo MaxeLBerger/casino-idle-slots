@@ -1,30 +1,30 @@
 {
- "files": 126,
- "totalBytes": 4133084,
+ "files": 130,
+ "totalBytes": 3317437,
  "js": {
   "n": 4,
-  "raw": 762987,
-  "gzip": 232686
+  "raw": 766694,
+  "gzip": 233684
  },
  "css": {
   "n": 1,
-  "raw": 552899,
-  "gzip": 88303
+  "raw": 179983,
+  "gzip": 26661
  },
  "webp": {
   "n": 119,
   "raw": 2177190,
   "gzip": 2180126
  },
- "favicon": 638799,
+ "favicon": 14905,
  "chunks": {
   "assets/index.css": {
-   "raw": 552899,
-   "gzip": 88303
+   "raw": 179983,
+   "gzip": 26661
   },
   "assets/index.js": {
-   "raw": 512198,
-   "gzip": 156055
+   "raw": 515905,
+   "gzip": 157053
   },
   "assets/phosphor-icons.js": {
    "raw": 78327,
@@ -39,22 +39,18 @@
    "gzip": 53358
   },
   "index.html": {
-   "raw": 1209,
-   "gzip": 532
+   "raw": 932,
+   "gzip": 432
   }
  },
  "largest": [
   {
-   "file": "favicon.png",
-   "raw": 638799
+   "file": "assets/index.js",
+   "raw": 515905
   },
   {
    "file": "assets/index.css",
-   "raw": 552899
-  },
-  {
-   "file": "assets/index.js",
-   "raw": 512198
+   "raw": 179983
   },
   {
    "file": "assets/ui-vendor.js",
@@ -75,6 +71,10 @@
   {
    "file": "assets/slots/royal_4/royal_background.webp",
    "raw": 105192
+  },
+  {
+   "file": "assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+   "raw": 85164
   },
   {
    "file": "assets/buildings/cutout/building_dragon.webp",

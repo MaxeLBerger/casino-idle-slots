@@ -8,8 +8,8 @@
   "native-dialog(confirm): Willst du deinen Fortschritt wirklich zurücksetzen? Das lässt sich nicht rückgängig machen."
  ],
  "css": {
-  "gebautKB": 540,
-  "radixImporte": 63,
-  "radixKB": 65
+  "gebautKB": 176,
+  "radixImporte": 8,
+  "radixKB": 8
  }
 }
