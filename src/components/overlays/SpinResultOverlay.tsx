@@ -16,8 +16,8 @@ interface SpinResultOverlayProps {
 
 const TIER_COPY: Record<Exclude<WinTier, 'small'>, { label: string; color: string; confetti: 'high' | 'mega' | 'jackpot' | 'ultra' }> = {
   big: { label: 'GROSSER GEWINN', color: 'text-amber-300', confetti: 'high' },
-  mega: { label: 'RIESENGEWINN', color: 'text-cyan-300', confetti: 'jackpot' },
-  jackpot: { label: 'JACKPOT', color: 'text-emerald-200', confetti: 'mega' },
+  mega: { label: 'RIESENGEWINN', color: 'text-cyan-300', confetti: 'mega' },
+  jackpot: { label: 'JACKPOT', color: 'text-emerald-200', confetti: 'jackpot' },
   ultra: { label: 'ULTRA-JACKPOT', color: 'text-fuchsia-300', confetti: 'ultra' },
 };
 

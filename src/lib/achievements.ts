@@ -1,5 +1,4 @@
 import { CATEGORY_ICON_ASSETS } from '@/constants/ui.constants'
-import { isSoundEnabled } from '@/lib/sounds'
 
 export interface Achievement {
   id: string
@@ -290,49 +289,4 @@ export function generateDailyChallenge(date: string): DailyChallenge {
     id: `daily-${date}`,
     ...selectedChallenge
   }
-}
-
-let achievementAudioContext: AudioContext | null = null
-
-const getAudioContext = () => {
-  if (typeof window === 'undefined') return null
-  if (!isSoundEnabled()) return null
-
-  if (!achievementAudioContext) {
-    try {
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
-      if (AudioContextClass) {
-        achievementAudioContext = new AudioContextClass()
-      }
-    } catch (error) {
-      console.warn('Failed to create AudioContext:', error)
-      return null
-    }
-  }
-  
-  return achievementAudioContext
-}
-
-export function playAchievementSound() {
-  const ctx = getAudioContext()
-  if (!ctx) return
-  
-  const notes = [659.25, 783.99, 1046.50, 1318.51]
-  
-  notes.forEach((freq, index) => {
-    const oscillator = ctx.createOscillator()
-    const gainNode = ctx.createGain()
-    
-    oscillator.connect(gainNode)
-    gainNode.connect(ctx.destination)
-    
-    oscillator.type = 'sine'
-    oscillator.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.1)
-    
-    gainNode.gain.setValueAtTime(0.15, ctx.currentTime + index * 0.1)
-    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + index * 0.1 + 0.3)
-    
-    oscillator.start(ctx.currentTime + index * 0.1)
-    oscillator.stop(ctx.currentTime + index * 0.1 + 0.3)
-  })
 }

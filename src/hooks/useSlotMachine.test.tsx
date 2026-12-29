@@ -5,7 +5,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { useSyncExternalStore } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toast } from 'sonner';
+import { SLOT_SYMBOL_ASSETS, type SlotSymbolId } from '@/constants/asset.constants';
+import { SLOT_MACHINE_CONFIGS } from '@/constants/slot.constants';
 import { useSlotMachine } from '@/hooks/useSlotMachine';
+import * as sounds from '@/lib/sounds';
 import { advance, makeState, TODAY, useFixedClock } from '@/test/helpers';
 import type { GameState } from '@/types/game.types';
 
@@ -13,6 +17,17 @@ const store = vi.hoisted(() => ({
   state: null as any,
   listeners: new Set<() => void>(),
   saves: 0,
+}));
+
+vi.mock('sonner', () => ({ toast: { success: vi.fn() } }));
+vi.mock('@/lib/sounds', () => ({
+  playSpinSound: vi.fn(),
+  playSmallWinSound: vi.fn(),
+  playBigWinSound: vi.fn(),
+  playMegaWinSound: vi.fn(),
+  playJackpotSound: vi.fn(),
+  playAchievementSound: vi.fn(),
+  vibrate: vi.fn(),
 }));
 
 vi.mock('@/contexts/GameContext', () => {
@@ -87,6 +102,7 @@ async function spinToEnd(view: View, values: number[], ms = DONE) {
 // hier vorab, damit es keinen der vorbereiteten Würfe verbraucht.
 beforeAll(() => act(async () => {}));
 beforeEach(() => {
+  vi.clearAllMocks();
   useFixedClock();
   store.listeners.clear();
   store.saves = 0;
@@ -185,10 +201,42 @@ describe('einzelner Spin', () => {
     expect(view.result.current.reels.map(r => r.symbol)).toEqual([symbol, symbol, symbol]);
   });
 
-  it('findet mit einem niedrigen Wurf einen Diamanten', async () => {
+  it('findet mit einem niedrigen Wurf einen Diamanten und meldet ihn mit Klang', async () => {
     const view = setup();
     await spinToEnd(view, [CHERRY, BELL, SEVEN, MISS, MISS, 0.0049]);
     expect(state().diamonds).toBe(1);
+    expect(toast.success).toHaveBeenCalledExactlyOnceWith('Diamant gefunden!', { description: '+1 Diamant' });
+    expect(sounds.playAchievementSound).toHaveBeenCalledOnce();
+  });
+
+  it('meldet ohne Fund keinen Diamanten', async () => {
+    const view = setup();
+    await spinToEnd(view, LOSS);
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(sounds.playAchievementSound).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [null, 3, 'playSmallWinSound'],
+    ['small', 6, 'playSmallWinSound'],
+    ['big', 25, 'playBigWinSound'],
+    ['mega', 60, 'playMegaWinSound'],
+    ['jackpot', 180, 'playJackpotSound'],
+    ['ultra', 420, 'playJackpotSound'],
+  ] as const)('spielt zur Stufe %s den passenden Klang', async (tier, multiplier, sound) => {
+    const view = setup();
+    const profile = SLOT_MACHINE_CONFIGS[0].payoutProfile;
+    const original = profile.paytable.cherry;
+    // Nur für diesen Test: ein Dreier mit dem Vielfachen der gesuchten Stufe.
+    profile.paytable.cherry = { 3: multiplier };
+    try {
+      await spinToEnd(view, TRIPLE, LANDED + TENSION);
+    } finally {
+      profile.paytable.cherry = original;
+    }
+    expect(view.result.current.lastWinTier).toBe(tier);
+    const wins = ['playSmallWinSound', 'playBigWinSound', 'playMegaWinSound', 'playJackpotSound'] as const;
+    for (const name of wins) expect(sounds[name]).toHaveBeenCalledTimes(name === sound ? 1 : 0);
   });
 
   // IST: wird in Schritt 10 geändert
@@ -224,54 +272,79 @@ describe('einzelner Spin', () => {
     expect(state().coins).toBe(990);
   });
 
-  // IST: wird in Schritt 09 geändert
-  it('zeigt nach dem Automatenwechsel die Symbole des alten Automaten', async () => {
-    const view = setup();
-    setState({ currentSlotMachine: 1 });
-    await advance(1);
-    expect(view.result.current.betOptions).toEqual([50, 100, 250, 500]);
-    expect(view.result.current.reels.map(r => r.symbol)).toEqual(['cherry', 'bell', 'seven']);
-  });
+  it.each(SLOT_MACHINE_CONFIGS.map((config, index) => [config.name, index] as const))(
+    'zeigt auf %s vor dem ersten Spin nur Symbole mit Bild',
+    async (_name, index) => {
+      const config = SLOT_MACHINE_CONFIGS[index];
+      const expectImages = (view: View) => {
+        expect(view.result.current.reels).toHaveLength(config.reels);
+        for (const { symbol } of view.result.current.reels) {
+          expect(config.symbols).toContain(symbol);
+          expect(SLOT_SYMBOL_ASSETS[config.tier][symbol as SlotSymbolId]).toBeTruthy();
+        }
+      };
+      // Direkt geöffnet (schon vor dem ersten Timer) und per Wechsel von einem anderen Automaten.
+      const direct = setup({ currentSlotMachine: index });
+      expectImages(direct);
+      direct.unmount();
+
+      const switched = setup({ currentSlotMachine: (index + 1) % SLOT_MACHINE_CONFIGS.length });
+      setState({ currentSlotMachine: index });
+      await advance(1);
+      expectImages(switched);
+    },
+  );
 });
 
 describe('Auto-Spin', () => {
-  const preferences = (autoSpinEnabled: boolean, autoSpinBatchSize = 3) => ({
-    ...makeState().preferences,
-    autoSpinEnabled,
-    autoSpinBatchSize,
-  });
+  const preferences = (autoSpinBatchSize: number) => ({ ...makeState().preferences, autoSpinBatchSize });
   const ROUND = DONE + 250;
+
+  const toggle = (view: View, enabled: boolean) => act(() => view.result.current.setAutoSpin(enabled));
+
+  function start(overrides: Partial<GameState> = {}, batchSize = 3) {
+    const view = setup({ preferences: preferences(batchSize), ...overrides });
+    toggle(view, true);
+    return view;
+  }
+
+  it('ist beim Öffnen aus', async () => {
+    const view = setup({ preferences: { ...preferences(3), autoSpinEnabled: true } as GameState['preferences'] });
+    await advance(ROUND);
+    expect(view.result.current.autoSpin).toBe(false);
+    expect(state().totalSpins).toBe(0);
+  });
 
   it('dreht genau eine Serie und schaltet sich dann ab', async () => {
     rolls();
-    setup({ preferences: preferences(true) });
+    const view = start();
     await advance(3 * (ROUND + TENSION));
     expect(state().totalSpins).toBe(3);
-    expect(state().preferences.autoSpinEnabled).toBe(false);
+    expect(view.result.current.autoSpin).toBe(false);
     await advance(ROUND);
     expect(state().totalSpins).toBe(3);
   });
 
   it('endet, wenn das Guthaben nicht mehr reicht', async () => {
     vi.spyOn(Math, 'random').mockImplementation(sequence(LOSS));
-    setup({ coins: 25, preferences: preferences(true, 10) });
+    const view = start({ coins: 25 }, 10);
     await advance(4 * ROUND);
     expect(state()).toMatchObject({ coins: 5, totalSpins: 2 });
-    expect(state().preferences.autoSpinEnabled).toBe(false);
+    expect(view.result.current.autoSpin).toBe(false);
   });
 
   it('bricht nach dem laufenden Spin ab, wenn man ihn ausschaltet', async () => {
     rolls();
-    setup({ preferences: preferences(true, 10) });
+    const view = start({}, 10);
     await advance(1000);
-    setState({ preferences: preferences(false, 10) });
+    toggle(view, false);
     await advance(3 * (ROUND + TENSION));
     expect(state().totalSpins).toBe(1);
   });
 
   it('läuft bei Änderungen am Guthaben unverändert weiter', async () => {
     vi.spyOn(Math, 'random').mockImplementation(sequence(LOSS));
-    setup({ preferences: preferences(true) });
+    start();
     for (let second = 0; second < 12; second++) {
       setState({ coins: state().coins + 1 });
       await advance(1000);
@@ -279,30 +352,31 @@ describe('Auto-Spin', () => {
     expect(state().totalSpins).toBe(3);
   });
 
-  // IST: wird in Schritt 09 geändert
-  it('startet nach einem Remount mit gespeichertem Schalter ungefragt wieder', async () => {
+  it('startet nach Verlassen und Zurückkehren keinen Spin', async () => {
     rolls();
-    const view = setup({ preferences: preferences(true, 10) });
+    const view = start({}, 10);
     await advance(1000);
     view.unmount();
     await advance(ROUND + TENSION);
-    expect(state().preferences.autoSpinEnabled).toBe(true);
     const before = state().totalSpins;
 
-    renderHook(() => useSlotMachine());
-    await advance(100);
-    expect(state().totalSpins).toBe(before + 1);
+    const back = renderHook(() => useSlotMachine());
+    await advance(ROUND);
+    expect(back.result.current.autoSpin).toBe(false);
+    expect(state().totalSpins).toBe(before);
   });
 
-  // IST: wird in Schritt 09 geändert
-  it('verbraucht Runden leer, während noch ein manueller Spin läuft', async () => {
-    rolls();
-    const view = setup({ preferences: preferences(false) });
+  it('wartet auf einen laufenden manuellen Spin, ohne Runden zu verbrauchen', async () => {
+    vi.spyOn(Math, 'random').mockImplementation(sequence(LOSS));
+    const view = setup({ preferences: preferences(3) });
     spin(view);
-    setState({ preferences: preferences(true) });
+    toggle(view, true);
     await advance(3 * 250);
     expect(state().totalSpins).toBe(1);
-    expect(state().preferences.autoSpinEnabled).toBe(false);
+    expect(view.result.current.autoSpin).toBe(true);
+    await advance(4 * ROUND);
+    expect(state().totalSpins).toBe(4);
+    expect(view.result.current.autoSpin).toBe(false);
   });
 });
 
