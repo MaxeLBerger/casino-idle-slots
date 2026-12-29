@@ -385,6 +385,17 @@ describe('Hinweise zum Spielstand', () => {
     expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu laden' } });
   });
 
+  it('meldet einen Stand aus einer neueren Version, ohne ihn anzutasten', async () => {
+    const raw = JSON.stringify({ version: 99, savedAt: 1, state: { coins: 5 } });
+    localStorage.setItem(STORAGE_KEY, raw);
+    await start();
+    const [title, options] = vi.mocked(toast.error).mock.calls[0] as unknown as [string, ErrorToast];
+    expect(title).toBe('Spielstand stammt aus einer neueren Version');
+    expect(options).toMatchObject({ duration: Infinity, dismissible: false, action: { label: 'Neu laden' } });
+    await advance(35_000, 1000);
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(raw);
+  });
+
   it('meldet einen vollen Speicher einmal statt bei jedem Speichern', async () => {
     const { game } = await start({ coins: 5 });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

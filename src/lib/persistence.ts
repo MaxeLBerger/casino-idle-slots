@@ -2,8 +2,12 @@ import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
 import { supabase, isDemoMode } from './supabase'
 import { getCurrentUser, type UserInfo } from './auth'
 import type { GameState } from '../types/game.types'
+import { mergeWithDefaults, parseSave, serializeSave } from './storage/save-format'
+import { fromGameStateRow, toGameStateRow, type LoadedRow } from './storage/supabase-row'
+import { startTabLock, type TabLock, type TabRole } from './storage/tab-lock'
+import { whenNoPendingAction } from './storage/pending-actions'
 
-export type { UserInfo }
+export type { UserInfo, TabRole }
 
 // Im Demo-Modus (keine Supabase-Konfiguration) läuft die Persistenz komplett
 // über localStorage. Vorher war der Demo-Pfad ein No-Op mit `return true`, d. h.
@@ -42,16 +46,25 @@ const MAX_CORRUPT_BACKUP_CHARS = 512 * 1024
  * der letzte gute Stand vor dem Defekt nicht durch einen Neuanfang verdrängt wird.
  */
 export const BACKUP_STORAGE_KEY = `${STORAGE_KEY}:backup`
+/**
+ * Der Stand, den der erste Import ersetzt hat. Wird von weiteren Importen nie
+ * überschrieben, damit der ursprüngliche Stand nicht verloren geht.
+ */
+export const BEFORE_IMPORT_STORAGE_KEY = `${STORAGE_KEY}:before-import`
+/** Der Stand, den der letzte Import ersetzt hat (ab dem zweiten Import). */
+export const BEFORE_LAST_IMPORT_STORAGE_KEY = `${STORAGE_KEY}:before-import:last`
+/** So lange wartet eine Übergabe an einen anderen Tab höchstens auf einen laufenden Spin. */
+const HANDOVER_PENDING_WAIT_MS = 8000
 const LEGACY_STORAGE_KEYS = ['casinoIdleSlots', 'casino-game-state']
 
-interface StoredSave<T> {
-  version: number
-  savedAt: number
-  state: T
-}
+/**
+ * Warum das Laden fehlschlug: Stand unlesbar, Speicher/Backend nicht erreichbar
+ * oder der Stand stammt aus einer neueren App-Version (dann bleibt er unberührt).
+ */
+export type LoadErrorKind = 'corrupt' | 'unavailable' | 'newer'
 
-/** Warum das Laden fehlschlug: Stand unlesbar oder Speicher/Backend nicht erreichbar. */
-export type LoadErrorKind = 'corrupt' | 'unavailable'
+/** Ergebnis eines Imports. Bei allem außer `ok` ist der bisherige Stand unverändert. */
+export type ImportOutcome = 'ok' | 'unsupported' | 'blocked' | 'load-blocked' | 'backup-failed' | 'failed'
 /** Warum das letzte Speichern fehlschlug. */
 export type SaveErrorKind = 'quota' | 'failed'
 
@@ -75,97 +88,23 @@ export interface PersistenceStatus {
    * nicht (mehr) zum Hauptschlüssel passt; dann bleibt Speichern gesperrt.
    */
   startOver: () => boolean
-}
-
-type UnknownRecord = Record<string, unknown>
-
-/** `prestigeRank` kennt GameState nicht, reist aber seit v1 mit der Zeile mit. */
-type PersistedState = GameState & { prestigeRank?: string }
-
-function todayUtc(): string {
-  return new Date().toISOString().split('T')[0] ?? ''
-}
-
-function isPlainObject(value: unknown): value is UnknownRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-/**
- * Endliche, nicht negative Zahl oder der Ersatzwert. Zahlen als Text (z. B.
- * "5000") werden übernommen statt verworfen, damit nichts Lesbares verloren geht.
- */
-function toSafeNumber(value: unknown, fallback: number): number {
-  const n = typeof value === 'number'
-    ? value
-    : typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN
-  if (!Number.isFinite(n)) return fallback
-  return Math.max(0, n)
-}
-
-/** Nur Werte, die keine gültige Zahl sind, werden ersetzt; gültige bleiben unverändert. */
-function sanitizeNumberRecord(record: UnknownRecord, defaults: UnknownRecord): UnknownRecord {
-  const out: UnknownRecord = { ...record }
-  for (const [key, value] of Object.entries(record)) {
-    const preset = defaults[key]
-    const fallback = typeof preset === 'number' ? preset : 0
-    if (typeof value === 'number' || typeof value === 'string' || value === null || value === undefined) {
-      out[key] = toSafeNumber(value, fallback)
-    }
-  }
-  return out
-}
-
-/**
- * Führt einen geladenen Save mit den Defaults zusammen. Neue Felder aus späteren
- * Versionen bekommen so ihren Default statt `undefined` zu sein. Zahlenfelder
- * werden auf endlich und nicht negativ geprüft.
- */
-function mergeWithDefaults(base: GameState, loaded: Partial<GameState> | null): GameState {
-  if (!loaded) return base
-
-  // Der geladene Stand ist ungeprüft, deshalb hier Feld für Feld als unbekannt behandelt.
-  const defaults = base as unknown as UnknownRecord
-  const saved = loaded as UnknownRecord
-  const merged: UnknownRecord = { ...defaults, ...saved }
-
-  // Verschachtelte Objekte einzeln mergen, damit fehlende Unterfelder ergänzt werden.
-  for (const key of ['preferences', 'eventTokenBalances', 'dailyChallengeBaseline', 'achievementProgress'] as const) {
-    if (defaults[key] && typeof defaults[key] === 'object') {
-      merged[key] = { ...defaults[key], ...((saved[key] as object) ?? {}) }
-    }
-  }
-
-  // `workers` wurde in alten Ständen teils als Array gespeichert.
-  if (Array.isArray(merged.workers)) merged.workers = {}
-  if (!merged.workers || typeof merged.workers !== 'object') merged.workers = {}
-
-  if (!Array.isArray(merged.unlockedSlotMachines) || merged.unlockedSlotMachines.length === 0) {
-    merged.unlockedSlotMachines = [0]
-  }
-  if (!Array.isArray(merged.unlockedAchievements)) merged.unlockedAchievements = []
-  if (!Array.isArray(merged.spinHistory)) merged.spinHistory = []
-
-  // Zahlen prüfen: NaN, Infinity und null kommen aus JSON als null an, negative
-  // Werte würden die Ökonomie verfälschen.
-  for (const key of Object.keys(defaults)) {
-    const fallback = defaults[key]
-    if (typeof fallback === 'number') merged[key] = toSafeNumber(merged[key], fallback)
-  }
-  for (const key of ['eventTokenBalances', 'dailyChallengeBaseline', 'achievementProgress', 'workers'] as const) {
-    if (isPlainObject(merged[key])) {
-      const fallbacks = defaults[key]
-      merged[key] = sanitizeNumberRecord(merged[key], isPlainObject(fallbacks) ? fallbacks : {})
-    }
-  }
-  if (isPlainObject(merged.preferences) && isPlainObject(defaults.preferences)) {
-    const prefs: UnknownRecord = { ...merged.preferences }
-    for (const [key, fallback] of Object.entries(defaults.preferences)) {
-      if (typeof fallback === 'number') prefs[key] = toSafeNumber(prefs[key], fallback)
-    }
-    merged.preferences = prefs
-  }
-
-  return merged as unknown as GameState
+  /** Rolle dieses Tabs: nur `leader` (oder `unsupported` ohne Web Locks) speichert. */
+  tabRole: TabRole
+  /** Übernimmt das Spiel in diesem Tab; lädt die Seite neu. */
+  takeOverTab: () => Promise<void>
+  /**
+   * Ersetzt den lokalen Spielstand durch einen geprüften Import. Der bisherige
+   * Rohwert liegt danach unter BEFORE_IMPORT_STORAGE_KEY (erster Import) bzw.
+   * BEFORE_LAST_IMPORT_STORAGE_KEY. Bei `ok` speichert diese Sitzung nichts mehr;
+   * der Aufrufer lädt die Seite neu. Einen Stand, der nicht geladen werden konnte,
+   * ersetzt er nur, wenn dessen Rohfassung nachweislich gesichert ist.
+   */
+  importState: (state: GameState) => ImportOutcome
+  /**
+   * Obwohl dieser Tab führt, hat jemand anderes den Spielstand geschrieben (etwa ein
+   * Tab mit einer älteren App-Version ohne Tab-Schutz).
+   */
+  foreignWrite: boolean
 }
 
 function isQuotaError(error: unknown): boolean {
@@ -173,10 +112,9 @@ function isQuotaError(error: unknown): boolean {
   return error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22
 }
 
-function saveToLocalStorage<T>(data: T): SaveResult {
+function saveToLocalStorage(data: GameState): SaveResult {
   try {
-    const payload: StoredSave<T> = { version: 1, savedAt: Date.now(), state: data }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload))
+    localStorage.setItem(STORAGE_KEY, serializeSave(data, Date.now()))
     return 'ok'
   } catch (error) {
     console.error('[Persistence] Error saving to localStorage:', error)
@@ -232,22 +170,19 @@ function loadFromLocalStorage(): LoadResult<Partial<GameState>> {
   }
   if (raw === null || raw === '') return { status: 'empty' }
 
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(raw)
-  } catch (error) {
-    console.error('[Persistence] Save is not valid JSON, keeping it untouched:', error)
-    return { status: 'error', reason: 'corrupt', backedUp: backUpCorruptSave(raw) }
+  const parsed = parseSave(raw)
+  if (!parsed.ok && parsed.reason === 'newer') {
+    // Von einer neueren App-Version geschrieben: unberührt lassen, nicht als defekt ablegen.
+    console.error(`[Persistence] Save has version ${parsed.version}, newer than this app; keeping it untouched`)
+    return { status: 'error', reason: 'newer', backedUp: false }
   }
-
-  if (!isPlainObject(parsed) || !isPlainObject(parsed.state)) {
-    console.error('[Persistence] Save has no readable state, keeping it untouched')
+  if (!parsed.ok) {
+    console.error('[Persistence] Save is not readable, keeping it untouched')
     return { status: 'error', reason: 'corrupt', backedUp: backUpCorruptSave(raw) }
   }
 
   rotateBackup(raw)
-  const savedAt = typeof parsed.savedAt === 'number' && Number.isFinite(parsed.savedAt) ? parsed.savedAt : Date.now()
-  return { status: 'ok', state: parsed.state as Partial<GameState>, savedAt }
+  return { status: 'ok', state: parsed.state, savedAt: parsed.savedAt ?? Date.now() }
 }
 
 function clearLocalStorage(): void {
@@ -259,86 +194,9 @@ function clearLocalStorage(): void {
   }
 }
 
-type GameStateRow = ReturnType<typeof toGameStateRow>
-
-/** So kann eine Zeile zurückkommen: ältere Zeilen haben Spalten und JSON-Felder nicht. */
-type LoadedRow = Partial<Omit<GameStateRow, 'upgrades' | 'statistics' | 'daily_challenges' | 'preferences'>> & {
-  upgrades?: Partial<GameStateRow['upgrades']> | null
-  statistics?: Partial<GameStateRow['statistics']> | null
-  daily_challenges?: Partial<GameStateRow['daily_challenges'][number]>[] | null
-  preferences?: Partial<GameStateRow['preferences']> | null
-  slots_unlocked?: number[] | null
-  updated_at?: string | null
-}
-
-/** Zeile der Tabelle `game_states`. Die Zuordnung ist unverändert gegenüber v1. */
-function toGameStateRow(data: PersistedState, uid: string) {
-  return {
-    user_id: uid,
-    coins: data.coins || 0,
-    diamonds: data.diamonds || 0,
-    level: data.level || 1,
-    experience: data.experience || 0,
-    prestige_points: data.prestigePoints || 0,
-    prestige_level: data.prestigeLevel || 0,
-    prestige_rank: data.prestigeRank || 'bronze',
-    unlocked_slot_machines: data.unlockedSlotMachines || [0],
-    // Die Tabelle hat feste Spalten; zusätzliche Felder reisen in den
-    // vorhandenen JSON-Spalten mit, damit das Schema unverändert bleibt.
-    upgrades: {
-      spinPowerLevel: data.spinPowerLevel || 0,
-      idleIncomeLevel: data.idleIncomeLevel || 0,
-      spinMultiplier: data.spinMultiplier || 1,
-      idleIncomePerSecond: data.idleIncomePerSecond || 0,
-      reelSpeedLevel: data.reelSpeedLevel || 0,
-      jackpotChanceLevel: data.jackpotChanceLevel || 0,
-      workerEfficiencyLevel: data.workerEfficiencyLevel || 0,
-      offlineEarningsLevel: data.offlineEarningsLevel || 0
-    },
-    achievements: data.unlockedAchievements || [],
-    statistics: {
-      totalSpins: data.totalSpins || 0,
-      biggestWin: data.biggestWin || 0,
-      // Save cumulative total for Leaderboard compatibility
-      totalEarnings: (data.totalEarnings || 0) + (data.lifetimeEarnings || 0),
-      // Save separate fields for state restoration
-      currentRunEarnings: data.totalEarnings || 0,
-      lifetimeEarnings: data.lifetimeEarnings || 0,
-      lifetimeSpins: data.lifetimeSpins || 0,
-      lifetimeWins: data.lifetimeWins || 0,
-      lifetimeBiggestWin: data.lifetimeBiggestWin || 0,
-      loginDateIsLocal: data.loginDateIsLocal || false,
-      totalWins: data.totalWins || 0,
-      winStreak: data.winStreak || 0,
-      maxWinStreak: data.maxWinStreak || 0,
-      totalUpgrades: data.totalUpgrades || 0,
-      totalPrestigeEarned: data.totalPrestigeEarned || 0,
-      currentSlotMachine: data.currentSlotMachine || 0,
-      currentBet: data.currentBet || 0,
-      achievementProgress: data.achievementProgress || {},
-      lastSeenAt: Date.now()
-    },
-    daily_challenges: [{
-      date: data.dailyChallengeDate || todayUtc(),
-      progress: data.dailyChallengeProgress || 0,
-      completed: data.dailyChallengeCompleted || false,
-      claimed: data.dailyChallengeClaimed || false,
-      baseline: data.dailyChallengeBaseline || { spins: 0, wins: 0, earnings: 0 },
-      rule: data.dailyChallengeRule || 1
-    }],
-    event_token_balances: data.eventTokenBalances || {},
-    preferences: {
-      ...(data.preferences || {}),
-      hasCompletedOnboarding: data.hasCompletedOnboarding || false
-    },
-    workers: data.workers || {},
-    spin_history: (data.spinHistory || []).slice(0, 50), // Optimistic save batching: only sync tail window
-    avatar: { id: data.avatarId || 'male' },
-    last_daily_reset: data.dailyChallengeDate || null,
-    last_login_date: data.lastLoginDate || todayUtc(),
-    login_streak: data.loginStreak || 1,
-    last_spin_at: data.spinHistory?.[0]?.timestamp ? new Date(data.spinHistory[0].timestamp).toISOString() : null
-  }
+/** Darf diese Sitzung jetzt speichern? Nur der führende Tab, nie nach einem Import. */
+function mayWrite(lock: TabLock | null, imported: boolean): boolean {
+  return !imported && lock !== null && lock.canWrite()
 }
 
 export function useSupabaseGameState(
@@ -364,6 +222,8 @@ export function useSupabaseGameState(
   const [loadError, setLoadError] = useState<LoadErrorKind | null>(null)
   const [corruptBackedUp, setCorruptBackedUp] = useState(false)
   const [saveError, setSaveError] = useState<SaveErrorKind | null>(null)
+  const [tabRole, setTabRole] = useState<TabRole>('pending')
+  const [foreignWrite, setForeignWrite] = useState(false)
 
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const autoSaveIntervalRef = useRef<NodeJS.Timeout | null>(null)
@@ -386,6 +246,10 @@ export function useSupabaseGameState(
    */
   const changeVersionRef = useRef(0)
   const savedVersionRef = useRef(0)
+  /** Tab-Schutz: solange er fehlt oder dieser Tab nicht führt, wird nicht geschrieben. */
+  const tabLockRef = useRef<TabLock | null>(null)
+  /** Nach einem Import schreibt diese Sitzung nichts mehr, bis die Seite neu lädt. */
+  const importedRef = useRef(false)
 
   const reportSave = useCallback((result: SaveResult) => {
     if (result === 'ok') {
@@ -401,7 +265,7 @@ export function useSupabaseGameState(
   }, [])
 
   const saveToSupabase = useCallback(async (data: GameState, uid: string): Promise<boolean> => {
-    if (loadFailedRef.current) return false
+    if (loadFailedRef.current || !mayWrite(tabLockRef.current, importedRef.current)) return false
 
     // Demo-Modus: lokal speichern statt in die Cloud.
     if (isDemoMode || !supabase) {
@@ -451,7 +315,7 @@ export function useSupabaseGameState(
       if (!queuedRef.current) {
         queuedRef.current = inFlightRef.current.then(() => {
           queuedRef.current = null
-          if (loadFailedRef.current) return false
+          if (loadFailedRef.current || !mayWrite(tabLockRef.current, importedRef.current)) return false
           return start(currentValueRef.current, userIdRef.current ?? uid)
         })
       }
@@ -486,62 +350,7 @@ export function useSupabaseGameState(
 
       if (!data) return { status: 'empty' }
 
-      const daily = data.daily_challenges?.[0]
-      const prefs = data.preferences || {}
-      const savedAt = data.statistics?.lastSeenAt ?? (data.updated_at ? new Date(data.updated_at).getTime() : Date.now())
-
-      const gameState = mergeWithDefaults(defaultValue, {
-        coins: data.coins,
-        diamonds: data.diamonds || 0,
-        level: data.level,
-        experience: data.experience,
-        prestigePoints: data.prestige_points,
-        prestigeLevel: data.prestige_level || 0,
-        prestigeRank: data.prestige_rank || 'bronze',
-        unlockedSlotMachines: data.unlocked_slot_machines || data.slots_unlocked || [0],
-        spinPowerLevel: data.upgrades?.spinPowerLevel || 0,
-        idleIncomeLevel: data.upgrades?.idleIncomeLevel || 0,
-        spinMultiplier: data.upgrades?.spinMultiplier || 1,
-        idleIncomePerSecond: data.upgrades?.idleIncomePerSecond || 0,
-        reelSpeedLevel: data.upgrades?.reelSpeedLevel || 0,
-        jackpotChanceLevel: data.upgrades?.jackpotChanceLevel || 0,
-        workerEfficiencyLevel: data.upgrades?.workerEfficiencyLevel || 0,
-        offlineEarningsLevel: data.upgrades?.offlineEarningsLevel || 0,
-        unlockedAchievements: data.achievements || [],
-        achievementProgress: data.statistics?.achievementProgress || {},
-        totalSpins: data.statistics?.totalSpins || 0,
-        biggestWin: data.statistics?.biggestWin || 0,
-        // Restore current run earnings from specific field, fallback to totalEarnings if missing (legacy support)
-        // If currentRunEarnings is present, totalEarnings in DB is the cumulative total (Lifetime + Current)
-        totalEarnings: data.statistics?.currentRunEarnings ?? data.statistics?.totalEarnings ?? 0,
-        lifetimeEarnings: data.statistics?.lifetimeEarnings || 0,
-        lifetimeSpins: data.statistics?.lifetimeSpins ?? data.statistics?.totalSpins ?? 0,
-        lifetimeWins: data.statistics?.lifetimeWins ?? data.statistics?.totalWins ?? 0,
-        lifetimeBiggestWin: data.statistics?.lifetimeBiggestWin ?? data.statistics?.biggestWin ?? 0,
-        totalWins: data.statistics?.totalWins || 0,
-        winStreak: data.statistics?.winStreak || 0,
-        maxWinStreak: data.statistics?.maxWinStreak || 0,
-        totalUpgrades: data.statistics?.totalUpgrades || 0,
-        totalPrestigeEarned: data.statistics?.totalPrestigeEarned || 0,
-        currentSlotMachine: data.statistics?.currentSlotMachine || 0,
-        currentBet: data.statistics?.currentBet || defaultValue.currentBet,
-        dailyChallengeDate: daily?.date || '',
-        dailyChallengeRule: daily?.rule || 1,
-        dailyChallengeProgress: daily?.progress || 0,
-        dailyChallengeCompleted: daily?.completed || false,
-        dailyChallengeClaimed: daily?.claimed || false,
-        dailyChallengeBaseline: daily?.baseline || { spins: 0, wins: 0, earnings: 0 },
-        eventTokenBalances: data.event_token_balances || {},
-        preferences: prefs,
-        hasCompletedOnboarding: prefs.hasCompletedOnboarding || false,
-        workers: data.workers || {},
-        spinHistory: data.spin_history || [],
-        avatarId: data.avatar?.id || defaultValue.avatarId,
-        lastLoginDate: data.last_login_date || '',
-        loginDateIsLocal: data.statistics?.loginDateIsLocal || false,
-        loginStreak: data.login_streak || 0,
-        lastTimestamp: savedAt
-      } as unknown as Partial<GameState>)
+      const { state: gameState, savedAt } = fromGameStateRow(data, defaultValue)
 
       return { status: 'ok', state: gameState, savedAt }
     } catch (error) {
@@ -549,6 +358,28 @@ export function useSupabaseGameState(
       return { status: 'error', reason: 'unavailable', backedUp: false }
     }
   }, [defaultValue])
+
+  /** Sichert sofort, falls sich etwas geändert hat (gesetzt im Effekt für pagehide). */
+  const flushRef = useRef<() => void>(() => {})
+
+  // Tab-Schutz vor dem Laden starten, damit kein Schreibversuch ohne Rolle läuft.
+  useEffect(() => {
+    const lock = startTabLock({
+      onRoleChange: setTabRole,
+      // Ein anderer Tab übernimmt: vorher den letzten Stand sichern.
+      // Ein laufender Spin wird (begrenzt) abgewartet, damit nicht nur der Einsatz gesichert ist.
+      onHandover: async () => {
+        await whenNoPendingAction(HANDOVER_PENDING_WAIT_MS)
+        flushRef.current()
+      },
+    })
+    tabLockRef.current = lock
+    setTabRole(lock.role())
+    return () => {
+      lock.dispose()
+      tabLockRef.current = null
+    }
+  }, [])
 
   useEffect(() => {
     let mounted = true
@@ -652,6 +483,7 @@ export function useSupabaseGameState(
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flush()
     }
+    flushRef.current = flush
 
     window.addEventListener('pagehide', flush)
     document.addEventListener('visibilitychange', onVisibility)
@@ -660,6 +492,12 @@ export function useSupabaseGameState(
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [saveToSupabase])
+
+  // Wird dieser Tab führend (z. B. nach kurzem Warten auf den Lock), holt er
+  // Änderungen nach, die bis dahin nicht gespeichert werden durften.
+  useEffect(() => {
+    if (tabRole === 'leader' && !isLoading) flushRef.current()
+  }, [tabRole, isLoading])
 
   const setValueAndPersist = useCallback((newValue: GameState | ((prev: GameState) => GameState)) => {
     setValue((prev) => {
@@ -763,14 +601,93 @@ export function useSupabaseGameState(
     return true
   }, [saveToSupabase])
 
+  // Schreibt ein anderer Tab, obwohl dieser führt, hält er sich nicht an den
+  // Tab-Schutz (z. B. ältere App-Version). Dann gewinnt der zuletzt Speichernde: warnen.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY || event.newValue === null) return
+      if (tabLockRef.current?.role() === 'leader') setForeignWrite(true)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  const takeOverTab = useCallback(async () => {
+    await tabLockRef.current?.takeOver()
+  }, [])
+
+  const importState = useCallback((state: GameState): ImportOutcome => {
+    // Import gibt es nur für den lokalen Stand.
+    if (!isDemoMode && supabase) return 'unsupported'
+    if (!mayWrite(tabLockRef.current, importedRef.current)) return 'blocked'
+
+    // Ein Stand, der nicht geladen werden konnte (neuere Version, unlesbar, Speicher
+    // gesperrt), wird nur ersetzt, wenn seine Rohfassung nachweislich gesichert ist.
+    if (loadFailedRef.current) {
+      try {
+        const current = localStorage.getItem(STORAGE_KEY)
+        if (loadErrorRef.current !== 'corrupt' || current === null || !isCorruptCopyStored(current)) return 'load-blocked'
+      } catch {
+        return 'load-blocked'
+      }
+    }
+
+    // Erst den neuesten eigenen Stand sichern, damit die Sicherung ihn enthält.
+    flushRef.current()
+
+    try {
+      const current = localStorage.getItem(STORAGE_KEY)
+      if (current !== null) {
+        // Der erste ersetzte Stand bleibt für immer liegen, spätere rotieren im zweiten Platz.
+        const slot = localStorage.getItem(BEFORE_IMPORT_STORAGE_KEY) === null ? BEFORE_IMPORT_STORAGE_KEY : BEFORE_LAST_IMPORT_STORAGE_KEY
+        localStorage.setItem(slot, current)
+        if (localStorage.getItem(slot) !== current) return 'backup-failed'
+      }
+    } catch (error) {
+      console.error('[Persistence] Could not back up the current save before import:', error)
+      return 'backup-failed'
+    }
+
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current)
+      saveTimeoutRef.current = null
+    }
+    try {
+      // savedAt = jetzt: ein Import bringt keinen Offline-Ertrag für die Zeit seit dem Export.
+      localStorage.setItem(STORAGE_KEY, serializeSave(state, Date.now()))
+    } catch (error) {
+      console.error('[Persistence] Could not write imported save:', error)
+      return 'failed'
+    }
+    importedRef.current = true
+    return 'ok'
+  }, [])
+
   const status = useMemo<PersistenceStatus>(() => ({
     loadError,
     canStartOver: loadError === 'corrupt' && corruptBackedUp,
     saveError,
     startOver,
-  }), [loadError, corruptBackedUp, saveError, startOver])
+    tabRole,
+    takeOverTab,
+    importState,
+    foreignWrite,
+  }), [loadError, corruptBackedUp, saveError, startOver, tabRole, takeOverTab, importState, foreignWrite])
 
   return [value, setValueAndPersist, deleteValue, isLoading, userId, saveImmediately, lastSaveTime, lastSeenAt, status]
 }
 
 export { getCurrentUser }
+
+/**
+ * Bittet den Browser, den Speicher dieser Seite nicht bei Platzmangel zu räumen.
+ * Nur auf eine Aktion des Spielers hin aufrufen: Firefox fragt dabei nach.
+ */
+export function requestPersistentStorage(): void {
+  try {
+    const storage = typeof navigator !== 'undefined' ? navigator.storage : undefined
+    if (storage && typeof storage.persist === 'function') void storage.persist().catch(() => {})
+  } catch {
+    // Ohne diese Schnittstelle bleibt es beim normalen Speicher.
+  }
+}

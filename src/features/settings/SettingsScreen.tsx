@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
+import { SaveTransfer } from './SaveTransfer';
 import { version } from '../../../package.json';
 
 export const SettingsScreen: React.FC = () => {
@@ -111,6 +112,8 @@ export const SettingsScreen: React.FC = () => {
             <CardTitle className="text-white">Spieldaten</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <SaveTransfer />
+            <Separator className="bg-white/10" />
             <div className="flex flex-col gap-2">
               <p className="text-sm text-white/60">
                 Dein Spielstand wird derzeit lokal auf diesem Gerät gespeichert.

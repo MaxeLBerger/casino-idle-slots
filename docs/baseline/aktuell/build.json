@@ -1,15 +1,15 @@
 {
  "files": 137,
- "totalBytes": 3220019,
+ "totalBytes": 3233193,
  "js": {
   "n": 13,
-  "raw": 729514,
-  "gzip": 231834
+  "raw": 742158,
+  "gzip": 236082
  },
  "css": {
   "n": 1,
-  "raw": 137928,
-  "gzip": 21791
+  "raw": 138458,
+  "gzip": 21859
  },
  "webp": {
   "n": 117,
@@ -19,44 +19,44 @@
  "favicon": 14905,
  "chunks": {
   "assets/AchievementsScreen.js": {
-   "raw": 3536,
-   "gzip": 1371
+   "raw": 3531,
+   "gzip": 1370
   },
   "assets/AvatarWardrobeScreen.js": {
    "raw": 4432,
-   "gzip": 1900
+   "gzip": 1901
   },
   "assets/Check.es.js": {
    "raw": 1567,
-   "gzip": 588
+   "gzip": 586
   },
   "assets/MainShopScreen.js": {
    "raw": 15820,
-   "gzip": 4506
+   "gzip": 4502
   },
   "assets/SettingsScreen.js": {
-   "raw": 12892,
-   "gzip": 4825
+   "raw": 18774,
+   "gzip": 6935
   },
   "assets/SocialHubScreen.js": {
    "raw": 44615,
-   "gzip": 14916
+   "gzip": 14917
   },
   "assets/Statistics.js": {
    "raw": 12833,
-   "gzip": 3432
+   "gzip": 3430
   },
   "assets/StoryIntro.js": {
    "raw": 5447,
-   "gzip": 2337
+   "gzip": 2336
   },
   "assets/index.css": {
-   "raw": 137928,
-   "gzip": 21791
+   "raw": 138458,
+   "gzip": 21859
   },
   "assets/index.js": {
-   "raw": 490995,
-   "gzip": 150485
+   "raw": 497762,
+   "gzip": 152634
   },
   "assets/react-vendor.js": {
    "raw": 9097,
@@ -68,7 +68,7 @@
   },
   "assets/tabs.js": {
    "raw": 3506,
-   "gzip": 1508
+   "gzip": 1505
   },
   "assets/ui-vendor.js": {
    "raw": 112117,
@@ -76,13 +76,13 @@
   },
   "index.html": {
    "raw": 831,
-   "gzip": 415
+   "gzip": 414
   }
  },
  "largest": [
   {
    "file": "assets/index.js",
-   "raw": 490995
+   "raw": 497762
   },
   {
    "file": "assets/buildings/map_background.webp",
@@ -90,7 +90,7 @@
   },
   {
    "file": "assets/index.css",
-   "raw": 137928
+   "raw": 138458
   },
   {
    "file": "assets/buildings/cutout/building_emerald.webp",
