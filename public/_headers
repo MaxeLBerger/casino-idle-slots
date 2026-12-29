@@ -1,0 +1,9 @@
+# Wirkt nur auf Cloudflare Pages / Netlify. GitHub Pages ignoriert diese Datei
+# und kann keine eigenen Header setzen.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://nogames32.com https://www.nogames32.com http://localhost:5320
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

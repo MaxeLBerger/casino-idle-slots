@@ -110,7 +110,7 @@ Auto-spin runs a fixed batch (`preferences.autoSpinBatchSize`) and switches itse
 
 ### Assets — the single most common source of production bugs
 
-The app deploys to a **subdirectory** (`/CasinoIdleSlots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`. Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
+The app deploys to a **subdirectory** (`/casino-idle-slots/`), so `vite.config.ts` sets `base` conditionally on `NODE_ENV`; `VITE_BASE=/` builds for a root origin (Cloudflare Pages). Every image path must go through `getAssetPath()` ([utils.ts](src/lib/utils.ts)) or, preferably, the `<AssetImage>` component ([asset-image.tsx](src/components/ui/asset-image.tsx)). A raw `<img src="/assets/...">` works in dev and 404s in production.
 
 Asset paths are centralized as constants, not inlined: `asset.constants.ts` (slot symbols), `ui.constants.ts` (UI/category/challenge/upgrade icons), `economy.constants.ts` (currency + prestige ranks), `workers.constants.ts` (worker portraits), `map.constants.ts` (buildings), `avatar.constants.ts`. Add the path there first.
 
@@ -148,7 +148,7 @@ Labels, lock pills and badges live in a **separate overlay layer above every bui
 
 ## Deployment
 
-Pushing to `main` does **not** deploy directly. `.github/workflows/update-portfolio.yml` fires a `repository_dispatch` at `MaxeLBerger/MaxeLBerger.github.io`, where this repo is a git submodule; the portfolio's workflow builds and publishes to `https://maximilianhaak.de/CasinoIdleSlots/`. Requires the `PORTFOLIO_UPDATE_TOKEN` secret. See [DEPLOYMENT.md](DEPLOYMENT.md) and [PORTFOLIO_INTEGRATION.md](PORTFOLIO_INTEGRATION.md).
+Pushing to `main` runs `.github/workflows/deploy.yml` (GitHub Pages, `https://maximilianhaak.de/casino-idle-slots/`). The old portfolio-submodule dispatch is gone. `public/_headers` (frame-ancestors for the NoGames32 portal) only takes effect on Cloudflare Pages. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Reference docs in-repo
 
